@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Amended:** 2026-11-02 — the Metronome and Pattern tabs, and the Library tabs, each keep one state holder (see Consequences). The decision itself is unchanged.
 
 ## Context
 
@@ -33,6 +34,11 @@ Concretely:
 ## Consequences
 
 - The four bugs above become unrepresentable rather than fixed.
+- The Metronome and Pattern tabs of the bottom bar are one screen with one state holder. The mode
+  is a field of the current state (DOMAIN.md §6), so switching tabs changes that field and nothing
+  else.
+- The Presets and Setlists tabs of Library are one screen too. The selected tab is part of its
+  `UiState`, saved through its `SavedStateHandle`, so rotation and process death keep it.
 - Adaptive layouts (phone portrait/landscape, tablet three-pane — `BG-9`) are a function of
   window size class, not three parallel XML trees.
 - Theming, dynamic colour and dark mode (`VI-6`) come from one `MaterialTheme`.

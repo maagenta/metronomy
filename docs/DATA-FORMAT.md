@@ -293,7 +293,7 @@ Export writes to the app's cache dir and shares via `FileProvider` + `ACTION_SEN
 covers every installed destination (mail, Bluetooth, cloud storage) without enumerating them.
 
 Import registers an intent filter on the extension and MIME type so a received attachment
-opens the app directly, plus an **Import** item in the drawer as the fallback.
+opens the app directly, plus an **Import** item in the Menu tab as the fallback.
 
 ---
 

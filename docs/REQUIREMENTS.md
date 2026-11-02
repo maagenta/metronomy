@@ -32,11 +32,10 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
 | TP-1 | BPM range | 1–300 BPM by default; preference raises ceiling to 900 BPM. Min is 1 BPM, max 300 → 900. | P0 |
-| TP-2 | Rotary wheel input | Drag-a-wheel control as the primary tempo input, with inertia. | P0 |
 | TP-3 | Slider input | Horizontal slider for coarse sweeps across the range. | P1 |
-| TP-4 | Nudge buttons | −1 / +1 and −5 / +5 buttons, readable at a glance, one-handed reach. | P0 |
-| TP-5 | Numeric entry | Long-press the wheel (or BPM readout) to type an exact BPM. Must not crash on absurd input. | P1 |
-| TP-6 | Tap tempo | Dedicated tap area averages recent taps into a BPM. | P0 |
+| TP-4 | Nudge buttons | −1 / +1 and −5 / +5 buttons flanking the BPM readout, readable at a glance, one-handed reach. These are the primary tempo input. | P0 |
+| TP-5 | Numeric entry | Long-press the BPM readout to type an exact BPM. Must not crash on absurd input. | P1 |
+| TP-6 | Tap tempo | A Tap tempo button in the main screen's stats row averages recent taps into a BPM. | P0 |
 | TP-7 | Tap-to-start | Tapping tempo while stopped starts the metronome; preference to disable this. | P2 |
 | TP-8 | Tap-to-realign | Tapping while playing re-aligns beat phase to the taps. | P2 |
 | TP-9 | Tempo % buttons | After play, beat/bar controls swap for five percentage buttons — four editable, plus a fixed 100 % — that scale the tempo for slow practice. Swipe left/right toggles between the two control sets. | P1 |
@@ -61,17 +60,19 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| MO-1 | Mode switcher | Icon row at the top of the main screen switches between standard and advanced; a dropdown replaces it on narrow screens. Where the polyrhythm generator (`MO-4`) is opened from is still open (UI-SPEC §12). | P0 |
+| MO-1 | Mode switcher | Bottom tabs switch between standard (Metronome tab) and advanced (Pattern tab). The main screen has no top bar and no mode row. The polyrhythm generator (`MO-4`) is opened from the advanced view (UI-SPEC §2.2). | P0 |
 | MO-2 | Standard metronome | Beat lights + animation, accents, subdivisions. The default mode. | P0 |
-| MO-3 | Advanced rhythms | Grid editor for user-programmed patterns within the bar (e.g. swing). Opened by tapping the pattern visual at the top of the main screen. Three rows — the accent, beat and subdivision sounds — and one cell per subdivision slot; a cell plays any of the three sounds, several at once, or none. | P1 |
+| MO-3 | Advanced rhythms | Grid editor for user-programmed patterns within the bar (e.g. swing). Opened by tapping the advanced grid on the Pattern view, which takes the place of the beat lights. Three rows — the accent, beat and subdivision sounds — and one cell per subdivision slot; a cell plays any of the three sounds, several at once, or none. | P1 |
 | MO-4 | Polyrhythm generator | The user picks two or three voices — 3 over 4, or 3 and 5 over 4 — and the app writes them into the advanced grid, each voice on its own sound, where they play and can be edited like any grid pattern. | P1 |
+
+| MO-5 | Reset | The Reset button in the main screen's action row returns the active mode's pattern to its default (UI-SPEC §2.2). Tempo, volume, trainer and timer are not touched. | P1 |
 
 ## 5. Visual feedback
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
 | VI-1 | Beat lights | One light per beat in the bar, lit in sequence; doubles as the accent/mute control (see ME-5). In advanced mode the grid takes their place (MO-3). | P0 |
-| VI-2 | Beat animation | Smooth pendulum/pulse animation synced to audio, including the 1-beat-per-bar case. | P0 |
+| VI-2 | Beat animation | Smooth pendulum/pulse animation synced to audio, including the 1-beat-per-bar case. Placement on the main screen is open (UI-SPEC §12). | P0 |
 | VI-3 | Animation cutoff | Preference to hide the animation above a user-set BPM threshold (slider; default 300). | P2 |
 | VI-4 | Full-screen flash | Preference to flash the whole screen with the clicks. The user picks which of the three sounds flash — accent, beat, subdivision — and a colour for each, the same colours as the beat lights and the grid rows. It must work in live mode too. | P2 |
 | VI-5 | Silent operation | Sound can be muted entirely and the app used on visual cues alone. | P0 |
@@ -109,8 +110,8 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | SN-1 | Preset sound sets | A library of sound sets (wood block, beep, cowbell, hi-hats, kick+snare, djembe…). Each has exactly the three sounds the app uses — accent, beat, subdivision — told apart by pitch or timbre, not only by volume. | P0 |
 | SN-2 | Custom sounds | User-built setups: per-role pitch (accent / beat / subdivision) and sound length. | P1 |
 | SN-3 | Mixer | Per-click-type volume faders (accent / beat / subdivision); tap a name to audition. | P2 |
-| SN-4 | Master volume | In-app volume independent of system volume, allowing **>100%** boost. | P1 |
-| SN-5 | Mute toggle | One-tap sound off/on from the main screen. | P0 |
+| SN-4 | Master volume | In-app volume independent of system volume, allowing **>100%** boost. One volume is shared by standard and advanced mode. | P1 |
+| SN-5 | Mute toggle | Sound off/on from the Volume & mixer sheet, which the Volume button opens in both modes. The main screen has no separate mute button (UI-SPEC §2.2). | P0 |
 | SN-6 | Stereo panning | Preference to pan output left / centre / right (practising with one ear free). Must not break sound previews in editors. | P2 |
 | SN-7 | Audio export | Export a beat pattern as an audio file. | P3 |
 | SN-8 | Haptic / wearable pulse | Support a vibration-only mode and wearable pulse hardware (hide sound screens in that mode). | P3 |
@@ -119,10 +120,10 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| PR-1 | Save preset | Save icon at the top of the main screen stores the current music and practice settings (tempo, metre, subdivision, accents, mode, count-in, trainer/timer settings) under a name. Sound, volume, mixer and pan are global and not saved in a preset. | P1 |
+| PR-1 | Save preset | Save button in the main screen's action row stores the current music and practice settings (tempo, metre, subdivision, accents, mode, count-in, trainer/timer settings) under a name. Sound, volume, mixer and pan are global and not saved in a preset. | P1 |
 | PR-3 | Setlists | Ordered collections of presets, played one after another. | P1 |
 | PR-4 | Live mode | Tap a setlist name to open gig view: large controls, back/forward stepping through items, current row highlighted, items tappable, long-press to edit in place. | P1 |
-| PR-5 | Navigation | Bottom tabs for Presets / Setlists on phones; a permanent setlist panel on large screens. | P1 |
+| PR-5 | Navigation | A Library tab in the bottom bar. On phones, Presets and Setlists are two tabs at the top of Library; on large screens, a permanent setlist panel. | P1 |
 | PR-6 | List management | Swipe to delete items from setlists (incl. the last item); copy presets and setlists; bulk delete; edit/delete/copy actions in an overflow context menu; search when adding items; create a preset inline while editing a setlist. | P2 |
 | PR-8 | Scroll position | List scroll position survives app switching. | P3 |
 ## 10. Background playback and system integration
@@ -151,8 +152,8 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| DP-1 | Export | **Export** in the main menu: multi-select presets/setlists, produce a single `.metronomy` file, hand it to the Android share sheet (mail, Bluetooth, Drive, Dropbox, …). | P2 |
-| DP-2 | Import | Register the file type so opening a `.metronomy` attachment launches the app and imports; **Import** item in the side menu as a fallback. | P2 |
+| DP-1 | Export | **Export** in the Menu tab: multi-select presets/setlists, produce a single `.metronomy` file, hand it to the Android share sheet (mail, Bluetooth, Drive, Dropbox, …). | P2 |
+| DP-2 | Import | Register the file type so opening a `.metronomy` attachment launches the app and imports; **Import** item in the Menu tab as a fallback. | P2 |
 | DP-3 | Safe import | No path traversal from file contents; no crash on malformed or oversized payloads. | P1 |
 | DP-4 | Cross-platform import | Read files written by the iOS sibling app. | P3 |
 | DP-5 | Account sync | Optional login that syncs presets/setlists across devices. | P3 |
@@ -197,7 +198,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 ## Suggested MVP cut (P0 only)
 
-Standard mode only: native Oboe engine, 1–300 BPM with wheel/±1/±5/tap tempo, 1–16 beats per bar,
+Standard mode only: native Oboe engine, 1–300 BPM with ±1/±5, slider and tap tempo, 1–16 beats per bar,
 1–16 clicks per beat, per-beat accent/mute cycle, beat lights + animation, preset sounds, mute toggle,
 foreground-service background playback, auto-saved state, Material 3 light/dark.
 
@@ -218,6 +219,8 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Sounds in the app | **Three**, app-wide: accent, beat, subdivision. Sound sets, Custom, the mixer, the flash colours and the advanced grid's rows all use those three. | [DOMAIN.md §3](DOMAIN.md) |
 | Advanced grid and polyrhythms | **A cell plays any combination of the three sounds.** Polyrhythms are a generator that writes two or three voices into the grid, not a mode. | [DOMAIN.md §5](DOMAIN.md) |
 | Sound assets (`DI-5`) | **WAV files rendered by a script in the repository**, three per set, at 44.1 and 48 kHz. Self-made, so `DI-5` is met by construction. Custom sounds are synthesised in the app. | [ENGINE.md §5](ENGINE.md), [ADR-0013](adr/0013-open-source-and-licensing.md) |
+| Where navigation and the main controls go | **Bottom bar** with Metronome, Pattern, Library and Menu tabs. No top app bar and no mode row. Presets and setlists are the two tabs of Library. | [ADR-0014](adr/0014-bottom-bar-navigation.md), [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
+| Tempo input | The ±1 / ±5 buttons and the slider. The wheel (`TP-2`) is dropped, so `TP-2` is a gap. The main screen has no flash or mute shortcut. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 
 ## Open questions
 

@@ -10,7 +10,7 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 
 | # | Screen | Route | Req |
 |---|---|---|---|
-| 1 | Main (metronome) | `metronome` | `MO-1` |
+| 1 | Main: standard and advanced | `metronome` | `MO-1`, `MO-2`, `MO-3` |
 | 2 | Rhythm editor (advanced) | `editor/rhythm` | `MO-3` |
 | 3 | Polyrhythm generator | sheet | `MO-4` |
 | 4 | Timer | sheet | `TM-1` |
@@ -18,8 +18,8 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 | 6 | Volume & mixer | sheet | `SN-3` |
 | 7 | Sound settings | `settings/sounds` | `SN-1` |
 | 8 | Preferences | `settings` | `SE-1` |
-| 9 | Presets list | `presets` | `PR-5` |
-| 10 | Setlists list | `setlists` | `PR-3` |
+| 9 | Library: Presets tab | `library` | `PR-5` |
+| 10 | Library: Setlists tab | `library` | `PR-3` |
 | 11 | Setlist editor | `setlists/{id}/edit` | `PR-3` |
 | 12 | Live mode | `live/{setlistId}` | `PR-4` |
 | 13 | Export / import | `share` | `DP-1` |
@@ -32,85 +32,109 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 | 20 | Key mapping | `settings/keys` | `EX-2` |
 | 21 | MIDI control | `settings/midi` | `EX-3` |
 
-Navigation drawer: Preferences · Sounds · Import · Export · Help · Share · About.
+Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Pattern share screen 1; Presets and Setlists share `library`. Menu: Preferences · Sounds · Import · Export · Help · Share · About.
 
 ---
 
 ## 2. Main screen
 
-### 2.1 Phone portrait
+The guide for this screen is [`views/Metronome-html/Main.dc.html`](views/Metronome-html/Main.dc.html)
+(serve the folder to view it; see its README). It fixes the layout and the values. This section
+fixes the behaviour. Where they disagree, §12 says which one applies for now.
+
+### 2.1 Phone portrait (standard mode)
 
 ```
 ┌──────────────────────────────────────┐
-│ ☰     [std] [adv] [poly]    ⌸  ⋮    │  app bar: drawer, mode, save preset, overflow
-├──────────────────────────────────────┤
 │                                      │
-│        ●    ○    ○    ○              │  beat lights — tap to cycle accent
+│       ●     ○     ⊗     ○            │  beat lights (advanced: the mini-grid)
 │                                      │
-│            ◗  pendulum  ◖            │  beat animation
+│ [ -1 ]         73            [ +1 ]  │
+│                74                    │  BPM readout, neighbours in grey
+│ [ -5 ]         75            [ +5 ]  │
 │                                      │
-├──────────────────────────────────────┤
-│              ╭──────╮                │
-│              │ 120  │   Allegro      │  BPM readout = TAP TEMPO pad
-│              ╰──────╯                │
+│                         Allegro      │  tempo marking
+│  ├─────────●───────────────────┤     │  tempo slider
 │                                      │
-│   −5  −1   (  wheel  )   +1  +5      │  long-press wheel → type a value
+│  Beats/bar  Clicks/beat  Tap tempo   │
+│      4             1          [tap]  │  stats row
 │                                      │
-│   ├──────────●───────────────┤       │  slider
+│  [trainer]     [ PLAY ]     [timer]  │  trainer · play · timer
+│                                      │
+│    [save]      [reset]     [volume]  │  action row
 ├──────────────────────────────────────┤
-│   Beats  − 4 +     Clicks  − 2 +     │  ⇄ swipe ⇄
-│    [50%] [75%] [85%] [95%] [100%]    │  shown while playing
-├──────────────────────────────────────┤
-│      ⏱          ▶  PLAY         ⧗    │  trainer · transport · timer
-├──────────────────────────────────────┤
-│   🔇   🔊 Volume   ♪ Sound   ✦ Flash │  mute · volume sheet · sounds · flash
-├──────────────────────────────────────┤
-│   Metronome  │  Presets  │ Setlists  │  bottom nav
+│ Metronome │ Pattern │ Library │ Menu │  bottom bar
 └──────────────────────────────────────┘
 ```
 
 ### 2.2 Rules
 
-- **Mode row** shows standard and advanced as icons when width ≥ 360 dp, collapsing to a
-  dropdown below that. The polyrhythm generator (4.2) sits there for now — `poly` in the
-  mock — but where it is finally opened from is still open (§12). There is no drum mode.
-- **Beat lights**: one per beat, up to 16. Tap cycles `ACCENT → NORMAL → MUTED → ACCENT`.
-  State must be distinguishable **without colour** — filled / outlined / hollow — plus a
-  content description (`NF-6`). Accented and normal beats use the accent and beat colours
+The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom-bar-navigation.md).
+
+- **No top bar.** The main screen has no app bar and no mode row. Navigation is the bottom bar
+  only.
+- **Bottom bar** (`MO-1`, `PR-5`), four tabs:
+  - **Metronome**: standard mode.
+  - **Pattern**: advanced mode.
+  - **Library**: presets and setlists, as two tabs at the top of the screen (screens 9 and 10, §5).
+  - **Menu**: Preferences, Sounds, Import, Export, Help, Share and About, the former drawer.
+- **Shared layout.** Metronome and Pattern share one layout, one tempo, one volume and one action
+  row. They differ in two places only: the beat lights (standard) or the mini-grid (advanced), and
+  the polyrhythm button, which appears in advanced mode only. There is no drum mode.
+- **Beat lights** (`VI-1`, `ME-5`): one per beat, up to 16. Tap cycles
+  `ACCENT → NORMAL → MUTED → ACCENT`. State must be distinguishable **without colour**: filled,
+  outlined or hollow, with a mute icon on muted beats. Each light has a content description
+  (`NF-6`). Accent and normal beats use the accent and beat colours
   ([PREFERENCES.md](../PREFERENCES.md#sound-colours)).
-- **Advanced mode** replaces the beat lights and the pendulum with a mini-grid: three rows in the
-  three sound colours, one column per slot, and a playhead on the current column. Tapping it
-  opens the rhythm editor (4.1).
-- **Animation** hides above `hide_animation_above_bpm`. It must stay smooth at
+- **Advanced view.** The mini-grid replaces the beat lights: three rows in the three sound colours,
+  one column per slot, and a playhead on the current column. Tapping it opens the rhythm editor
+  (4.1). The polyrhythm button appears here and only here (4.2). Its position is open (§12).
+- **Animation** (`VI-2`, `VI-3`). The guide has no animation area yet (§12). The cutoff still
+  applies: the animation hides above `hide_animation_above_bpm`, and it must stay smooth at
   `beatsPerBar == 1`, a case that is easy to regress.
-- **BPM readout** is the tap-tempo pad. Tapping while stopped starts playback if
-  `start_on_tap_tempo`; tapping while playing re-aligns the phase (`TP-7`, `TP-8`).
-- **Wheel** is the primary control: drag to change, long-press to type (`TP-5`).
-  Reject non-numeric and clamp out-of-range input rather than crashing.
-- **±1 / ±5** must be readable at arm's length on a music stand and must not
-  double-apply on a fast double tap.
-- **Beats and clicks** are set with −/+ steppers (`ME-1`, `ME-2`).
-- **Control row** swaps between steppers and % buttons when playback starts, and swipes
-  either way at any time (`TP-9`). The % buttons must work in **every** mode, advanced
-  included. There are five: four set in Tempo percentages (section 9) and a fixed 100 %.
-- **Stop-after control** (⧗) shows the countdown while the timer is armed: remaining bars or
-  remaining time (`TM-3`). If elapsed time is enabled (`TM-4`), it shows elapsed time instead.
-  Tapping it opens the timer sheet (4.2).
-- **Bottom row**: 🔇 turns sound off and on in one tap (`SN-5`, `VI-5`). **Volume** opens the
-  volume & mixer sheet (4.2). **Sound** opens Sound settings (4.4). **Flash** toggles the
-  full-screen flash preference (`VI-4`).
+- **BPM readout** (`TP-5`). The current tempo, large, with the previous and next tempo in grey
+  above and below it. Long-press to type an exact BPM. Reject non-numeric input and clamp
+  out-of-range input rather than crashing. A tap on the readout does nothing. Tempo taps go to the
+  Tap tempo button.
+- **±1 / ±5** (`TP-4`). −1 and −5 sit on the left of the readout; +1 and +5 on the right. They must
+  be readable at arm's length on a music stand and must not double-apply on a fast double tap.
+- **Tempo slider** (`TP-3`). Under the marking. Spans 1 BPM to the Maximum BPM preference (`TP-1`).
+- **Tempo marking** (`TP-11`). The Italian name for the current tempo, right-aligned above the
+  slider.
+- **Stats row**: Beats/bar, Clicks/beat and the Tap tempo button. The first two show their values;
+  how they are changed is open (§12). Tap tempo (`TP-6`) averages recent taps into a BPM. While
+  stopped, it starts playback if `start_on_tap_tempo` is on (`TP-7`). While playing, it re-aligns
+  the beat phase (`TP-8`).
+- **Transport row.** The trainer is on the left, beside Play, and shows an unmistakable active
+  state (`ST-5`). Play is in the centre: the largest control, in the accent colour, in the bottom
+  third. The timer is on the right (`TM-1`). It shows the stop-after countdown while armed, as
+  remaining bars or remaining time (`TM-3`), or elapsed time if that is enabled (`TM-4`). Tapping it
+  opens the timer sheet (4.2). It flashes during count-in (`TM-5`).
+- **Action row**, the same in both modes, left to right:
+  - **Save** (`PR-1`) stores the current music and practice settings as a preset.
+  - **Reset** (`MO-5`) returns the active mode's pattern to its default. In standard mode, that is
+    the standard pattern: accent on beat 1, the rest normal. In advanced mode, it is the standard
+    pattern converted to a grid (DOMAIN.md §5.2), as the rhythm editor's Reset does. Tempo, volume,
+    trainer and timer are not touched. Scope and confirmation are open (§12).
+  - **Volume** opens the Volume & mixer sheet (4.2). It is one volume for both modes (`SN-4`) and
+    holds the only mute control (`SN-5`).
+- **Not on the main screen:** a separate mute button, a flash shortcut, a wheel and an overflow
+  menu. Mute lives in the Volume sheet. The flash switch lives in Preferences (`VI-4`). The wheel
+  is retired (§12).
 - **Long-press any control** for a description tooltip (`SE-3`).
-- Everything on this screen is reachable one-handed; `PLAY` sits in the bottom third.
+- Everything on this screen is reachable one-handed. Play, the transport and the action row sit in
+  the lower half, above the bottom bar.
 
 ### 2.3 Phone landscape
 
-Two columns: visuals + transport on the left, wheel + steppers on the right. Beat lights stay
-at the **top** of the screen, not beside the wheel.
+Not in the guide, so this is provisional (§12). Two columns: visuals and transport on the left,
+tempo controls and stats on the right. Beat lights stay at the **top** of the screen, not beside the
+controls.
 
 ### 2.4 Tablet
 
-Three panes: setlists left · metronome centre · presets right.
-Preference forces portrait or landscape (`BG-9`). No presets panel in portrait.
+Not in the guide, so this is provisional (§12). Three panes: setlists left · metronome centre ·
+presets right. Preference forces portrait or landscape (`BG-9`). No presets panel in portrait.
 
 ---
 
@@ -146,7 +170,7 @@ Live mode adds an item cursor over a setlist.
 
 ### 4.1 Rhythm editor (advanced)
 
-Opened by tapping the mini-grid on the main screen (`MO-3`). Three rows — A accent, B beat,
+Opened by tapping the mini-grid on the Pattern view (`MO-3`, §2.2). Three rows — A accent, B beat,
 C subdivision, each in its sound colour — and one column per subdivision slot, grouped by beat.
 The grid scrolls sideways when the bar does not fit.
 
@@ -187,7 +211,7 @@ back gesture must not discard them.
 
 **Volume & mixer (`SN-3`, `SN-4`, `SN-5`)**
 
-- The same mute toggle as on the main screen (`SN-5`).
+- The mute toggle (`SN-5`). It is the only mute control; the main screen has none (§2.2).
 - Master volume slider. Range runs from silence to a boost above 100 % (`SN-4`).
 - Mixer: one fader per click type — accent, beat, subdivision (`SN-3`). Tapping a click type's
   name plays that sound so the user can hear it while adjusting.
@@ -199,7 +223,7 @@ back gesture must not discard them.
 - Only combinations that fit the grid are offered (DOMAIN.md §5.3).
 - Accepting writes the result into the advanced grid, replacing the advanced pattern, and
   switches to advanced mode. There is no undo.
-- Which voice takes which row, and where the generator is opened from, are still open (§12).
+- Opened from the advanced view (§2.2). Which voice takes which row is still open (§12).
 
 ### 4.3 Preset editor (`PR-1`)
 
@@ -210,7 +234,7 @@ name (`PR-1`). Sound is global and not part of a preset.
 
 ### 4.4 Sound settings (`SN-1`, `SN-2`, `SN-6`)
 
-Global: the same sound for every preset ([PREFERENCES.md §2](../PREFERENCES.md#2-sound)).
+Global: the same sound for every preset ([PREFERENCES.md §2](../PREFERENCES.md#2-sound)). Opened from Menu → Sounds (§2.2).
 
 - **Preset sounds**: a single-choice list of sound sets (`SN-1`), ending with **Custom**.
   Tapping a row auditions it.
@@ -241,7 +265,7 @@ buffer delays the start, never the spacing of the clicks.
 
 ## 5. Lists
 
-Shared behaviour for presets and setlists:
+Presets and setlists are the two tabs of Library (§2.2; screens 9 and 10). Shared behaviour:
 
 - A "Create new…" row sits at the top of each list.
 - Swipe to delete, including the **last** item, with undo via snackbar.
@@ -321,8 +345,8 @@ colour is never the only signal.
   row scrolls or wraps rather than shrinking below that.
 - Content descriptions announce state, not just identity: "Beat 1, accented".
 - Layout survives the largest system font and 200 % display size.
-- Full TalkBack traversal of the main screen in a sensible order: mode → tempo → metre →
-  transport.
+- Full TalkBack traversal of the main screen in a sensible order: tempo → metre → transport →
+  actions. The bottom bar comes after the screen content.
 
 ### Motion
 Respect `Settings.Global.ANIMATOR_DURATION_SCALE`. The beat animation is the product and
@@ -354,11 +378,11 @@ its control and its edge cases are defined there; names, types and defaults in
 
 ## 10. Import and export (`DP-1` to `DP-3`)
 
-- **Export**: from the main menu. The user multi-selects presets and/or setlists and chooses
+- **Export**: from the Menu tab (§2.2). The user multi-selects presets and/or setlists and chooses
   export. The app produces one `.metronomy` file and hands it to the Android share sheet (`DP-1`).
   Exporting a setlist includes its presets (see
   [DATA-FORMAT.md](../DATA-FORMAT.md)).
-- **Import**: from the drawer, or by opening a `.metronomy` file (`DP-2`). Shows an "Importing…"
+- **Import**: from the Menu tab, or by opening a `.metronomy` file (`DP-2`). Shows an "Importing…"
   message with a progress bar.
 - Malformed or oversized files are rejected without a crash, and no path from the file contents
   is trusted (`DP-3`). Errors use the inline style from section 8.
@@ -380,9 +404,23 @@ its control and its edge cases are defined there; names, types and defaults in
 
 Open questions this spec does not decide yet:
 
-1. **Beats and clicks input.** Spinners (dropdowns) are the alternative; `ME-1` and `ME-2` say
-   steppers, and this spec follows the requirements. Confirm before building the main screen.
-2. **Live mode row content.** Section 6 shows position, title and BPM. The
-   time signature is not shown. Decide whether it should be.
-3. **Polyrhythm generator.** Where it is opened from — the mode row, as now, or inside advanced
-   mode — and which voice takes which of the three rows (DOMAIN.md §5.3).
+1. **Beats and clicks input.** The guide shows Beats/bar and Clicks/beat as values only, with no
+   steppers or spinners. `ME-1` and `ME-2` say steppers, and this spec follows the requirements.
+   Confirm before building the main screen.
+2. **Live mode row content.** Section 6 shows position, title and BPM. The time signature is not
+   shown. Decide whether it should be.
+3. **Polyrhythm generator.** It is opened from the advanced view (§2.2). Still open: which voice
+   takes which of the three rows (DOMAIN.md §5.3), and where the button sits in the advanced view,
+   which the guide does not show.
+4. **Beat animation.** The guide has no pendulum or animation area. `VI-2` is kept. Decide where
+   the animation goes, or whether it is dropped.
+5. **Tempo % buttons.** The guide does not show the five buttons from `TP-9`, or the swipe between
+   control sets. Decide where they appear on the main screen.
+6. **Wheel.** The guide has no wheel, so `TP-2` is retired and tempo is set by the ±1 / ±5 buttons
+   and the slider. `TP-5` now uses long-press on the BPM readout only. Confirm.
+7. **Reset scope.** Reset (§2.2) resets only the active mode's pattern. Decide whether it should
+   also reset tempo or meter, and whether it asks for confirmation.
+8. **Mute and flash.** The main screen has no one-tap mute (it is in the Volume sheet only) and no
+   flash shortcut. `SN-5` is changed to match. Confirm, or add a shortcut back.
+9. **Tablet and landscape.** The guide covers phone portrait only. §2.3 and §2.4 must be redone to
+   fit the bottom bar.

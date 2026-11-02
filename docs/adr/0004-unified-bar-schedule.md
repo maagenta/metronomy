@@ -2,11 +2,13 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Amended:** 2026-11-02 — two modes, not three: a polyrhythm is written into the advanced grid, not a mode. The decision itself is unchanged.
 
 ## Context
 
-Three modes — standard, advanced rhythms, polyrhythms — differ in how the user edits them,
-but all three ultimately mean "these sounds, at these positions in the bar".
+Two modes — standard and advanced rhythms — differ in how the user edits them, but both
+ultimately mean "these sounds, at these positions in the bar". A polyrhythm is not a third
+mode: a generator writes it into the advanced grid (DOMAIN.md §5.3).
 
 The tempting implementation is a `when (mode)` inside the render loop. Such apps show
 where that leads: tempo-percentage buttons work in standard mode but break in
@@ -34,9 +36,12 @@ Compilation happens off the audio thread, once per change (DOMAIN.md §5).
   written once and work in every mode by construction. This bug class cannot occur.
 - Standard mode is provably a special case of advanced mode: a property test asserts that a
   standard pattern and its equivalent advanced grid compile to **identical** schedules. The
-  advanced editor can therefore open any standard pattern without conversion.
+  advanced editor can therefore open any standard pattern, converted to a grid by `toAdvanced()`
+  (DOMAIN.md §5.2), and get the same schedule.
 - A new mode is a new compiler plus an editor. The engine does not change — which is also
   the cheapest possible route back to a drum mode, should it ever be wanted.
+- The polyrhythm generator writes into the advanced grid (DOMAIN.md §5.3), so it needs no compiler
+  of its own: its output compiles like any other grid.
 - Offline audio export (`SN-7`) renders a `BarSchedule` through the same path, so exports
   cannot diverge from what is heard.
 - Cost: an extra compile step on every pattern change. It is microseconds, off the hot path,

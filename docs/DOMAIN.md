@@ -205,7 +205,7 @@ three, at the same tick; the mixer sums them.
 Standard is exactly the grid where every beat that is not muted holds `ACCENT` or `BEAT` in its
 first cell and `SUBDIVISION` in every other cell, and a muted beat's cells are all empty. That
 rule converts a standard pattern into a grid (`toAdvanced()`). It seeds the grid the first time
-advanced mode is opened (§6) and backs the editor's Reset (UI-SPEC.md §4.1), and a property test
+advanced mode is opened (§6) and backs the Reset of both the rhythm editor (UI-SPEC.md §4.1) and the main screen (§2.2), and a property test
 checks that both forms compile to the same schedule (TESTING.md §2.3).
 
 ### 5.3 Polyrhythm generator

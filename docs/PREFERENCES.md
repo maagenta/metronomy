@@ -42,7 +42,7 @@ neither ([DOMAIN.md §6](DOMAIN.md)).
 ### Sound set
 
 **Keys** `sound_set` · **Requirement** `SN-1` · **Control** single-choice list in Sound settings
-(UI-SPEC.md §4.4). ♪ Sound on the main screen and Sounds in the drawer open the same screen.
+(UI-SPEC.md §4.4). The Sounds entry in the Menu tab opens the same screen (UI-SPEC.md §2.2).
 
 - Chooses the timbre of the three sounds every click is made of — accent, beat and subdivision —
   in every mode and for every preset. Each set has exactly those three, told apart by pitch or
@@ -134,7 +134,7 @@ can vary its strength.
 - **With sound**: the click and the pulse together. Mute (`SN-5`) silences the click, not the
   pulse.
 - **Vibration only**: no sound at all. Sound settings, the volume & mixer sheet and mute disappear
-  from the app, along with ♪ Sound on the main screen and Sounds in the drawer (`SN-8`). With
+  from the app, along with the Volume button and the Sounds entry in the Menu tab (`SN-8`). With
   nothing to hear, Metronomy never asks for audio focus, and other apps' audio does not pause it
   (§4).
 - Pulses follow the same clock as the visuals, latency offset included
@@ -188,8 +188,7 @@ switches, each opening a palette.
 
 **Keys** `flash_screen` · `flash_on_accent` · `flash_on_beat` · `flash_on_subdivision` ·
 **Requirement** `VI-4` · **Control** a switch for the flash, and one switch per sound — accent,
-beat, subdivision — choosing which of them flash. ✦ Flash on the main screen toggles the first
-switch only (UI-SPEC.md §2.2).
+beat, subdivision — choosing which of them flash. There is no flash shortcut on the main screen (UI-SPEC.md §2.2).
 
 - When on, the whole screen flashes with every click of a chosen sound, in that sound's colour
   (Sound colours). A muted beat or an empty cell never flashes. The same holds in live mode.
@@ -200,7 +199,7 @@ switch only (UI-SPEC.md §2.2).
   consecutive flashes stay distinct.
 - The flash follows the audio clock and the latency offset, like every other visual
   ([ENGINE.md §7](ENGINE.md)).
-- Turning it on always shows a warning first, from Preferences and from ✦ Flash alike. It says
+- Turning it on always shows a warning first, from Preferences. It says
   that the flash can trigger seizures in people with photosensitive epilepsy, above all past
   three flashes per second — the WCAG 2.3.1 threshold, reached over 180 BPM, or much sooner with
   subdivisions chosen. The flash turns on only if the user confirms; cancelling leaves it off.
@@ -245,7 +244,7 @@ switch only (UI-SPEC.md §2.2).
 
 **Keys** `max_bpm` · **Requirement** `TP-1` · **Control** a slider in steps of 10.
 
-- The top of the tempo range for the wheel, the slider, typed entry, ±1/±5, tap tempo, the
+- The top of the tempo range for the slider, typed entry, ±1/±5, tap tempo, the
   notification's ±5 and the speed trainer. The bottom is always 1 BPM.
 - A value rather than an on/off switch: the tempo slider spans the whole range, so a lower
   ceiling keeps it precise. At 900 the same slider travel covers three times as many BPM.
@@ -261,7 +260,7 @@ switch only (UI-SPEC.md §2.2).
 
 **Keys** `start_on_tap_tempo` · **Requirement** `TP-7` · **Control** switch.
 
-- On: tapping the BPM readout while stopped starts playback as soon as two taps give a tempo,
+- On: tapping the Tap tempo button while stopped starts playback as soon as two taps give a tempo,
   with the next beat landing where the next tap would.
 - Off: taps only set the tempo; Play starts.
 - Tapping while playing re-aligns the beat either way (`TP-8`).
@@ -274,7 +273,7 @@ switch only (UI-SPEC.md §2.2).
 (UI-SPEC.md screen 19) with four number fields; 100 % is listed but cannot be edited.
 
 - The main screen shows five buttons: the four stored values and 100 %, in ascending order
-  (UI-SPEC.md §2.2). 100 % is always there, so the full tempo is one tap away.
+  (UI-SPEC.md §12, where their place is open). 100 % is always there, so the full tempo is one tap away.
 - A button scales the tempo by its percentage. The effective tempo stays between 1 BPM and the
   maximum BPM.
 - The percentage in use is current state, not a preference (§1): it survives a restart, and
@@ -359,7 +358,7 @@ which input triggers which action; the stored action names are in
 | Play / stop | Starts, or stops (not pauses), like the play button. | always |
 | Previous item · Next item | Steps through the setlist. While playing, the change applies at the next bar boundary (UI-SPEC.md §6). | in live mode only |
 | Tempo −5 · −1 · +1 · +5 | Like the ±5 and ±1 buttons on the main screen. | outside live mode |
-| Tap tempo | One tap on the BPM readout, Start on tap tempo included (§4). | outside live mode |
+| Tap tempo | One tap on the Tap tempo button, Start on tap tempo included (§4). | outside live mode |
 | Mute | Turns mute on or off (`SN-5`). | always |
 
 Previous/next and the tempo actions split by live mode the way the notification's skip buttons do

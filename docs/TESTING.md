@@ -192,7 +192,7 @@ cases available — someone has already proven each one is reachable.
 - [ ] Tempo is exact, not "slightly out" — measure, do not eyeball
 - [ ] First beat is not cut off or muffled
 - [ ] Changing clicks per beat while playing does not stick
-- [ ] Double-tapping ±BPM gives the right value on the wheel
+- [ ] Double-tapping ±1 / ±5 gives the right value, without applying twice
 - [ ] Volume above 100 % does not distort harshly
 - [ ] Hard panning does not break previews in the beat editor
 
