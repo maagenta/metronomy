@@ -31,4 +31,4 @@ Specification only. No code yet.
 ## Conventions
 
 - Requirement IDs (`EN-1`, `TP-6`, …) come from REQUIREMENTS.md and are cited across the other docs.
-- ADRs are numbered, immutable once accepted, and superseded rather than edited.
+- ADRs are numbered. They can be edited, but a changed decision is recorded as a new, superseding ADR.

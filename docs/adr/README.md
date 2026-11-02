@@ -1,7 +1,7 @@
 # Architecture decision records
 
-One file per decision. Short, dated, and immutable once accepted — a decision that changes
-gets a **new** ADR that supersedes the old one, so the reasoning that was true at the time
+One file per decision. Short and dated. ADRs can be edited, but when a decision changes,
+prefer a **new** ADR that supersedes the old one, so the reasoning that was true at the time
 stays readable.
 
 | # | Decision | Status |
