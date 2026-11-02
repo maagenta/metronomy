@@ -190,7 +190,7 @@ Three: standard, advanced rhythms, polyrhythms. **The drum machine is out of sco
 | NF-4 | Stability | Crash-free session rate > 99.5%. Known fragile areas: 1 beat/bar, extreme typed numbers, rotation inside editors, Android-version-specific dialog dismissal. | P0 |
 | NF-5 | Compatibility | Target the current API level, **min API 26** (needed unconditionally for `PERFORMANCE_MODE_LOW_LATENCY` and `NotificationChannel` — [ADR-0012](adr/0012-minsdk-26.md)). Verified on Android 12–16. | P1 |
 | NF-6 | Accessibility | TalkBack labels on every control, 48 dp touch targets, no colour-only state (accent/mute must also differ in shape or icon). | P1 |
-| NF-7 | Localisation | English first; structure for German, Spanish, French, Portuguese, Russian, Polish, Chinese — the major markets' languages. | P2 |
+| NF-7 | Localisation | Eight languages: English (`en`, default and fallback), Spanish (`es`), German (`de`), French (`fr`), Portuguese — Brazil (`pt-BR`), Japanese (`ja`), Italian (`it`), Russian (`ru`). All eight are declared in the app's locale config so they appear in the Android 13+ per-app language setting. The app follows the system language; there is no in-app language picker and no preference key for it. | P2 |
 | NF-8 | Privacy | **No analytics, no trackers, no third-party SDKs, and no network requests at all.** No account, ever, for any feature that ships. A crash reporter, if added, is opt-in and self-hosted. Published privacy policy saying exactly this. | P0 |
 | NF-9 | Offline | Full functionality with no network, except sync and store purchase. | P0 |
 

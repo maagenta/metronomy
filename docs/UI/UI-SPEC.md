@@ -29,6 +29,8 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 | 17 | Audio latency | `settings/latency` | `SE-1` |
 | 18 | Bar & beat counters | `settings/counters` | `TM-8` |
 | 19 | Tempo percentages | `settings/percentages` | `TP-10` |
+| 20 | Key mapping | `settings/keys` | `EX-2` |
+| 21 | MIDI control | `settings/midi` | `EX-3` |
 
 Navigation drawer: Preferences · Sounds · Import · Export · Help · Share · About.
 
@@ -262,9 +264,9 @@ The only screen designed to be read at two metres under stage lighting.
 - Moving the cursor while playing applies at the **next bar boundary**, not instantly.
 - Bottom bar: previous, play/stop (largest button), next, and the stop-after control with its
   countdown (`TM-3`, `TM-7`).
-- Bluetooth pedals drive ⏮ / ⏭ / play-stop via arrow, d-pad, page-up/down and space/enter
- . The pedal toggle lives in Preferences (section 9). Key handling lives
-  here and must not leak into text fields.
+- Pedals, keyboards and MIDI devices drive ⏮ / ⏭ / play-stop: by default the arrows, D-pad,
+  Page Up/Down and Space/Enter (`EX-1`); keys can be remapped (`EX-2`) and MIDI inputs assigned
+  (`EX-3`) in Preferences (section 9). Key handling must not leak into text fields.
 - All timer information is shown in live mode.
 - Screen flash works here, in the colours chosen in Preferences (`VI-4`).
 
@@ -306,7 +308,8 @@ differ in colour, but colour is never the only signal.
 
 ### Motion
 Respect `Settings.Global.ANIMATOR_DURATION_SCALE`. The beat animation is the product and
-stays, but screen flash is opt-in and never the default.
+stays, but screen flash is opt-in, never the default, and turning it on always shows a
+photosensitivity warning first ([PREFERENCES.md](../PREFERENCES.md#screen-flash)).
 
 ### Errors
 Audio device failure and import failure get inline, specific messages.
@@ -322,10 +325,11 @@ its control and its edge cases are defined there; names, types and defaults in
 [DATA-FORMAT.md §3](../DATA-FORMAT.md).
 
 - In the Sound group, the rows open Sound settings (4.4) and Audio latency (4.5) as their own
-  screens.
-- Bar and beat counters and Tempo percentages open as sub-screens (screens 18 and 19).
+  screens. Vibration stays in the group itself, because Vibration only hides Sound settings.
+- Bar and beat counters, Tempo percentages, Key mapping and MIDI control open as sub-screens
+  (screens 18 to 21).
 - A row that does not apply to the device is hidden, not disabled — tablet orientation on a
-  phone.
+  phone, vibration on a device without a vibration motor.
 - Long-press on any row explains it (`SE-3`).
 
 ---

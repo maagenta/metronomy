@@ -295,7 +295,8 @@ single `MutableFloatState`, so a frame costs a draw pass and not a recomposition
 A timestamp is not always available (early after start, some devices). Fall back to
 `streamFrame` minus the configured buffer depth, and re-acquire.
 
-Screen flash (`VI-4`) and the bar/beat counters (`TM-8`) read the same clock.
+Screen flash (`VI-4`), the bar/beat counters (`TM-8`) and vibration (`SN-8`) read the same
+clock.
 
 The manual latency offset (`EN-5`), converted to frames, is subtracted from `presentedFrame` for
 all of them, so a positive offset shows each beat later. It moves the visuals only; audio is never

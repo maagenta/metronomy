@@ -112,6 +112,39 @@ latency: Low latency, Balanced, Stable.
 - **Why this default:** it is the size ENGINE.md §6 picks for every device, and it meets the
   `EN-2` latency target.
 
+### Vibration
+
+**Keys** `vibration_mode` · `vibration_strength` · **Requirement** `SN-8` · **Control** a
+three-way choice — Off, With sound, Vibration only — and a strength choice — Light, Medium,
+Strong. Both are rows of the Sound group in Preferences, not part of Sound settings, which
+Vibration only hides. Shown only on devices with a vibration motor; strength only where the motor
+can vary its strength.
+
+- The phone pulses with each beat, mirroring the beat lights as screen flash does (§3): an
+  accented beat gets a longer pulse than a normal beat, a muted beat none. Subdivisions never
+  pulse; at most tempos the motor cannot keep up with them. The count-in pulses like normal beats.
+- A pulse never lasts more than half a beat, so consecutive beats stay distinct at high tempos.
+  Length, not strength, marks the accent, because every motor can vary its length.
+- **With sound**: the click and the pulse together. Mute (`SN-5`) silences the click, not the
+  pulse.
+- **Vibration only**: no sound at all. Sound settings, the volume & mixer sheet and mute disappear
+  from the app, along with ♪ Sound on the main screen and Sounds in the drawer (`SN-8`). With
+  nothing to hear, Metronomy never asks for audio focus, and other apps' audio does not pause it
+  (§4).
+- Pulses follow the same clock as the visuals, latency offset included
+  ([ENGINE.md §7](ENGINE.md)); in Vibration only the engine keeps running, silent, to provide that
+  clock. Like the click, they continue in the background and with the screen off, and Stop on
+  screen lock still applies.
+- Android does not time a vibration to the sample, so a pulse can land a few milliseconds off the
+  beat. The accuracy guarantee (`NF-1`) is about the click; in With sound, the click is the
+  reference.
+- Android can turn app vibration down or off in its own settings (Vibration & haptics).
+  Metronomy cannot override that; the row's help text says so.
+- Wearable pulse hardware, the rest of `SN-8`, is not covered yet (§8).
+- **Why these defaults:** off, because most practice is by ear and the motor costs battery and
+  buzzes on a hard surface; strong, because a light pulse is lost under an instrument's own
+  vibration.
+
 ---
 
 ## 3. Visuals
@@ -146,9 +179,15 @@ main screen toggles the same switch (UI-SPEC.md §2.2).
   tuned for the light and dark themes. The two colours may be the same.
 - The flash follows the audio clock and the latency offset, like every other visual
   ([ENGINE.md §7](ENGINE.md)).
+- Turning it on always shows a warning first, from Preferences and from ✦ Flash alike. It says
+  that the flash can trigger seizures in people with photosensitive epilepsy, above all over
+  180 BPM, where it passes three flashes per second — the WCAG 2.3.1 threshold. The flash turns
+  on only if the user confirms; cancelling leaves it off.
+- The warning appears every time, not only the first, so no key records that it was seen.
+- The rate is not capped: every beat flashes at any tempo, so what is seen matches what is heard.
+  The warning is the safeguard.
 - **Why this default:** a full-screen flash is intrusive and can affect people with
-  photosensitivity. It is something to choose, never a default (UI-SPEC.md §8). How fast it may
-  flash is still open (§9).
+  photosensitivity. It is something to choose, never a default (UI-SPEC.md §8).
 
 ### Bar and beat counters
 
@@ -289,22 +328,86 @@ the caveat below.
 
 ## 5. Controls
 
+Pedals, keyboards and MIDI devices trigger the same actions. Key mapping and MIDI control set
+which input triggers which action; the stored action names are in
+[DATA-FORMAT.md §3.1](DATA-FORMAT.md#31-control-mappings).
+
+| Action | What it does | When |
+|---|---|---|
+| Play / stop | Starts, or stops (not pauses), like the play button. | always |
+| Previous item · Next item | Steps through the setlist. While playing, the change applies at the next bar boundary (UI-SPEC.md §6). | in live mode only |
+| Tempo −5 · −1 · +1 · +5 | Like the ±5 and ±1 buttons on the main screen. | outside live mode |
+| Tap tempo | One tap on the BPM readout, Start on tap tempo included (§4). | outside live mode |
+| Mute | Turns mute on or off (`SN-5`). | always |
+
+Previous/next and the tempo actions split by live mode the way the notification's skip buttons do
+(`BG-2`): in live mode they step through the setlist, elsewhere they change the tempo.
+
 ### Bluetooth pedals
 
 **Keys** `bluetooth_pedal_controls` · **Requirement** `EX-1` · **Control** switch.
 
-When on, keys from a pedal or a keyboard drive the setlist in live mode:
-
-| Keys | Action |
-|---|---|
-| ← ↑ · Page Up · D-pad left or up | previous item |
-| → ↓ · Page Down · D-pad right or down | next item |
-| Space · Enter · D-pad centre | play / stop |
-
-- Keys are never taken from a text field that has focus (UI-SPEC.md §6). Outside live mode they
-  do nothing.
+- When on, keys from a pedal or a keyboard trigger the actions above, as set in Key mapping. Out
+  of the box that is the `EX-1` set: the arrows, Page Up, Page Down and the D-pad step through the
+  setlist; Space, Enter and D-pad centre play and stop.
+- Keys act only on the main screen and in live mode, and only while Metronomy is on screen:
+  Android delivers key presses to the visible app alone. MIDI does not have that limit.
+- Keys are never taken from a text field that has focus (UI-SPEC.md §6).
+- Holding a key triggers its action once. Key repeat is ignored, so a held pedal does not run
+  through the setlist.
+- While on, assigned keys no longer move the focus or press the focused button on those two
+  screens. People who navigate by keyboard leave it off, or assign other keys.
+- A pedal that sends media keys counts as a media button, not as a pedal (§4).
 - **Why this default:** with a physical keyboard attached — a tablet case, a Chromebook — the
   space bar and the arrows would otherwise start and skip things unexpectedly.
+
+### Key mapping
+
+**Keys** `key_mapping` · **Requirement** `EX-2` · **Control** a sub-screen (UI-SPEC.md screen 20)
+listing the actions, each with its keys. Add key waits for a key press; × removes a key; Reset
+restores the default.
+
+- Sets which keys trigger which action while Bluetooth pedals is on. An action can have several
+  keys, or none.
+- A key belongs to one action at most. Assigning a key already in use moves it and says so —
+  "Page Down moved from Next item".
+- Back, Home, Power, the app switcher key and the media keys cannot be assigned: the system keeps
+  the first four, and media keys belong to Media buttons (§4). The volume keys can, for remotes
+  that send them, such as Bluetooth camera remotes. While assigned they no longer change the
+  volume on the main screen and in live mode, the phone's own volume buttons included.
+- One mapping covers every pedal and keyboard: a key counts whatever device it comes from. A
+  mapping per device is a possible refinement, not a requirement.
+- **Why this default:** the `EX-1` keys, so that turning on Bluetooth pedals works with most page
+  turners without opening this screen.
+
+### MIDI control
+
+**Keys** `midi_control` · `midi_channel` · `midi_mapping` · **Requirement** `EX-3` · **Control** a
+sub-screen (UI-SPEC.md screen 21): a switch, the channel, the connected devices, and the actions,
+each with its inputs and a Learn button.
+
+- When on, Metronomy listens to every connected MIDI device and triggers the actions above.
+- USB devices work as soon as they are plugged in. Bluetooth MIDI devices are chosen once on this
+  screen, in Android's device picker, because Android has no system setting for them. Android
+  remembers the choice — there is no key for it — and Metronomy reconnects while MIDI control is
+  on.
+- **Channel**: one MIDI channel, or all of them.
+- **Mapping**: an action is triggered by a Note On or a Control Change. Learn waits for the next
+  one and assigns it. As with keys, an input belongs to one action at most and moves with a
+  message.
+- A Note On with velocity 0 is a Note Off and is ignored. A Control Change triggers when its value
+  rises from below 64 to 64 or above: once per press of a footswitch, once per sweep of a knob.
+- In live mode, a Program Change selects the setlist item at that position, counting from 1 as
+  most devices display it (0 on the wire is item 1), like tapping its row: while playing, at the
+  next bar boundary. Outside live mode, or past the last item, it is ignored.
+- MIDI keeps working while Metronomy is in the background — reading music in another app — as
+  long as the playback service runs (`BG-1`). Keys cannot do that.
+- Metronomy neither follows nor sends MIDI clock. Its timing comes from its own audio output
+  ([ENGINE.md §1](ENGINE.md)); following MIDI clock would make it depend on messages that arrive
+  with jitter.
+- **Why these defaults:** off, so no device is opened unasked; all channels, because few people
+  know which channel their footswitch sends on; an empty mapping, because MIDI devices share no
+  common layout.
 
 ---
 
@@ -335,16 +438,7 @@ Stored with the preferences, never shown in the Preferences screen.
 
 ## 8. Not covered yet
 
-- Vibration-only mode (`SN-8`), custom key mapping (`EX-2`) and MIDI control (`EX-3`) are P3 and
-  not designed. Each will add its entry here and its keys to DATA-FORMAT.md §3.
-- The app language follows the system; on Android 13 and later the per-app language is set in
-  system settings. There is no key for it.
-
----
-
-## 9. Open points
-
-1. **Flash rate.** With the flash on, every beat flashes. Above 180 BPM that is more than three
-   flashes per second, the WCAG 2.3.1 threshold for photosensitive seizures. Choosing the colours
-   helps with the red-flash part of that risk, not with the frequency. Undecided: cap the rate
-   above 180 BPM, warn when the flash is turned on, or both.
+- Wearable pulse hardware, the second half of `SN-8`, is P3 and not designed. Dedicated pulse
+  bands speak their makers' own protocols, usually through an SDK, which `NF-8` rules out; a
+  Wear OS watch would need a companion app. Once designed, it will add its entry to this document
+  and its keys to DATA-FORMAT.md §3.

@@ -94,6 +94,8 @@ to the default, so a value written by another app version never breaks the app.
 | [`latency_offset_wired_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
 | [`latency_offset_bluetooth_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
 | [`audio_buffer_profile`](PREFERENCES.md#audio-buffer) | enum | `LOW_LATENCY` · `BALANCED` · `STABLE` | `BALANCED` |
+| [`vibration_mode`](PREFERENCES.md#vibration) | enum | `OFF` · `WITH_SOUND` · `ONLY` | `OFF` |
+| [`vibration_strength`](PREFERENCES.md#vibration) | enum | `LIGHT` · `MEDIUM` · `STRONG` | `STRONG` |
 | **Visuals** | | | |
 | [`hide_animation_above_bpm`](PREFERENCES.md#animation-cutoff) | int | 30 – 900 | 300 |
 | [`flash_screen`](PREFERENCES.md#screen-flash) | bool | | false |
@@ -115,6 +117,10 @@ to the default, so a value written by another app version never breaks the app.
 | [`hardware_media_controls`](PREFERENCES.md#media-buttons) | bool | | true |
 | **Controls** | | | |
 | [`bluetooth_pedal_controls`](PREFERENCES.md#bluetooth-pedals) | bool | | false |
+| [`key_mapping`](PREFERENCES.md#key-mapping) | map | action → key codes (§3.1) | the `EX-1` keys (§3.1) |
+| [`midi_control`](PREFERENCES.md#midi-control) | bool | | false |
+| [`midi_channel`](PREFERENCES.md#midi-control) | int | 0 – 16; 0 = every channel | 0 |
+| [`midi_mapping`](PREFERENCES.md#midi-control) | map | action → MIDI inputs (§3.1) | empty |
 | **Layout** | | | |
 | [`tablet_orientation`](PREFERENCES.md#tablet-orientation) | enum | `AUTO` · `PORTRAIT` · `LANDSCAPE` | `AUTO` |
 | **Internal** — never shown in Preferences | | | |
@@ -122,6 +128,34 @@ to the default, so a value written by another app version never breaks the app.
 | [`buffer_hint_shown`](PREFERENCES.md#7-internal-keys) | bool | | false |
 
 Plus the live playback state blob (§1).
+
+### 3.1 Control mappings
+
+`key_mapping` and `midi_mapping` map an action to the inputs that trigger it. What each action
+does: [PREFERENCES.md §5](PREFERENCES.md#5-controls).
+
+**Actions** `PLAY_STOP` · `PREVIOUS_ITEM` · `NEXT_ITEM` · `TEMPO_DOWN_5` · `TEMPO_DOWN_1` ·
+`TEMPO_UP_1` · `TEMPO_UP_5` · `TAP_TEMPO` · `MUTE`
+
+- An action may have several inputs, or none. An input belongs to one action at most.
+- On read, an unknown action is dropped with its inputs, and an input listed under two actions
+  stays with the first.
+
+**`key_mapping`**: inputs are Android `KeyEvent` key codes, stored as integers and named here
+without the `KEYCODE_` prefix. A keyboard's arrow keys send the `DPAD_*` codes. `BACK`, `HOME`,
+`POWER`, `APP_SWITCH` and the `MEDIA_*` keys are refused when assigning and dropped on read.
+Default:
+
+| Action | Keys |
+|---|---|
+| `PREVIOUS_ITEM` | `DPAD_LEFT` · `DPAD_UP` · `PAGE_UP` |
+| `NEXT_ITEM` | `DPAD_RIGHT` · `DPAD_DOWN` · `PAGE_DOWN` |
+| `PLAY_STOP` | `SPACE` · `ENTER` · `DPAD_CENTER` |
+
+Every other action has no key.
+
+**`midi_mapping`**: an input is `{ type: NOTE | CC, number: 0 – 127 }`, a Note On or a Control
+Change number. The channel is not part of the input; `midi_channel` filters it. Default: empty.
 
 ---
 
