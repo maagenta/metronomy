@@ -1,0 +1,188 @@
+# ============================================================
+# Android (Gradle / Android Studio)
+# ============================================================
+
+# Build outputs
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+*.class
+build/
+/*/build/
+.cxx/
+external/
+captures/
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+!gradle/wrapper/gradle-wrapper.jar
+.gradletasknamecache
+
+# Local configuration (SDK paths, machine-specific)
+local.properties
+
+# Android Studio / IntelliJ
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/deploymentTargetDropDown.xml
+.idea/deploymentTargetSelector.xml
+.idea/migrations.xml
+.idea/codeStyles/
+*.iml
+*.ipr
+*.iws
+.idea/*.iml
+out/
+.apt_generated/
+.apt_generated_tests/
+
+# Signing keys and secrets (never commit these)
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+google-services.json
+*.p12
+*.key
+*.pem
+
+# Lint / test reports
+lint-results*.xml
+lint-results*.html
+/*/reports/
+/*/outputs/
+/*/tmp/
+
+# NDK / native
+*.so
+obj/
+.externalNativeBuild/
+
+# Proguard / R8 mapping
+/*/mapping/
+/*/proguard/
+
+# Kotlin
+.kotlin/
+*.kt.bak
+
+# ============================================================
+# Python
+# ============================================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments (all common names)
+venv/
+.venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+virtualenv/
+
+# Packaging / tooling
+*.egg-info/
+.eggs/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# ============================================================
+# Vim / Neovim temporary and swap files
+# ============================================================
+
+*.swp
+*.swo
+*.swn
+*.swk
+*.un~
+*~
+.*.swp
+.*.swo
+.*.swn
+Session.vim
+Sessionx.vim
+.netrwhist
+tags
+.tags
+.tags_sort_tmp*
+
+# ============================================================
+# Operating system files
+# ============================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.DocumentRevisions-V100
+.TemporaryItems
+.VolumeIcon.icns
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
+[Dd]esktop.ini
+
+# Linux
+*~
+.directory
+.Trash-*
+.nfs*
+.fuse_hidden*
+.Xauthority
+
+# ============================================================
+# Generic temporary files
+# ============================================================
+
+*.tmp
+*.temp
+*.bak
+*.log
+*.orig
+*.rej
+.cache/
+
+
+# ============================================================
+# Proyect ignores files
+# ============================================================
+
+_metronome_beats
+docs/screenshots
