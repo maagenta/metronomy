@@ -32,22 +32,20 @@ agreement. Two alternatives, if the default is not wanted:
   on its own (a pure-Kotlin, drift-free metronome engine is a decent library in its own
   right), while the app itself stays copyleft. More administrative work; a real option.
 
-### 2. What may be copied from the original — and what may not
+### 2. What may be copied from other apps — and what may not
 
 A feature set is not copyrightable. A clean-room implementation written from publicly
 published documentation is legitimate, and that is exactly what this documentation set is:
-every requirement traces to the public user guide, the public changelogs, the export guide, a
-blog article and the store listing. No decompilation, no copied source.
+requirements are written from features as a user sees them. No decompilation, no copied source.
 
 Not to be used, under any circumstances:
 
 | Never | Why |
 |---|---|
-| Their source code, in any form | Copyright |
-| Their sound samples, drum kits, icon or artwork | Copyright |
-| Their screenshots or store copy | Copyright |
-| "Metronome Beats", "Stonekick", or a confusingly similar name or icon | Trademark |
-| Their `.mbeats` file format, reverse-engineered from binaries | Clean-room boundary (DATA-FORMAT.md §4.8) |
+| Other apps' source code, in any form | Copyright |
+| Other apps' sound samples, drum kits, icon or artwork | Copyright |
+| Other apps' screenshots or store copy | Copyright |
+| Another app's name, icon or marks, or a confusingly similar one | Trademark |
 
 Practical note on our own name: **"Metronomy" is also a well-known British band.** It is fine
 as a working repository name, but check it before any public store listing — a name collision

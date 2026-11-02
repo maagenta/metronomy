@@ -7,7 +7,7 @@
 ## Context
 
 Timing accuracy is the product. A metronome that drifts is worthless, and the app we are
-modelling ships a native engine (`libmetronome`, referenced in its 5.1.1 notes).
+modelling ships a native engine.
 
 The received wisdom is that managed-language audio on Android is unviable: garbage
 collection pauses the world, and a JVM thread cannot obtain `SCHED_FIFO`, so it can be

@@ -5,10 +5,9 @@
 
 ## Context
 
-The original app shipped at least four distinct bugs that are the same bug: the maximum BPM
-reset after returning from a setlist (4.3.1), the tempo percentage reverted to 50 % after a
-lock/unlock in song mode (6.0.9), volume settings were lost on leaving song or live mode
-(4.4.1), and the controls stopped updating after loading a preset (4.8.1).
+Several shipped bugs were one and the same bug: the maximum BPM
+reset after returning from a setlist, the tempo percentage reverted to 50 % after a
+lock/unlock in song mode, volume settings were lost on leaving live mode, and the controls stopped updating after loading a preset.
 
 Each is a second copy of a value going stale. With Views, that is the default outcome:
 widgets hold state, so every value exists in the model *and* in the widget, and they are

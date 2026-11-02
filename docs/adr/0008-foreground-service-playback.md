@@ -5,14 +5,14 @@
 
 ## Context
 
-"Keeps playing when you exit the app" (original 2.4.0) is the feature that makes a metronome
+"Keeps playing when you exit the app" is the feature that makes a metronome
 usable at all: the point is to read sheet music, a tab app or a score while it clicks. The
 engine must outlive the Activity.
 
 Android also requires that lock-screen controls, Bluetooth media buttons and pedals route
-through a `MediaSession`, and the original's history shows what happens otherwise — a service
-that times out between setlist items (5.1.0) and, worse, an app killed by OEM battery
-optimisation that keeps making sound (4.5.0).
+through a `MediaSession`, and what happens otherwise is well known — a service
+that times out between setlist items and, worse, an app killed by OEM battery
+optimisation that keeps making sound.
 
 ## Decision
 
@@ -22,13 +22,13 @@ a `MediaSession` attached. The UI binds to it and is otherwise irrelevant to pla
 Lifecycle rules:
 
 1. The service starts foreground when playback starts and shows an ongoing notification with
-   BPM, ±5, play/pause and stop (`BG-2`, original 3.7.0).
+   BPM, ±5, play/pause and stop.
 2. It **stays foreground while stopped-but-loaded** so it is not reaped between items in a
-   setlist (5.1.0).
-3. Audio focus is requested on start and **abandoned on stop** (5.1.0), unless
+   setlist.
+3. Audio focus is requested on start and **abandoned on stop**, unless
    `ignore_audio_focus` is set (`BG-5`).
 4. `onTaskRemoved` and `onDestroy` stop the track and release it. A metronome still clicking
-   after the app has been swept away is the worst bug this app can have (4.5.0), and it is a
+   after the app has been swept away is the worst bug this app can have, and it is a
    test case, not a hope.
 5. `MediaSession` handles media buttons, Bluetooth headset controls and pedal key events
    (`BG-7`, `EX-1`).
@@ -37,13 +37,13 @@ Lifecycle rules:
 
 - Playback survives backgrounding, screen-off and configuration changes with no special
   cases.
-- Lock-screen tempo control (3.7.0) comes from the same notification.
+- Lock-screen tempo control comes from the same notification.
 - Foreground service type and the `FOREGROUND_SERVICE_MEDIA_PLAYBACK` permission are declared;
   notification permission is requested at the right moment on API 33+.
 - The engine must be fully constructible without an Activity, which keeps the dependency
   direction clean.
 - Cost: a persistent notification whenever loaded. This matches user expectation for a
-  media app and is how the original behaves.
+  media app and is how media apps behave.
 
 ## Alternatives considered
 

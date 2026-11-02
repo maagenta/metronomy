@@ -15,7 +15,7 @@ play a click. Every variant of this is wrong.
   click is still early or late by whatever the scheduler happened to do.
 - At 300 BPM the beat period is 200 ms. A 30 ms jitter is 15 % of a beat — grossly audible.
 
-The original app shipped a fix in v1.2.3 for "rounding errors in metronome timing that caused
+Earlier metronome apps shipped a fix for "rounding errors in metronome timing that caused
 bpm to be slightly out". That is this class of bug, found by users.
 
 ## Decision

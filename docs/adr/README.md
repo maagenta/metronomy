@@ -15,7 +15,7 @@ stays readable.
 | [0007](0007-compose-single-source-of-truth.md) | Compose with one source of truth per screen | Accepted |
 | [0008](0008-foreground-service-playback.md) | Foreground service + MediaSession | Accepted |
 | [0009](0009-room-and-datastore.md) | Room for the library, DataStore for settings | Accepted |
-| [0010](0010-json-mbeats-format.md) | JSON `.mbeats` interchange format | Accepted |
+| [0010](0010-json-metronomy-format.md) | JSON `.metronomy` interchange format | Accepted |
 | [0011](0011-no-paid-tier.md) | No paid tier, no ads, no billing | Accepted |
 | [0012](0012-minsdk-26.md) | minSdk 26 | Accepted |
 | [0013](0013-open-source-and-licensing.md) | Open source, licensing, asset provenance | Accepted |

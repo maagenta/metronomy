@@ -9,7 +9,7 @@ actually in time. Most of this document is about making that provable.
 
 | Level | Where | Speed | Covers |
 |---|---|---|---|
-| **L0** Pure logic | JVM unit | ms | tick maths, schedule compilation, trainer, timer, song sequencing, file format |
+| **L0** Pure logic | JVM unit | ms | tick maths, schedule compilation, trainer, timer, file format |
 | **L1** Offline render | JVM unit | ms | the real render path, onset positions, gains, limiter |
 | **L2** UI | Robolectric / Compose | s | screens, state retention, interaction rules |
 | **L3** Instrumented | device / emulator | min | AudioTrack, service, notification, focus, Room migrations |
@@ -84,13 +84,12 @@ Property-based (kotest / jqwik) over arbitrary valid `Pattern`s:
 
 | Area | Tests |
 |---|---|
-| Speed trainer | step sequence up / down / up-then-down; bounds respected; **seconds trigger with bar shorter than 1 s** (3.7.1); 1 BPM steps at 900 BPM |
-| Timer | bars and seconds; expiry frame; pause exactly on a beat does not advance it (6.10.1) |
+| Speed trainer | step sequence up / down / up-then-down; bounds respected; **seconds trigger with bar shorter than 1 s**; 1 BPM steps at 900 BPM |
+| Timer | bars and seconds; expiry frame; pause exactly on a beat does not advance it |
 | Count-in | bars and beats; counters do not advance |
-| Tempo % | `90 % of 137` stays 123.3 in micro-BPM; round-trips; applies in every mode (6.0.8) |
-| Song sequencing | section advance at bar boundary; loop; a 100 000-bar section is a counter, never a list (4.4.0 OOM) |
+| Tempo % | `90 % of 137` stays 123.3 in micro-BPM; round-trips; applies in every mode |
 | Tap tempo | averaging window, outlier rejection, phase alignment (`TP-8`) |
-| `.mbeats` | round-trip every fixture; validation table (DATA-FORMAT.md §4.5) exhaustively; **fuzz**: 10 000 mutated inputs must never throw anything but the declared `ImportException` |
+| `.metronomy` | round-trip every fixture; validation table (DATA-FORMAT.md §4.5) exhaustively; **fuzz**: 10 000 mutated inputs must never throw anything but the declared `ImportException` |
 
 ---
 
@@ -112,11 +111,11 @@ deterministically with no hardware.
 Also at this level:
 
 - **First beat is never clipped** — assert a non-zero sample within the attack window of
-  frame 0 (regressions in 4.6.0 and 6.8.1)
+  frame 0
 - **No NaN or Inf** anywhere in the output, under any config
-- **Limiter**: master gain at 150 % does not produce samples outside ±1.0 (`SN-4`, 6.8.1)
+- **Limiter**: master gain at 150 % does not produce samples outside ±1.0
 - **Panning** does not silence a channel at centre, and editor previews still sound when
-  panned hard (6.9.0)
+  panned hard
 - **Mute** removes exactly the intended events and nothing else
 - **Parameter change at a bar boundary** produces no discontinuity — assert no sample-to-sample
   jump above a threshold across the seam
@@ -137,12 +136,12 @@ it the no-allocation rule decays within a month.
 | Timestamp | `getTimestamp()` jitter < 5 ms; visuals derived from it stay within one frame of audio |
 | Buffer profiles | all three profiles start, play and stop cleanly |
 | Sample rates | 44.1 / 48 / 96 kHz devices all produce correct onsets |
-| Service | playback survives backgrounding, screen off, and 10 min idle (`BG-1`, 5.1.0) |
-| Service | playback **stops** when the task is removed or the process is killed (4.5.0) |
+| Service | playback survives backgrounding, screen off, and 10 min idle |
+| Service | playback **stops** when the task is removed or the process is killed |
 | Focus | ducking behaviour with and without `ignore_audio_focus` (`BG-5`) |
-| Notification | ±5 and stop work from the lock screen (3.7.0) |
-| Media buttons | headset play/pause, and the preference that disables it (3.3.0) |
-| Pedals | arrow, d-pad, page-up/down, space/enter in live mode (6.1.0, 6.8.0) |
+| Notification | ±5 and stop work from the lock screen |
+| Media buttons | headset play/pause, and the preference that disables it |
+| Pedals | arrow, d-pad, page-up/down, space/enter in live mode |
 | Room | every migration from each released version, against a fixture DB |
 | Import | an attachment opens the app and imports (DATA-FORMAT.md §4.7) |
 
@@ -173,59 +172,56 @@ it is measurable by eye.
 | Must pass | one tablet | layouts (`BG-9`) |
 | Smoke | emulator, API 26 and current | min and max SDK |
 
-Budget devices are not optional. Several of the original's audio bugs were device-specific
-(Galaxy S7's muffled first beat, 4.6.0).
+Budget devices are not optional. Audio bugs are often device-specific (a first beat muffled on one budget phone).
 
 ---
 
 ## 7. Regression checklist
 
-Every entry is a bug the original app actually shipped and fixed. They are the cheapest test
+Every entry is a bug that was actually shipped and fixed somewhere. They are the cheapest test
 cases available — someone has already proven each one is reachable.
 
 ### Timing and audio
-- [ ] Tempo is exact, not "slightly out" — measure, do not eyeball (1.2.3)
-- [ ] First beat is not cut off or muffled (4.6.0, 6.8.1)
-- [ ] Changing clicks per beat while playing does not stick (2.0.3)
-- [ ] Double-tapping ±BPM gives the right value on the wheel (3.5.1)
-- [ ] Volume above 100 % does not distort harshly (6.8.1)
-- [ ] Hard panning does not break previews in the beat editor (6.9.0)
+- [ ] Tempo is exact, not "slightly out" — measure, do not eyeball
+- [ ] First beat is not cut off or muffled
+- [ ] Changing clicks per beat while playing does not stick
+- [ ] Double-tapping ±BPM gives the right value on the wheel
+- [ ] Volume above 100 % does not distort harshly
+- [ ] Hard panning does not break previews in the beat editor
 
 ### Boundaries and input
-- [ ] 1 beat per bar: no crash, smooth animation (3.0.1, 6.12.0)
-- [ ] Typing an absurd BPM clamps rather than crashes (4.4.0)
-- [ ] A zero-bar song section is rejected at entry (4.3.1)
-- [ ] A 100 000-bar section does not exhaust memory (4.4.0, 6.7.0)
-- [ ] Zero bars in the bar-counter reset dialog is rejected (3.2.0)
-- [ ] Huge speed-trainer values do not crash (2.3.4)
+- [ ] 1 beat per bar: no crash, smooth animation
+- [ ] Typing an absurd BPM clamps rather than crashes
+- [ ] Zero bars in the bar-counter reset dialog is rejected
+- [ ] Huge speed-trainer values do not crash
 
 ### State
-- [ ] Max BPM survives returning from a setlist or song (4.3.1)
-- [ ] Lock then unlock in song mode does not reset the tempo % to 50 (6.0.9)
-- [ ] Volume settings survive leaving song or live mode (4.4.1)
-- [ ] Controls keep updating after loading a preset (4.8.1)
-- [ ] Back out of the timer sheet keeps the new settings (4.2.0)
-- [ ] Rotating inside an editor keeps edits (4.6.0)
-- [ ] List scroll position survives app switching (4.5.0)
+- [ ] Max BPM survives returning from a setlist
+- [ ] Lock then unlock does not reset the tempo % to 50
+- [ ] Volume settings survive leaving live mode
+- [ ] Controls keep updating after loading a preset
+- [ ] Back out of the timer sheet keeps the new settings
+- [ ] Rotating inside an editor keeps edits
+- [ ] List scroll position survives app switching
 
 ### Trainer and timer
-- [ ] "Every N seconds" works when a bar is under 1 s (3.7.1)
-- [ ] Pause exactly on a beat does not keep the timer counting (6.10.1)
-- [ ] Count-in controls are hidden where they do not apply (4.6.0)
-- [ ] Randomised muting does not always pick the same beats (4.6.0)
+- [ ] "Every N seconds" works when a bar is under 1 s
+- [ ] Pause exactly on a beat does not keep the timer counting
+- [ ] Count-in controls are hidden where they do not apply
+- [ ] Randomised muting does not always pick the same beats
 
 ### Lists and files
-- [ ] Swipe-delete works on the **last** song item (4.4.0)
-- [ ] Short playlist then long playlist in live mode does not crash (4.4.0)
-- [ ] Importing a preset does not crash (4.6.4)
-- [ ] No path traversal from file content (4.6.2) — **security test, not a unit test**
-- [ ] Every list has its empty state (4.6.0)
+- [ ] Swipe-delete works on the **last** setlist item
+- [ ] Short playlist then long playlist in live mode does not crash
+- [ ] Importing a preset does not crash
+- [ ] No path traversal from file content — **security test, not a unit test**
+- [ ] Every list has its empty state
 
 ### Platform
-- [ ] Editors close with the back gesture on current Android (6.0.7)
-- [ ] Split-screen works (4.1.0)
-- [ ] Sound stops if the app is killed by battery optimisation (4.5.0)
-- [ ] Pressing play as the app backgrounds does not crash (3.7.1)
+- [ ] Editors close with the back gesture on current Android
+- [ ] Split-screen works
+- [ ] Sound stops if the app is killed by battery optimisation
+- [ ] Pressing play as the app backgrounds does not crash
 
 ---
 

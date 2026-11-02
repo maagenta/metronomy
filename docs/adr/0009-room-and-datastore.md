@@ -7,7 +7,7 @@
 
 Two kinds of persisted data, with different shapes:
 
-- **The library** — presets, songs, setlists, exercises. Relational, referenced
+- **The library** — presets and setlists. Relational, referenced
   by id, reordered, deleted with referential consequences, exported transitively. Hours of a
   user's work.
 - **Settings and current state** — a few dozen typed values, no relations, written constantly.
@@ -34,8 +34,7 @@ Rules:
 - Referential integrity is the database's job, so "I deleted a preset and my setlist broke"
   cannot happen.
 - Typed settings with defaults in one schema; no stringly-typed `SharedPreferences` keys.
-- Continuous persistence of live state removes the whole class of state-loss bugs the
-  original shipped (4.4.1, 4.8.1, 6.0.9, 4.3.1).
+- Continuous persistence of live state removes the whole class of state-loss bugs.
 - `allowBackup` with extraction rules means a phone upgrade does not lose a setlist, without
   waiting for cloud sync (`DP-5`).
 - Cost: migrations must be written and tested by hand. That is the price of never destroying

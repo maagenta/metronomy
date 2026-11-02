@@ -1,6 +1,6 @@
 # Data and file formats
 
-Covers the on-device database, the user preference store, and the `.mbeats` interchange file.
+Covers the on-device database, the user preference store, and the `.metronomy` interchange file.
 
 ---
 
@@ -8,14 +8,12 @@ Covers the on-device database, the user preference store, and the `.mbeats` inte
 
 | What | Where | Why |
 |---|---|---|
-| Presets, songs, setlists, exercises | **Room** (SQLite) | relational, referenced by id, needs transactions |
-| App preferences | **DataStore (Proto)** | small, typed, no relations |
-| Current playing state (tempo, metre, accents, mode…) | **DataStore** | must survive process death and restore exactly (`DP-6`) |
+| Presets, setlists | **Room** (SQLite) | relational, referenced by id, needs transactions |
+| App preferences — [PREFERENCES.md](PREFERENCES.md) | **DataStore (Proto)** | small, typed, no relations |
+| Current state: what a preset saves (tempo, metre, accents, mode, count-in, timer, trainer) plus tempo %, volume, mute and mixer | **DataStore** | must survive process death and restore exactly (`DP-6`) |
 | Decoded audio samples | memory, from assets | not user data |
 
-The *current state* is deliberately not a Room row. The original shipped repeated bugs where
-settings were lost on rotation, on leaving song mode, or after loading a preset (4.4.1, 4.8.1,
-6.0.9). One typed, continuously-persisted state object with a single writer removes that class.
+The *current state* is deliberately not a Room row. Settings must never be lost on rotation or after loading a preset. One typed, continuously-persisted state object with a single writer removes that class.
 
 ---
 
@@ -33,27 +31,10 @@ preset(
   beats_per_bar INTEGER NOT NULL,         -- 1..16
   clicks_per_beat INTEGER NOT NULL,       -- 1..16
   pattern_json  TEXT NOT NULL,            -- mode-specific payload, see 2.1
-  sound_set_id  TEXT NOT NULL,
-  custom_sound_json TEXT,
-  mixer_json    TEXT,
-  master_gain   REAL NOT NULL DEFAULT 1.0,
-  pan           REAL NOT NULL DEFAULT 0.0,
+  -- no sound, volume, mixer or pan columns: those are global (§1, §3)
   count_in_json TEXT,
   timer_json    TEXT,
-  trainer_id    TEXT REFERENCES exercise(id) ON DELETE SET NULL
-)
-
-song(id TEXT PRIMARY KEY, name TEXT NOT NULL, loop INTEGER NOT NULL DEFAULT 0,
-     created_at INTEGER, updated_at INTEGER, sort_index INTEGER NOT NULL)
-
-song_section(
-  id TEXT PRIMARY KEY,
-  song_id TEXT NOT NULL REFERENCES song(id) ON DELETE CASCADE,
-  position INTEGER NOT NULL,
-  preset_id TEXT NOT NULL REFERENCES preset(id) ON DELETE RESTRICT,
-  length_bars INTEGER NOT NULL,           -- 1..100000, CHECK enforced
-  label TEXT,                             -- "Intro", "Chorus"
-  UNIQUE(song_id, position)
+  trainer_json  TEXT                      -- speed-trainer spec, inline; null if none
 )
 
 setlist(id TEXT PRIMARY KEY, name TEXT NOT NULL, created_at INTEGER, updated_at INTEGER,
@@ -63,14 +44,9 @@ setlist_item(
   id TEXT PRIMARY KEY,
   setlist_id TEXT NOT NULL REFERENCES setlist(id) ON DELETE CASCADE,
   position INTEGER NOT NULL,
-  preset_id TEXT REFERENCES preset(id) ON DELETE RESTRICT,
-  song_id   TEXT REFERENCES song(id)   ON DELETE RESTRICT,
-  UNIQUE(setlist_id, position),
-  CHECK ((preset_id IS NULL) <> (song_id IS NULL))   -- exactly one
+  preset_id TEXT NOT NULL REFERENCES preset(id) ON DELETE RESTRICT,
+  UNIQUE(setlist_id, position)
 )
-
-exercise(id TEXT PRIMARY KEY, name TEXT NOT NULL, spec_json TEXT NOT NULL,
-         sort_index INTEGER NOT NULL)
 ```
 
 ### 2.1 Why `pattern_json` and not more tables
@@ -82,8 +58,8 @@ with its own `v` field, validated on read.
 ### 2.2 Referential rules
 
 - `ON DELETE RESTRICT` on preset references: deleting an in-use preset is **blocked**, and
-  the UI must name the songs and setlists that use it (DOMAIN.md §7).
-- `ON DELETE CASCADE` for children of a song or setlist.
+  the UI must name the setlists that use it (DOMAIN.md §7).
+- `ON DELETE CASCADE` for children of a setlist.
 - `position` is dense and 0-based; reordering rewrites the affected rows in one transaction.
 
 ### 2.3 Migrations
@@ -98,35 +74,62 @@ with its own `v` field, validated on read.
 
 ## 3. Preferences (DataStore, Proto)
 
-| Key | Type | Default | Requirement |
+The storage contract: the only place where preference names, types, allowed values and defaults
+are defined. What each one does, where it appears and why it has its default:
+[PREFERENCES.md](PREFERENCES.md).
+
+On read, a number out of range is clamped, and an unknown enum value or sound set id falls back
+to the default, so a value written by another app version never breaks the app.
+
+| Key | Type | Allowed values | Default |
 |---|---|---|---|
-| `max_bpm` | int | 300 | `TP-1` |
-| `hide_animation_above_bpm` | int | 300 | `VI-3` |
-| `flash_screen` | bool | false | `VI-4` |
-| `stop_on_screen_lock` | bool | **true** | `BG-3` |
-| `keep_screen_awake` | bool | false | `BG-4` |
-| `ignore_audio_focus` | bool | false | `BG-5` |
-| `hardware_media_controls` | bool | true | `BG-7` |
-| `bluetooth_pedal_controls` | bool | false | `EX-1` |
-| `show_bpm_in_notification` | bool | true | 3.8.0 |
-| `start_on_tap_tempo` | bool | true | `TP-7` |
-| `tempo_percent_values` | int[4] | 50, 75, 90, 100 | `TP-9`, `TP-10` |
-| `pan` | float | 0.0 | `SN-6` |
-| `latency_offset_ms` | int | 0 | `EN-5` |
-| `audio_buffer_profile` | enum | BALANCED | ENGINE.md §6 |
-| `theme` | enum | SYSTEM | `VI-6` |
-| `tablet_orientation` | enum | AUTO | `BG-9` |
-| `show_bar_beat_counters` | bool | false | `TM-8` |
+| **Sound** | | | |
+| [`sound_set`](PREFERENCES.md#sound-set) | string | a built-in sound set id (`SN-1`), or `custom` | `woodblock` |
+| [`custom_accent_hz`](PREFERENCES.md#custom-sound) | int | 200 – 4 000 | 2 000 |
+| [`custom_beat_hz`](PREFERENCES.md#custom-sound) | int | 200 – 4 000 | 1 000 |
+| [`custom_subdivision_hz`](PREFERENCES.md#custom-sound) | int | 200 – 4 000 | 750 |
+| [`custom_length_ms`](PREFERENCES.md#custom-sound) | int | 5 – 200 | 30 |
+| [`pan`](PREFERENCES.md#panning) | enum | `CENTER` · `LEFT` · `RIGHT` | `CENTER` |
+| [`latency_offset_speaker_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
+| [`latency_offset_wired_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
+| [`latency_offset_bluetooth_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
+| [`audio_buffer_profile`](PREFERENCES.md#audio-buffer) | enum | `LOW_LATENCY` · `BALANCED` · `STABLE` | `BALANCED` |
+| **Visuals** | | | |
+| [`hide_animation_above_bpm`](PREFERENCES.md#animation-cutoff) | int | 30 – 900 | 300 |
+| [`flash_screen`](PREFERENCES.md#screen-flash) | bool | | false |
+| [`flash_accent_color`](PREFERENCES.md#screen-flash) | enum | `RED` · `ORANGE` · `YELLOW` · `GREEN` · `BLUE` · `PURPLE` · `WHITE` | `RED` |
+| [`flash_beat_color`](PREFERENCES.md#screen-flash) | enum | as `flash_accent_color` | `YELLOW` |
+| [`show_beat_counter`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
+| [`show_bar_counter`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
+| [`bar_counter_reset_enabled`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
+| [`bar_counter_reset_bars`](PREFERENCES.md#bar-and-beat-counters) | int | 1 – 999 | 4 |
+| [`theme`](PREFERENCES.md#theme) | enum | `SYSTEM` · `LIGHT` · `DARK` | `SYSTEM` |
+| **Playback** | | | |
+| [`max_bpm`](PREFERENCES.md#maximum-bpm) | int | 300 – 900 | 300 |
+| [`start_on_tap_tempo`](PREFERENCES.md#start-on-tap-tempo) | bool | | true |
+| [`tempo_percent_values`](PREFERENCES.md#tempo-percentages) | int[4] | each 10 – 200, all different, never 100 (the fixed 100 % is not stored) | 50, 75, 85, 95 |
+| [`stop_on_screen_lock`](PREFERENCES.md#stop-on-screen-lock) | bool | | **true** |
+| [`keep_screen_awake`](PREFERENCES.md#keep-screen-awake) | bool | | false |
+| [`ignore_audio_focus`](PREFERENCES.md#ignore-audio-focus) | bool | | false |
+| [`show_bpm_in_notification`](PREFERENCES.md#bpm-in-notification) | bool | | true |
+| [`hardware_media_controls`](PREFERENCES.md#media-buttons) | bool | | true |
+| **Controls** | | | |
+| [`bluetooth_pedal_controls`](PREFERENCES.md#bluetooth-pedals) | bool | | false |
+| **Layout** | | | |
+| [`tablet_orientation`](PREFERENCES.md#tablet-orientation) | enum | `AUTO` · `PORTRAIT` · `LANDSCAPE` | `AUTO` |
+| **Internal** — never shown in Preferences | | | |
+| [`onboarding_completed`](PREFERENCES.md#7-internal-keys) | bool | | false |
+| [`buffer_hint_shown`](PREFERENCES.md#7-internal-keys) | bool | | false |
 
 Plus the live playback state blob (§1).
 
 ---
 
-## 4. The `.mbeats` export file
+## 4. The `.metronomy` export file
 
 ### 4.1 Envelope
 
-UTF-8 JSON. Extension `.mbeats`, MIME `application/vnd.metronomy.beats+json`.
+UTF-8 JSON. Extension `.metronomy`, MIME `application/vnd.metronomy.beats+json`.
 Not compressed — these files are kilobytes, and plain JSON is inspectable and diffable.
 
 ```json
@@ -136,9 +139,7 @@ Not compressed — these files are kilobytes, and plain JSON is inspectable and 
   "exportedAt": "2026-10-13T11:04:00Z",
   "app": { "name": "Metronomy", "versionCode": 1 },
   "presets": [],
-  "songs": [],
-  "setlists": [],
-  "exercises": []
+  "setlists": []
 }
 ```
 
@@ -162,12 +163,9 @@ Not compressed — these files are kilobytes, and plain JSON is inspectable and 
         { "accent": "ACCENT" },
         { "accent": "NORMAL" }
       ],
-      "soundSetId": "woodblock",
-      "masterGain": 1.0,
-      "pan": 0.0,
       "countIn": { "type": "BARS", "n": 1 },
       "timer": null,
-      "trainerId": null
+      "trainer": null
     },
     {
       "id": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d002",
@@ -181,19 +179,6 @@ Not compressed — these files are kilobytes, and plain JSON is inspectable and 
         { "slots": ["NORMAL", "MUTED", "NORMAL"] },
         { "slots": ["NORMAL", "MUTED", "NORMAL"] },
         { "slots": ["NORMAL", "MUTED", "NORMAL"] }
-      ],
-      "soundSetId": "click",
-      "masterGain": 1.0
-    }
-  ],
-  "songs": [
-    {
-      "id": "7c1d5e02-9a44-4f17-bb63-2e8a0d5c7f10",
-      "name": "Opener",
-      "loop": false,
-      "sections": [
-        { "presetId": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d001", "lengthBars": 4,  "label": "Intro" },
-        { "presetId": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d002", "lengthBars": 16, "label": "Verse" }
       ]
     }
   ],
@@ -202,21 +187,19 @@ Not compressed — these files are kilobytes, and plain JSON is inspectable and 
       "id": "b23f88a1-0c6d-4e5a-8f90-6d2b41c7e9aa",
       "name": "Friday rehearsal",
       "items": [
-        { "songId":   "7c1d5e02-9a44-4f17-bb63-2e8a0d5c7f10" },
+        { "presetId": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d001" },
         { "presetId": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d002" }
       ]
     }
-  ],
-  "exercises": []
+  ]
 }
 ```
 
 ### 4.3 Transitive closure
 
-Exporting a setlist **must** include every song it lists, every preset those songs reference,
-and every exercise those presets reference. A file that references an id it
-does not contain is invalid and is rejected on import. The exporter computes the closure; it
-is not the user's job to tick the right boxes.
+Exporting a setlist **must** include every preset it lists. A file that references an id it
+does not contain is invalid and is rejected on import. The exporter collects them; it is not
+the user's job to tick the right boxes.
 
 ### 4.4 Versioning
 
@@ -225,7 +208,7 @@ is not the user's job to tick the right boxes.
   therefore not breaking and does not bump the version.
 - A reader meeting a `formatVersion` higher than it knows imports what it understands and
   tells the user plainly what was skipped. It does not refuse the file outright.
-- Every version ever released keeps a round-trip fixture in `src/test/resources/mbeats/`.
+- Every format version keeps a round-trip fixture in `src/test/resources/metronomy/`.
 
 ### 4.5 Validation
 
@@ -238,13 +221,9 @@ Every numeric field is validated on import. The table is normative.
 | `clicksPerBeat` | 1 – 16 | clamp |
 | `beats[]` length | == `beatsPerBar` | pad with `NORMAL` / truncate |
 | `slots[]` length | == `clicksPerBeat` | pad with `MUTED` / truncate |
-| `lengthBars` | 1 – 100 000 | clamp; **0 is not silently accepted** (4.3.1) |
-| `sections[]` | ≤ 500 per song | reject file |
 | `items[]` | ≤ 500 per setlist | reject file |
 | `presets[]` | ≤ 2 000 per file | reject file |
 | `name` | 1 – 120 chars after trim | truncate; blank → generated name |
-| `masterGain` | 0.0 – 1.5 | clamp |
-| `pan` | −1.0 – +1.0 | clamp |
 | ids | RFC 4122 UUID | reject file |
 | any reference | present in the file | reject file |
 
@@ -253,10 +232,10 @@ out of range and were adjusted." Silence here is how corrupt libraries are born.
 
 ### 4.6 Import safety
 
-A `.mbeats` file arrives from email, Bluetooth or cloud storage. **It is untrusted input.**
+A `.metronomy` file arrives from email, Bluetooth or cloud storage. **It is untrusted input.**
 
 1. **No path is ever derived from file content.** Filenames, names and ids never reach a
-   `File` constructor. The original shipped a path-traversal fix in 4.6.2; the structural
+   `File` constructor. Path traversal is ruled out by design; the structural
    defence is that the import code has no filesystem write capability at all.
 2. **Size cap** of 5 MB, enforced on the stream before parsing.
 3. **Strict, closed deserialisation** — `kotlinx.serialization` with a sealed, explicitly
@@ -272,17 +251,10 @@ A `.mbeats` file arrives from email, Bluetooth or cloud storage. **It is untrust
 ### 4.7 Sharing
 
 Export writes to the app's cache dir and shares via `FileProvider` + `ACTION_SEND`, which
-covers mail, Bluetooth, Drive, Dropbox and anything else installed — the original enumerated
-these one by one, but the share sheet makes that unnecessary.
+covers every installed destination (mail, Bluetooth, cloud storage) without enumerating them.
 
 Import registers an intent filter on the extension and MIME type so a received attachment
-opens the app directly, plus an **Import** item in the drawer as the fallback (5.1.0).
-
-### 4.8 Foreign files
-
-Reading Stonekick's own `.mbeats` is **out of scope** until we have sample files to inspect.
-If added, it goes behind a separate reader that converts into the staging model, never a
-special case inside ours.
+opens the app directly, plus an **Import** item in the drawer as the fallback.
 
 ---
 

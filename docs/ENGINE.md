@@ -129,7 +129,7 @@ because each position is computed from its own `tick` and not from the previous 
 ### 4.3 Bar boundaries
 
 `samplesPerBar` is almost always fractional. Rounding it per bar would reintroduce exactly the
-drift the original app shipped a fix for in v1.2.3. Instead carry the remainder:
+drift that rounding produces. Instead carry the remainder:
 
 ```kotlin
 // num / den == samples per bar, exactly
@@ -297,6 +297,11 @@ A timestamp is not always available (early after start, some devices). Fall back
 
 Screen flash (`VI-4`) and the bar/beat counters (`TM-8`) read the same clock.
 
+The manual latency offset (`EN-5`), converted to frames, is subtracted from `presentedFrame` for
+all of them, so a positive offset shows each beat later. It moves the visuals only; audio is never
+shifted. The value used is the one for the active output — speaker, wired or Bluetooth
+([PREFERENCES.md](PREFERENCES.md#latency-offset)).
+
 ---
 
 ## 8. Semantics of a parameter change
@@ -313,8 +318,7 @@ Screen flash (`VI-4`) and the bar/beat counters (`TM-8`) read the same clock.
 Phase-preserving tempo change: keep the current position within the bar as a *fraction*,
 recompute `num`/`den`, and rebase `barStartFrame` so that fraction is unchanged.
 
-The original shipped a fix for "changing clicks per beat while playing — metronome no longer
-gets stuck" (2.0.3). Next-bar application makes that class of bug structurally impossible.
+Changing clicks per beat while playing must never leave the metronome stuck. Next-bar application makes that class of bug structurally impossible.
 
 ---
 
@@ -327,10 +331,9 @@ wall clock.
   timer do not advance during it.
 - **Timer** — a target expressed in bars or seconds, converted to an absolute frame on start.
   Playback stops when `streamFrame` reaches it. Pausing exactly on a beat must not advance it
-  (the 6.10.1 bug): the timer is evaluated from frames, not from beat events.
+ : the timer is evaluated from frames, not from beat events.
 - **Speed trainer** — evaluated at **every beat**, comparing elapsed frames to the step
-  trigger. Evaluating per bar is what broke the original's "every N seconds" mode when a bar
-  was shorter than one second (3.7.1). Per-beat evaluation makes it correct by construction.
+  trigger. Evaluating per bar breaks "every N seconds" mode when a bar is shorter than one second. Per-beat evaluation makes it correct by construction.
 
 `UP_THEN_DOWN` reverses at the ceiling and stops at the floor.
 
@@ -345,12 +348,12 @@ The engine is owned by a foreground `Service` so that playback survives the UI
 stopped --start--> [count-in] --> playing <--pause/resume--> paused --stop--> stopped
 ```
 
-- Audio focus is requested on start and **abandoned on stop** (5.1.0), unless the
+- Audio focus is requested on start and **abandoned on stop**, unless the
   ignore-audio-focus preference is set (`BG-5`).
-- The service stays foregrounded while stopped-but-loaded so it is not reaped between songs
-  in a setlist (5.1.0).
+- The service stays foregrounded while stopped-but-loaded so it is not reaped between presets
+  in a setlist.
 - `onTaskRemoved` / process death must stop the track — a metronome still clicking after the
-  app is swept away is the worst possible bug (4.5.0).
+  app is swept away is the worst possible bug.
 - Release the `AudioTrack` on stop; do not hold a fast track open while idle.
 
 ---

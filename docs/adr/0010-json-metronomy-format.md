@@ -1,25 +1,22 @@
-# ADR-0010 — JSON `.mbeats` interchange format
+# ADR-0010 — JSON `.metronomy` interchange format
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
 
 ## Context
 
-Users need to move presets, songs and setlists between devices — the original supports this
-through email, Bluetooth, Drive and Dropbox, and it is the feature that makes a phone upgrade
+Users need to move presets and setlists between devices — email, Bluetooth, cloud storage and the share sheet all work, and it is the feature that makes a phone upgrade
 survivable before any cloud sync exists.
 
-A file that arrives by email from another person is **untrusted input**. The original shipped
-a path-traversal fix in its import path (4.6.2) and a crash on importing presets (4.6.4).
+A file that arrives by email from another person is **untrusted input**. Import must never trust its paths or sizes.
 
 ## Decision
 
-UTF-8 JSON, extension `.mbeats`, MIME `application/vnd.metronomy.beats+json`, with an integer
+UTF-8 JSON, extension `.metronomy`, MIME `application/vnd.metronomy.beats+json`, with an integer
 `formatVersion`. Uncompressed. Parsed with `kotlinx.serialization` using a sealed, explicitly
 registered polymorphic hierarchy and `ignoreUnknownKeys = true`.
 
-Shared via `FileProvider` + `ACTION_SEND`, which covers every destination the original
-enumerated one by one, plus anything else installed.
+Shared via `FileProvider` + `ACTION_SEND`, which covers every installed destination.
 
 Full schema, validation table and the example file: DATA-FORMAT.md §4.
 
@@ -38,7 +35,7 @@ Full schema, validation table and the example file: DATA-FORMAT.md §4.
 **Safety — the part that matters**
 
 - **No path is ever derived from file content.** The import code has no filesystem write
-  capability at all, which makes 4.6.2 structurally impossible rather than fixed.
+  capability at all, which makes path traversal structurally impossible rather than fixed.
 - 5 MB stream cap before parsing; bounded collection sizes before allocation; a declared
   length never sizes an array.
 - Closed polymorphism — no reflective or open deserialisation.
@@ -51,8 +48,8 @@ Full schema, validation table and the example file: DATA-FORMAT.md §4.
 
 **Referential**
 
-- Export computes the transitive closure — a setlist drags in its songs, their presets, their
-  and exercises. A file referencing an id it does not contain is invalid.
+- Export computes the transitive closure — a setlist drags in its presets. A file referencing
+  an id it does not contain is invalid.
 - On import the user chooses Merge (overwrite by id) or Add copies (fresh ids, references
   rewritten). Default is Add copies.
 
@@ -64,4 +61,3 @@ Full schema, validation table and the example file: DATA-FORMAT.md §4.
 | Java serialisation | A remote-code-execution surface on untrusted input |
 | SQLite file copy | Couples the format to the schema; cannot be partial |
 | Zip with manifest | Only justified once binary assets (custom samples) ship; revisit then |
-| Stonekick's own `.mbeats` | No sample files to inspect; see DATA-FORMAT.md §4.8 |

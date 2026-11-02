@@ -8,9 +8,9 @@
 Three modes — standard, advanced rhythms, polyrhythms — differ in how the user edits them,
 but all three ultimately mean "these sounds, at these positions in the bar".
 
-The tempting implementation is a `when (mode)` inside the render loop. The original app shows
-where that leads: its tempo-percentage buttons worked in standard mode but were broken in
-advanced mode (6.0.8), and its count-in behaved differently per mode (6.2.0, 6.5.1). Both are
+The tempting implementation is a `when (mode)` inside the render loop. Such apps show
+where that leads: tempo-percentage buttons work in standard mode but break in
+advanced mode, and its count-in behaved differently per mode. Both are
 symptoms of per-mode playback paths.
 
 ## Decision
@@ -31,7 +31,7 @@ Compilation happens off the audio thread, once per change (DOMAIN.md §5).
 ## Consequences
 
 - Cross-cutting features — tempo %, count-in, timer, trainer, mute, export, visuals — are
-  written once and work in every mode by construction. The 6.0.8 bug class cannot occur.
+  written once and work in every mode by construction. This bug class cannot occur.
 - Standard mode is provably a special case of advanced mode: a property test asserts that a
   standard pattern and its equivalent advanced grid compile to **identical** schedules. The
   advanced editor can therefore open any standard pattern without conversion.
@@ -46,6 +46,5 @@ Compilation happens off the audio thread, once per change (DOMAIN.md §5).
 
 | Option | Rejected because |
 |---|---|
-| Mode branch inside the render loop | Per-mode bugs in cross-cutting features; exactly what the original suffered |
+| Mode branch inside the render loop | Per-mode bugs in cross-cutting features; exactly the failure mode described above |
 | A polymorphic `Pattern.render()` | Virtual dispatch and allocation on the audio thread |
-| Compiling the whole song ahead of time | Memory grows with bar count; a 100 000-bar section is legal (4.4.0) |

@@ -22,10 +22,8 @@ every type in this document lives in the pure-Kotlin `:core:model` module.
 | **Voice** | A sound-producing role — accent, beat, subdivision, or a polyrhythm part. | A polyphony slot (we call that a *voice slot*) |
 | **Pattern** | The contents of one bar, before it is compiled for playback. Mode-specific. | Schedule |
 | **Schedule** | A compiled, mode-independent list of click events for one bar. What the engine plays. | Pattern |
-| **Preset** | A named snapshot of everything that affects playback. | Sound preset, which is only the sounds |
-| **Song** | An ordered list of sections, each a preset played for a number of bars. | Setlist |
-| **Setlist** | An ordered list of presets and/or songs, for a rehearsal or a gig. | Song |
-| **Exercise** | A saved speed-trainer configuration. | Preset |
+| **Preset** | A named snapshot of the music and the practice settings: tempo, metre, accents, mode, count-in, timer, trainer. | Sound set, which is a global preference |
+| **Setlist** | An ordered list of presets, for a rehearsal or a gig. | Preset |
 | **Count-in** | Bars or beats played before the piece proper, excluded from counters and timers. | Timer |
 
 ---
@@ -64,7 +62,7 @@ not a number. That is what advanced rhythms mode exists for (§5.2).
 > **Consequence, and a known support question:** changing `beatsPerBar` alone changes nothing
 > audible unless at least one beat is accented or muted. The rhythm is determined by `bpm`
 > and `clicksPerBeat`; `beatsPerBar` only says where the accent pattern repeats. This is
-> correct behaviour — see `ME-6` and `FEATURES.md` §5.
+> correct behaviour — see `ME-6`.
 
 ---
 
@@ -117,13 +115,12 @@ sealed interface Pattern {
 
 ### Limits
 
-| Quantity | Range | Source |
+| Quantity | Range | Notes |
 |---|---|---|
-| `bpm` | 1 – 300, raised to 900 by preference | original 2.0.0, 1.2.3, 4.0.0 |
-| `beatsPerBar` | 1 – 16 | original 1.2.3 |
-| `clicksPerBeat` | 1 – 16 | original / store listing |
+| `bpm` | 1 – 300, raised to 900 by preference | |
+| `beatsPerBar` | 1 – 16 | |
+| `clicksPerBeat` | 1 – 16 | |
 | polyrhythm divisions | 1 – 16 per voice, 2 – 4 voices | our limit |
-| song section length | 1 – 100 000 bars | original 6.7.0 |
 
 `beatsPerBar == 1` is legal and historically crash-prone — see TESTING.md.
 
@@ -217,24 +214,23 @@ Where two voices coincide (always at tick 0) both events are emitted; the mixer 
 ## 6. Playback state
 
 ```kotlin
-/** The complete snapshot handed to the engine. Immutable. */
+/** The complete snapshot handed to the engine. Immutable. Assembled from the current state
+ *  and the global sound preferences — see PREFERENCES.md. */
 data class PlaybackConfig(
     val tempo: Tempo,
     val tempoPercent: Int = 100,     // the % practice buttons, TP-9
     val pattern: Pattern,
-    val sounds: SoundBank,           // already-decoded samples; never loaded lazily
+    val sounds: SoundBank,           // synth parameters and any decoded samples; never loaded lazily
     val mixer: MixerSettings,
     val masterGain: Float,
-    val pan: Float,                  // -1f..+1f
+    val pan: Float,                  // -1f, 0f or +1f: the three-way pan preference
 )
 
-/** User-facing settings that do not reach the audio thread. */
+/** Practice settings that do not reach the audio thread. Saved with a preset. */
 data class SessionConfig(
     val countIn: CountIn?,
     val timer: TimerSpec?,
     val trainer: TrainerSpec?,
-    val flashScreen: Boolean,
-    val hideAnimationAboveBpm: Int,
 )
 
 sealed interface CountIn { data class Bars(val n: Int) : CountIn; data class Beats(val n: Int) : CountIn }
@@ -256,28 +252,24 @@ is 123.3 BPM exactly rather than drifting to an integer. The UI displays the rou
 ## 7. Library entities
 
 ```kotlin
+/** The music and the practice settings. Sound, volume, mixer and pan are global (PREFERENCES.md). */
 data class Preset(
     val id: Uuid, val name: String,
-    val playback: PlaybackConfig, val session: SessionConfig,
+    val tempo: Tempo, val pattern: Pattern, val session: SessionConfig,
 )
 
-data class Song(val id: Uuid, val name: String, val sections: List<Section>, val loop: Boolean)
-data class Section(val presetId: Uuid, val lengthBars: Int)     // reference, not a copy
-
-data class Setlist(val id: Uuid, val name: String, val items: List<SetlistItem>)
-sealed interface SetlistItem { data class OfPreset(val id: Uuid); data class OfSong(val id: Uuid) }
+data class Setlist(val id: Uuid, val name: String, val presetIds: List<Uuid>)     // references, not copies
 ```
 
 ### Reference semantics
 
-Songs and setlists reference presets **by id**. Editing a preset changes every song and
-setlist that uses it. This matches the original ("combine presets together to form songs")
-and is what makes a preset library worth keeping.
+Setlists reference presets **by id**. Editing a preset changes every setlist that uses it.
+This is what makes a preset library worth keeping.
 
 Three consequences, all of which must be handled:
 
-1. **Deleting** a preset that is in use must warn and name the songs/setlists affected.
-2. **Exporting** a song or setlist must transitively include every preset it references
+1. **Deleting** a preset that is in use must warn and name the setlists affected.
+2. **Exporting** a setlist must transitively include every preset it references
    (DATA-FORMAT.md §4.3).
 3. **Importing** must re-link references to the ids as they land in the local database.
 
