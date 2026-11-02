@@ -51,30 +51,29 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 | ME-2 | Clicks per beat | Subdivisions 1–16 clicks per beat, with a distinct subdivision sound. | P0 |
 | ME-3 | Time-signature agnostic model | No assumption that a beat is a crotchet. The user supplies BPM + beats/bar + subdivision, which must express 4/4, 6/8 (both quaver-beat and dotted-crotchet-beat readings), 5/4, 7/8, compound and odd metres. | P0 |
 | ME-4 | In-app guidance | Help text / link explaining how to map a written time signature onto BPM + beats/bar + subdivision (the single most common support question). | P2 |
-| ME-5 | Per-beat accent cycle | Tapping a beat light cycles **accented → normal → muted**, with distinct colours. | P0 |
-| ME-6 | Beats/bar is audible only via accents | Changing beats/bar changes the audible rhythm only when accenting is on — document this, don't "fix" it. | P1 |
+| ME-5 | Per-beat accent cycle | Tapping a beat light cycles **accented → normal → muted**, with distinct colours. Any beat can be accented. A new pattern accents beat 1; changing beats/bar keeps the state of the beats that remain, and new beats come in normal. | P0 |
+| ME-6 | Beats/bar is audible only via accents | Changing beats/bar changes the audible rhythm only when at least one beat is accented or muted — document this, don't "fix" it. | P1 |
 
 ## 4. Modes
 
-Three: standard, advanced rhythms, polyrhythms. **The drum machine is out of scope** —
-
-
+Two: standard and advanced rhythms. Polyrhythms are not a mode: a generator writes them into the
+advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| MO-1 | Mode switcher | Icon row at the top of the main screen switches between the three modes; a dropdown replaces it on narrow screens. | P0 |
+| MO-1 | Mode switcher | Icon row at the top of the main screen switches between standard and advanced; a dropdown replaces it on narrow screens. Where the polyrhythm generator (`MO-4`) is opened from is still open (UI-SPEC §12). | P0 |
 | MO-2 | Standard metronome | Beat lights + animation, accents, subdivisions. The default mode. | P0 |
-| MO-3 | Advanced rhythms | Grid editor for user-programmed patterns within the bar (e.g. swing). Opened by tapping the pattern visual at the top of the main screen. Each cell = one subdivision slot, assignable a sound/accent or silence. | P1 |
-| MO-4 | Polyrhythm generator | User picks two (or more) beat counts; app generates and plays the composite rhythm, with each voice distinguishable. | P1 |
+| MO-3 | Advanced rhythms | Grid editor for user-programmed patterns within the bar (e.g. swing). Opened by tapping the pattern visual at the top of the main screen. Three rows — the accent, beat and subdivision sounds — and one cell per subdivision slot; a cell plays any of the three sounds, several at once, or none. | P1 |
+| MO-4 | Polyrhythm generator | The user picks two or three voices — 3 over 4, or 3 and 5 over 4 — and the app writes them into the advanced grid, each voice on its own sound, where they play and can be edited like any grid pattern. | P1 |
 
 ## 5. Visual feedback
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| VI-1 | Beat lights | One light per beat in the bar, lit in sequence; doubles as the accent/mute control (see ME-5). | P0 |
+| VI-1 | Beat lights | One light per beat in the bar, lit in sequence; doubles as the accent/mute control (see ME-5). In advanced mode the grid takes their place (MO-3). | P0 |
 | VI-2 | Beat animation | Smooth pendulum/pulse animation synced to audio, including the 1-beat-per-bar case. | P0 |
 | VI-3 | Animation cutoff | Preference to hide the animation above a user-set BPM threshold (slider; default 300). | P2 |
-| VI-4 | Full-screen flash | Preference to flash the whole screen on the beat, in colours the user picks for accented and other beats; it must work in live mode too. | P2 |
+| VI-4 | Full-screen flash | Preference to flash the whole screen with the clicks. The user picks which of the three sounds flash — accent, beat, subdivision — and a colour for each, the same colours as the beat lights and the grid rows. It must work in live mode too. | P2 |
 | VI-5 | Silent operation | Sound can be muted entirely and the app used on visual cues alone. | P0 |
 | VI-6 | Light & dark themes | Material 3 theming, dynamic colour, follows system setting. | P1 |
 | VI-7 | Large-font support | Layout survives "large"/"huge" system font sizes. | P2 |
@@ -107,7 +106,7 @@ Three: standard, advanced rhythms, polyrhythms. **The drum machine is out of sco
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| SN-1 | Preset sound sets | A library of click/sound setups (wood block, beep, cowbell, hi-hats, kick+snare, djembe…). | P0 |
+| SN-1 | Preset sound sets | A library of sound sets (wood block, beep, cowbell, hi-hats, kick+snare, djembe…). Each has exactly the three sounds the app uses — accent, beat, subdivision — told apart by pitch or timbre, not only by volume. | P0 |
 | SN-2 | Custom sounds | User-built setups: per-role pitch (accent / beat / subdivision) and sound length. | P1 |
 | SN-3 | Mixer | Per-click-type volume faders (accent / beat / subdivision); tap a name to audition. | P2 |
 | SN-4 | Master volume | In-app volume independent of system volume, allowing **>100%** boost. | P1 |
@@ -216,14 +215,12 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Sound: per preset or global | **Global.** Sound set, custom sound, mixer, volume and pan apply to the whole app; a preset keeps the music and the practice settings. | [PREFERENCES.md](PREFERENCES.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |
 | Scope of the latency offset | **One value per output type**: phone speaker, wired/USB, Bluetooth. | [PREFERENCES.md](PREFERENCES.md) |
+| Sounds in the app | **Three**, app-wide: accent, beat, subdivision. Sound sets, Custom, the mixer, the flash colours and the advanced grid's rows all use those three. | [DOMAIN.md §3](DOMAIN.md) |
+| Advanced grid and polyrhythms | **A cell plays any combination of the three sounds.** Polyrhythms are a generator that writes two or three voices into the grid, not a mode. | [DOMAIN.md §5](DOMAIN.md) |
+| Sound assets (`DI-5`) | **WAV files rendered by a script in the repository**, three per set, at 44.1 and 48 kHz. Self-made, so `DI-5` is met by construction. Custom sounds are synthesised in the app. | [ENGINE.md §5](ENGINE.md), [ADR-0013](adr/0013-open-source-and-licensing.md) |
 
 ## Open questions
 
-1. **Sound assets** (`DI-5`). With the drum machine gone this may drop to **zero files**:
-   clicks are synthesised, with pitch and length as parameters (ENGINE.md §5). The only
-   question left is whether the sampled timbres in `SN-1` — wood block, cowbell, hi-hat,
-   djembe — are worth bundling samples for, or whether synthesised equivalents are good
-   enough. If synthesised, the licensing blocker disappears entirely.
-2. **Tablet and landscape layouts** — v1 or deferred? Specified in UI-SPEC.md §2.3–2.4 either way.
-3. **Licence** — Apache-2.0 is the working default ([ADR-0013](adr/0013-open-source-and-licensing.md)).
+1. **Tablet and landscape layouts** — v1 or deferred? Specified in UI-SPEC.md §2.3–2.4 either way.
+2. **Licence** — Apache-2.0 is the working default ([ADR-0013](adr/0013-open-source-and-licensing.md)).
    Free to change until the first outside contribution; costly afterwards.

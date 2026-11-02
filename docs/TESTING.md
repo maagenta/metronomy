@@ -74,10 +74,13 @@ Property-based (kotest / jqwik) over arbitrary valid `Pattern`s:
 - events sorted ascending by tick
 - `0 <= tick < lengthTicks` for all
 - event count equals the analytically expected count
-- `MUTED` beats contribute zero events
+- `MUTED` beats and empty cells contribute zero events; a cell holding `k` sounds, `k` events at
+  the same tick
 - compilation is pure: same input, equal output, twice
-- standard mode and the equivalent advanced grid compile to **identical** schedules
-- polyrhythm voices coincide exactly at tick 0 and nowhere unintended
+- a standard pattern and its conversion to a grid (`toAdvanced()`, DOMAIN.md §5.2) compile to
+  **identical** schedules
+- the polyrhythm generator puts each voice on evenly spaced cells, starting with the first;
+  voices share a cell only where they coincide; a spec that does not fit is rejected
 - every tick divides exactly — assert `tick * clicks % TICKS_PER_BEAT == 0`
 
 ### 2.4 Other pure logic
@@ -112,6 +115,9 @@ Also at this level:
 
 - **First beat is never clipped** — assert a non-zero sample within the attack window of
   frame 0
+- **Sound assets**: every bundled WAV is mono, at 44.1 or 48 kHz, starts on its first sample
+  with no leading silence, ends at zero and peaks within the agreed range — so a regenerated or
+  hand-edited file cannot shift the timing unnoticed
 - **No NaN or Inf** anywhere in the output, under any config
 - **Limiter**: master gain at 150 % does not produce samples outside ±1.0
 - **Panning** does not silence a channel at centre, and editor previews still sound when
@@ -119,7 +125,8 @@ Also at this level:
 - **Mute** removes exactly the intended events and nothing else
 - **Parameter change at a bar boundary** produces no discontinuity — assert no sample-to-sample
   jump above a threshold across the seam
-- **Voice stealing** at 4 polyrhythm voices × 16 subdivisions does not drop a downbeat
+- **Voice stealing** with all three sounds in every cell, at 16 clicks per beat, does not drop a
+  downbeat
 
 ### Allocation
 A JVM test runs the render loop for 10 000 blocks under an allocation recorder and asserts

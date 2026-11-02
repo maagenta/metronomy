@@ -17,11 +17,14 @@ every type in this document lives in the pure-Kotlin `:core:model` module.
 | **Bar** | A group of `beatsPerBar` beats, repeating. The accent pattern spans exactly one bar. | Measure (synonym, but we say bar) |
 | **Click** | One audible event. A beat may produce several clicks (subdivisions). | Beat |
 | **Subdivision** | `clicksPerBeat`: how many evenly-spaced clicks fill one beat. | Tuplet; we do not model tuplets separately |
-| **Accent state** | Per-beat emphasis: `ACCENT`, `NORMAL` or `MUTED`. | Volume |
+| **Accent state** | Per-beat emphasis in standard mode: `ACCENT`, `NORMAL` or `MUTED`. | Volume |
 | **Tick** | The integer time unit of the musical grid. 720 720 ticks per beat. See §4. | A click. Most ticks are silent |
-| **Voice** | A sound-producing role — accent, beat, subdivision, or a polyrhythm part. | A polyphony slot (we call that a *voice slot*) |
+| **Sound** | One of the three sounds a click can play: accent, beat or subdivision. The app has no others; in the advanced grid they are rows A, B and C. | A sound set, which supplies all three |
+| **Cell** | One subdivision slot of the advanced grid. It plays any of the three sounds, several at once, or none. | A tick |
+| **Voice** | One line of a polyrhythm: clicks spread evenly over the bar. | An engine voice, one sound being played (ENGINE.md §5) |
 | **Pattern** | The contents of one bar, before it is compiled for playback. Mode-specific. | Schedule |
 | **Schedule** | A compiled, mode-independent list of click events for one bar. What the engine plays. | Pattern |
+| **Polyrhythm** | Two or three voices over one bar, written into the advanced grid by the generator (§5.3). | A mode. It is not one |
 | **Preset** | A named snapshot of the music and the practice settings: tempo, metre, accents, mode, count-in, timer, trainer. | Sound set, which is a global preference |
 | **Setlist** | An ordered list of presets, for a rehearsal or a gig. | Preset |
 | **Count-in** | Bars or beats played before the piece proper, excluded from counters and timers. | Timer |
@@ -54,10 +57,11 @@ quarter note. This is what lets it express compound and irregular metres with on
 | 12/8, ♩.=60 | in 4 | 60 | 4 | 3 | four dotted-crotchet beats |
 | 2/2 (cut common), ♩=100 | in 2 | 50 | 2 | 2 | minim beats, crotchets audible |
 | 7/8, ♪=160 | in 7, even | 160 | 7 | 1 | seven equal quavers |
-| 7/8 as 2+2+3 | in 3, uneven | 160 | 7 | 1 | **advanced mode** — accents on ticks 0, 2, 4 |
+| 7/8 as 2+2+3 | in 3, uneven | 160 | 7 | 1 | accents on beats 1, 3 and 5 |
 
-The last row is the boundary of the simple model: an *unequal* grouping needs a pattern,
-not a number. That is what advanced rhythms mode exists for (§5.2).
+The last row needs nothing more than accents: an *unequal* grouping is a choice of which beats
+to accent. What numbers and per-beat accents cannot express is a pattern *inside* the beat —
+swing, a shuffle, an off-beat accent. That is what advanced mode is for (§5.2).
 
 > **Consequence, and a known support question:** changing `beatsPerBar` alone changes nothing
 > audible unless at least one beat is accented or muted. The rhythm is determined by `bpm`
@@ -81,36 +85,38 @@ not a number. That is what advanced rhythms mode exists for (§5.2).
 
 enum class AccentState { ACCENT, NORMAL, MUTED }
 
-/** A beat's emphasis plus its own subdivision override, if any. */
-data class BeatSpec(
-    val accent: AccentState = AccentState.NORMAL,
-    val clicksOverride: Int? = null,      // null = use the bar's clicksPerBeat
-)
+/** One beat of a standard pattern. */
+data class BeatSpec(val accent: AccentState = AccentState.NORMAL)
 
-enum class Mode { STANDARD, ADVANCED, POLYRHYTHM }
+/** The three sounds every click is made of — rows A, B and C of the advanced grid. */
+enum class Sound { ACCENT, BEAT, SUBDIVISION }
+
+enum class Mode { STANDARD, ADVANCED }
 
 /** Everything that determines what one bar sounds like. */
 sealed interface Pattern {
     val beatsPerBar: Int
+    val clicksPerBeat: Int
 
     data class Standard(
         override val beatsPerBar: Int,
-        val clicksPerBeat: Int,
+        override val clicksPerBeat: Int,
         val beats: List<BeatSpec>,         // size == beatsPerBar
     ) : Pattern
 
-    /** Per-beat grids. beats[b][s] is the emphasis of subdivision slot s of beat b. */
+    /** The grid. cells[b][s] holds the sounds of slot s of beat b: any of the three, or none. */
     data class Advanced(
         override val beatsPerBar: Int,
-        val beats: List<List<AccentState>>,
-    ) : Pattern
-
-    /** Each voice divides the WHOLE BAR into n equal parts. e.g. listOf(3, 4) == 3:4. */
-    data class Polyrhythm(
-        override val beatsPerBar: Int,
-        val divisions: List<Int>,          // 2..MAX_VOICES entries, each 1..16
+        override val clicksPerBeat: Int,
+        val cells: List<List<Set<Sound>>>, // beatsPerBar rows of clicksPerBeat cells
     ) : Pattern
 }
+
+/** Input to the polyrhythm generator (§5.3). Not a pattern: its output is a Pattern.Advanced. */
+data class PolyrhythmSpec(
+    val beats: Int,                        // the pulse voice: 1..16 beats per bar
+    val others: List<Int>,                 // one or two more voices, each 1..16 clicks per bar
+)
 ```
 
 ### Limits
@@ -120,9 +126,12 @@ sealed interface Pattern {
 | `bpm` | 1 – 300, raised to 900 by preference | |
 | `beatsPerBar` | 1 – 16 | |
 | `clicksPerBeat` | 1 – 16 | |
-| polyrhythm divisions | 1 – 16 per voice, 2 – 4 voices | our limit |
+| polyrhythm | 2 – 3 voices, each 1 – 16 per bar; must fit the grid (§5.3) | our limit |
 
 `beatsPerBar == 1` is legal and historically crash-prone — see TESTING.md.
+
+A new standard pattern accents beat 1 and leaves the others normal. When `beatsPerBar` changes,
+the beats that remain keep their state and new beats come in normal (`ME-5`).
 
 ---
 
@@ -149,8 +158,8 @@ supports divides a beat exactly, with no remainder and no floating point:
 | 16 | 45 045 |
 
 A bar is `TICKS_PER_BEAT × beatsPerBar` ticks — at most 11 531 520, comfortably inside `Int`.
-Polyrhythms divide the *bar* by `n ≤ 16`, which is also exact because 720 720 is divisible
-by every such `n` whatever `beatsPerBar` is.
+Polyrhythms are written into the advanced grid (§5.3), so every click sits on a cell and needs
+nothing more.
 
 Tempo does not appear in this grid at all. Ticks are musical position; samples are physical
 time; the conversion lives in the engine (ENGINE.md §4) and nowhere else.
@@ -167,7 +176,7 @@ Every mode compiles down to the same thing, so the engine only ever understands 
 /** One sounding event, positioned in the bar. */
 data class ClickEvent(
     val tick: Int,          // 0 until TICKS_PER_BEAT * beatsPerBar
-    val voice: VoiceId,     // which sound
+    val sound: Sound,       // which of the three
     val gain: Float,        // 0f..1f, before mixer and master volume
 )
 
@@ -184,21 +193,37 @@ class BarSchedule(
 For beat `b` and subdivision slot `s` of `clicksPerBeat`:
 
 - `tick = b * TICKS_PER_BEAT + s * TICKS_PER_BEAT / clicksPerBeat`
-- `voice = ACCENT` if `s == 0 && beats[b].accent == ACCENT`,
+- `sound = ACCENT` if `s == 0 && beats[b].accent == ACCENT`,
   `BEAT` if `s == 0`, otherwise `SUBDIVISION`
 - a beat whose accent is `MUTED` emits **no** events at all, including its subdivisions
 
 ### 5.2 Advanced
 
-Same tick arithmetic, but the emphasis of each slot is read from the user's grid instead of
-being derived. Standard is the special case where every beat's grid is
-`[beat, sub, sub, …]`. The editor writes `Advanced`; nothing else differs.
+Same tick arithmetic. Each cell emits one event per sound it holds — none, one, two or all
+three, at the same tick; the mixer sums them.
 
-### 5.3 Polyrhythm
+Standard is exactly the grid where every beat that is not muted holds `ACCENT` or `BEAT` in its
+first cell and `SUBDIVISION` in every other cell, and a muted beat's cells are all empty. That
+rule converts a standard pattern into a grid (`toAdvanced()`). It seeds the grid the first time
+advanced mode is opened (§6) and backs the editor's Reset (UI-SPEC.md §4.1), and a property test
+checks that both forms compile to the same schedule (TESTING.md §2.3).
 
-For each division `d` in `divisions`, voice `v`:
-`tick = k * lengthTicks / d` for `k in 0 until d`. Each voice gets a distinct sound.
-Where two voices coincide (always at tick 0) both events are emitted; the mixer sums them.
+### 5.3 Polyrhythm generator
+
+Polyrhythm is not a mode. The generator turns a `PolyrhythmSpec` into a `Pattern.Advanced` and
+replaces the advanced pattern with it:
+
+- `beatsPerBar = beats`. With `L` the least common multiple of `others`,
+  `clicksPerBeat = L / gcd(L, beats)` — the smallest grid in which every voice lands on a cell.
+- A voice of `n` clicks per bar sits on every `(beatsPerBar × clicksPerBeat / n)`-th cell,
+  starting with the first.
+- Each voice is written on its own row — one of the three sounds. Where voices coincide, always
+  on the first cell, the cell holds both sounds and both play.
+- A spec whose `clicksPerBeat` would pass 16 does not fit and is not offered. Two voices always
+  fit; three not always: 3 and 5 over 4 fit, 7 and 8 over 9 do not.
+
+Which voice takes which row, and where the generator is opened from, are still open
+(UI-SPEC.md §12).
 
 ### Invariants (property-tested — see TESTING.md §2)
 
@@ -206,7 +231,8 @@ Where two voices coincide (always at tick 0) both events are emitted; the mixer 
 2. Every `tick` satisfies `0 <= tick < lengthTicks`.
 3. Every `tick` is reachable exactly: no rounding is performed during compilation.
 4. Compilation is pure and deterministic — same `Pattern`, same `BarSchedule`.
-5. A `MUTED` beat contributes zero events.
+5. A `MUTED` beat and an empty cell contribute zero events; a cell holding `k` sounds
+   contributes `k` events at the same tick.
 6. Compilation allocates; it therefore happens off the audio thread, once per change.
 
 ---
@@ -219,7 +245,7 @@ Where two voices coincide (always at tick 0) both events are emitted; the mixer 
 data class PlaybackConfig(
     val tempo: Tempo,
     val tempoPercent: Int = 100,     // the % practice buttons, TP-9
-    val pattern: Pattern,
+    val pattern: Pattern,            // the active mode's pattern (Current state, below)
     val sounds: SoundBank,           // synth parameters and any decoded samples; never loaded lazily
     val mixer: MixerSettings,
     val masterGain: Float,
@@ -247,6 +273,28 @@ data class TrainerSpec(
 `effectiveTempo = tempo × tempoPercent / 100`, computed in micro-BPM so that 90 % of 137 BPM
 is 123.3 BPM exactly rather than drifting to an integer. The UI displays the rounded value.
 
+### Current state
+
+```kotlin
+/** What the main screen is working on. Persisted continuously (DATA-FORMAT.md §1). */
+data class CurrentState(
+    val mode: Mode,
+    val standard: Pattern.Standard,
+    val advanced: Pattern.Advanced?,       // null until advanced mode is first opened
+    val tempo: Tempo,
+    val tempoPercent: Int,
+    val session: SessionConfig,
+    val masterVolume: Int,                 // 0..150 %, SN-4
+    val muted: Boolean,
+    val mixer: MixerSettings,
+)
+```
+
+Both patterns are kept at once: switching modes changes `mode` and nothing else, so neither is
+lost. The first time advanced mode is opened, its grid starts as `standard.toAdvanced()` (§5.2).
+Each pattern keeps its own beats per bar and clicks per beat; tempo and the session settings are
+shared by both modes.
+
 ---
 
 ## 7. Library entities
@@ -260,6 +308,9 @@ data class Preset(
 
 data class Setlist(val id: Uuid, val name: String, val presetIds: List<Uuid>)     // references, not copies
 ```
+
+Loading a preset replaces the pattern of its mode, switches to that mode, and leaves the other
+mode's pattern alone (§6).
 
 ### Reference semantics
 

@@ -10,8 +10,8 @@ Covers the on-device database, the user preference store, and the `.metronomy` i
 |---|---|---|
 | Presets, setlists | **Room** (SQLite) | relational, referenced by id, needs transactions |
 | App preferences — [PREFERENCES.md](PREFERENCES.md) | **DataStore (Proto)** | small, typed, no relations |
-| Current state: what a preset saves (tempo, metre, accents, mode, count-in, timer, trainer) plus tempo %, volume, mute and mixer | **DataStore** | must survive process death and restore exactly (`DP-6`) |
-| Decoded audio samples | memory, from assets | not user data |
+| Current state: what a preset saves (tempo, metre, accents, mode, count-in, timer, trainer), the patterns of **both** modes, plus tempo %, volume, mute and mixer | **DataStore** | must survive process death and restore exactly (`DP-6`); switching modes loses neither pattern (DOMAIN.md §6) |
+| Sound sets: three WAV files each | assets, decoded into memory | not user data; rendered by our own script (ENGINE.md §5) |
 
 The *current state* is deliberately not a Room row. Settings must never be lost on rotation or after loading a preset. One typed, continuously-persisted state object with a single writer removes that class.
 
@@ -26,7 +26,7 @@ preset(
   created_at    INTEGER NOT NULL,
   updated_at    INTEGER NOT NULL,
   sort_index    INTEGER NOT NULL,
-  mode          TEXT NOT NULL,            -- STANDARD | ADVANCED | POLYRHYTHM
+  mode          TEXT NOT NULL,            -- STANDARD | ADVANCED
   micro_bpm     INTEGER NOT NULL,         -- BPM * 1e6
   beats_per_bar INTEGER NOT NULL,         -- 1..16
   clicks_per_beat INTEGER NOT NULL,       -- 1..16
@@ -98,9 +98,13 @@ to the default, so a value written by another app version never breaks the app.
 | [`vibration_strength`](PREFERENCES.md#vibration) | enum | `LIGHT` · `MEDIUM` · `STRONG` | `STRONG` |
 | **Visuals** | | | |
 | [`hide_animation_above_bpm`](PREFERENCES.md#animation-cutoff) | int | 30 – 900 | 300 |
+| [`accent_color`](PREFERENCES.md#sound-colours) | enum | `RED` · `ORANGE` · `YELLOW` · `GREEN` · `BLUE` · `PURPLE` · `WHITE` | `RED` |
+| [`beat_color`](PREFERENCES.md#sound-colours) | enum | as `accent_color` | `YELLOW` |
+| [`subdivision_color`](PREFERENCES.md#sound-colours) | enum | as `accent_color` | `BLUE` |
 | [`flash_screen`](PREFERENCES.md#screen-flash) | bool | | false |
-| [`flash_accent_color`](PREFERENCES.md#screen-flash) | enum | `RED` · `ORANGE` · `YELLOW` · `GREEN` · `BLUE` · `PURPLE` · `WHITE` | `RED` |
-| [`flash_beat_color`](PREFERENCES.md#screen-flash) | enum | as `flash_accent_color` | `YELLOW` |
+| [`flash_on_accent`](PREFERENCES.md#screen-flash) | bool | | true |
+| [`flash_on_beat`](PREFERENCES.md#screen-flash) | bool | | true |
+| [`flash_on_subdivision`](PREFERENCES.md#screen-flash) | bool | | false |
 | [`show_beat_counter`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
 | [`show_bar_counter`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
 | [`bar_counter_reset_enabled`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
@@ -209,10 +213,10 @@ Not compressed — these files are kilobytes, and plain JSON is inspectable and 
       "beatsPerBar": 4,
       "clicksPerBeat": 3,
       "beats": [
-        { "slots": ["ACCENT", "MUTED", "NORMAL"] },
-        { "slots": ["NORMAL", "MUTED", "NORMAL"] },
-        { "slots": ["NORMAL", "MUTED", "NORMAL"] },
-        { "slots": ["NORMAL", "MUTED", "NORMAL"] }
+        { "slots": [["ACCENT"], [], ["SUBDIVISION"]] },
+        { "slots": [["BEAT"],   [], ["SUBDIVISION"]] },
+        { "slots": [["BEAT"],   [], ["SUBDIVISION"]] },
+        { "slots": [["BEAT"],   [], ["SUBDIVISION"]] }
       ]
     }
   ],
@@ -254,7 +258,8 @@ Every numeric field is validated on import. The table is normative.
 | `beatsPerBar` | 1 – 16 | clamp |
 | `clicksPerBeat` | 1 – 16 | clamp |
 | `beats[]` length | == `beatsPerBar` | pad with `NORMAL` / truncate |
-| `slots[]` length | == `clicksPerBeat` | pad with `MUTED` / truncate |
+| `slots[]` length | == `clicksPerBeat` | pad with `[]` (silence) / truncate |
+| each slot | 0 – 3 of `ACCENT`, `BEAT`, `SUBDIVISION`, no repeats | drop unknown and repeated names |
 | `items[]` | ≤ 500 per setlist | reject file |
 | `presets[]` | ≤ 2 000 per file | reject file |
 | `name` | 1 – 120 chars after trim | truncate; blank → generated name |

@@ -212,8 +212,10 @@ Fixed pool, `MAX_VOICES = 16`. Oldest-first stealing when exhausted. Two kinds:
 
 - **Synth voice** — an enveloped oscillator. Cheap, and pitch and length are free parameters,
   which is exactly what the custom-sounds feature needs (`SN-2`). No assets required.
-- **Sample voice** — a decoded `FloatArray` played with linear-interpolated resampling for
-  pitch. Used by the sampled click timbres, if any are bundled (`SN-1`).
+- **Sample voice** — a `FloatArray` holding one of the three sounds of a built-in sound set
+  (`SN-1`). The sets ship as WAV files rendered offline by a script in the repository, at 44.1
+  and 48 kHz; the file for the device's rate is loaded, and any other rate is converted once, at
+  load. Played as is: nothing changes its pitch on the audio thread.
 
 The branch between them is hoisted out of the per-sample loop.
 
@@ -289,7 +291,8 @@ presentedFrame ≈ ts.framePosition + (frameTimeNanos - ts.nanoTime) * sampleRat
 and maps that frame back through the schedule to a musical position. The result is animation
 locked to what the speaker is doing, including the hardware output latency, for free.
 
-Rendering: beat lights and the pendulum are drawn in a `Canvas` / `drawBehind` reading a
+Rendering: beat lights, the pendulum and the advanced mini-grid's playhead are drawn in a
+`Canvas` / `drawBehind` reading a
 single `MutableFloatState`, so a frame costs a draw pass and not a recomposition.
 
 A timestamp is not always available (early after start, some devices). Fall back to

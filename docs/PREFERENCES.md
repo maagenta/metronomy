@@ -32,6 +32,9 @@ persisted continuously so that nothing is lost on rotation or restart (`DP-6`,
 
 The sound itself — sound set and custom sound — is a preference (§2), not part of a preset.
 
+The current state keeps the standard and the advanced pattern at once, so switching modes loses
+neither ([DOMAIN.md §6](DOMAIN.md)).
+
 ---
 
 ## 2. Sound
@@ -41,14 +44,16 @@ The sound itself — sound set and custom sound — is a preference (§2), not p
 **Keys** `sound_set` · **Requirement** `SN-1` · **Control** single-choice list in Sound settings
 (UI-SPEC.md §4.4). ♪ Sound on the main screen and Sounds in the drawer open the same screen.
 
-- Chooses the timbre of every click — accent, beat and subdivision — in every mode and for
-  every preset.
+- Chooses the timbre of the three sounds every click is made of — accent, beat and subdivision —
+  in every mode and for every preset. Each set has exactly those three, told apart by pitch or
+  timbre and not only by volume, because in advanced mode any of them can sound anywhere.
+- The built-in sets ship as WAV files rendered by a script in the repository
+  ([ENGINE.md §5](ENGINE.md)); only Custom is synthesised in the app.
 - The list ends with **Custom**, which plays the custom sound below instead of a built-in set.
 - Changing it while playing applies at the next block; clicks already sounding finish on the old
   sound ([ENGINE.md §8](ENGINE.md)).
 - An unknown id in storage — a set removed in a later version — falls back to the default.
-- **Why this default:** a short, dry sound that is easy to hear against most instruments, and one
-  that can be synthesised if no samples are bundled (`DI-5`).
+- **Why this default:** a short, dry sound that is easy to hear against most instruments.
 
 ### Custom sound
 
@@ -120,9 +125,10 @@ Strong. Both are rows of the Sound group in Preferences, not part of Sound setti
 Vibration only hides. Shown only on devices with a vibration motor; strength only where the motor
 can vary its strength.
 
-- The phone pulses with each beat, mirroring the beat lights as screen flash does (§3): an
-  accented beat gets a longer pulse than a normal beat, a muted beat none. Subdivisions never
-  pulse; at most tempos the motor cannot keep up with them. The count-in pulses like normal beats.
+- The phone pulses with each click of the accent sound — a longer pulse — and of the beat
+  sound — a shorter one. The subdivision sound never pulses; at most tempos the motor cannot keep
+  up with it. In standard mode this mirrors the beat lights; in advanced mode it follows the
+  cells, and a cell holding both takes the longer pulse. The count-in pulses like normal beats.
 - A pulse never lasts more than half a beat, so consecutive beats stay distinct at high tempos.
   Length, not strength, marks the accent, because every motor can vary its length.
 - **With sound**: the click and the pulse together. Mute (`SN-5`) silences the click, not the
@@ -163,31 +169,47 @@ can vary its strength.
 - **Why this default:** it equals the default maximum BPM, so nothing is hidden until the user
   raises the ceiling.
 
-### Screen flash
+### Sound colours
 
-**Keys** `flash_screen` · `flash_accent_color` · `flash_beat_color` · **Requirement** `VI-4` ·
-**Control** a switch and two colour rows — accent and beat — that open a palette. ✦ Flash on the
-main screen toggles the same switch (UI-SPEC.md §2.2).
+**Keys** `accent_color` · `beat_color` · `subdivision_color` · **Requirement** `VI-4`, `ME-5`,
+`MO-3` · **Control** three colour rows — accent, beat, subdivision — beside the Screen flash
+switches, each opening a palette.
 
-- When on, the whole screen flashes with each beat, mirroring the beat lights: an accented beat
-  flashes in the accent colour, a normal beat in the beat colour, a muted beat not at all.
-  Subdivisions never flash. The same holds in every mode and in live mode.
-- Each flash fades within half a beat or 150 ms, whichever is shorter, so consecutive beats stay
-  distinct.
+- The colour of each of the three sounds wherever it is shown: the beat lights (accented and
+  normal beats), rows A, B and C of the advanced grid, and the screen flash.
 - The palette is a fixed set of named colours ([DATA-FORMAT.md §3](DATA-FORMAT.md#3-preferences-datastore-proto)).
   Names are stored, not raw colour values, so TalkBack can announce them and each colour can be
-  tuned for the light and dark themes. The two colours may be the same.
+  tuned for the light and dark themes. Two sounds may share a colour; the beat lights still
+  differ in shape (`NF-6`).
+- **Why these defaults:** red and yellow tell accent and beat apart at a glance, and blue sets the
+  subdivision apart from both.
+
+### Screen flash
+
+**Keys** `flash_screen` · `flash_on_accent` · `flash_on_beat` · `flash_on_subdivision` ·
+**Requirement** `VI-4` · **Control** a switch for the flash, and one switch per sound — accent,
+beat, subdivision — choosing which of them flash. ✦ Flash on the main screen toggles the first
+switch only (UI-SPEC.md §2.2).
+
+- When on, the whole screen flashes with every click of a chosen sound, in that sound's colour
+  (Sound colours). A muted beat or an empty cell never flashes. The same holds in live mode.
+- In standard mode this mirrors the beat lights, plus the subdivisions if they are chosen. In
+  advanced mode it follows the cells: a cell holding several chosen sounds flashes once, in the
+  colour of the first in the order accent, beat, subdivision.
+- Each flash fades within half the gap to the next flash or 150 ms, whichever is shorter, so
+  consecutive flashes stay distinct.
 - The flash follows the audio clock and the latency offset, like every other visual
   ([ENGINE.md §7](ENGINE.md)).
 - Turning it on always shows a warning first, from Preferences and from ✦ Flash alike. It says
-  that the flash can trigger seizures in people with photosensitive epilepsy, above all over
-  180 BPM, where it passes three flashes per second — the WCAG 2.3.1 threshold. The flash turns
-  on only if the user confirms; cancelling leaves it off.
+  that the flash can trigger seizures in people with photosensitive epilepsy, above all past
+  three flashes per second — the WCAG 2.3.1 threshold, reached over 180 BPM, or much sooner with
+  subdivisions chosen. The flash turns on only if the user confirms; cancelling leaves it off.
 - The warning appears every time, not only the first, so no key records that it was seen.
-- The rate is not capped: every beat flashes at any tempo, so what is seen matches what is heard.
-  The warning is the safeguard.
-- **Why this default:** a full-screen flash is intrusive and can affect people with
-  photosensitivity. It is something to choose, never a default (UI-SPEC.md §8).
+- The rate is not capped: every chosen click flashes at any tempo, so what is seen matches what is
+  heard. The warning is the safeguard.
+- **Why these defaults:** a full-screen flash is intrusive and can affect people with
+  photosensitivity. It is something to choose, never a default (UI-SPEC.md §8). Subdivisions
+  start unchosen because they multiply the rate.
 
 ### Bar and beat counters
 

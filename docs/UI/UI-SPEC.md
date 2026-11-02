@@ -12,7 +12,7 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 |---|---|---|---|
 | 1 | Main (metronome) | `metronome` | `MO-1` |
 | 2 | Rhythm editor (advanced) | `editor/rhythm` | `MO-3` |
-| 3 | Polyrhythm setup | sheet | `MO-4` |
+| 3 | Polyrhythm generator | sheet | `MO-4` |
 | 4 | Timer | sheet | `TM-1` |
 | 5 | Speed trainer | sheet | `ST-1` |
 | 6 | Volume & mixer | sheet | `SN-3` |
@@ -71,11 +71,16 @@ Navigation drawer: Preferences · Sounds · Import · Export · Help · Share ·
 
 ### 2.2 Rules
 
-- **Mode row** shows the three modes as icons when width ≥ 360 dp, collapsing to a dropdown
-  below that. There is no drum mode.
+- **Mode row** shows standard and advanced as icons when width ≥ 360 dp, collapsing to a
+  dropdown below that. The polyrhythm generator (4.2) sits there for now — `poly` in the
+  mock — but where it is finally opened from is still open (§12). There is no drum mode.
 - **Beat lights**: one per beat, up to 16. Tap cycles `ACCENT → NORMAL → MUTED → ACCENT`.
   State must be distinguishable **without colour** — filled / outlined / hollow — plus a
-  content description (`NF-6`).
+  content description (`NF-6`). Accented and normal beats use the accent and beat colours
+  ([PREFERENCES.md](../PREFERENCES.md#sound-colours)).
+- **Advanced mode** replaces the beat lights and the pendulum with a mini-grid: three rows in the
+  three sound colours, one column per slot, and a playhead on the current column. Tapping it
+  opens the rhythm editor (4.1).
 - **Animation** hides above `hide_animation_above_bpm`. It must stay smooth at
   `beatsPerBar == 1`, a case that is easy to regress.
 - **BPM readout** is the tap-tempo pad. Tapping while stopped starts playback if
@@ -141,9 +146,17 @@ Live mode adds an item cursor over a setlist.
 
 ### 4.1 Rhythm editor (advanced)
 
-Opened by tapping the pattern area on the main screen. A grid: one row per beat,
-`clicksPerBeat` cells per row. Tapping a cell cycles its emphasis. A preview Play scrubs the
-bar. Tapping a sound name auditions it.
+Opened by tapping the mini-grid on the main screen (`MO-3`). Three rows — A accent, B beat,
+C subdivision, each in its sound colour — and one column per subdivision slot, grouped by beat.
+The grid scrolls sideways when the bar does not fit.
+
+- Tapping a cell turns that row's sound on or off in that slot. A slot can hold any
+  combination, all three included, or nothing.
+- Beats and clicks per beat are set here too. Cells whose position still exists keep their
+  sounds — going from 2 to 4 clicks keeps both; going from 3 to 2 keeps only the first — and new
+  cells start empty.
+- Reset returns the grid to the standard pattern, converted (DOMAIN.md §5.2).
+- A preview Play scrubs the bar. Tapping a row name auditions its sound.
 
 Must close cleanly with the system back gesture on every supported Android version, and must survive rotation without losing edits.
 
@@ -179,11 +192,14 @@ back gesture must not discard them.
 - Mixer: one fader per click type — accent, beat, subdivision (`SN-3`). Tapping a click type's
   name plays that sound so the user can hear it while adjusting.
 
-**Polyrhythm setup (`MO-4`)**
+**Polyrhythm generator (`MO-4`)**
 
-- Two pickers: the number of clicks and the number of beats they are played over, read as
-  "clicks over beats" (for example 3 over 4). The composite rhythm plays with each voice
-  distinguishable. `MO-4` allows more than two voices; this sheet does not design that yet.
+- Pickers for the pulse — beats per bar — and one or two more voices, read as "clicks over
+  beats": 3 over 4, or 3 and 5 over 4.
+- Only combinations that fit the grid are offered (DOMAIN.md §5.3).
+- Accepting writes the result into the advanced grid, replacing the advanced pattern, and
+  switches to advanced mode. There is no undo.
+- Which voice takes which row, and where the generator is opened from, are still open (§12).
 
 ### 4.3 Preset editor (`PR-1`)
 
@@ -257,8 +273,8 @@ The only screen designed to be read at two metres under stage lighting.
 └──────────────────────────────────────┘
 ```
 
-- The top area is the beat display: beat lights and BPM, plus the bar counter when it is
-  enabled (`TM-8`), at a size readable from across a stage.
+- The top area is the beat display: beat lights — the mini-grid in advanced mode — and BPM,
+  plus the bar counter when it is enabled (`TM-8`), at a size readable from across a stage.
 - Each row shows position, title and BPM. The current row is highlighted.
 - Rows are tappable to jump; long-press edits in place.
 - Moving the cursor while playing applies at the **next bar boundary**, not instantly.
@@ -295,8 +311,10 @@ app switching, process death and returning from a sheet must all be lossless. Mo
 state bugs are "a second copy of the truth went stale".
 
 ### Theming
-Material 3, dynamic colour on Android 12+, light / dark / system (`VI-6`). Accent colours
-differ in colour, but colour is never the only signal.
+Material 3, dynamic colour on Android 12+, light / dark / system (`VI-6`). The three sound
+colours — accent, beat, subdivision — are the user's choice
+([PREFERENCES.md](../PREFERENCES.md#sound-colours)), each tuned for light and dark themes;
+colour is never the only signal.
 
 ### Accessibility
 - Minimum touch target 48 dp — including beat lights at 16 beats per bar, which means the
@@ -353,8 +371,8 @@ its control and its edge cases are defined there; names, types and defaults in
 - **Help & about**: the app version, a link to the user guide, a link to the privacy
   policy (`NF-8`), and a feedback contact route (`SE-5`). Links open in the
   browser; the app itself makes no network requests (`NF-8`).
-- **Onboarding** (`SE-4`): a first-run flow that introduces the three modes and the main
-  controls.
+- **Onboarding** (`SE-4`): a first-run flow that introduces the two modes, the polyrhythm
+  generator and the main controls.
 
 ---
 
@@ -366,3 +384,5 @@ Open questions this spec does not decide yet:
    steppers, and this spec follows the requirements. Confirm before building the main screen.
 2. **Live mode row content.** Section 6 shows position, title and BPM. The
    time signature is not shown. Decide whether it should be.
+3. **Polyrhythm generator.** Where it is opened from — the mode row, as now, or inside advanced
+   mode — and which voice takes which of the three rows (DOMAIN.md §5.3).
