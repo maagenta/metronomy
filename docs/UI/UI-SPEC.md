@@ -94,7 +94,7 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   ([PREFERENCES.md](../PREFERENCES.md#sound-colours)).
 - **Advanced view.** The mini-grid replaces the beat lights: three rows in the three sound colours,
   one column per slot, and a playhead on the current column. Tapping it opens the rhythm editor
-  (4.1). The polyrhythm button appears here and only here (4.2). Its position is open (§12).
+  (4.1). The polyrhythm button appears here and only here, in the action row (below; 4.2).
 - **Animation** (`VI-2`, `VI-3`). The guide has no animation area yet (§12). The cutoff still
   applies: the animation hides above `hide_animation_above_bpm`, and it must stay smooth at
   `beatsPerBar == 1`, a case that is easy to regress.
@@ -117,12 +117,14 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   third. The timer is on the right (`TM-1`). It shows the stop-after countdown while armed, as
   remaining bars or remaining time (`TM-3`). Elapsed time is never shown here; it is in the
   counters row (`TM-4`). Tapping it opens the timer sheet (4.2). It flashes during count-in (`TM-5`).
-- **Action row**, the same in both modes, left to right:
+- **Action row**, left to right. Pattern adds Polyrhythm before Volume
+  ([ADR-0015](../adr/0015-polyrhythm-button-in-action-row.md)):
   - **Save** (`PR-1`) stores the current music and practice settings as a preset.
   - **Reset** (`MO-5`) returns the active mode's pattern to its default. In standard mode, that is
     the standard pattern: accent on beat 1, the rest normal. In advanced mode, it is the standard
     pattern converted to a grid (DOMAIN.md §5.2), as the rhythm editor's Reset does. Tempo, volume,
     trainer and timer are not touched. Scope and confirmation are open (§12).
+  - **Polyrhythm** (`MO-4`), in the Pattern tab only, opens the polyrhythm generator (4.2).
   - **Volume** opens the Volume & mixer sheet (4.2). It is one volume for both modes (`SN-4`) and
     holds the only mute control (`SN-5`).
 - **Not on the main screen:** a separate mute button, a flash shortcut, a wheel and an overflow
@@ -234,7 +236,8 @@ back gesture must not discard them.
 - Only combinations that fit the grid are offered (DOMAIN.md §5.3).
 - Accepting writes the result into the advanced grid, replacing the advanced pattern, and
   switches to advanced mode. There is no undo.
-- Opened from the advanced view (§2.2). Which voice takes which row is still open (§12).
+- Opened by the Polyrhythm button in the Pattern tab's action row (§2.2). Which voice takes which
+  row is still open (§12).
 
 ### 4.3 Preset editor (`PR-1`)
 
@@ -428,9 +431,9 @@ Open questions this spec does not decide yet:
    Confirm before building the main screen.
 2. **Live mode row content.** Section 6 shows position, title and BPM. The time signature is not
    shown. Decide whether it should be.
-3. **Polyrhythm generator.** It is opened from the advanced view (§2.2). Still open: which voice
-   takes which of the three rows (DOMAIN.md §5.3), and where the button sits in the advanced view,
-   which the guide does not show.
+3. **Polyrhythm generator.** Its button is in the Pattern tab's action row (§2.2,
+   [ADR-0015](../adr/0015-polyrhythm-button-in-action-row.md)). Still open: which voice takes which
+   of the three rows (DOMAIN.md §5.3).
 4. **Beat animation.** The guide has no pendulum or animation area. `VI-2` is kept. Decide where
    the animation goes, or whether it is dropped.
 5. **Tempo % buttons.** The guide does not show the five buttons from `TP-9`, or the swipe between

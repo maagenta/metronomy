@@ -61,7 +61,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| MO-1 | Mode switcher | Bottom tabs switch between standard (Metronome tab) and advanced (Pattern tab). The main screen has no top bar and no mode row. The polyrhythm generator (`MO-4`) is opened from the advanced view (UI-SPEC §2.2). | P0 |
+| MO-1 | Mode switcher | Bottom tabs switch between standard (Metronome tab) and advanced (Pattern tab). The main screen has no top bar and no mode row. The polyrhythm generator (`MO-4`) is opened by a button in the Pattern tab's action row (UI-SPEC §2.2). | P0 |
 | MO-2 | Standard metronome | Beat lights + animation, accents, subdivisions. The default mode. | P0 |
 | MO-3 | Advanced rhythms | Grid editor for user-programmed patterns within the bar (e.g. swing). Opened by tapping the advanced grid on the Pattern view, which takes the place of the beat lights. Three rows — the accent, beat and subdivision sounds — and one cell per subdivision slot; a cell plays any of the three sounds, several at once, or none. | P1 |
 | MO-4 | Polyrhythm generator | The user picks two or three voices — 3 over 4, or 3 and 5 over 4 — and the app writes them into the advanced grid, each voice on its own sound, where they play and can be edited like any grid pattern. | P1 |

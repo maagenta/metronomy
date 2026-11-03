@@ -19,6 +19,7 @@ stays readable.
 | [0011](0011-no-paid-tier.md) | No paid tier, no ads, no billing | Accepted |
 | [0012](0012-minsdk-26.md) | minSdk 26 | Accepted |
 | [0013](0013-open-source-and-licensing.md) | Open source, licensing, asset provenance | Accepted |
-| [0014](0014-bottom-bar-navigation.md) | Bottom-bar navigation, no top app bar on the main screen | Accepted |
+| [0014](0014-bottom-bar-navigation.md) | Bottom-bar navigation, no top app bar on the main screen | Accepted; amended by 0015 |
+| [0015](0015-polyrhythm-button-in-action-row.md) | Polyrhythm button in the Pattern tab's action row | Accepted |
 
 Template: Context → Decision → Consequences → Alternatives considered.

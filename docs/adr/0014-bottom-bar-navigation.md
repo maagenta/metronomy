@@ -1,6 +1,6 @@
 # ADR-0014 — Bottom-bar navigation, no top app bar
 
-- **Status:** Accepted
+- **Status:** Accepted; points 6 and 8 amended by [ADR-0015](0015-polyrhythm-button-in-action-row.md)
 - **Date:** 2026-11-02
 - **Supersedes:** none. The earlier layout (top mode row, app bar, side drawer, rotary wheel) was never recorded as a decision. It lived only in UI-SPEC.md and REQUIREMENTS.md.
 - **Amends:** the mode, tempo, mute, save, library and menu requirements in REQUIREMENTS.md (`MO-1`, `TP-2`, `TP-4`–`TP-6`, `SN-5`, `PR-1`, `PR-5`, `DP-1`, `DP-2`), and adds `MO-5`.
