@@ -38,7 +38,7 @@ Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Patte
 
 ## 2. Main screen
 
-The guide for this screen is [`views/Main.html`](views/Main.html)
+The guide for this screen is [`views/1-Main.html`](views/1-Main.html)
 (serve the folder to view it; see its README). It fixes the layout and the values. This section
 fixes the behaviour. Where they disagree, §12 says which one applies for now.
 

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Rubik';src:url('assets/Rubik-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Rubik';src:url('assets/Rubik-Italic-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:italic;font-display:swap}
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+@keyframes metro-zig{from{left:0}to{left:calc(100% - 34px)}}
+@font-face{font-family:'Lobster';src:url('assets/lobster.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+#habte{display:none}
+#habte:checked ~ #ahugx, #habte:checked ~ #zayxs, #habte:checked ~ #gxcjt{display:none}
+#habte:checked ~ #mlvsi #nnugn svg{transform:rotate(180deg)}
+#nnugn svg{transition:transform .2s}
+/* Current-beat highlight: beat-hl-N is on for the first 1/N of an N-beat cycle. */
+@keyframes beat-hl-1{0%,99.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}100.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-2{0%,49.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}50.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-3{0%,33.32%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}33.33%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-4{0%,24.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}25.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-5{0%,19.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}20.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-6{0%,16.66%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}16.67%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-7{0%,14.28%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}14.29%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-8{0%,12.49%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}12.50%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
+</style>
+</helmet>
+<div id='bmiyk' style="width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+
+<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
+
+
+<div id='trckf' style="display: flex; justify-content: space-between; padding: 0 32px; margin: 30px 0; flex-shrink: 0">
+<sc-for list="{{beats}}" as="b">
+<div id='mdzia' style="width: 34px; height: 34px; border-radius: 50%; background: {{b.bg}}; --ring: {{b.ring}}; box-shadow: 0 0 0 3px var(--ring); animation: beat-hl-{{beatsPerBar}} {{cycleSec}}s linear {{b.delay}}s infinite; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Muted" style="display: {{b.iconDisplay}}"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg></div>
+</sc-for>
+</div>
+
+<div id='kzkwk' style="display: grid; grid-template-columns: 60px 1fr 60px; column-gap: 40px; row-gap: 40px; align-items: center; width: 280px; margin: 24px auto 0; flex-shrink: 0">
+<button style="height: 48px; background: none; border: 1.5px solid #bbb; border-radius: 4px; color: #6bb7d9; font-size: 22px">-1</button>
+<div id='zjiwk' style="grid-row: span 2; text-align: center; display: flex; flex-direction: column; align-items: center; line-height: 1">
+<div id='tbpka' style="font-size: 40px; color: #5e5d5a; font-weight: 300">{{prev}}</div>
+<div id='loyhq' style="font-size: 64px; font-weight: 300; margin: 22px 0">{{bpm}}</div>
+<div id='uhdsb' style="font-size: 40px; color: #5e5d5a; font-weight: 300">{{next}}</div>
+</div>
+<button style="height: 48px; background: none; border: 1.5px solid #bbb; border-radius: 4px; color: #6bb7d9; font-size: 22px">+1</button>
+<button style="height: 48px; background: none; border: 1.5px solid #bbb; border-radius: 4px; color: #6bb7d9; font-size: 22px">-5</button>
+<button style="height: 48px; background: none; border: 1.5px solid #bbb; border-radius: 4px; color: #6bb7d9; font-size: 22px">+5</button>
+</div>
+
+<div id='wwuoc' style="position: relative; height: 24px; margin: 18px 18px 0; flex-shrink: 0">
+<div id='aefwd' style="position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: #5a5a58"></div>
+<div id='kglll' style="position: absolute; left: 0; width: {{pct}}%; top: 11px; height: 2px; background: #6bb7d9"></div>
+<div id='vduwd' style="position: absolute; left: {{pct}}%; top: 5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #6bb7d9"></div>
+</div>
+
+<span id='mqyaa' style="display: block; text-align: right; padding: 0 16px; font-family: 'Lobster', cursive; -webkit-text-stroke: 0.6px #282725; font-size: 18px; margin-top: 0px; flex-shrink: 0">{{marking}}</span>
+<input id='habte' type="checkbox" aria-hidden="true">
+<div id='mlvsi' style="display: flex; justify-content: center; margin-top: 30px; flex-shrink: 0"><label id='nnugn' for='habte' title="Collapse controls" style="width: 56px; height: 28px; display: flex; align-items: center; justify-content: center; color: #9a9a9a; cursor: pointer"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></label></div>
+<div id='ahugx' role="radiogroup" aria-label="Tempo percentage" style="display: grid; grid-template-columns: repeat(5, 1fr); margin: 10px 12px 0 24px; border-top: 1px solid #444442; border-bottom: 1px solid #444442; flex-shrink: 0">
+<sc-for list="{{percents}}" as="p">
+<button role="radio" aria-checked="{{p.checked}}" style="height: 52px; padding: 0; border: 0; background: {{p.bg}}; color: {{p.fg}}; font-size: 15px">{{p.label}}</button>
+</sc-for>
+</div>
+
+<div id='zayxs' style="display: flex; align-items: center; justify-content: space-between; padding: 0 44px; margin-top: 15px; flex-shrink: 0">
+<button aria-label="Speed trainer off" style="width: 48px; height: 48px; background: none; border: 0; color: #9a9a9a"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="17"></circle><path d="M20 9V6M25.5 10.5L27 7.9M29.5 14.5L32.1 13M31 20H34M29.5 25.5L32.1 27M25.5 29.5L27 32.1M20 31V34M14.5 29.5L13 32.1M10.5 25.5L7.9 27M9 20H6M10.5 14.5L7.9 13M14.5 10.5L13 7.9"></path><path d="M20 20L28.7 15"></path><circle cx="20" cy="20" r="2" fill="currentColor"></circle></svg></button>
+<button aria-label="Stop" style="width: 66px; height: 66px; border-radius: 14px; background: {{accent}}; border: 0; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="22" height="22" rx="2"></rect></svg></button>
+<button aria-label="Pause" style="width: 48px; height: 48px; background: none; border: 0; color: #9a9a9a"><svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><rect x="8" y="5" width="7" height="26" rx="1.5"></rect><rect x="21" y="5" width="7" height="26" rx="1.5"></rect></svg></button>
+</div>
+
+<div id='gxcjt' style="display: flex; justify-content: space-between; align-items: center; padding: 0 44px; margin-top: 15px; flex-shrink: 0">
+<button aria-label="Save preset" style="width: 48px; height: 48px; background: none; border: 0; color: #9a9a9a"><svg width="36" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"></path><path d="M8 3v5h7V3"></path><circle cx="12" cy="15" r="2.5"></circle></svg></button>
+<button aria-label="Reset" style="width: 48px; height: 48px; background: none; border: 0; color: #9a9a9a"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg></button>
+<button aria-label="Sound" style="width: 48px; height: 48px; background: none; border: 0; color: #9a9a9a"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"></path></svg></button>
+</div>
+</div>
+<nav style="margin-top: auto; height: 84px; background: #232221; display: grid; grid-template-columns: repeat(4, 1fr); flex-shrink: 0">
+<a href="#" style="text-decoration: none; color: #6bb7d9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path></svg>Metronome</a>
+<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="5" height="4"></rect><rect x="10" y="4" width="5" height="4"></rect><rect x="17" y="4" width="4" height="4" fill="none" stroke="currentColor"></rect><rect x="3" y="10" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="10" y="10" width="5" height="4"></rect><rect x="17" y="10" width="4" height="4"></rect><rect x="3" y="16" width="5" height="4"></rect><rect x="10" y="16" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="17" y="16" width="4" height="4"></rect></svg>Pattern</a>
+<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="4" height="16"></rect><rect x="9" y="4" width="4" height="16"></rect><path d="M16 5l4-1 2.5 15-4 1z"></path></svg>Library</a>
+<button aria-label="Menu" style="background: none; border: 0; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>Menu</button>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bpm":{"editor":"number","default":74},"beatsPerBar":{"editor":"number","default":4},"bar":{"editor":"number","default":1},"beat":{"editor":"number","default":2},"percent":{"editor":"number","default":100},"header":{"editor":"color","default":"#256780"},"accent":{"editor":"color","default":"#ff5722"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const bpm = Number(this.props.bpm ?? 74);
+const n = Math.max(1, Math.min(8, Number(this.props.beatsPerBar ?? 4)));
+const beatSecN = 60 / Math.max(1, bpm);
+const beats = [];
+for (let i = 0; i < n; i++) {
+const y = i % 2 === 0;
+const muted = i === 2;
+// Each beat lights up in turn, once per beat at the current bpm (see @keyframes beat-hl-N).
+beats.push({ bg: muted ? '#7d7d7d' : (y ? '#e3cf1a' : '#f07a12'), ring: muted ? '#4d4d4d' : (y ? '#7a6a08' : '#8a3a06'),
+delay: (i * beatSecN).toFixed(3), iconDisplay: muted ? 'flex' : 'none' });
+}
+const cycleSec = (n * beatSecN).toFixed(3);
+const marks = [[20,'Larghissimo'],[40,'Grave'],[60,'Largo'],[66,'Larghetto'],[76,'Adagio'],[108,'Andante'],[120,'Moderato'],[156,'Allegro'],[176,'Vivace'],[200,'Presto'],[999,'Prestissimo']];
+const marking = (marks.find(m => bpm < m[0]) || marks[marks.length-1])[1];
+const pct = Math.max(0, Math.min(100, ((bpm - 20) / (240 - 20)) * 100));
+// One beat = one swing across the track (left → right → left …).
+const beatSec = (60 / Math.max(1, bpm)).toFixed(3);
+const bar = Math.max(1, Math.floor(Number(this.props.bar ?? 1)));
+const beat = Math.max(1, Math.min(n, Math.floor(Number(this.props.beat ?? 1))));
+const percent = Number(this.props.percent ?? 100);
+const percents = [50, 75, 85, 95, 100].map(v => ({ label: v + '%', checked: String(v === percent), bg: v === percent ? '#78bcd6' : 'transparent', fg: v === percent ? '#fff' : '#e6e6e6' }));
+return { bpm, prev: bpm - 1, next: bpm + 1, beats, beatsPerBar: n, marking, pct, beatSec, bar, beat, percents, cycleSec,
+header: this.props.header ?? '#256780', accent: this.props.accent ?? '#ff5722' };
+}
+}
+</script>
+</body>
+</html>
