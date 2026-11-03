@@ -9,13 +9,15 @@ rather than copy wholesale.
 
 ## Contents
 
-- `1-Main.html` and the other `*.html` files — one page per screen or state (`<x-dc>`
+- `../1-Main.html` and the other `*.html` files in `UI/views/` — one page per screen or state (`<x-dc>`
   template + a small logic class). The values to replicate live in its
   inline `style="…"` attributes and the `<helmet><style>` block.
-- `support.js`, `vendor/react*.js` — the runtime that renders the
+- `assets/support.js`, `assets/vendor/react*.js` — the runtime that renders the
   component in a browser; not part of the design.
+- `assets/*.ttf`, `assets/*.otf` — the fonts the pages use.
 
 ## Viewing
 
-Serve the folder (e.g. `python3 -m http.server`) and open `1-Main.html` (or any other page);
+Serve the `UI/views/` folder, not `assets/` (e.g. `python3 -m http.server`), and open `1-Main.html`
+(or any other page);
 some browsers block the scripts over file://.

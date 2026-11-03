@@ -27,8 +27,8 @@ New files follow the names already in this folder:
 - The first level is the area: `Main` (Metronome tab), `Patterns` (Pattern tab), `Library`,
   `Menu`, `Onboarding`, `System`. A layout or a theme goes last: `-landscape`, `-light`.
 - Every file is prefixed with its row ID in the map, so it sorts with the tree and can be found
-  from it: `1.4-Main-counters.html` is row 1.4. Files with no row, such as `support.js`,
-  have no prefix.
+  from it: `1.4-Main-counters.html` is row 1.4. Files with no row, such as the runtime
+  and fonts in `assets/`, have no prefix.
 - A proposed name keeps the spelling of its parent's file (`Menu-Preferences-…`,
   `Menu-general-…`), so related files sort together.
 - A state that changes only a value, an icon or a label is a prop of its parent's file, as `bpm`,
