@@ -42,10 +42,15 @@ Every mockup so far uses a 390 × 844 artboard in the dark theme.
 Metronomy
 ├── 0  Shared: bottom bar · long-press help · snackbar · inline error · screen flash
 ├── 1  Metronome tab ............................ ✓ 1-Main.html
-│   ├── 1.1–1.3  transport, practice and mute states
+│   ├── 1.1  transport states ................... ✓ 1.1-Main-playing.html
+│   ├── 1.2–1.3  practice and mute states
 │   ├── 1.4  counters and animation ............. ✓ 1.4-Main-counters.html
+│   │   ├── 1.4.1 playing ....................... ✓ 1.4.1-Main-counters-playing.html
+│   │   ├── 1.4.2 with elapsed time ............. ✓ 1.4.2-Main-counters-elapsed.time.html
+│   │   └── 1.4.3 elapsed time alone ............ ✓ 1.4.3-Main-counters-elapsed.time.alone.html
 │   ├── 1.5  controls collapsed ................. ✓ 1.5-Main-buttons.hidden.html
-│   ├── 1.6  tempo % buttons
+│   │   └── 1.5.1 with elapsed time ............. ✓ 1.5.1-Main-buttons.hidden-elapsed.time.html
+│   ├── 1.6  tempo % buttons .................. ✓ in 1.1-Main-playing.html
 │   ├── 1.7  slider hidden
 │   ├── 1.8  1 and 16 beats per bar
 │   ├── 1.9  vibration only
@@ -56,8 +61,10 @@ Metronomy
 ├── 2  Pattern tab .............................. ✓ 2-Patterns.html
 │   ├── 2.1  rhythm editor (grid maximized) ..... ✓ 2.1-Patterns-maximized.html
 │   │   ├── 2.1.1 wide bar
-│   │   └── 2.1.2 reset grid .................... dialog or snackbar
-│   └── 2.2  polyrhythm generator ............... sheet
+│   │   ├── 2.1.2 reset grid .................... dialog or snackbar
+│   │   └── 2.1.3 with counters ................. ✓ 2.1.3-Patterns-maximized-counters.html
+│   ├── 2.2  polyrhythm generator ............... sheet
+│   └── 2.3  playing ............................ ✓ 2.3-Patterns-playing.html
 ├── 3  Sheets: speed trainer · timer · volume & mixer
 ├── 4  Library
 │   ├── 4.1  Presets ............................ ✓ 4.1-Library-presets.html
@@ -106,13 +113,17 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
-| 1 | Metronome tab | Tab | ✓ `1-Main.html` | `MO-2` · P0 | Beat lights; BPM readout with its neighbours; ±1 / ±5; slider; tempo marking; collapse chevron; Beats/bar, Clicks/beat, Tap tempo; trainer · Play · timer; Save · Reset · Volume. `1-Main.html` is stopped (▶); `1-Main-playing.html` is playing (■), with Pause in place of the timer (N10); `1-Main-playing-elapsedtime.html` adds Time alone, with Bar and Beat off. |
-| 1.1 | Transport states | State | prop | UI-SPEC §3, `TM-5`, `TM-6` · P0 | Stopped (▶); count-in, with the timer button flashing; playing, with the current beat lit; paused, after Pause or lost audio focus. Where Pause and Resume sit is open (N1). |
+| 1 | Metronome tab | Tab | ✓ `1-Main.html` | `MO-2` · P0 | Beat lights; BPM readout with its neighbours; ±1 / ±5; slider; tempo marking; collapse chevron; Beats/bar, Clicks/beat, Tap tempo; trainer · Play · timer; Save · Reset · Volume. The file shows the stopped state (▶). |
+| 1.1 | Transport states | State | ✓ `1.1-Main-playing.html`; the others prop | UI-SPEC §3, `TM-5`, `TM-6` · P0 | Stopped (▶); count-in, with the timer button flashing; playing, with the current beat lit; paused, after Pause or lost audio focus. Where Pause and Resume sit is open (N1). The file shows playing: Stop in place of Play, Pause in place of the timer (N10), the tempo % buttons in place of the stats row. |
 | 1.2 | Practice states | State | prop | `ST-5`, `TM-3` · P1 | Trainer on: an active state nobody can miss. Timer armed: remaining bars or time on the timer button. Elapsed time is not here but in 1.4. |
 | 1.3 | Muted | State | prop | `SN-5`, `VI-5` · P0 | The Volume button shows the mute; the lights keep running. |
-| 1.4 | Counters and animation | State | ✓ `1.4-Main-counters.html` | `TM-8`, `TM-4`, `VI-2` · P0 | Time (the elapsed time, 00:00), Bar and Beat above the lights, left to right; the animation track below them, one crossing per beat. Each of the three can be on alone. `-playing` shows Bar and Beat while playing; `-elapsedtime` adds Time. Stopped: 00:00, 1 and 1, or the final values with Keep after stop (`TM-9`). |
-| 1.5 | Controls collapsed | State | ✓ `1.5-Main-buttons.hidden.html` | not in the docs | The chevron hides the stats row, the trainer, the timer and the action row. Play stays, centred, and the counters and the elapsed time grow. With the elapsed time on (`1.5-Main-buttons.hidden-elapsedtime.html`), Time takes its own row above Bar and Beat: at that size 00:00 does not fit a third of the width. |
-| 1.6 | Tempo % buttons | State | `1.6-Main-tempo.percent.html` | `TP-9` · P1 | Five buttons, four editable and a fixed 100 %. After play they take the place of Beats/bar and Clicks/beat, and a swipe switches between the two sets. The active one is marked and the readout shows the effective tempo. Placement open (UI-SPEC §12.5). |
+| 1.4 | Counters and animation | State | ✓ `1.4-Main-counters.html` | `TM-8`, `TM-4`, `VI-2` · P0 | Time (the elapsed time, 00:00), Bar and Beat above the lights, left to right; the animation track below them, one crossing per beat. Each of the three can be on alone. The file shows Bar and Beat, stopped. Stopped: 00:00, 1 and 1, or the final values with Keep after stop (`TM-9`). |
+| 1.4.1 | Counters playing | State | ✓ `1.4.1-Main-counters-playing.html` | `TM-8` · P2 | Bar and Beat while playing, as 1.1. |
+| 1.4.2 | Counters with elapsed time | State | ✓ `1.4.2-Main-counters-elapsed.time.html` | `TM-4`, `TM-8` · P2 | Time · Bar · Beat in three equal columns. |
+| 1.4.3 | Elapsed time alone | State | ✓ `1.4.3-Main-counters-elapsed.time.alone.html` | `TM-4` · P2 | Time on its own, centred, with Bar and Beat off; playing. |
+| 1.5 | Controls collapsed | State | ✓ `1.5-Main-buttons.hidden.html` | not in the docs | The chevron hides the stats row, the trainer, the timer and the action row. Play stays, centred, and the counters and the elapsed time grow. |
+| 1.5.1 | Collapsed, with elapsed time | State | ✓ `1.5.1-Main-buttons.hidden-elapsed.time.html` | `TM-4` · P2 | Time takes its own row above Bar and Beat: at that size 00:00 does not fit a third of the width. Playing, with the current beat lit. |
+| 1.6 | Tempo % buttons | State | ✓ in `1.1-Main-playing.html` | `TP-9` · P1 | Five buttons, four editable and a fixed 100 %, in place of Beats/bar, Clicks/beat and Tap tempo while playing; the active one filled. No swipe. A tap animates the tempo slider to the new tempo: not drawn, the mockups are static. |
 | 1.7 | Slider hidden | State | prop | `TP-12` · P2 | The marking stays and the gap closes. |
 | 1.8 | 1 and 16 beats per bar | State | prop `beatsPerBar` (capped at 8 today) | `ME-1`, `NF-6` · P0 | At 16 the lights wrap or scroll and never drop below 48 dp. At 1, one light and a smooth animation. |
 | 1.9 | Vibration only | State | prop | `SN-8` · P3 | No Volume button in the action row. |
@@ -129,11 +140,13 @@ polyrhythm button appears only here, in the action row between Reset and Volume
 
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
-| 2 | Pattern tab | Tab | ✓ `2-Patterns.html`, `2-Patterns-playing.html` | `MO-3` · P1 | The mini-grid in place of the lights: three rows in the sound colours, one column per slot, and a playhead. Action row: Save · Reset · Polyrhythm · Volume. |
-| 2.1 | Rhythm editor | State | ✓ `2.1-Patterns-maximized.html` | `MO-3` · P1 | The grid maximized: A/B/C labels (a tap plays the sound), beat numbers and separators, playhead; a Mixer button; Beats/bar · Play · Clicks/beat; a − BPM + strip. A tap on a cell turns that sound on or off. The mockup reaches it with the chevron, as 1.5; UI-SPEC opens the editor as its own screen by tapping the mini-grid (N8).  `2-Patterns-counters-elapsedtime.html` is this editor with the counters row, Time · Bar · Beat, across the top beside Mixer. |
+| 2 | Pattern tab | Tab | ✓ `2-Patterns.html` | `MO-3` · P1 | The mini-grid in place of the lights: three rows in the sound colours, one column per slot, and a playhead. Action row: Save · Reset · Polyrhythm · Volume. The file shows the stopped state. |
+| 2.1 | Rhythm editor | State | ✓ `2.1-Patterns-maximized.html` | `MO-3` · P1 | The grid maximized: A/B/C labels (a tap plays the sound), beat numbers and separators, playhead; a Mixer button; Beats/bar · Play · Clicks/beat; a − BPM + strip. A tap on a cell turns that sound on or off. The mockup reaches it with the chevron, as 1.5; UI-SPEC opens the editor as its own screen by tapping the mini-grid (N8). |
 | 2.1.1 | Wide bar | State | prop `beatsPerBar`, `clicksPerBeat` (capped at 8 today) | `MO-3` · P1 | Up to 16 × 16 = 256 cells, scrolling sideways with the row labels pinned. |
 | 2.1.2 | Reset grid | Dialog or snackbar | `2.1.2-Patterns-maximized-reset.html` | `MO-5` · P1 | Back to the standard pattern converted to a grid (DOMAIN §5.2). Where its button sits is open (N8); whether it asks is open as in 1.13. |
+| 2.1.3 | Editor with counters | State | ✓ `2.1.3-Patterns-maximized-counters.html` | `TM-4`, `TM-8` · P2 | The counters row, Time · Bar · Beat, across the top beside Mixer. |
 | 2.2 | Polyrhythm generator | Sheet | `2.2-Patterns-polyrhythm.html` | `MO-4` · P1 | A pulse picker (beats per bar) and one or two more voices, read "3 over 4" or "3 and 5 over 4"; only combinations that fit are offered; a line saying the grid will be replaced with no undo; Accept. Which voice takes which row is open (UI-SPEC §12.3). |
+| 2.3 | Pattern playing | State | ✓ `2.3-Patterns-playing.html` | `MO-3` · P1 | As 1.1, in the Pattern tab: Stop, Pause, the tempo % buttons, and the playhead on the mini-grid. |
 
 ## 3. Sheets
 
@@ -305,12 +318,11 @@ To settle one way or the other before building:
 13. **Stale links.** Fixed: they now point to `views/Main.html`.
 14. **Elapsed time** is now a preference (`TM-4`). `5.2-Menu-Preferences.html` has its Elapsed
     time and Keep after stop rows (Visuals, after Reset bar counter); the Time cell is drawn in
-    the `-elapsedtime` files: alone (1), beside Bar and Beat (1.4), and on its own row above
-    them when collapsed (1.5).
+    1.4.2, 1.4.3, 1.5.1 and 2.1.3.
 
 ## 12. Open points
 
-UI-SPEC §12 items 1, 2, 3, 5, 7, 9 and 10 are still open and are cited in the tables above. These
+UI-SPEC §12 items 1, 2, 3, 7, 9 and 10 are still open and are cited in the tables above. These
 are new, from the mockups:
 
 | # | Question | Blocks |
@@ -330,7 +342,7 @@ are new, from the mockups:
 
 1. The missing blocks (§10): bottom sheet, dialog, snackbar, header with ←.
 2. P0: 1.1–1.3 and 1.8 as props; 1.11; 3.3; 5.2.1; 5.2.9; 7.1.
-3. P1, main tabs: 3.1, 3.2, 1.6, 1.10, 1.12, 1.13, then 2.1.1, 2.1.2 and 2.2.
+3. P1, main tabs: 3.1, 3.2, 1.10, 1.12, 1.13, then 2.1.1, 2.1.2 and 2.2.
 4. P1, Library: 4.1.4, 4.1.5, 4.2.4, 4.3, 4.4, 4.4.1, 4.5.
 5. P1, the rest: 5.2.2, 5.2.8, 8.1, 8.2, 8.4.
 6. P2 and P3, in table order.

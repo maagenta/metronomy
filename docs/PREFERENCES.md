@@ -341,8 +341,8 @@ of Preferences.
 **Keys** `tempo_percent_values` · **Requirement** `TP-9`, `TP-10` · **Control** a sub-screen
 (UI-SPEC.md screen 19) with four number fields; 100 % is listed but cannot be edited.
 
-- The main screen shows five buttons: the four stored values and 100 %, in ascending order
-  (UI-SPEC.md §12, where their place is open). 100 % is always there, so the full tempo is one tap away.
+- While playing, the main screen shows five buttons in place of the stats row: the four stored
+  values and 100 %, in ascending order (UI-SPEC.md §2.2). 100 % is always there, so the full tempo is one tap away.
 - A button scales the tempo by its percentage. The effective tempo stays between 1 BPM and the
   maximum BPM.
 - The percentage in use is current state, not a preference (§1): it survives a restart, and

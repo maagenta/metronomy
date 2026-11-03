@@ -110,8 +110,17 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   slider.
 - **Stats row**: Beats/bar, Clicks/beat and the Tap tempo button. The first two show their values;
   how they are changed is open (§12). Tap tempo (`TP-6`) averages recent taps into a BPM. While
-  stopped, it starts playback if `start_on_tap_tempo` is on (`TP-7`). While playing, it re-aligns
-  the beat phase (`TP-8`).
+  stopped, it starts playback if `start_on_tap_tempo` is on (`TP-7`). The row is shown only while
+  stopped: while playing, the tempo % buttons take its place, so tap-to-realign (`TP-8`) is
+  reached through a pedal, key or MIDI input mapped to Tap tempo
+  ([PREFERENCES.md §5](../PREFERENCES.md#5-controls)).
+- **Tempo % buttons** (`TP-9`). While playing — count-in, playing and paused — five buttons take
+  the place of the stats row: the four values of the Tempo percentages preference and 100 %, in
+  ascending order. Stopping brings the stats row back. There is no swipe between the two rows.
+  The active button is filled; 100 % is active by default. A tap changes the tempo at once,
+  phase-preserving ([ENGINE.md §8](../ENGINE.md)), and the readout shows the effective tempo. The
+  tempo slider animates from the old position to the new one; the animation is visual only, the
+  click does not ramp. It follows the system animation scale (§8, Motion).
 - **Transport row.** The trainer is on the left, beside Play, and shows an unmistakable active
   state (`ST-5`). Play is in the centre: the largest control, in the accent colour, in the bottom
   third. The timer is on the right (`TM-1`). It shows the stop-after countdown while armed, as
@@ -436,8 +445,8 @@ Open questions this spec does not decide yet:
    of the three rows (DOMAIN.md §5.3).
 4. **Beat animation.** The guide has no pendulum or animation area. `VI-2` is kept. Decide where
    the animation goes, or whether it is dropped.
-5. **Tempo % buttons.** The guide does not show the five buttons from `TP-9`, or the swipe between
-   control sets. Decide where they appear on the main screen.
+5. ~~**Tempo % buttons.**~~ Resolved: they take the place of the stats row while playing, with no
+   swipe, and a tap animates the tempo slider (§2.2).
 6. **Wheel.** The guide has no wheel, so `TP-2` is retired and tempo is set by the ±1 / ±5 buttons
    and the slider. `TP-5` now uses long-press on the BPM readout only. Confirm.
 7. **Reset scope.** Reset (§2.2) resets only the active mode's pattern. Decide whether it should

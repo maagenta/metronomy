@@ -38,7 +38,7 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 | TP-6 | Tap tempo | A Tap tempo button in the main screen's stats row averages recent taps into a BPM. | P0 |
 | TP-7 | Tap-to-start | Tapping tempo while stopped starts the metronome; preference to disable this. | P2 |
 | TP-8 | Tap-to-realign | Tapping while playing re-aligns beat phase to the taps. | P2 |
-| TP-9 | Tempo % buttons | After play, beat/bar controls swap for five percentage buttons — four editable, plus a fixed 100 % — that scale the tempo for slow practice. Swipe left/right toggles between the two control sets. | P1 |
+| TP-9 | Tempo % buttons | While playing, the stats row (Beats/bar, Clicks/beat, Tap tempo) is replaced by five percentage buttons — four editable, plus a fixed 100 % — that scale the tempo for slow practice; stopping brings the stats row back. A tap on a button changes the tempo at once, and the tempo slider animates to the new position. There is no swipe between the two rows. | P1 |
 | TP-10 | Editable % values | The user can change the four editable percentages; 100 % is always there. | P2 |
 | TP-11 | Italian tempo markings | Display Largo / Adagio / Andante / Allegro / Vivace / Presto etc. next to the BPM. | P2 |
 | TP-12 | Slider visibility | A preference hides the tempo slider on the main screen (`TP-3`). Hiding it does not change the tempo: the other tempo controls keep working. | P2 |
@@ -217,6 +217,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Songs and saved speed-trainer exercises | **Out of scope.** Setlists hold presets only; there is no song mode, no song sections and no saved exercises. | — |
 | Sound: per preset or global | **Global.** Sound set, custom sound, mixer, volume and pan apply to the whole app; a preset keeps the music and the practice settings. | [PREFERENCES.md](PREFERENCES.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |
+| Where the tempo % buttons go | **In place of the stats row while playing**, with no swipe. A tap animates the tempo slider to the new tempo. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Scope of the latency offset | **One value per output type**: phone speaker, wired/USB, Bluetooth. | [PREFERENCES.md](PREFERENCES.md) |
 | Sounds in the app | **Three**, app-wide: accent, beat, subdivision. Sound sets, Custom, the mixer, the flash colours and the advanced grid's rows all use those three. | [DOMAIN.md §3](DOMAIN.md) |
 | Advanced grid and polyrhythms | **A cell plays any combination of the three sounds.** Polyrhythms are a generator that writes two or three voices into the grid, not a mode. | [DOMAIN.md §5](DOMAIN.md) |
