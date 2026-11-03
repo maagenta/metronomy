@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Rubik';src:url('assets/Rubik-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Rubik';src:url('assets/Rubik-Italic-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:italic;font-display:swap}
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
+
+<div id='lbtab' role="tablist" style="position: absolute; left: 0; top: 0; width: 390px; height: 56px; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #45433f">
+<button role="tab" aria-selected="false" style="background: none; border: 0; color: #bdbdbd; font-size: 17px; font-weight: 500">Presets</button>
+<button role="tab" aria-selected="true" style="position: relative; background: none; border: 0; color: #f2f2f2; font-size: 17px; font-weight: 500">Setlists<span style="position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #6bb7d9"></span></button>
+</div>
+<label id='lbsrc' style="position: absolute; left: 16px; top: 72px; width: 358px; height: 48px; box-sizing: border-box; border: 1px solid #5a5853; border-radius: 24px; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #9a9a9a">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg>
+<input type="search" placeholder="Search" aria-label="Search setlists" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #f2f2f2; font: inherit; font-size: 16px">
+</label>
+<div id='lblst' style="position: absolute; left: 0; top: 129px; width: 390px">
+<div style="display: flex; align-items: center; height: 64px; padding: 0 8px 0 18px">
+<div style="flex: 1; min-width: 0; font-size: 20px; color: #f2f2f2">Song for Concert 1</div>
+<button aria-label="More options" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: #f2f2f2; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
+</div>
+<div style="display: flex; align-items: center; height: 64px; padding: 0 8px 0 18px; background: #2f2e2c">
+<div style="flex: 1; min-width: 0; font-size: 20px; color: #f2f2f2">With the band</div>
+<button aria-label="More options" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: #f2f2f2; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
+</div>
+<div style="display: flex; align-items: center; height: 64px; padding: 0 8px 0 18px">
+<div style="flex: 1; min-width: 0; font-size: 20px; color: #f2f2f2">Jazz Standars</div>
+<button aria-label="More options" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: #f2f2f2; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
+</div>
+<div style="display: flex; align-items: center; height: 64px; padding: 0 8px 0 18px; background: #2f2e2c">
+<div style="flex: 1; min-width: 0; font-size: 20px; color: #f2f2f2">Blues Songs</div>
+<button aria-label="More options" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: #f2f2f2; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
+</div>
+</div>
+
+<button id='lbfab' aria-label="Add setlist" style="position: absolute; right: 16px; top: 688px; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 16px; background: #6bb7d9; color: #1c1b1a; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,.4); z-index: 3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+
+<nav style="position: absolute; left: 0; top: 760px; width: 390px; height: 84px; background: #232221; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 2">
+<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path></svg>Metronome</a>
+<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="5" height="4"></rect><rect x="10" y="4" width="5" height="4"></rect><rect x="17" y="4" width="4" height="4" fill="none" stroke="currentColor"></rect><rect x="3" y="10" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="10" y="10" width="5" height="4"></rect><rect x="17" y="10" width="4" height="4"></rect><rect x="3" y="16" width="5" height="4"></rect><rect x="10" y="16" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="17" y="16" width="4" height="4"></rect></svg>Pattern</a>
+<a href="#" aria-current="page" style="text-decoration: none; color: #6bb7d9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="4" height="16"></rect><rect x="9" y="4" width="4" height="16"></rect><path d="M16 5l4-1 2.5 15-4 1z"></path></svg>Library</a>
+<button aria-label="Menu" style="background: none; border: 0; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>Menu</button>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

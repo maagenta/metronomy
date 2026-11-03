@@ -9,7 +9,7 @@
 
 The first layout put the mode switch in an icon row at the top of the main screen. Save and an overflow menu sat in an app bar. Presets and Setlists were bottom tabs, the menu was a side drawer, and a rotary wheel was the main tempo input. The reference app we are modelling ([ADR-0001](0001-pure-kotlin-audio-engine.md), [ADR-0011](0011-no-paid-tier.md)) has a top bar with its mode tabs.
 
-The design guide, [`UI/views/Metronome-html/Main.dc.html`](../UI/views/Metronome-html/Main.dc.html), drops the top bar. The save, reset and volume buttons sit in a row above a four-tab bar at the bottom. The main screen is used on a music stand, one-handed ([UI-SPEC.md §2.2](../UI/UI-SPEC.md)). Every control a player uses during play is therefore in the lower part of the screen, where a thumb reaches, and nothing needs to be reached at the top.
+The design guide, [`UI/views/Main.html`](../UI/views/Main.html), drops the top bar. The save, reset and volume buttons sit in a row above a four-tab bar at the bottom. The main screen is used on a music stand, one-handed ([UI-SPEC.md §2.2](../UI/UI-SPEC.md)). Every control a player uses during play is therefore in the lower part of the screen, where a thumb reaches, and nothing needs to be reached at the top.
 
 ## Decision
 
@@ -17,7 +17,7 @@ The design guide, [`UI/views/Metronome-html/Main.dc.html`](../UI/views/Metronome
 2. **A bottom bar with four tabs:** Metronome (standard mode), Pattern (advanced mode), Library and Menu.
 3. **Metronome and Pattern are one screen with one state holder** ([ADR-0007](0007-compose-single-source-of-truth.md)). The mode is a field of the current state (DOMAIN.md §6).
 4. **Library holds Presets and Setlists** as two tabs at the top of the screen.
-5. **Menu holds** Preferences, Sounds, Import, Export, Help, Share and About, which were the side drawer.
+5. **Menu holds** Preferences, Sounds, Import, Export, Help and About, which were the side drawer.
 6. **The action row** on the main screen is Save, Reset and Volume, in both modes. Volume is one volume for both modes and opens the Volume & mixer sheet, which holds the only mute control.
 7. **Tempo** is set with the ±1 / ±5 buttons and the slider. A long-press on the BPM readout types a value. There is no rotary wheel. Tap tempo is a button in the stats row.
 8. **The polyrhythm generator** is opened from the advanced view only.

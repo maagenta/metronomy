@@ -9,7 +9,7 @@ rather than copy wholesale.
 
 ## Contents
 
-- `Main.dc.html` — the artboard (a Design Component: an `<x-dc>`
+- `Main.html` and the other `*.html` files — one page per screen or state (`<x-dc>`
   template + a small logic class). The values to replicate live in its
   inline `style="…"` attributes and the `<helmet><style>` block.
 - `support.js`, `vendor/react*.js` — the runtime that renders the
@@ -17,5 +17,5 @@ rather than copy wholesale.
 
 ## Viewing
 
-Serve the folder (e.g. `python3 -m http.server`) and open `Main.dc.html`;
+Serve the folder (e.g. `python3 -m http.server`) and open `Main.html` (or any other page);
 some browsers block the scripts over file://.

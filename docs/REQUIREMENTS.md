@@ -41,6 +41,7 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 | TP-9 | Tempo % buttons | After play, beat/bar controls swap for five percentage buttons — four editable, plus a fixed 100 % — that scale the tempo for slow practice. Swipe left/right toggles between the two control sets. | P1 |
 | TP-10 | Editable % values | The user can change the four editable percentages; 100 % is always there. | P2 |
 | TP-11 | Italian tempo markings | Display Largo / Adagio / Andante / Allegro / Vivace / Presto etc. next to the BPM. | P2 |
+| TP-12 | Slider visibility | A preference hides the tempo slider on the main screen (`TP-3`). Hiding it does not change the tempo: the other tempo controls keep working. | P2 |
 
 ## 3. Metre, beats and subdivisions
 

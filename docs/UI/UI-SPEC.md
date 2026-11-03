@@ -32,13 +32,13 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 | 20 | Key mapping | `settings/keys` | `EX-2` |
 | 21 | MIDI control | `settings/midi` | `EX-3` |
 
-Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Pattern share screen 1; Presets and Setlists share `library`. Menu: Preferences · Sounds · Import · Export · Help · Share · About.
+Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Pattern share screen 1; Presets and Setlists share `library`. Menu: Preferences · Sounds · Import · Export · Help · About.
 
 ---
 
 ## 2. Main screen
 
-The guide for this screen is [`views/Metronome-html/Main.dc.html`](views/Metronome-html/Main.dc.html)
+The guide for this screen is [`views/Main.html`](views/Main.html)
 (serve the folder to view it; see its README). It fixes the layout and the values. This section
 fixes the behaviour. Where they disagree, §12 says which one applies for now.
 
@@ -77,7 +77,7 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   - **Metronome**: standard mode.
   - **Pattern**: advanced mode.
   - **Library**: presets and setlists, as two tabs at the top of the screen (screens 9 and 10, §5).
-  - **Menu**: Preferences, Sounds, Import, Export, Help, Share and About, the former drawer.
+  - **Menu**: Preferences, Sounds, Import, Export, Help and About, the former drawer.
 - **Shared layout.** Metronome and Pattern share one layout, one tempo, one volume and one action
   row. They differ in two places only: the beat lights (standard) or the mini-grid (advanced), and
   the polyrhythm button, which appears in advanced mode only. There is no drum mode.
@@ -99,6 +99,7 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 - **±1 / ±5** (`TP-4`). −1 and −5 sit on the left of the readout; +1 and +5 on the right. They must
   be readable at arm's length on a music stand and must not double-apply on a fast double tap.
 - **Tempo slider** (`TP-3`). Under the marking. Spans 1 BPM to the Maximum BPM preference (`TP-1`).
+  The `show_tempo_slider` switch hides it (`TP-12`, PREFERENCES §3). The marking stays, and the gap closes.
 - **Tempo marking** (`TP-11`). The Italian name for the current tempo, right-aligned above the
   slider.
 - **Stats row**: Beats/bar, Clicks/beat and the Tap tempo button. The first two show their values;

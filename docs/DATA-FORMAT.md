@@ -109,6 +109,7 @@ to the default, so a value written by another app version never breaks the app.
 | [`show_bar_counter`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
 | [`bar_counter_reset_enabled`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
 | [`bar_counter_reset_bars`](PREFERENCES.md#bar-and-beat-counters) | int | 1 – 999 | 4 |
+| [`show_tempo_slider`](PREFERENCES.md#tempo-slider) | bool | | true |
 | [`theme`](PREFERENCES.md#theme) | enum | `SYSTEM` · `LIGHT` · `DARK` | `SYSTEM` |
 | **Playback** | | | |
 | [`max_bpm`](PREFERENCES.md#maximum-bpm) | int | 300 – 900 | 300 |
