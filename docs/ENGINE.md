@@ -90,7 +90,7 @@ references is decoded and resident — **sounds are never loaded on the audio th
 ### Audio → UI communication
 
 Plain `@Volatile` primitives the UI polls each frame: `currentFrame`, `barIndex`, `beatIndex`,
-`underruns`. No callbacks from the audio thread into Kotlin coroutines or Compose.
+`firstBarFrame`, `underruns`. No callbacks from the audio thread into Kotlin coroutines or Compose.
 
 ---
 
@@ -298,8 +298,8 @@ single `MutableFloatState`, so a frame costs a draw pass and not a recomposition
 A timestamp is not always available (early after start, some devices). Fall back to
 `streamFrame` minus the configured buffer depth, and re-acquire.
 
-Screen flash (`VI-4`), the bar/beat counters (`TM-8`) and vibration (`SN-8`) read the same
-clock.
+Screen flash (`VI-4`), the bar/beat counters (`TM-8`), the elapsed time (`TM-4`) and vibration
+(`SN-8`) read the same clock.
 
 The manual latency offset (`EN-5`), converted to frames, is subtracted from `presentedFrame` for
 all of them, so a positive offset shows each beat later. It moves the visuals only; audio is never
@@ -336,6 +336,15 @@ wall clock.
 - **Timer** — a target expressed in bars or seconds, converted to an absolute frame on start.
   Playback stops when `streamFrame` reaches it. Pausing exactly on a beat must not advance it
  : the timer is evaluated from frames, not from beat events.
+- **Elapsed time** (`TM-4`) — frames played since `firstBarFrame`, the first frame of bar 1,
+  over the sample rate. `streamFrame` does not advance while paused (the timer depends on that
+  too), so the count-in and pauses are left out by construction, and a stop resets it with the
+  stream. It counts frames, not beats, so tempo changes do not affect its pace. The UI shows it
+  through the visual clock (§7), in whole seconds, and recomposes only when the second changes.
+  When `keep_counters_after_stop` holds the values after a stop (`TM-9`), the UI takes them from
+  the last `currentFrame` written, not the last presented frame, so an expired timer leaves its
+  exact duration on screen. The engine itself always starts from zero. Live mode's setlist time
+  (`TM-7`) is the sum of those values over every start, kept by live mode, not by the engine.
 - **Speed trainer** — evaluated at **every beat**, comparing elapsed frames to the step
   trigger. Evaluating per bar breaks "every N seconds" mode when a bar is shorter than one second. Per-beat evaluation makes it correct by construction.
 

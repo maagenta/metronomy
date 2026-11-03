@@ -98,11 +98,12 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | TM-1 | Stop after N bars | Hourglass icon opens timer settings; metronome stops after the set bar count. | P1 |
 | TM-2 | Stop after duration | Minutes/seconds variant. | P1 |
 | TM-3 | Countdown display | Remaining bars/time shown on the main screen while the timer is armed. | P1 |
-| TM-4 | Elapsed time | Option to display total playing time instead. | P2 |
+| TM-4 | Elapsed time | Preference-enabled display of the time played since Play, in the main screen's counters row and in live mode. Not on the timer button, which keeps the countdown (`TM-3`). The count-in and pauses are not counted; Stop returns it to 00:00 unless `TM-9` keeps it. | P2 |
 | TM-5 | Count-in | Count-in configurable from the timer or speed-trainer screen; the timer button flashes during the count-in. Count-in measured in bars or beats. | P1 |
 | TM-6 | Pause | Pause button available on the timer whenever playing, even with no timer set. | P1 |
-| TM-7 | Timer in live mode | Timer status (remaining bars or time, elapsed time) shown in live mode. | P2 |
-| TM-8 | Bar & beat counters | Preference-enabled counters showing current beat in bar and total bars played, with optional auto-reset after N bars (must reject 0). | P2 |
+| TM-7 | Timer in live mode | Timer status (remaining bars or time) shown in live mode. With the elapsed time on (`TM-4`), two times: the current song's, which restarts when the item changes, and the setlist's, which adds up every song played since live mode opened and survives stops. | P2 |
+| TM-8 | Bar & beat counters | Preference-enabled counters showing current beat in bar and total bars played, with optional reset after N bars; 0, the default, means never. | P2 |
+| TM-9 | Keep after stop | One preference for the counters (`TM-8`) and the elapsed time (`TM-4`): off, the default, a stop returns them to 1 and 00:00; on, they keep their final values until the next Play. Pausing keeps them either way. | P2 |
 
 ## 8. Sound design
 
@@ -222,6 +223,8 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Sound assets (`DI-5`) | **WAV files rendered by a script in the repository**, three per set, at 44.1 and 48 kHz. Self-made, so `DI-5` is met by construction. Custom sounds are synthesised in the app. | [ENGINE.md §5](ENGINE.md), [ADR-0013](adr/0013-open-source-and-licensing.md) |
 | Where navigation and the main controls go | **Bottom bar** with Metronome, Pattern, Library and Menu tabs. No top app bar and no mode row. Presets and setlists are the two tabs of Library. | [ADR-0014](adr/0014-bottom-bar-navigation.md), [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Tempo input | The ±1 / ±5 buttons and the slider. The wheel (`TP-2`) is dropped, so `TP-2` is a gap. The main screen has no flash or mute shortcut. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
+| Where elapsed time goes | **A preference**, beside the counters in the Visuals group, and shown in the counters row. The timer button shows only the countdown. Played time only: no count-in, no pauses; Stop returns it to 00:00. | [PREFERENCES.md](PREFERENCES.md#elapsed-time) |
+| Counters and elapsed time after a stop | **Reset by default**; a preference keeps their final values until the next Play. One switch for the three. | [PREFERENCES.md](PREFERENCES.md#keep-after-stop) |
 
 ## Open questions
 

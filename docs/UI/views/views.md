@@ -16,7 +16,7 @@ view does is defined in [UI-SPEC.md](../UI-SPEC.md), what each preference does i
 - **File**: ✓ marks a mockup that exists; any other name is a proposal. *prop* means a state of
   the parent's file, switched by a prop instead of drawn as a new file.
 - **Req · Pri**: the requirements the view serves and the highest priority among them (P0 = MVP).
-  *N1* to *N9* are the open points in §12 below; *UI-SPEC §12.x* are the ones in UI-SPEC.
+  *N1* to *N10* are the open points in §12 below; *UI-SPEC §12.x* are the ones in UI-SPEC.
 
 ## Naming
 
@@ -108,10 +108,10 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 |---|---|---|---|---|---|
 | 1 | Metronome tab | Tab | ✓ `1-Main.html` | `MO-2` · P0 | Beat lights; BPM readout with its neighbours; ±1 / ±5; slider; tempo marking; collapse chevron; Beats/bar, Clicks/beat, Tap tempo; trainer · Play · timer; Save · Reset · Volume. The file shows the playing state (■). |
 | 1.1 | Transport states | State | prop | UI-SPEC §3, `TM-5`, `TM-6` · P0 | Stopped (▶); count-in, with the timer button flashing; playing, with the current beat lit; paused, after Pause or lost audio focus. Where Pause and Resume sit is open (N1). |
-| 1.2 | Practice states | State | prop | `ST-5`, `TM-3`, `TM-4` · P1 | Trainer on: an active state nobody can miss. Timer armed: remaining bars or time on the timer button, or elapsed time. |
+| 1.2 | Practice states | State | prop | `ST-5`, `TM-3` · P1 | Trainer on: an active state nobody can miss. Timer armed: remaining bars or time on the timer button. Elapsed time is not here but in 1.4. |
 | 1.3 | Muted | State | prop | `SN-5`, `VI-5` · P0 | The Volume button shows the mute; the lights keep running. |
-| 1.4 | Counters and animation | State | ✓ `1.4-Main-bars.and.counter.html` | `TM-8`, `VI-2` · P0 | Bar and Beat counters above the lights; the animation track below them, one crossing per beat. |
-| 1.5 | Controls collapsed | State | ✓ `1.5-Main-buttons.hidden.html` | not in the docs | The chevron hides the stats row, the trainer, the timer and the action row. Play stays, centred, and the counters grow. |
+| 1.4 | Counters and animation | State | ✓ `1.4-Main-bars.and.counter.html` | `TM-8`, `TM-4`, `VI-2` · P0 | Time (the elapsed time, 00:00), Bar and Beat above the lights, left to right; the animation track below them, one crossing per beat. Each of the three can be on alone. The `-elapsedtime` files are for the Time cell. Stopped: 00:00, 1 and 1, or the final values with Keep after stop (`TM-9`). |
+| 1.5 | Controls collapsed | State | ✓ `1.5-Main-buttons.hidden.html` | not in the docs | The chevron hides the stats row, the trainer, the timer and the action row. Play stays, centred, and the counters and the elapsed time grow. |
 | 1.6 | Tempo % buttons | State | `1.6-Main-tempo.percent.html` | `TP-9` · P1 | Five buttons, four editable and a fixed 100 %. After play they take the place of Beats/bar and Clicks/beat, and a swipe switches between the two sets. The active one is marked and the readout shows the effective tempo. Placement open (UI-SPEC §12.5). |
 | 1.7 | Slider hidden | State | prop | `TP-12` · P2 | The marking stays and the gap closes. |
 | 1.8 | 1 and 16 beats per bar | State | prop `beatsPerBar` (capped at 8 today) | `ME-1`, `NF-6` · P0 | At 16 the lights wrap or scroll and never drop below 48 dp. At 1, one light and a smooth animation. |
@@ -143,7 +143,7 @@ editor, and 3.2 from Live mode. Changes apply at once and the back gesture keeps
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
 | 3.1 | Speed trainer | Sheet | `3.1-Main-trainer.html` | `ST-1`–`ST-7` · P1 | On or off; start, end and step BPM as text fields; a step every N bars or N seconds; up, down, or up then down; count-in in bars or beats, the same setting as the timer's; random muting of bars or beats. |
-| 3.2 | Timer | Sheet | `3.2-Main-timer.html` | `TM-1`–`TM-6` · P1 | Count-in switch and length, in bars or beats; Stop after: Off, N bars, or minutes and seconds; Elapsed time switch. |
+| 3.2 | Timer | Sheet | `3.2-Main-timer.html` | `TM-1`–`TM-3`, `TM-5`, `TM-6` · P1 | Count-in switch and length, in bars or beats; Stop after: Off, N bars, or minutes and seconds. No elapsed-time switch: it is a preference (5.2). |
 | 3.3 | Volume & mixer | Sheet | `3.3-Main-volume.html` | `SN-3`–`SN-5` · P0 | Mute, the only one in the app; master volume from 0 to 150 %; accent, beat and subdivision faders, each name playing its sound. Gone in Vibration only. |
 
 ## 4. Library
@@ -172,9 +172,9 @@ behaviour is in UI-SPEC §5.
 | 4.3.2 | Unsaved changes | Dialog | `4.3.2-Library-preset.editor-discard.html` | not in the docs | Back with unsaved edits, in 4.3 and 4.4: Save, Discard or Cancel. |
 | 4.4 | Setlist editor | Screen | `4.4-Library-setlist.editor.html` | `PR-3`, `PR-6` · P1 | Name field; a Select presets row (4.4.1); a Create new preset row (4.3); the chosen presets, reordered by dragging and removed by swiping, the last one included; Save. New (empty) and edit. |
 | 4.4.1 | Preset chooser | Screen | `4.4.1-Library-setlist.editor-chooser.html` | `PR-3`, `PR-6` · P1 | Search, preset rows with checkboxes, Add. |
-| 4.5 | Live mode | Screen | `4.5-Library-live.html` | `PR-4` · P1 | Full screen: ← setlist name ⋮; an oversized beat display with the lights or the mini-grid, BPM and, if on, the bar counter; rows with position, name and BPM, the current one highlighted; ⏮ · Play/Stop · ⏭ · stop-after with its countdown. A tap on a row jumps to it; a long-press edits it (N7). Whether rows show beats per bar is open (UI-SPEC §12.2). |
+| 4.5 | Live mode | Screen | `4.5-Library-live.html` | `PR-4` · P1 | Full screen: ← setlist name ⋮; an oversized beat display with the lights or the mini-grid, BPM and, if on, the bar counter and the song time; the setlist time, smaller, placement open (UI-SPEC §12.10); rows with position, name and BPM, the current one highlighted; ⏮ · Play/Stop · ⏭ · stop-after with its countdown. A tap on a row jumps to it; a long-press edits it (N7). Whether rows show beats per bar is open (UI-SPEC §12.2). |
 | 4.5.1 | Jump pending | State | prop | `PR-4` · P1 | A row tapped while playing waits for the next bar: show it as queued. |
-| 4.5.2 | Timer running | State | prop | `TM-7` · P2 | Remaining bars or time, and elapsed time. |
+| 4.5.2 | Timer running | State | prop | `TM-7` · P2 | Remaining bars or time on the stop-after control; with the elapsed time on, the song time in the beat display and the setlist time. |
 | 4.5.3 | Pattern item | State | prop | `PR-4` · P1 | An advanced preset shows the mini-grid. |
 | 4.5.4 | ⋮ menu | Menu | `4.5.4-Library-live-menu.html` | — | Contents not specified (N7). |
 | 4.5.5 | Empty setlist | State | prop | `PR-4` · P1 | A setlist with no presets yet, pointing to its editor. |
@@ -208,7 +208,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.2.7.1 | Learn | State | prop | `EX-3` · P3 | Waiting for the next Note On or CC. |
 | 5.2.8 | Single choice | Dialog | `5.2.8-Menu-Preferences-choice.html` | `EN-2`, `VI-6`, `BG-9`, `SN-6`, `SN-8`, `EX-3` · P1 | One template for Panning, Audio buffer, Vibration, Vibration strength, Theme, MIDI channel and Tablet orientation. Audio buffer adds one line: a larger buffer delays the start, never the spacing. |
 | 5.2.9 | Slider | Dialog | `5.2.9-Menu-Preferences-slider.html` | `TP-1`, `VI-3` · P0 | Maximum BPM, 300–900; Animation cutoff, whose top reads "Never". Both move in steps of 10. |
-| 5.2.10 | Number | Dialog | `5.2.10-Menu-Preferences-number.html` | `TM-8` · P2 | The bar counter reset length. 0 is rejected and the old value kept. |
+| 5.2.10 | Number | Dialog | `5.2.10-Menu-Preferences-number.html` | `TM-8` · P2 | The bar counter reset, 0 to 999 bars; a line says that 0 means never. An empty or invalid entry is rejected and the old value kept. |
 | 5.2.11 | Flash warning | Dialog | `5.2.11-Menu-Preferences-flash.warning.html` | `VI-4` · P2 | The photosensitivity warning, every time the flash is turned on. Cancel leaves it off. |
 | 5.2.12 | Search results | State | prop | not in the docs | Matching rows under their group, and a no-match state. |
 | 5.3 | Help | Screen | `5.3-Menu-general-help.html` | `SE-5`, `ME-4` · P2 | User guide; how a written time signature maps to BPM, beats and clicks (DOMAIN §2). Links open the browser. |
@@ -257,6 +257,7 @@ Worth a mockup, or at least a check, wherever they apply:
 - A 120-character name in Library rows, the editors and the Live mode header.
 - A 500-item setlist in Live mode.
 - The trainer on, the timer armed and a count-in running, all at once.
+- Bar, Beat and an elapsed time past one hour (h:mm:ss) in one counters row, at the largest font.
 
 ## 10. Building blocks
 
@@ -283,8 +284,8 @@ To settle one way or the other before building:
    differs: record it in ADR-0014 or UI-SPEC.
 2. **Sound settings** (UI-SPEC screen 7) is no longer a screen: Sound set, Custom sound and
    Panning are rows of the Sound group in Preferences.
-3. **Bar & beat counters** (screen 18) and **MIDI control** (screen 21) are rows in Preferences,
-   not sub-screens. Only MIDI mapping keeps one.
+3. **MIDI control** (screen 21) is rows in Preferences, not a sub-screen. Only MIDI mapping keeps
+   one. Bar & beat counters (screen 18) are settled: UI-SPEC now has them as rows too.
 4. **Audio buffer** is its own row; UI-SPEC §4.5 puts it inside Audio latency.
 5. **Rhythm editor** (screen 2, route `editor/rhythm`) is drawn as the maximized Pattern tab,
    reached by the chevron, with the bottom bar still there and a Mixer button the spec does not
@@ -297,13 +298,17 @@ To settle one way or the other before building:
 9. **Preferences search** is new.
 10. **Beat lights.** Accented and normal lights differ only in colour. UI-SPEC §2.2 and `NF-6`
     also want a difference in shape: filled, outlined or hollow.
-11. **Pause.** No mockup shows one, though UI-SPEC §3 and `TM-6` want it whenever playing.
+11. **Pause.** The playing mockups put it where the timer button was. UI-SPEC §3 and `TM-6` want
+    it whenever playing, and UI-SPEC §2.2 has the timer button show the countdown then (N10).
 12. **Volume button** is labelled "Sound" in the markup.
 13. **Stale links.** Fixed: they now point to `views/Main.html`.
+14. **Elapsed time** is now a preference (`TM-4`). `5.2-Menu-Preferences.html` has its Elapsed
+    time and Keep after stop rows (Visuals, after Reset bar counter); the Time cell is being
+    drawn in the `-elapsedtime` files.
 
 ## 12. Open points
 
-UI-SPEC §12 items 1, 2, 3, 5, 7 and 9 are still open and are cited in the tables above. These
+UI-SPEC §12 items 1, 2, 3, 5, 7, 9 and 10 are still open and are cited in the tables above. These
 are new, from the mockups:
 
 | # | Question | Blocks |
@@ -317,6 +322,7 @@ are new, from the mockups:
 | N7 | In Live mode, what a long-press opens (the preset editor or a sheet) and what ⋮ holds | 4.5, 4.5.4 |
 | N8 | Whether the maximized grid is the rhythm editor, reached by the chevron, by a tap on the mini-grid, or both; where Reset and the polyrhythm button go; what Mixer opens | 2.1, 2.1.2, 2.2 |
 | N9 | Light theme: every view, or a few reference views | 8.4 |
+| N10 | Where the stop-after countdown (`TM-3`) and the count-in flash (`TM-5`) go while playing, now that the playing mockups put Pause in place of the timer button | 1.1, 1.2 |
 
 ## 13. Suggested order
 

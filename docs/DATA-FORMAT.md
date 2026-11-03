@@ -107,8 +107,9 @@ to the default, so a value written by another app version never breaks the app.
 | [`flash_on_subdivision`](PREFERENCES.md#screen-flash) | bool | | false |
 | [`show_beat_counter`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
 | [`show_bar_counter`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
-| [`bar_counter_reset_enabled`](PREFERENCES.md#bar-and-beat-counters) | bool | | false |
-| [`bar_counter_reset_bars`](PREFERENCES.md#bar-and-beat-counters) | int | 1 – 999 | 4 |
+| [`bar_counter_reset_bars`](PREFERENCES.md#bar-and-beat-counters) | int | 0 – 999; 0 = never | 0 |
+| [`show_elapsed_time`](PREFERENCES.md#elapsed-time) | bool | | false |
+| [`keep_counters_after_stop`](PREFERENCES.md#keep-after-stop) | bool | | false |
 | [`show_tempo_slider`](PREFERENCES.md#tempo-slider) | bool | | true |
 | [`theme`](PREFERENCES.md#theme) | enum | `SYSTEM` · `LIGHT` · `DARK` | `SYSTEM` |
 | **Playback** | | | |

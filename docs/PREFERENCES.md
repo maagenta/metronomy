@@ -212,21 +212,76 @@ beat, subdivision — choosing which of them flash. There is no flash shortcut o
 
 ### Bar and beat counters
 
-**Keys** `show_beat_counter` · `show_bar_counter` · `bar_counter_reset_enabled` ·
-`bar_counter_reset_bars` · **Requirement** `TM-8` · **Control** a sub-screen (UI-SPEC.md screen
-18) with two switches, an auto-reset switch and a number field for its length.
+**Keys** `show_beat_counter` · `show_bar_counter` · `bar_counter_reset_bars` · **Requirement**
+`TM-8` · **Control** three rows in the Visuals group of Preferences: Beat counter and Bar counter,
+two switches, then Reset bar counter, which shows "Never" for 0 or "Every N bars" and opens a
+number dialog.
 
 - **Beat counter**: the current beat within the bar, from 1 to the beats per bar, on the main
   screen.
 - **Bar counter**: bars played since Play, from 1, on the main screen and in live mode
   (UI-SPEC.md §6).
-- **Auto-reset**: when on, the bar counter returns to 1 after the set number of bars — for
-  counting phrases such as a 12-bar blues.
-- Neither counter advances during a count-in. Both restart at 1 on every start from stopped;
-  pausing keeps them.
-- The length field rejects 0 and keeps its previous value (`TM-8`).
-- **Why this default:** extra numbers on the main screen are clutter for most practice; people who
-  count bars turn them on.
+- **Reset bar counter**: the bar counter returns to 1 after this number of bars — for counting
+  phrases such as a 12-bar blues. 0 means never: the counter keeps counting up.
+- Neither counter advances during a count-in. Pausing keeps them. A stop returns both to 1,
+  unless Keep after stop is on (below).
+- The field takes 0 to 999. An empty, negative or non-numeric entry is rejected and the field
+  keeps its previous value (`TM-8`).
+- A new value applies at once, while playing too: the counter shows the bars played since Play
+  counted in groups of the new length, so it may jump.
+- **Why these defaults:** extra numbers on the main screen are clutter for most practice; people
+  who count bars turn them on. The reset starts at 0, never, because counting up is what a bar
+  counter does unless asked otherwise.
+
+### Elapsed time
+
+**Keys** `show_elapsed_time` · **Requirement** `TM-4`, `TM-7` · **Control** switch in the Visuals
+group of Preferences, after the bar and beat counters.
+
+- Shows how long the metronome has been playing: in the counters row on the main screen, and as
+  two times in live mode (below; UI-SPEC.md §2.2, §6). The timer button never shows it; it keeps
+  the stop-after countdown (`TM-3`).
+- Counts played time only. It starts at 00:00 on the first beat of bar 1, so the count-in is not
+  counted. It stands still while paused. Every stop — the Stop button, the stop-after timer
+  running out, Stop on screen lock — returns it to 00:00, unless Keep after stop is on (below).
+- Independent of the timer: it runs with Stop after set to Off, and with a timer armed both are
+  shown.
+- Real time, not musical time: tempo changes, the tempo % buttons and the speed trainer do not
+  change its pace.
+- In live mode (`TM-7`), two times, both under this one switch:
+  - **Song**: the time of the current item. It follows the rules above, and also restarts at 00:00
+    whenever the item changes. While playing, that happens at the bar boundary where the next
+    item starts (UI-SPEC.md §6).
+  - **Setlist**: the played time of every item since live mode opened, added up. A stop does not
+    reset it, and Keep after stop does not apply to it; leaving live mode does. Count-ins and
+    pauses are not counted, and neither is the time between songs while stopped.
+- Turning the switch on while playing shows the time since Play, not since the switch.
+- Shown as mm:ss — 00:00 — and as h:mm:ss from one hour. Whole seconds, rounded down, as on a stopwatch.
+- Measured in audio frames, like the timer ([ENGINE.md §9](ENGINE.md)), never with a wall clock,
+  so the two agree: a 5-minute timer ends exactly when the elapsed time reaches 5:00.
+- Only the switch is stored. The time itself is not part of the current state (§1).
+- **Why this default:** off, like the counters: extra numbers on the main screen are clutter for
+  most practice.
+
+### Keep after stop
+
+**Keys** `keep_counters_after_stop` · **Requirement** `TM-9` · **Control** switch in the Visuals
+group of Preferences, after Elapsed time.
+
+- Decides what the bar counter, the beat counter and the elapsed time show once playback stops.
+  In live mode that is the song time; the setlist time never resets on a stop.
+  One switch for the three, so the counters row never mixes a finished session with a fresh one.
+- Off: every stop returns them to their start values, 1 and 00:00.
+- On: they keep the values they had at the stop until the next Play, which restarts them at 1
+  and 00:00. Seeing where the session ended — "I stopped at bar 37", "I played 12 minutes" — is
+  the point.
+- The kept values are the final ones, from the frames actually played, not the last frame drawn.
+  A 5-minute timer that runs out leaves 5:00 on screen, never 4:59.
+- Pausing is unaffected: a pause always keeps them, with this switch on or off.
+- The kept values are not stored. After the app is killed or restarted, they start at 1 and 00:00.
+- Has no visible effect while the counters and the elapsed time are all off.
+- **Why this default:** off, because a stopped metronome showing zeros is the simplest reading:
+  nothing on screen belongs to a session that has ended.
 
 ### Tempo slider
 

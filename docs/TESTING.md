@@ -89,6 +89,9 @@ Property-based (kotest / jqwik) over arbitrary valid `Pattern`s:
 |---|---|
 | Speed trainer | step sequence up / down / up-then-down; bounds respected; **seconds trigger with bar shorter than 1 s**; 1 BPM steps at 900 BPM |
 | Timer | bars and seconds; expiry frame; pause exactly on a beat does not advance it |
+| Elapsed time | starts at bar 1, count-in excluded; frozen while paused; zero after stop; same pace across tempo changes and trainer steps; exactly N s at the expiry frame of an N-second timer; 59:59 → 1:00:00 |
+| Live mode times | song time restarts at the bar boundary where the next item starts, and on a jump while stopped; setlist time adds up every start, survives stops, ignores Keep after stop, resets on leaving live mode; count-ins and pauses excluded from both |
+| Keep after stop | off: counters and elapsed time back to 1 and 00:00 on stop; on: final values held until the next play, then 1 and 00:00; an N-second timer leaves exactly N s; pause unaffected either way |
 | Count-in | bars and beats; counters do not advance |
 | Tempo % | `90 % of 137` stays 123.3 in micro-BPM; round-trips; applies in every mode |
 | Tap tempo | averaging window, outlier rejection, phase alignment (`TP-8`) |
@@ -199,7 +202,7 @@ cases available — someone has already proven each one is reachable.
 ### Boundaries and input
 - [ ] 1 beat per bar: no crash, smooth animation
 - [ ] Typing an absurd BPM clamps rather than crashes
-- [ ] Zero bars in the bar-counter reset dialog is rejected
+- [ ] Bar-counter reset: 0 never resets; an empty or negative entry is rejected
 - [ ] Huge speed-trainer values do not crash
 
 ### State
@@ -214,6 +217,8 @@ cases available — someone has already proven each one is reachable.
 ### Trainer and timer
 - [ ] "Every N seconds" works when a bar is under 1 s
 - [ ] Pause exactly on a beat does not keep the timer counting
+- [ ] Elapsed time skips the count-in and pauses, and reads 00:00 after Stop
+- [ ] With Keep after stop on, the counters and the time keep their values after Stop, and reset on Play
 - [ ] Count-in controls are hidden where they do not apply
 - [ ] Randomised muting does not always pick the same beats
 

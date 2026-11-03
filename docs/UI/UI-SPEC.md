@@ -27,7 +27,7 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 | 15 | Help & about | `help` | `SE-5` |
 | 16 | Preset editor | `presets/{id}/edit` | `PR-1` |
 | 17 | Audio latency | `settings/latency` | `SE-1` |
-| 18 | Bar & beat counters | `settings/counters` | `TM-8` |
+| 18 | ~~Bar & beat counters~~ retired: rows of Preferences (§9) | — | `TM-8` |
 | 19 | Tempo percentages | `settings/percentages` | `TP-10` |
 | 20 | Key mapping | `settings/keys` | `EX-2` |
 | 21 | MIDI control | `settings/midi` | `EX-3` |
@@ -81,6 +81,12 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 - **Shared layout.** Metronome and Pattern share one layout, one tempo, one volume and one action
   row. They differ in two places only: the beat lights (standard) or the mini-grid (advanced), and
   the polyrhythm button, which appears in advanced mode only. There is no drum mode.
+- **Counters row** (`TM-8`, `TM-4`). Above the beat lights, or the mini-grid, and only when at
+  least one of its items is on in Preferences: Time (the elapsed time), Bar and Beat, left to
+  right ([PREFERENCES.md](../PREFERENCES.md#bar-and-beat-counters)). Whichever are on share the
+  row; Time alone stands by itself. Time reads 00:00, minutes and seconds, and 1:00:00 from one
+  hour ([PREFERENCES.md](../PREFERENCES.md#elapsed-time)). The countdown is never here: it stays
+  on the timer button (`TM-3`).
 - **Beat lights** (`VI-1`, `ME-5`): one per beat, up to 16. Tap cycles
   `ACCENT → NORMAL → MUTED → ACCENT`. State must be distinguishable **without colour**: filled,
   outlined or hollow, with a mute icon on muted beats. Each light has a content description
@@ -109,8 +115,8 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 - **Transport row.** The trainer is on the left, beside Play, and shows an unmistakable active
   state (`ST-5`). Play is in the centre: the largest control, in the accent colour, in the bottom
   third. The timer is on the right (`TM-1`). It shows the stop-after countdown while armed, as
-  remaining bars or remaining time (`TM-3`), or elapsed time if that is enabled (`TM-4`). Tapping it
-  opens the timer sheet (4.2). It flashes during count-in (`TM-5`).
+  remaining bars or remaining time (`TM-3`). Elapsed time is never shown here; it is in the
+  counters row (`TM-4`). Tapping it opens the timer sheet (4.2). It flashes during count-in (`TM-5`).
 - **Action row**, the same in both modes, left to right:
   - **Save** (`PR-1`) stores the current music and practice settings as a preset.
   - **Reset** (`MO-5`) returns the active mode's pattern to its default. In standard mode, that is
@@ -159,7 +165,10 @@ presets right. Preference forces portrait or landscape (`BG-9`). No presets pane
 ```
 
 - `COUNT_IN` flashes the timer button so it is obvious what is happening.
-- Bar/beat counters and the timer do **not** advance during `COUNT_IN`.
+- Bar/beat counters, the elapsed time and the timer do **not** advance during `COUNT_IN`.
+- The counters and the elapsed time stand still in `PAUSED`. Every entry into `IDLE` returns them
+  to 1 and 00:00, unless `keep_counters_after_stop` is on; then they keep their final values until
+  the next play (`TM-9`).
 - A pause landing exactly on a beat must not advance the timer.
 - The pause button is present whenever playing, even with no timer set.
 
@@ -207,7 +216,8 @@ back gesture must not discard them.
 - Count-in: a switch and a length field, in bars or beats (`TM-5`). The count-in can also be
   set from the trainer; both places edit the same setting.
 - Stop after: one of Off, N bars, or minutes and seconds (`TM-1`, `TM-2`).
-- Elapsed time: a switch that shows how long the metronome has been playing (`TM-4`).
+- No elapsed-time switch here: elapsed time is a preference (`TM-4`,
+  [PREFERENCES.md](../PREFERENCES.md#elapsed-time)).
 - The pause button is available whenever playing, even with no timer set (`TM-6`).
 
 **Volume & mixer (`SN-3`, `SN-4`, `SN-5`)**
@@ -299,7 +309,13 @@ The only screen designed to be read at two metres under stage lighting.
 ```
 
 - The top area is the beat display: beat lights — the mini-grid in advanced mode — and BPM,
-  plus the bar counter when it is enabled (`TM-8`), at a size readable from across a stage.
+  plus the bar counter and the song time when they are enabled (`TM-8`, `TM-4`), at a size
+  readable from across a stage.
+- With the elapsed time on, live mode shows two times (`TM-7`,
+  [PREFERENCES.md](../PREFERENCES.md#elapsed-time)): the **song** time in the beat display, which
+  restarts when the current item changes, and the **setlist** time, smaller, which adds up every
+  item played since live mode opened. A stop does not reset the setlist time; leaving live mode
+  does. Where the setlist time sits is open (§12).
 - Each row shows position, title and BPM. The current row is highlighted.
 - Rows are tappable to jump; long-press edits in place.
 - Moving the cursor while playing applies at the **next bar boundary**, not instantly.
@@ -369,8 +385,10 @@ its control and its edge cases are defined there; names, types and defaults in
 
 - In the Sound group, the rows open Sound settings (4.4) and Audio latency (4.5) as their own
   screens. Vibration stays in the group itself, because Vibration only hides Sound settings.
-- Bar and beat counters, Tempo percentages, Key mapping and MIDI control open as sub-screens
-  (screens 18 to 21).
+- Tempo percentages, Key mapping and MIDI control open as sub-screens (screens 19 to 21).
+- The counters are rows of the Visuals group: Beat counter, Bar counter, Reset bar counter, then
+  Elapsed time and Keep after stop. Reset bar counter shows its value — "Never" for 0 — and opens
+  a number dialog.
 - A row that does not apply to the device is hidden, not disabled — tablet orientation on a
   phone, vibration on a device without a vibration motor.
 - Long-press on any row explains it (`SE-3`).
@@ -425,3 +443,5 @@ Open questions this spec does not decide yet:
    flash shortcut. `SN-5` is changed to match. Confirm, or add a shortcut back.
 9. **Tablet and landscape.** The guide covers phone portrait only. §2.3 and §2.4 must be redone to
    fit the bottom bar.
+10. **Setlist time in live mode.** Where the second time goes (§6): in the header beside the
+    setlist name, in the beat display under the song time, or in the bottom bar.
