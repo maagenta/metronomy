@@ -3,119 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>Metronome</title>
-<script src="./assets/vendor/react.js"></script>
-<script src="./assets/vendor/react-dom.js"></script>
-<script src="./assets/support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
 <style>
-@font-face{font-family:'Rubik';src:url('assets/Rubik-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/Rubik-Italic-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:italic;font-display:swap}
 body{margin:0}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
-@font-face{font-family:'Lobster';src:url('assets/lobster.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
-#nnugn svg{transition:transform .2s}
 </style>
-</helmet>
+<script src="components/components.js"></script>
+</head>
+<body>
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
 
-<div id='lbtab' role="tablist" style="position: absolute; left: 0; top: 0; width: 390px; height: 56px; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #45433f">
-<button role="tab" aria-selected="true" style="position: relative; background: none; border: 0; color: #f2f2f2; font-size: 17px; font-weight: 500">Presets<span style="position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #6bb7d9"></span></button>
-<button role="tab" aria-selected="false" style="background: none; border: 0; color: #bdbdbd; font-size: 17px; font-weight: 500">Setlists</button>
-</div>
-<label id='lbsrc' style="position: absolute; left: 16px; top: 72px; width: 358px; height: 48px; box-sizing: border-box; border: 1px solid #5a5853; border-radius: 24px; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #9a9a9a">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg>
-<input type="search" placeholder="Search" aria-label="Search presets" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #f2f2f2; font: inherit; font-size: 16px">
-</label>
+<mt-top-tabs tabs="Presets, Setlists" selected="Presets"></mt-top-tabs>
+<mt-search-field label="Search presets"></mt-search-field>
 <div id='lblst' style="position: absolute; left: 0; top: 132px; width: 390px">
-<div id='lrow0' style="display: flex; align-items: center; padding: 10px 8px 10px 20px">
-<div style="flex: 1; min-width: 0">
-<div style="font-size: 20px; color: #f2f2f2">50 bpm, 4 beats per bar</div>
-<div style="display: flex; align-items: center; gap: 14px; margin-top: 6px; font-size: 16px; color: #bdbdbd"><span style="display: flex; color: #bdbdbd"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-label="Pattern preset"><rect x="3" y="4" width="5" height="4"></rect><rect x="10" y="4" width="5" height="4"></rect><rect x="17" y="4" width="4" height="4" fill="none" stroke="currentColor"></rect><rect x="3" y="10" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="10" y="10" width="5" height="4"></rect><rect x="17" y="10" width="4" height="4"></rect><rect x="3" y="16" width="5" height="4"></rect><rect x="10" y="16" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="17" y="16" width="4" height="4"></rect></svg></span>50 bpm, 4 beats per bar</div>
-</div>
-<button aria-label="More options" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: #f2f2f2; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
-</div>
-<div id='lrow1' style="display: flex; align-items: center; padding: 10px 8px 10px 20px">
-<div style="flex: 1; min-width: 0">
-<div style="font-size: 20px; color: #f2f2f2">50 bpm, 4 beats per bar</div>
-<div style="display: flex; align-items: center; gap: 14px; margin-top: 6px; font-size: 16px; color: #bdbdbd"><span style="display: flex; color: #bdbdbd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="Metronome preset"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path></svg></span>50 bpm, 4 beats per bar</div>
-</div>
-<button aria-label="More options" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: #f2f2f2; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
-</div>
-<div id='lrow2' style="display: flex; align-items: center; padding: 10px 8px 10px 20px">
-<div style="flex: 1; min-width: 0">
-<div style="font-size: 20px; color: #f2f2f2">Funk groove</div>
-<div style="display: flex; align-items: center; gap: 14px; margin-top: 6px; font-size: 16px; color: #bdbdbd"><span style="display: flex; color: #bdbdbd"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-label="Pattern preset"><rect x="3" y="4" width="5" height="4"></rect><rect x="10" y="4" width="5" height="4"></rect><rect x="17" y="4" width="4" height="4" fill="none" stroke="currentColor"></rect><rect x="3" y="10" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="10" y="10" width="5" height="4"></rect><rect x="17" y="10" width="4" height="4"></rect><rect x="3" y="16" width="5" height="4"></rect><rect x="10" y="16" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="17" y="16" width="4" height="4"></rect></svg></span>96 bpm, 4 beats per bar</div>
-</div>
-<button aria-label="More options" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: #f2f2f2; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
-</div>
-<div id='lrow3' style="display: flex; align-items: center; padding: 10px 8px 10px 20px">
-<div style="flex: 1; min-width: 0">
-<div style="font-size: 20px; color: #f2f2f2">Waltz practice</div>
-<div style="display: flex; align-items: center; gap: 14px; margin-top: 6px; font-size: 16px; color: #bdbdbd"><span style="display: flex; color: #bdbdbd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-label="Metronome preset"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path></svg></span>120 bpm, 3 beats per bar</div>
-</div>
-<button aria-label="More options" style="width: 44px; height: 44px; padding: 0; background: none; border: 0; color: #f2f2f2; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></button>
-</div>
+<mt-preset-row name="50 bpm, 4 beats per bar" bpm="50" beats-per-bar="4" mode="pattern"></mt-preset-row>
+<mt-preset-row name="50 bpm, 4 beats per bar" bpm="50" beats-per-bar="4" mode="metronome"></mt-preset-row>
+<mt-preset-row name="Funk groove" bpm="96" beats-per-bar="4" mode="pattern"></mt-preset-row>
+<mt-preset-row name="Waltz practice" bpm="120" beats-per-bar="3" mode="metronome"></mt-preset-row>
 </div>
 
-<nav style="position: absolute; left: 0; top: 760px; width: 390px; height: 84px; background: #232221; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 2">
-<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path></svg>Metronome</a>
-<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="5" height="4"></rect><rect x="10" y="4" width="5" height="4"></rect><rect x="17" y="4" width="4" height="4" fill="none" stroke="currentColor"></rect><rect x="3" y="10" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="10" y="10" width="5" height="4"></rect><rect x="17" y="10" width="4" height="4"></rect><rect x="3" y="16" width="5" height="4"></rect><rect x="10" y="16" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="17" y="16" width="4" height="4"></rect></svg>Pattern</a>
-<a href="#" aria-current="page" style="text-decoration: none; color: #6bb7d9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="4" height="16"></rect><rect x="9" y="4" width="4" height="16"></rect><path d="M16 5l4-1 2.5 15-4 1z"></path></svg>Library</a>
-<button aria-label="Menu" style="background: none; border: 0; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>Menu</button>
-</nav>
+<mt-bottom-bar active="library" style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"></mt-bottom-bar>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"bpm":{"editor":"number","default":74},"beatsPerBar":{"editor":"number","default":7},"clicksPerBeat":{"editor":"number","default":3},"slot":{"editor":"number","default":4},"bar":{"editor":"number","default":1},"beat":{"editor":"number","default":1},"header":{"editor":"color","default":"#256780"},"accent":{"editor":"color","default":"#ff5722"},"$preview":{"width":390,"height":844}}'>
-class Component extends DCLogic {
-renderVals() {
-const bpm = Number(this.props.bpm ?? 74);
-const n = Math.max(1, Math.min(8, Number(this.props.beatsPerBar ?? 4)));
-const beats = [];
-for (let i = 0; i < n; i++) {
-const y = i % 2 === 0;
-const muted = i === 2;
-beats.push({ bg: muted ? '#7d7d7d' : (y ? '#e3cf1a' : '#f07a12'), ring: muted ? '#4d4d4d' : (y ? '#7a6a08' : '#8a3a06'), iconDisplay: muted ? 'flex' : 'none' });
-}
-const marks = [[20,'Larghissimo'],[40,'Grave'],[60,'Largo'],[66,'Larghetto'],[76,'Adagio'],[108,'Andante'],[120,'Moderato'],[156,'Allegro'],[176,'Vivace'],[200,'Presto'],[999,'Prestissimo']];
-const marking = (marks.find(m => bpm < m[0]) || marks[marks.length-1])[1];
-const pct = Math.max(0, Math.min(100, ((bpm - 20) / (240 - 20)) * 100));
-// One beat = one swing across the track (left → right → left …).
-const beatSec = (60 / Math.max(1, bpm)).toFixed(3);
-const bar = Math.max(1, Math.floor(Number(this.props.bar ?? 1)));
-const beat = Math.max(1, Math.min(n, Math.floor(Number(this.props.beat ?? 1))));
-// Pattern grid, maximized (reference: rhythm-editor screenshot): one 39px square cell per
-// slot = beats × clicks/beat, scrolling sideways. Rows A/B/C = accent / beat / subdivision
-// sounds; listed slots are the active cells. Slot c is click c % clicks of beat
-// floor(c / clicks); click 0 is the beat itself, so row C (subdivision) only uses slots
-// where c % clicks != 0 (DOMAIN.md §5.1).
-const clicksPerBeat = Math.max(1, Math.min(8, Math.floor(Number(this.props.clicksPerBeat ?? 3))));
-const gridCols = n * clicksPerBeat;
-const rowColors = ['#f07a12', '#e3cf1a', '#6bb7d9'];
-const active = [[0, 6, 12, 15, 18], [3, 9], [16, 17]];
-// Grid columns: 1 = row labels, then each beat's cells, with a 5px separator track
-// between beats (5px + the two 4px gaps = 13px between beats, line centred).
-const colOf = c => 2 + Math.floor(c / clicksPerBeat) * (clicksPerBeat + 1) + (c % clicksPerBeat);
-const colTemplate = Array.from({ length: n }, () => Array(clicksPerBeat).fill('39px').join(' ')).join(' 5px ');
-const beatNums = Array.from({ length: n }, (_, b) => ({ n: b + 1, col: colOf(b * clicksPerBeat) }));
-const seps = Array.from({ length: n - 1 }, (_, b) => ({ col: colOf(b * clicksPerBeat) + clicksPerBeat }));
-const cells = [];
-for (let r = 0; r < 3; r++) {
-for (let c = 0; c < gridCols; c++) {
-const on = active[r].includes(c);
-cells.push({ row: r + 2, col: colOf(c), bg: on ? rowColors[r] : 'transparent', bd: on ? rowColors[r] : '#d6d6d6', ring: on ? 'inset 0 0 0 2px #fff' : 'none' });
-}
-}
-// Playhead: outline 3px outside the current column (1-based `slot`).
-const slot = Math.max(1, Math.min(gridCols, Math.floor(Number(this.props.slot ?? 4))));
-const playCol = colOf(slot - 1);
-return { bpm, prev: bpm - 1, next: bpm + 1, beats, beatsPerBar: n, clicksPerBeat, marking, pct, beatSec, bar, beat, cells, beatNums, seps, colTemplate, playCol,
-header: this.props.header ?? '#256780', accent: this.props.accent ?? '#ff5722' };
-}
-}
-</script>
 </body>
 </html>

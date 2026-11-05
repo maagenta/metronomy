@@ -3,112 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>Metronome</title>
-<script src="./assets/vendor/react.js"></script>
-<script src="./assets/vendor/react-dom.js"></script>
-<script src="./assets/support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
 <style>
-@font-face{font-family:'Rubik';src:url('assets/Rubik-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/Rubik-Italic-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:italic;font-display:swap}
 body{margin:0}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
-@keyframes metro-zig{from{left:0}to{left:calc(100% - 34px)}}
-/* Current-beat highlight: beat-hl-N is on for the first 1/N of an N-beat cycle. */
-@keyframes beat-hl-1{0%,99.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}100.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-2{0%,49.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}50.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-3{0%,33.32%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}33.33%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-4{0%,24.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}25.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-5{0%,19.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}20.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-6{0%,16.66%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}16.67%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-7{0%,14.28%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}14.29%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-8{0%,12.49%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}12.50%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@font-face{font-family:'Lobster';src:url('assets/lobster.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
-#nnugn svg{transform:rotate(180deg)}
 </style>
-</helmet>
+<script src="components/components.js"></script>
+</head>
+<body>
 <div id='bmiyk' style="width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
-
-
 <div id='ctrlg' style="flex: 1; min-height: 0; display: flex; flex-direction: column">
-<div id='pyphq' style="display: grid; grid-template-columns: 1fr 1fr; text-align: center; width: 326px; margin: 30px auto 0; flex-shrink: 0"><div id='tmcel' style="grid-column: 1 / -1; margin-bottom: 16px"><div id='tmlbl' style="font-size: 16px; color: #bdbdbd">Time</div><div id='tmval' style="font-size: 65px; margin-top: 4px; font-variant-numeric: tabular-nums">{{time}}</div></div><div id='rwvvk'><div id='mdafu' style="font-size: 16px; color: #bdbdbd">Bar</div><div id='utvnl' style="font-size: 65px; margin-top: 4px">{{bar}}</div></div><div id='ajria'><div id='dzltl' style="font-size: 16px; color: #bdbdbd">Beat</div><div id='curql' style="font-size: 65px; margin-top: 4px">{{beat}}</div></div></div>
-
-<div id='trckf' style="display: flex; justify-content: space-between; width: 326px; margin: 30px auto 0; flex-shrink: 0">
-<sc-for list="{{beats}}" as="b">
-<div id='mdzia' style="width: 34px; height: 34px; border-radius: 50%; background: {{b.bg}}; --ring: {{b.ring}}; box-shadow: 0 0 0 3px var(--ring); animation: beat-hl-{{beatsPerBar}} {{cycleSec}}s linear {{b.delay}}s infinite; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Muted" style="display: {{b.iconDisplay}}"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg></div>
-</sc-for>
+<mt-counters-row show="time bar beat" time-row elapsed="0" bar="1" beat="1" value-size="65px" style="width: 326px; margin: 30px auto 0"></mt-counters-row>
+<mt-beat-lights beats-per-bar="4" muted="3" playing bpm="74" style="padding: 0; width: 326px; margin: 30px auto 0"></mt-beat-lights>
+<mt-animation-track playing bpm="74" style="width: 326px; margin: 40px auto 0"></mt-animation-track>
+<mt-bpm-readout bpm="74" bpm-size="50px" neighbour-size="36px"></mt-bpm-readout>
+<mt-tempo-slider bpm="74" style="width: 354px; margin: 18px auto 0"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+<mt-transport-row playing collapsed></mt-transport-row>
 </div>
-
-<div id='nrbzg' style="position: relative; height: 34px; width: 326px; margin: 40px auto 0; flex-shrink: 0">
-<div id='byezh' style="position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: #3a3a38"></div>
-<div id='idzrd' style="position: absolute; left: 0; top: 0; width: 34px; height: 34px; box-sizing: border-box; border-radius: 50%; background: rgb(216, 23, 13); border: 3px solid rgba(78, 18, 15, 0.45); animation: metro-zig {{beatSec}}s linear infinite alternate"></div>
+<mt-collapse-chevron collapsed></mt-collapse-chevron>
+<mt-bottom-bar active="metronome" style="margin-top: 0"></mt-bottom-bar>
 </div>
-
-<div id='kzkwk' style="display: grid; grid-template-columns: 60px 1fr 60px; column-gap: 40px; row-gap: 40px; align-items: center; width: 280px; margin: 24px auto 0; flex-shrink: 0">
-<button style="height: 48px; background: none; border: 1.5px solid #bbb; border-radius: 4px; color: #6bb7d9; font-size: 22px">-1</button>
-<div id='zjiwk' style="grid-row: span 2; text-align: center; display: flex; flex-direction: column; align-items: center; line-height: 1">
-<div id='tbpka' style="font-size: 36px; color: #5e5d5a; font-weight: 300">{{prev}}</div>
-<div id='loyhq' style="font-size: 50px; font-weight: 300; margin: 22px 0">{{bpm}}</div>
-<div id='uhdsb' style="font-size: 36px; color: #5e5d5a; font-weight: 300">{{next}}</div>
-</div>
-<button style="height: 48px; background: none; border: 1.5px solid #bbb; border-radius: 4px; color: #6bb7d9; font-size: 22px">+1</button>
-<button style="height: 48px; background: none; border: 1.5px solid #bbb; border-radius: 4px; color: #6bb7d9; font-size: 22px">-5</button>
-<button style="height: 48px; background: none; border: 1.5px solid #bbb; border-radius: 4px; color: #6bb7d9; font-size: 22px">+5</button>
-</div>
-
-<div id='wwuoc' style="position: relative; height: 24px; width: 354px; margin: 18px auto 0; flex-shrink: 0">
-<div id='aefwd' style="position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: #5a5a58"></div>
-<div id='kglll' style="position: absolute; left: 0; width: {{pct}}%; top: 11px; height: 2px; background: #6bb7d9"></div>
-<div id='vduwd' style="position: absolute; left: {{pct}}%; top: 5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #6bb7d9"></div>
-</div>
-
-<span id='mqyaa' style="display: block; text-align: right; padding: 0 16px; font-family: 'Lobster', cursive; -webkit-text-stroke: 0.6px #282725; font-size: 18px; margin-top: 0px; flex-shrink: 0">{{marking}}</span>
-<div id='zayxs' style="flex: 1; position: relative">
-<button aria-label="Stop" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 66px; height: 66px; border-radius: 14px; background: {{accent}}; border: 0; color: #fff; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="22" height="22" rx="2"></rect></svg></button>
-</div>
-</div>
-<div id='mlvsi' style="display: flex; justify-content: center; margin-top: auto; flex-shrink: 0"><label id='nnugn' style="width: 56px; height: 28px; display: flex; align-items: center; justify-content: center; color: #9a9a9a"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></label></div>
-<nav style="margin-top: 0; height: 84px; background: #232221; display: grid; grid-template-columns: repeat(4, 1fr); flex-shrink: 0">
-<a href="#" style="text-decoration: none; color: #6bb7d9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path></svg>Metronome</a>
-<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="5" height="4"></rect><rect x="10" y="4" width="5" height="4"></rect><rect x="17" y="4" width="4" height="4" fill="none" stroke="currentColor"></rect><rect x="3" y="10" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="10" y="10" width="5" height="4"></rect><rect x="17" y="10" width="4" height="4"></rect><rect x="3" y="16" width="5" height="4"></rect><rect x="10" y="16" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="17" y="16" width="4" height="4"></rect></svg>Pattern</a>
-<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="4" height="16"></rect><rect x="9" y="4" width="4" height="16"></rect><path d="M16 5l4-1 2.5 15-4 1z"></path></svg>Library</a>
-<button aria-label="Menu" style="background: none; border: 0; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>Menu</button>
-</nav>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"bpm":{"editor":"number","default":74},"beatsPerBar":{"editor":"number","default":4},"elapsed":{"editor":"number","default":0},"bar":{"editor":"number","default":1},"beat":{"editor":"number","default":1},"header":{"editor":"color","default":"#256780"},"accent":{"editor":"color","default":"#ff5722"},"$preview":{"width":390,"height":844}}'>
-class Component extends DCLogic {
-renderVals() {
-const bpm = Number(this.props.bpm ?? 74);
-const n = Math.max(1, Math.min(8, Number(this.props.beatsPerBar ?? 4)));
-const beatSecN = 60 / Math.max(1, bpm);
-const beats = [];
-for (let i = 0; i < n; i++) {
-const y = i % 2 === 0;
-const muted = i === 2;
-// Each beat lights up in turn, once per beat at the current bpm (see @keyframes beat-hl-N).
-beats.push({ bg: muted ? '#7d7d7d' : (y ? '#e3cf1a' : '#f07a12'), ring: muted ? '#4d4d4d' : (y ? '#7a6a08' : '#8a3a06'),
-delay: (i * beatSecN).toFixed(3), iconDisplay: muted ? 'flex' : 'none' });
-}
-const cycleSec = (n * beatSecN).toFixed(3);
-const marks = [[20,'Larghissimo'],[40,'Grave'],[60,'Largo'],[66,'Larghetto'],[76,'Adagio'],[108,'Andante'],[120,'Moderato'],[156,'Allegro'],[176,'Vivace'],[200,'Presto'],[999,'Prestissimo']];
-const marking = (marks.find(m => bpm < m[0]) || marks[marks.length-1])[1];
-const pct = Math.max(0, Math.min(100, ((bpm - 20) / (240 - 20)) * 100));
-// One beat = one swing across the track (left → right → left …).
-const beatSec = (60 / Math.max(1, bpm)).toFixed(3);
-const bar = Math.max(1, Math.floor(Number(this.props.bar ?? 1)));
-// Elapsed time in seconds, shown as mm:ss, or h:mm:ss from one hour.
-const el = Math.max(0, Math.floor(Number(this.props.elapsed ?? 0)));
-const p2 = v => String(v).padStart(2, "0");
-const time = el >= 3600 ? Math.floor(el / 3600) + ":" + p2(Math.floor(el / 60) % 60) + ":" + p2(el % 60) : p2(Math.floor(el / 60)) + ":" + p2(el % 60);
-const beat = Math.max(1, Math.min(n, Math.floor(Number(this.props.beat ?? 1))));
-return { time, cycleSec, bpm, prev: bpm - 1, next: bpm + 1, beats, beatsPerBar: n, marking, pct, beatSec, bar, beat,
-header: this.props.header ?? '#256780', accent: this.props.accent ?? '#ff5722' };
-}
-}
-</script>
 </body>
 </html>

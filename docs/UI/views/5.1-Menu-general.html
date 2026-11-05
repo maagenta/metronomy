@@ -3,49 +3,27 @@
 <head>
 <meta charset="utf-8">
 <title>Metronome</title>
-<script src="./assets/vendor/react.js"></script>
-<script src="./assets/vendor/react-dom.js"></script>
-<script src="./assets/support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
 <style>
-@font-face{font-family:'Rubik';src:url('assets/Rubik-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/Rubik-Italic-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:italic;font-display:swap}
-@font-face{font-family:'Lobster';src:url('assets/lobster.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
 body{margin:0}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
 </style>
-</helmet>
+<script src="components/components.js"></script>
+</head>
+<body>
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
 
-<div id='lbtab' role="tablist" style="position: absolute; left: 0; top: 0; width: 390px; height: 56px; display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #45433f">
-<button role="tab" aria-selected="true" style="position: relative; background: none; border: 0; color: #f2f2f2; font-size: 17px; font-weight: 500">General<span style="position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #6bb7d9"></span></button>
-<button role="tab" aria-selected="false" style="background: none; border: 0; color: #bdbdbd; font-size: 17px; font-weight: 500">Preferences</button>
-</div>
+<mt-top-tabs tabs="General, Preferences" selected="General"></mt-top-tabs>
 <div id='ieopt' style="position: absolute; left: 0; top: 57px; width: 390px; padding-top: 0; box-sizing: border-box">
-<div style="padding:20px 20px 6px;font-family:'Lobster',cursive;font-size:24px;color:#6bb7d9">Data</div>
-<button style="display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:8px 20px;box-sizing:border-box;background:none;border:0;text-align:left;color:inherit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6bb7d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 21h16"></path></svg><div style="flex:1;min-width:0"><div style="font-size:18px;color:#f2f2f2">Import</div><div style="margin-top:4px;font-size:14px;color:#9a9a9a">Load presets and setlists from a file</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-<button style="display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:8px 20px;box-sizing:border-box;background:none;border:0;text-align:left;color:inherit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6bb7d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path><path d="M4 21h16"></path></svg><div style="flex:1;min-width:0"><div style="font-size:18px;color:#f2f2f2">Export</div><div style="margin-top:4px;font-size:14px;color:#9a9a9a">Save presets and setlists to a file</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-<div style="padding:20px 20px 6px;font-family:'Lobster',cursive;font-size:24px;color:#6bb7d9">App</div>
-<button style="display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:8px 20px;box-sizing:border-box;background:none;border:0;text-align:left;color:inherit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6bb7d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7"></path><path d="M12 17h.01"></path></svg><div style="flex:1;min-width:0"><div style="font-size:18px;color:#f2f2f2">Help</div><div style="margin-top:4px;font-size:14px;color:#9a9a9a">User guide and time signatures</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-<button style="display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:8px 20px;box-sizing:border-box;background:none;border:0;text-align:left;color:inherit"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6bb7d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7h.01"></path></svg><div style="flex:1;min-width:0"><div style="font-size:18px;color:#f2f2f2">About</div><div style="margin-top:4px;font-size:14px;color:#9a9a9a">Version, privacy, licences and feedback</div></div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<mt-group-header label="Data"></mt-group-header>
+<mt-link-row icon="import" label="Import" detail="Load presets and setlists from a file"></mt-link-row>
+<mt-link-row icon="export" label="Export" detail="Save presets and setlists to a file"></mt-link-row>
+<mt-group-header label="App"></mt-group-header>
+<mt-link-row icon="help" label="Help" detail="User guide and time signatures"></mt-link-row>
+<mt-link-row icon="about" label="About" detail="Version, privacy, licences and feedback"></mt-link-row>
 </div>
 
-<nav style="position: absolute; left: 0; top: 760px; width: 390px; height: 84px; background: #232221; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 2">
-<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path></svg>Metronome</a>
-<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="5" height="4"></rect><rect x="10" y="4" width="5" height="4"></rect><rect x="17" y="4" width="4" height="4" fill="none" stroke="currentColor"></rect><rect x="3" y="10" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="10" y="10" width="5" height="4"></rect><rect x="17" y="10" width="4" height="4"></rect><rect x="3" y="16" width="5" height="4"></rect><rect x="10" y="16" width="5" height="4" fill="none" stroke="currentColor"></rect><rect x="17" y="16" width="4" height="4"></rect></svg>Pattern</a>
-<a href="#" style="text-decoration: none; color: #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="4" height="16"></rect><rect x="9" y="4" width="4" height="16"></rect><path d="M16 5l4-1 2.5 15-4 1z"></path></svg>Library</a>
-<button aria-label="Menu" aria-current="page" style="background: none; border: 0; color: #6bb7d9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>Menu</button>
-</nav>
+<mt-bottom-bar active="menu" style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"></mt-bottom-bar>
 </div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
-class Component extends DCLogic {
-renderVals() { return {}; }
-}
-</script>
 </body>
 </html>

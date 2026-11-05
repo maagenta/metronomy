@@ -1,0 +1,41 @@
+// Loads every component. It is the only script a view needs, in its <head>:
+//   <script src="components/components.js"></script>
+// document.write() adds one <script src> per file right after this one, so every
+// component is defined before the browser reads the body. That works when the
+// page is opened straight from disk (file://): no fetch() and no ES modules.
+// Each component imports the subcomponents itself (subcomponents/subcomponents.js,
+// views.md §0.0), so this list has only the components.
+// A new component gets its line here, in the order of the map in views.md.
+(() => {
+  const files = [
+    "0.1.1-Bottom.bar.js",
+    "0.1.2-Top.tabs.js",
+    "0.2.1-Counters.row.js",
+    "0.2.2-Beat.lights.js",
+    "0.2.3-Animation.track.js",
+    "0.2.4-Mini.grid.js",
+    "0.2.5-Rhythm.grid.js",
+    "0.3.1-BPM.readout.js",
+    "0.3.2-Tempo.slider.js",
+    "0.3.3-Tempo.marking.js",
+    "0.3.4-Tempo.percent.buttons.js",
+    "0.3.5-BPM.strip.js",
+    "0.4.1-Collapse.chevron.js",
+    "0.4.2-Stats.row.js",
+    "0.4.3-Transport.row.js",
+    "0.4.4-Action.row.js",
+    "0.4.5-Editor.transport.js",
+    "0.4.6-Mixer.button.js",
+    "0.5.1-Search.field.js",
+    "0.5.2-Group.header.js",
+    "0.5.3-Preset.row.js",
+    "0.5.4-Setlist.row.js",
+    "0.5.5-Add.button.js",
+    "0.5.6-Link.row.js",
+    "0.5.7-Preference.row.js",
+  ];
+  const base = document.currentScript.src;
+  for (const file of files) {
+    document.write(`<script src="${new URL(file, base).href}"><\/script>`);
+  }
+})();

@@ -1,23 +1,88 @@
 # Metronome — design reference
 
-This is a design mockup created in a visual design tool, exported as a
-standalone page. Treat it as a REFERENCE MOCKUP, not production code:
-the markup and inline styles carry the design's precise values — colors,
-font sizes, spacing, radii, shadows, layout — which an implementation
-should replicate faithfully in its own components and styling system
-rather than copy wholesale.
+These are design mockups, first drawn in a visual design tool and now built from shared
+components. Treat them as REFERENCE MOCKUPS, not production code: the markup and inline styles
+carry the design's precise values — colors, font sizes, spacing, radii, shadows, layout — which
+an implementation should replicate faithfully in its own components and styling system rather
+than copy wholesale.
+
+What each view, component and subcomponent is and does in the app is in [views.md](../views.md).
+This file is about the mockups' own code: how the pages are put together, so they can be read and
+changed.
 
 ## Contents
 
-- `../1-Main.html` and the other `*.html` files in `UI/views/` — one page per screen or state (`<x-dc>`
-  template + a small logic class). The values to replicate live in its
-  inline `style="…"` attributes and the `<helmet><style>` block.
-- `assets/support.js`, `assets/vendor/react*.js` — the runtime that renders the
-  component in a browser; not part of the design.
-- `assets/*.ttf`, `assets/*.otf` — the fonts the pages use.
+- `../1-Main.html` and the other `*.html` files in `UI/views/` — one page per screen or state,
+  numbered by its row in views.md. A page lays out the screen and places the components on it,
+  each set by its attributes.
+- `../components/` — the pieces the pages share, one custom element per file, numbered by its row
+  in views.md §0. `components.js` loads them all, and is the only script a page includes. The
+  values to replicate live in the inline `style="…"` attributes inside each component and in the
+  CSS at the top of its file.
+- `../components/subcomponents/` — the pieces that more than one component draws inside itself,
+  one per file, numbered by its row in views.md §0.0. `subcomponents.js` loads them all.
+- `assets/*.ttf`, `assets/*.otf` — the font files. Subcomponents 0.0.9 and 0.0.10 declare them;
+  a page only names Rubik, with `font-family: 'Rubik'` on its outer box.
+- `assets/support.js`, `assets/vendor/` — the runtime of the design tool the pages were exported
+  from. No page uses it any more.
 
 ## Viewing
 
-Serve the `UI/views/` folder, not `assets/` (e.g. `python3 -m http.server`), and open `1-Main.html`
-(or any other page);
-some browsers block the scripts over file://.
+Open any page straight from disk, e.g. `1-Main.html`. Everything loads with plain `<script src>`
+tags, so no server is needed.
+
+## Components
+
+A page loads every component with one script in its `<head>`, then places the tags and sets each
+one with the attributes that the comment at the top of its file lists:
+
+```html
+<script src="components/components.js"></script>
+…
+<mt-beat-lights beats-per-bar="4" muted="3" playing bpm="74"></mt-beat-lights>
+```
+
+- `components.js` adds one `<script src>` per file with `document.write()`, right after itself,
+  so every component is defined before the browser reads the body. That works from disk
+  (`file://`), where `fetch()` and ES modules would need a server.
+- A component adds its CSS to the `<head>` once, as `<style data-component="mt-…">`, and draws its
+  markup inside its tag, with no shadow DOM, when the tag is placed and again when an attribute
+  changes.
+- The tag itself takes no space (`display: contents`), so it never changes the layout.
+- `style` on a tag is added to the component's own outer style, so a page can move or resize it
+  without changing the component: `<mt-collapse-chevron style="margin-top: 0px">`.
+- The tag is `mt-` and the words of the file's name in lower case, joined by `-`:
+  `0.2.2-Beat.lights.js` defines `<mt-beat-lights>`.
+- A new component is a file in `components/`, named after its row in views.md §0, and a line in
+  `components.js`, in the order of the map. Its file starts by importing the subcomponents.
+
+## Subcomponents
+
+They go on one global object, `mt`, and a component writes them into its markup:
+
+```js
+this.innerHTML = `<div id='kzkwk' style="…">
+${mt.stepButton({ label: "-1" })}
+…`;
+```
+
+- In the mockups a subcomponent is one of three things, chosen by what the JavaScript needs. This
+  is how the mockup is built, not what the piece is in the app, which views.md §0.0 gives.
+  - A **constant**: markup that is always the same, as `mt.chevron`.
+  - A **function**: it takes its variant as parameters and returns the markup, as
+    `mt.playButton({ playing: true })`. `style` is added to its own style, as on a component.
+  - **CSS** that its file adds to the page once, as the `@font-face` of Lobster and of Rubik.
+- Every component imports `subcomponents.js` in its first line, whether it uses a subcomponent or
+  not:
+
+  ```js
+  window.mt || document.write(`<script src="${new URL("subcomponents/subcomponents.js", document.currentScript.src).href}"><\/script>`);
+  ```
+
+  The first component to run loads it, and the others find `mt` and skip it.
+- That first component runs before the subcomponents have loaded, so a component uses `mt` only
+  in `render()`, never at the top of its file. They are all in place before the body is drawn.
+- A subcomponent's name on `mt` is the words of its file's name in camelCase:
+  `0.0.5-Step.button.js` defines `mt.stepButton`.
+- A new subcomponent is a file in `components/subcomponents/`, named after its row in views.md
+  §0.0, and a line in `subcomponents.js`.
