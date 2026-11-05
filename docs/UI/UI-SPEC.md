@@ -39,7 +39,7 @@ Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Patte
 ## 2. Main screen
 
 The guide for this screen is [`views/1-Main.html`](views/1-Main.html)
-(serve the folder to view it; see [its README](views/assets/README.md)). It fixes the layout and the values. This section
+(it opens straight from disk; see [its README](views/assets/README.md)). It fixes the layout and the values. This section
 fixes the behaviour. Where they disagree, §12 says which one applies for now.
 
 ### 2.1 Phone portrait (standard mode)
@@ -92,6 +92,16 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   outlined or hollow, with a mute icon on muted beats. Each light has a content description
   (`NF-6`). Accent and normal beats use the accent and beat colours
   ([PREFERENCES.md](../PREFERENCES.md#sound-colours)).
+  - **Layout.** A row holds at most 8 lights, and lights are never less than 48 dp apart, centre
+    to centre, because they are tapped (§8, Accessibility). From 1 to 7 beats: one row with the
+    screen's usual side margins; a single light is centred. From 8 beats the row becomes
+    **compact**: it spans the full width, with 3 px side margins, so 8 lights get 48 dp each. From
+    9 to 16 beats the lights wrap onto a second row on the same 8 columns, 24 px below the first,
+    so the first row always holds beats 1 to 8. The lights never scroll.
+  - **Current beat.** While playing, the light of the current beat grows and gets a white ring
+    outside its own: +20 % and a 3 px ring with up to 7 beats; in a compact row +15 % and a 2 px
+    ring, so it neither overlaps the next light or row nor is cut off at the screen edge. With
+    one beat per bar the light is lit for the first half of each beat, so it visibly pulses.
 - **Advanced view.** The mini-grid replaces the beat lights: three rows in the three sound colours,
   one column per slot, and a playhead on the current column. Tapping it opens the rhythm editor
   (4.1). The polyrhythm button appears here and only here, in the action row (below; 4.2).
@@ -105,7 +115,7 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 - **±1 / ±5** (`TP-4`). −1 and −5 sit on the left of the readout; +1 and +5 on the right. They must
   be readable at arm's length on a music stand and must not double-apply on a fast double tap.
 - **Tempo slider** (`TP-3`). Under the marking. Spans 1 BPM to the Maximum BPM preference (`TP-1`).
-  The `show_tempo_slider` switch hides it (`TP-12`, PREFERENCES §3). The marking stays, and the gap closes.
+  Always shown: no preference hides it.
 - **Tempo marking** (`TP-11`). The Italian name for the current tempo, right-aligned above the
   slider.
 - **Stats row**: Beats/bar, Clicks/beat and the Tap tempo button. The first two show their values;
@@ -193,7 +203,17 @@ Live mode adds an item cursor over a setlist.
 
 Opened by tapping the mini-grid on the Pattern view (`MO-3`, §2.2). Three rows — A accent, B beat,
 C subdivision, each in its sound colour — and one column per subdivision slot, grouped by beat.
-The grid scrolls sideways when the bar does not fit.
+The grid scrolls sideways when the bar does not fit, with the A/B/C labels pinned on the left.
+
+- **Following the playhead.** While playing, the grid scrolls by itself so the playhead never
+  leaves the screen. When the playhead reaches the last beat that is fully visible, the grid
+  scrolls so that beat becomes the first one shown; it moves a beat group at a time, so a beat's
+  cells are never split across the edge. When the bar starts again it scrolls back to beat 1.
+  The scroll is animated, follows the system animation scale (§8, Motion) and is driven by the
+  same clock as the playhead ([ENGINE.md §7](../ENGINE.md)).
+- If the user scrolls by hand while playing, to edit another part of the bar, following stops.
+  It starts again when the playhead comes back into view, or on the next play.
+- The mini-grid of the Pattern view always fits the screen width and never scrolls.
 
 - Tapping a cell turns that row's sound on or off in that slot. A slot can hold any
   combination, all three included, or nothing.
@@ -209,6 +229,10 @@ Must close cleanly with the system back gesture on every supported Android versi
 
 Modal bottom sheets. Settings apply **on change**, not on a confirm button, and the system
 back gesture must not discard them.
+
+The polyrhythm generator is the one exception: it replaces the whole advanced pattern with no
+undo, so nothing changes until **Accept**. Closing it any other way — swiping it down, tapping
+outside it or the back gesture — discards the choices and leaves the grid as it was.
 
 **Speed trainer (`ST-1` to `ST-7`)**
 
@@ -244,7 +268,8 @@ back gesture must not discard them.
   beats": 3 over 4, or 3 and 5 over 4.
 - Only combinations that fit the grid are offered (DOMAIN.md §5.3).
 - Accepting writes the result into the advanced grid, replacing the advanced pattern, and
-  switches to advanced mode. There is no undo.
+  switches to advanced mode. There is no undo. Closing the sheet without Accept changes nothing
+  (above).
 - Opened by the Polyrhythm button in the Pattern tab's action row (§2.2). Which voice takes which
   row is still open (§12).
 
@@ -370,8 +395,8 @@ colours — accent, beat, subdivision — are the user's choice
 colour is never the only signal.
 
 ### Accessibility
-- Minimum touch target 48 dp — including beat lights at 16 beats per bar, which means the
-  row scrolls or wraps rather than shrinking below that.
+- Minimum touch target 48 dp — including beat lights from 8 beats per bar, which is why the
+  row turns compact and then wraps rather than shrinking below that (§2.2).
 - Content descriptions announce state, not just identity: "Beat 1, accented".
 - Layout survives the largest system font and 200 % display size.
 - Full TalkBack traversal of the main screen in a sensible order: tempo → metre → transport →

@@ -201,6 +201,8 @@ cases available — someone has already proven each one is reachable.
 
 ### Boundaries and input
 - [ ] 1 beat per bar: no crash, smooth animation
+- [ ] 8, 9 and 16 beats per bar: lights stay 48 dp apart, wrap after 8, and the current-beat ring
+      is neither cut at the screen edge nor overlapping the other row
 - [ ] Typing an absurd BPM clamps rather than crashes
 - [ ] Bar-counter reset: 0 never resets; an empty or negative entry is rejected
 - [ ] Huge speed-trainer values do not crash
@@ -212,6 +214,8 @@ cases available — someone has already proven each one is reachable.
 - [ ] Controls keep updating after loading a preset
 - [ ] Back out of the timer sheet keeps the new settings
 - [ ] Rotating inside an editor keeps edits
+- [ ] In the maximized grid, a bar wider than the screen scrolls to follow the playhead, back to
+      beat 1 on each new bar; scrolling by hand stops following until the playhead is visible again
 - [ ] List scroll position survives app switching
 
 ### Trainer and timer

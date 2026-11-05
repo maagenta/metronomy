@@ -41,13 +41,12 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 | TP-9 | Tempo % buttons | While playing, the stats row (Beats/bar, Clicks/beat, Tap tempo) is replaced by five percentage buttons — four editable, plus a fixed 100 % — that scale the tempo for slow practice; stopping brings the stats row back. A tap on a button changes the tempo at once, and the tempo slider animates to the new position. There is no swipe between the two rows. | P1 |
 | TP-10 | Editable % values | The user can change the four editable percentages; 100 % is always there. | P2 |
 | TP-11 | Italian tempo markings | Display Largo / Adagio / Andante / Allegro / Vivace / Presto etc. next to the BPM. | P2 |
-| TP-12 | Slider visibility | A preference hides the tempo slider on the main screen (`TP-3`). Hiding it does not change the tempo: the other tempo controls keep working. | P2 |
 
 ## 3. Metre, beats and subdivisions
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| ME-1 | Beats per bar | 1–16 beats per bar, set by −/+ steppers. Must work correctly at 1 beat/bar. | P0 |
+| ME-1 | Beats per bar | 1–16 beats per bar, set by −/+ steppers. Must work correctly at 1 beat/bar. The beat lights keep 48 dp each: from 8 beats the row spans the full width, and above 8 it wraps to a second row (UI-SPEC §2.2). | P0 |
 | ME-2 | Clicks per beat | Subdivisions 1–16 clicks per beat, with a distinct subdivision sound. | P0 |
 | ME-3 | Time-signature agnostic model | No assumption that a beat is a crotchet. The user supplies BPM + beats/bar + subdivision, which must express 4/4, 6/8 (both quaver-beat and dotted-crotchet-beat readings), 5/4, 7/8, compound and odd metres. | P0 |
 | ME-4 | In-app guidance | Help text / link explaining how to map a written time signature onto BPM + beats/bar + subdivision (the single most common support question). | P2 |
@@ -217,6 +216,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Songs and saved speed-trainer exercises | **Out of scope.** Setlists hold presets only; there is no song mode, no song sections and no saved exercises. | — |
 | Sound: per preset or global | **Global.** Sound set, custom sound, mixer, volume and pan apply to the whole app; a preset keeps the music and the practice settings. | [PREFERENCES.md](PREFERENCES.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |
+| Hiding the tempo slider (`TP-12`) | **Dropped.** The slider is always shown, so `TP-12` is a gap. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Where the tempo % buttons go | **In place of the stats row while playing**, with no swipe. A tap animates the tempo slider to the new tempo. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Scope of the latency offset | **One value per output type**: phone speaker, wired/USB, Bluetooth. | [PREFERENCES.md](PREFERENCES.md) |
 | Sounds in the app | **Three**, app-wide: accent, beat, subdivision. Sound sets, Custom, the mixer, the flash colours and the advanced grid's rows all use those three. | [DOMAIN.md §3](DOMAIN.md) |

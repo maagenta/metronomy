@@ -283,20 +283,6 @@ group of Preferences, after Elapsed time.
 - **Why this default:** off, because a stopped metronome showing zeros is the simplest reading:
   nothing on screen belongs to a session that has ended.
 
-### Tempo slider
-
-**Keys** `show_tempo_slider` · **Requirement** `TP-12` · **Control** switch in the Visuals group
-of Preferences.
-
-- Shows or hides the tempo slider on the main screen (`TP-3`). Hiding it does not change the
-  tempo: the ±1 / ±5 buttons, typed entry, tap tempo, the speed trainer and the notification keep
-  working.
-- Where the slider was, the layout closes the gap and nothing takes its place. The tempo marking
-  stays, because it is text and not part of the slider.
-- Live mode has no tempo slider, so the switch only affects the main screen.
-- **Why this default:** on, because the slider shows the whole tempo range at a glance. Off suits
-  players who set the tempo with the buttons.
-
 ### Theme
 
 **Keys** `theme` · **Requirement** `VI-6` · **Control** three-way choice: System, Light, Dark.
