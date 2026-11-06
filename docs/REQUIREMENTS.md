@@ -65,7 +65,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | MO-3 | Advanced rhythms | Grid editor for user-programmed patterns within the bar (e.g. swing). Opened by tapping the advanced grid on the Pattern view, which takes the place of the beat lights. Three rows — the accent, beat and subdivision sounds — and one cell per subdivision slot; a cell plays any of the three sounds, several at once, or none. | P1 |
 | MO-4 | Polyrhythm generator | The user picks two or three voices — 3 over 4, or 3 and 5 over 4 — and the app writes them into the advanced grid, each voice on its own sound, where they play and can be edited like any grid pattern. | P1 |
 
-| MO-5 | Reset | The Reset button in the main screen's action row returns the active mode's pattern to its default (UI-SPEC §2.2). Tempo, volume, trainer and timer are not touched. | P1 |
+| MO-5 | Reset | The Reset button in the main screen's action row returns the active mode's pattern to its default (UI-SPEC §2.2). Tempo, volume, trainer and timer are not touched. No confirmation: a snackbar offers Undo. | P1 |
 
 ## 5. Visual feedback
 

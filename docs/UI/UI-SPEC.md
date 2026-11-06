@@ -142,10 +142,12 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   - **Reset** (`MO-5`) returns the active mode's pattern to its default. In standard mode, that is
     the standard pattern: accent on beat 1, the rest normal. In advanced mode, it is the standard
     pattern converted to a grid (DOMAIN.md §5.2), as the rhythm editor's Reset does. Tempo, volume,
-    trainer and timer are not touched. Scope and confirmation are open (§12).
+    trainer and timer are not touched. It asks for no confirmation: it applies at once, and a
+    snackbar offers Undo, which brings the previous pattern back. Its scope is open (§12).
   - **Polyrhythm** (`MO-4`), in the Pattern tab only, opens the polyrhythm generator (4.2).
   - **Volume** opens the Volume & mixer sheet (4.2). It is one volume for both modes (`SN-4`) and
-    holds the only mute control (`SN-5`).
+    holds the only mute control (`SN-5`). In Vibration only (`SN-8`) it stays, greyed out as
+    disabled, with a vibration icon in place of the speaker, and a tap does nothing.
 - **Not on the main screen:** a separate mute button, a flash shortcut, a wheel and an overflow
   menu. Mute lives in the Volume sheet. The flash switch lives in Preferences (`VI-4`). The wheel
   is retired (§12).
@@ -220,7 +222,8 @@ The grid scrolls sideways when the bar does not fit, with the A/B/C labels pinne
 - Beats and clicks per beat are set here too. Cells whose position still exists keep their
   sounds — going from 2 to 4 clicks keeps both; going from 3 to 2 keeps only the first — and new
   cells start empty.
-- Reset returns the grid to the standard pattern, converted (DOMAIN.md §5.2).
+- Reset returns the grid to the standard pattern, converted (DOMAIN.md §5.2), with no
+  confirmation and the same Undo snackbar as the action row's Reset (§2.2).
 - A preview Play scrubs the bar. Tapping a row name auditions its sound.
 
 Must close cleanly with the system back gesture on every supported Android version, and must survive rotation without losing edits.
@@ -475,7 +478,7 @@ Open questions this spec does not decide yet:
 6. **Wheel.** The guide has no wheel, so `TP-2` is retired and tempo is set by the ±1 / ±5 buttons
    and the slider. `TP-5` now uses long-press on the BPM readout only. Confirm.
 7. **Reset scope.** Reset (§2.2) resets only the active mode's pattern. Decide whether it should
-   also reset tempo or meter, and whether it asks for confirmation.
+   also reset tempo or meter. Confirmation is settled: none, and an Undo snackbar follows (§2.2).
 8. **Mute and flash.** The main screen has no one-tap mute (it is in the Volume sheet only) and no
    flash shortcut. `SN-5` is changed to match. Confirm, or add a shortcut back.
 9. **Tablet and landscape.** The guide covers phone portrait only. §2.3 and §2.4 must be redone to

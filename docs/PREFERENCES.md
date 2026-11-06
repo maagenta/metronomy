@@ -134,7 +134,9 @@ can vary its strength.
 - **With sound**: the click and the pulse together. Mute (`SN-5`) silences the click, not the
   pulse.
 - **Vibration only**: no sound at all. Sound settings, the volume & mixer sheet and mute disappear
-  from the app, along with the Volume button and the Sounds entry in the Menu tab (`SN-8`). With
+  from the app, along with the Sounds entry in the Menu tab (`SN-8`). The Volume button stays,
+  greyed out as disabled and with a vibration icon, so the mode shows on the main screen; a tap
+  does nothing. With
   nothing to hear, Metronomy never asks for audio focus, and other apps' audio does not pause it
   (§4).
 - Pulses follow the same clock as the visuals, latency offset included

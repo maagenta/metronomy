@@ -126,14 +126,14 @@ Views
 │   │   ├── 1.7.1 1 beat per bar ................ ✓ 1.7.1-Main-beats.per.bar-1.html
 │   │   └── 1.7.2 16 beats per bar .............. ✓ 1.7.2-Main-beats.per.bar-16.html
 │   │       └── 1.7.2.1 with counters ........... ✓ 1.7.2.1-Main-beats.per.bar-16-counters.html
-│   ├── 1.8  vibration only
+│   ├── 1.8  vibration only ..................... ✓ 1.8-Main-vibration.only.html
 │   ├── 1.9  BPM entry .......................... dialog
 │   ├── 1.10 beats and clicks input ............. dialog or inline
 │   ├── 1.11 save preset ........................ dialog
-│   └── 1.12 reset .............................. dialog or snackbar
+│   └── 1.12 reset .............................. snackbar
 ├── 2  Pattern tab .............................. ✓ 2-Patterns.html
 │   ├── 2.1  rhythm editor (grid maximized) ..... ✓ 2.1-Patterns-maximized.html
-│   │   ├── 2.1.1 reset grid .................... dialog or snackbar
+│   │   ├── 2.1.1 reset grid .................... snackbar
 │   │   └── 2.1.2 with counters ................. ✓ 2.1.2-Patterns-maximized-counters.html
 │   ├── 2.2  polyrhythm generator ............... sheet
 │   └── 2.3  playing ............................ ✓ 2.3-Patterns-playing.html
@@ -248,9 +248,9 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
 | 0.4.1 | Collapse chevron | ✓ `0.4.1-Collapse.chevron.js` | every Metronome and Pattern file | not in the docs | The chevron that hides the stats, transport and action rows; pointing up in the `collapsed` view (1.5, 1.5.1); the small one of the `maximized` grid (2.1, 2.1.2). |
-| 0.4.2 | Stats row | ✓ `0.4.2-Stats.row.js` | 1, 1.4, 2; later 4.3 | `TP-6`, `TP-7` | Beats/bar · Clicks/beat · Tap tempo, while stopped. |
+| 0.4.2 | Stats row | ✓ `0.4.2-Stats.row.js` | 1, 1.4, 1.8, 2; later 4.3 | `TP-6`, `TP-7` | Beats/bar · Clicks/beat · Tap tempo, while stopped. |
 | 0.4.3 | Transport row | ✓ `0.4.3-Transport.row.js` | every Metronome file, 2, 2.3; later 4.3 | `ST-5`, `TM-1`, `TM-3`, `TM-5` | Trainer · Play (0.0.7) · Timer; `playing`: Stop and Pause. `collapsed`: Play or Stop alone, centred (1.5, 1.5.1). |
-| 0.4.4 | Action row | ✓ `0.4.4-Action.row.js` | 1–1.4.3, 1.7.1–1.7.2.1, 2, 2.3; later 4.3 | `PR-1`, `MO-5`, `MO-4`, `SN-4`, `SN-5` | Save · Reset · Volume, icon buttons (0.0.6), with Polyrhythm before Volume in the Pattern tab (`polyrhythm`). |
+| 0.4.4 | Action row | ✓ `0.4.4-Action.row.js` | 1–1.4.3, 1.7.1–1.8, 2, 2.3; later 4.3 | `PR-1`, `MO-5`, `MO-4`, `SN-4`, `SN-5`, `SN-8` | Save · Reset · Volume, icon buttons (0.0.6), with Polyrhythm before Volume in the Pattern tab (`polyrhythm`). In Vibration only, Volume is greyed out with a vibration icon (`vibration`, 1.8). |
 | 0.4.5 | Editor transport | ✓ `0.4.5-Editor.transport.js` | 2.1, 2.1.2 | `MO-3` | Beats/bar · Play (0.0.7) · Clicks/beat, under the maximized grid. |
 | 0.4.6 | Mixer button | ✓ `0.4.6-Mixer.button.js` | 2.1, 2.1.2 | not in the docs | The Mixer button at the top right of the maximized grid; what it opens is open (N8). |
 
@@ -273,7 +273,7 @@ Not drawn yet: each becomes a component when it is.
 | ID | Component | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
 | 0.6.1 | Long-press help | Overlay | `0.6.1-Long.press.help.js` | `SE-3` · P2 | One tooltip for any control, icon or preference row. |
-| 0.6.2 | Snackbar | Snackbar | `0.6.2-Snackbar.js` | — | One template for: undo after a delete; "Saved at 420 BPM, playing at 300. Raise Maximum BPM in Preferences."; the one-time hint to raise the audio buffer, linking to its row; "Page Down moved from Next item". |
+| 0.6.2 | Snackbar | Snackbar | `0.6.2-Snackbar.js` | — | One template for: undo after a delete or a Reset; "Saved at 420 BPM, playing at 300. Raise Maximum BPM in Preferences."; the one-time hint to raise the audio buffer, linking to its row; "Page Down moved from Next item". |
 | 0.6.3 | Inline error | Inline | in its view | UI-SPEC §8 · P1 | A specific message, never a toast that says "Error": audio device failure on the main screen and in Live mode, import failure in 5.1.5. |
 | 0.6.4 | Screen flash | Overlay | `0.6.4-Screen.flash.js` | `VI-4` · P2 | The whole screen in the colour of the sound that clicked, fading before the next click. Also in Live mode. |
 
@@ -300,11 +300,11 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 | 1.7.1 | 1 beat per bar | State | ✓ `1.7.1-Main-beats.per.bar-1.html` | `ME-1`, `VI-2` · P0 | One light, centred, lit for the first half of every beat, and a smooth animation, a case that is easy to regress (UI-SPEC §2.2). Playing. |
 | 1.7.2 | 16 beats per bar | State | ✓ `1.7.2-Main-beats.per.bar-16.html` | `ME-1`, `NF-6` · P0 | Two compact rows of eight (UI-SPEC §2.2): full width with 3 px side margins, 48 dp per light, 24 px between rows; the current beat grows 15 % with a 2 px white ring, so it neither overlaps nor is cut off. Playing. |
 | 1.7.2.1 | 16 beats with counters | State | ✓ `1.7.2.1-Main-beats.per.bar-16-counters.html` | `ME-1`, `TM-4`, `TM-8`, `VI-2` · P2 | 1.7.2 with Time · Bar · Beat above the two rows of lights and the animation track below them, as 1.4.2; vertical spacing tightened so the page still fits. Playing. |
-| 1.8 | Vibration only | State | prop | `SN-8` · P3 | No Volume button in the action row. |
+| 1.8 | Vibration only | State | ✓ `1.8-Main-vibration.only.html` | `SN-8` · P3 | The Volume button stays in the action row, greyed out as disabled, with a vibration icon in place of the speaker: it shows the mode and does nothing on a tap. |
 | 1.9 | BPM entry | Dialog | `1.9-Main-bpm.entry.html` | `TP-5` · P1 | Opened by a long-press on the readout. A number field; letters rejected, values outside 1 to Maximum BPM clamped. |
 | 1.10 | Beats and clicks input | Dialog or inline | `1.10-Main-beats.and.clicks.html` | `ME-1`, `ME-2` · P0 | 1–16 for each. Steppers, as REQUIREMENTS says, or a picker on tap: open (UI-SPEC §12.1). |
 | 1.11 | Save preset | Dialog | `1.11-Main-save.html` | `PR-1` · P1 | A name field, filled in with a generated name such as "74 bpm, 4 beats per bar", as Library-presets shows. Whether it can update the preset that was loaded is open (N4). |
-| 1.12 | Reset | Dialog or snackbar | `1.12-Main-reset.html` | `MO-5` · P1 | A confirmation, an undo snackbar, or nothing: open (UI-SPEC §12.7). |
+| 1.12 | Reset | Snackbar | `1.12-Main-reset.html` | `MO-5` · P1 | No confirmation: the pattern resets at once and the snackbar (0.6.2) offers Undo. What else Reset covers is open (UI-SPEC §12.7). |
 
 ## 2. Pattern tab
 
@@ -316,7 +316,7 @@ polyrhythm button appears only here, in the action row between Reset and Volume
 |---|---|---|---|---|---|
 | 2 | Pattern tab | Tab | ✓ `2-Patterns.html` | `MO-3` · P1 | The mini-grid in place of the lights: three rows in the sound colours, one column per slot, and a playhead. Action row: Save · Reset · Polyrhythm · Volume. The file shows the stopped state. |
 | 2.1 | Rhythm editor | State | ✓ `2.1-Patterns-maximized.html` | `MO-3` · P1 | The grid maximized: A/B/C labels (a tap plays the sound), beat numbers and separators, playhead; a Mixer button; Beats/bar · Play · Clicks/beat; a − BPM + strip. A tap on a cell turns that sound on or off. While playing, the grid scrolls by itself to follow the playhead (UI-SPEC §4.1); the static mockup cannot show it. The mockup reaches it with the chevron, as 1.5; UI-SPEC opens the editor as its own screen by tapping the mini-grid (N8). |
-| 2.1.1 | Reset grid | Dialog or snackbar | `2.1.1-Patterns-maximized-reset.html` | `MO-5` · P1 | Back to the standard pattern converted to a grid (DOMAIN §5.2). Where its button sits is open (N8); whether it asks is open as in 1.12. |
+| 2.1.1 | Reset grid | Snackbar | `2.1.1-Patterns-maximized-reset.html` | `MO-5` · P1 | Back to the standard pattern converted to a grid (DOMAIN §5.2). Where its button sits is open (N8); no confirmation, and the Undo snackbar as in 1.12. |
 | 2.1.2 | Editor with counters | State | ✓ `2.1.2-Patterns-maximized-counters.html` | `TM-4`, `TM-8` · P2 | The counters row, Time · Bar · Beat, across the top beside Mixer. |
 | 2.2 | Polyrhythm generator | Sheet | `2.2-Patterns-polyrhythm.html` | `MO-4` · P1 | A pulse picker (beats per bar) and one or two more voices, read "3 over 4" or "3 and 5 over 4"; only combinations that fit are offered; a line saying the grid will be replaced with no undo; Accept. Which voice takes which row is open (UI-SPEC §12.3). |
 | 2.3 | Pattern playing | State | ✓ `2.3-Patterns-playing.html` | `MO-3` · P1 | As 1.1, in the Pattern tab: Stop, Pause, the tempo % buttons, and the playhead on the mini-grid. |
