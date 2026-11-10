@@ -7,7 +7,7 @@
 ## Context
 
 The original app we are modelling splits at a clear line: the metronome, all four modes, the
-speed trainer, the timer and the sound options are free; presets, songs, setlists, live mode
+tempo trainer, the timer and the sound options are free; presets, songs, setlists, live mode
 and export are Pro. Its free build carries ads. (Songs and the drum mode are out of scope for
 this app; they are listed here only because they are part of the original's split.)
 

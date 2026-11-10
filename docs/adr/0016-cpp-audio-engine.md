@@ -1,0 +1,57 @@
+# ADR-0016 — C++17 audio engine (supersedes ADR-0001)
+
+- **Status:** Accepted
+- **Date:** 2026-11-05
+- **Supersedes:** [ADR-0001](0001-pure-kotlin-audio-engine.md) (pure Kotlin engine, no NDK)
+
+## Context
+
+ADR-0001 decided that the audio engine would be written in Kotlin, with no NDK and no C++.
+Its main arguments were that timing accuracy comes from the scheduling model and not from the
+language ([ADR-0002](0002-sample-domain-scheduling.md)), that the timing model can be tested on
+the JVM with no device, and that one language and one toolchain are simpler.
+
+On 2026-11-05 the project owner decided that the engine is a C++17 library. The reasons for the
+change are not recorded here yet: **[to be completed by the owner]**. The engine already exists as
+the `tickwave/` library, with its tests run by CTest.
+
+The timing rules do not depend on the language. They are R1 and R2 in ADR-0002 and the arithmetic
+in ENGINE.md §4, and they stay in force. ADR-0002, ADR-0003 and ADR-0004 are unchanged.
+
+## Decision
+
+The audio engine is a **C++17 library**, `tickwave`. It covers the scheduler, the renderer, the
+mixer, the voices and the timing arithmetic, and the logic for the timer, count-in and speed
+tempo trainer (ENGINE.md §4–§9).
+
+- The library has no Android or UI dependency. It renders into buffers handed to it through an
+  `AudioSink` interface, as [ADR-0005](0005-engine-module-has-no-android.md) requires, now in C++.
+- The Android app (Kotlin, Compose, Room, DataStore) calls the engine through a JNI boundary.
+  The exact shape of that boundary and of the Android output backend is decided separately
+  (PROPERTIES-1, C12).
+- Everything that decides what the user sees and stores stays in Kotlin: presets, setlists,
+  preferences and the file format ([ADR-0009](0009-room-and-datastore.md),
+  [ADR-0010](0010-json-metronomy-format.md)).
+- R1 (positions are integer arithmetic computed from an index) and R2 (the render loop allocates
+  nothing, locks nothing and blocks only on the sink write) apply unchanged.
+
+## Consequences
+
+- The costs that ADR-0001 listed for a native engine now apply and are accepted: a JNI boundary,
+  ABI splits and an NDK build.
+- The test strategy changes from JVM unit tests to host C++ tests run by CTest. They still need no
+  device, and they still run on every commit in milliseconds. TESTING.md must say so.
+- R2 is enforced by a C++ test: the render path runs under an allocation counter after warm-up,
+  in place of the JVM allocation recorder.
+- The `AtomicReference<PlaybackConfig>` of [ADR-0006](0006-immutable-config-snapshots.md) becomes an
+  atomic pointer to an immutable snapshot. The decision of ADR-0006 does not change. How superseded
+  snapshots are released is still open (PROPERTIES-1, C14).
+- The licence split of [ADR-0013](0013-open-source-and-licensing.md) refers to the library, not to a
+  Kotlin module.
+
+## Alternatives considered
+
+| Option | Note |
+|---|---|
+| Pure Kotlin engine | Decided in ADR-0001; superseded by this ADR |
+| Oboe / AAudio as the output backend | Rejected for latency in ADR-0001. Whether it is used on Android is open (PROPERTIES-1, C12) |

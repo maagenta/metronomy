@@ -53,5 +53,5 @@ Two rules follow, and they are the load-bearing constraints of the whole codebas
 |---|---|
 | `postDelayed` / coroutine timers | Jitter and accumulation; the central thing this ADR forbids |
 | Absolute-time rescheduling with `nanoTime` | Fixes accumulation, not jitter; still ±10–30 ms per click |
-| Pre-rendering a whole loop as one buffer | Cannot change tempo without a seam; memory grows with bar length; breaks the trainer |
+| Pre-rendering a whole loop as one buffer | Cannot change tempo without a seam; memory grows with bar length; breaks the speed trainer |
 | Hardware/`AlarmManager` timers | Coarser still, and power-managed |

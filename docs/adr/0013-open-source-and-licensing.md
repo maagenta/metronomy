@@ -28,8 +28,8 @@ agreement. Two alternatives, if the default is not wanted:
 
 - **GPL-3.0** — prevents anyone shipping a closed, ad-supported fork on Play. The strongest
   argument for it is precisely the thing ADR-0011 is about. F-Droid-friendly.
-- **Apache-2.0 for `:core:engine`, GPL-3.0 for the app** — the engine is genuinely reusable
-  on its own (a pure-Kotlin, drift-free metronome engine is a decent library in its own
+- **Apache-2.0 for the engine library `tickwave` (C++), GPL-3.0 for the app** — the engine is genuinely reusable
+  on its own (a C++, drift-free metronome engine is a decent library in its own
   right), while the app itself stays copyleft. More administrative work; a real option.
 
 ### 2. What may be copied from other apps — and what may not
@@ -89,7 +89,7 @@ conduct, and CI that runs L0/L1 tests plus the allocation test on every push (TE
 - A contributor adding a telemetry library, an ad SDK or an unlicensed sample is a defect to
   be caught in review, not a judgement call.
 - The test suite is the main defence against drive-by regressions in a codebase with no
-  full-time owner. That it runs in milliseconds on the JVM with no device
+  full-time owner. That it runs in milliseconds on the host with no device
   ([ADR-0005](0005-engine-module-has-no-android.md)) matters much more for an open-source
   project than it would for a closed one.
 - This documentation set is itself part of the decision. A contributor who cannot discover

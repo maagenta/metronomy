@@ -2,10 +2,11 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Amended:** 2026-11-05 — the engine is a C++17 library ([ADR-0016](0016-cpp-audio-engine.md)). The rule below still holds, with C++ headers in place of Android imports.
 
 ## Context
 
-With the engine in Kotlin ([ADR-0001](0001-pure-kotlin-audio-engine.md)), there is a choice
+With the engine in C++ ([ADR-0016](0016-cpp-audio-engine.md)), there is a choice
 about where the Android API surface sits. The path of least resistance is for the engine to
 own its `AudioTrack` directly.
 
@@ -16,19 +17,19 @@ correctness is least visible by inspection, that is the wrong trade.
 ## Decision
 
 ```
-:core:model     pure Kotlin
-:core:engine    pure Kotlin   <-- no android.* imports, enforced
-:core:audio     Android       AudioTrack, timestamps, focus, service
+tickwave        C++17         <-- no Android headers or libraries, enforced
+:core:model     Kotlin        app domain types
+:core:audio     Android       platform sink (AudioTrack, see PROPERTIES-1 C12), timestamps, focus, service
 ```
 
-`:core:engine` renders into a `FloatArray` provided by an `AudioSink` interface it does not
-implement. `:core:audio` provides `AudioTrackSink`; tests provide `OfflineSink`.
+`tickwave` renders into a float buffer provided by an `AudioSink` interface it does not
+implement. `:core:audio` provides the Android sink; tests provide `OfflineSink`.
 
-The `android.*` ban is enforced by a dependency rule in the build, not by convention.
+The ban on Android headers is enforced by a dependency rule in the build, not by convention.
 
 ## Consequences
 
-- The entire timing model, schedule compiler, mixer, trainer, timer and count-in run in JVM
+- The entire timing model, schedule compiler, mixer, tempo trainer, timer and count-in run in host
   unit tests measured in milliseconds. CI runs them on every commit (TESTING.md §2–3).
 - Offline rendering is free, which gives three things at no extra cost: onset-detection tests
   of the real render path, audio export (`SN-7`), and deterministic reproduction of any
@@ -44,5 +45,5 @@ The `android.*` ban is enforced by a dependency rule in the build, not by conven
 | Option | Rejected because |
 |---|---|
 | Engine owns `AudioTrack` | Makes the most important logic testable only on a device |
-| Robolectric to fake `AudioTrack` | Shadows real-time audio behaviour poorly; slower than a JVM test for no gain |
+| Robolectric to fake `AudioTrack` | Shadows real-time audio behaviour poorly; slower than a host test for no gain |
 | Full Kotlin Multiplatform now | Right shape, premature; ADR-0005 keeps the door open without the cost |

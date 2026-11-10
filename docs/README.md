@@ -1,7 +1,7 @@
 # Metronomy — documentation
 
 An Android metronome.
-Kotlin throughout, including the audio engine. No NDK, no C++.
+Kotlin for the app: UI, data and file format. The audio engine is a C++17 library, `tickwave` ([ADR-0016](adr/0016-cpp-audio-engine.md)).
 Open source, every feature free, no ads, no billing, no tracking.
 
 ## Map
@@ -20,14 +20,14 @@ Open source, every feature free, no ads, no billing, no tracking.
 
 ## Reading order for someone new
 
-`DOMAIN.md` → `adr/0001` and `adr/0002` → `ENGINE.md`.
+`DOMAIN.md` → `adr/0002` and `adr/0016` → `ENGINE.md`.
 
 Those four explain the product and the one idea the whole implementation rests on:
 **beats are rendered at computed sample offsets inside a continuous PCM stream, never fired by a timer.**
 
 ## Status
 
-Specification only. No code yet.
+Specification for the app. The engine library has code in `tickwave/`.
 
 ## Conventions
 

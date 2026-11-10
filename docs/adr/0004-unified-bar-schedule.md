@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-10-13
 - **Amended:** 2026-11-02 — two modes, not three: a polyrhythm is written into the advanced grid, not a mode. The decision itself is unchanged.
+- **Amended:** 2026-11-05 — standard and advanced share one pattern type; beats may have different numbers of cells ([ADR-0019](0019-flexible-beat-cells.md)). The decision itself is unchanged; the `toAdvanced()` conversion mentioned below is no longer needed.
 
 ## Context
 
@@ -32,7 +33,7 @@ Compilation happens off the audio thread, once per change (DOMAIN.md §5).
 
 ## Consequences
 
-- Cross-cutting features — tempo %, count-in, timer, trainer, mute, export, visuals — are
+- Cross-cutting features — tempo %, count-in, timer, tempo trainer, mute, export, visuals — are
   written once and work in every mode by construction. This bug class cannot occur.
 - Standard mode is provably a special case of advanced mode: a property test asserts that a
   standard pattern and its equivalent advanced grid compile to **identical** schedules. The

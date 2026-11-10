@@ -16,7 +16,7 @@ UI thread and can stall a render past its deadline. A command queue works but sp
 
 ## Decision
 
-A single `AtomicReference<PlaybackConfig>`. `PlaybackConfig` is deeply immutable and always
+A single atomic reference to an immutable `PlaybackConfig` snapshot: an atomic pointer in the C++ engine ([ADR-0016](0016-cpp-audio-engine.md)). `PlaybackConfig` is deeply immutable and always
 internally consistent. The UI builds a whole new one and swaps it in. The audio thread reads
 it **once per block** and compares by identity:
 
