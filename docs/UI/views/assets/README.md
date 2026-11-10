@@ -16,13 +16,16 @@ changed.
   numbered by its row in views.md. A page lays out the screen and places the components on it,
   each set by its attributes.
 - `../components/` — the pieces the pages share, one custom element per file, numbered by its row
-  in views.md §0. `components.js` loads them all, and is the only script a page includes. The
+  in views.md §0. `components.js` loads them all, and is the only script a page needs to draw itself. The
   values to replicate live in the inline `style="…"` attributes inside each component and in the
   CSS at the top of its file.
 - `../components/subcomponents/` — the pieces that more than one component draws inside itself,
   one per file, numbered by its row in views.md §0.0. `subcomponents.js` loads them all.
 - `assets/*.ttf`, `assets/*.otf` — the font files. Subcomponents 0.0.9 and 0.0.10 declare them;
   a page only names Rubik, with `font-family: 'Rubik'` on its outer box.
+- `assets/live.mode.js` — mock only: makes the Live mode pages (views.md 4.5 and its states)
+  work, through a sample setlist. Those pages draw their view with the reference values and
+  include it last in the body; with `data-play` on its tag, the page starts playing as it opens.
 - `assets/support.js`, `assets/vendor/` — the runtime of the design tool the pages were exported
   from. No page uses it any more.
 
@@ -53,6 +56,9 @@ one with the attributes that the comment at the top of its file lists:
   without changing the component: `<mt-collapse-chevron style="margin-top: 0px">`.
 - The tag is `mt-` and the words of the file's name in lower case, joined by `-`:
   `0.2.2-Beat.lights.js` defines `<mt-beat-lights>`.
+- A component that holds content, as Bottom sheet does, is drawn once the page has been read: the
+  browser calls it at the opening tag, before it has read what the tag holds. It then moves that
+  content into place.
 - A new component is a file in `components/`, named after its row in views.md §0, and a line in
   `components.js`, in the order of the map. Its file starts by importing the subcomponents.
 

@@ -10,7 +10,7 @@ Covers the on-device database, the user preference store, and the `.metronomy` i
 |---|---|---|
 | Presets, setlists | **Room** (SQLite) | relational, referenced by id, needs transactions |
 | App preferences — [PREFERENCES.md](PREFERENCES.md) | **DataStore (Proto)** | small, typed, no relations |
-| Current state: what a preset saves (tempo, metre, accents, mode, count-in, timer, trainer), the patterns of **both** modes, plus tempo %, volume, mute and mixer | **DataStore** | must survive process death and restore exactly (`DP-6`); switching modes loses neither pattern (DOMAIN.md §6) |
+| Current state: what a preset saves (tempo, metre, accents, mode, count-in, timer, tempo trainer), the patterns of **both** modes, plus tempo %, volume, mute and mixer | **DataStore** | must survive process death and restore exactly (`DP-6`); switching modes loses neither pattern (DOMAIN.md §6) |
 | Sound sets: three WAV files each | assets, decoded into memory | not user data; rendered by our own script (ENGINE.md §5) |
 
 The *current state* is deliberately not a Room row. Settings must never be lost on rotation or after loading a preset. One typed, continuously-persisted state object with a single writer removes that class.
@@ -28,13 +28,12 @@ preset(
   sort_index    INTEGER NOT NULL,
   mode          TEXT NOT NULL,            -- STANDARD | ADVANCED
   micro_bpm     INTEGER NOT NULL,         -- BPM * 1e6
-  beats_per_bar INTEGER NOT NULL,         -- 1..16
-  clicks_per_beat INTEGER NOT NULL,       -- 1..16
-  pattern_json  TEXT NOT NULL,            -- mode-specific payload, see 2.1
+  beats_per_bar INTEGER NOT NULL,         -- 1..16; the number of beats, for listing
+  pattern_json  TEXT NOT NULL,            -- the whole pattern: every beat and its cells, see 2.1
   -- no sound, volume, mixer or pan columns: those are global (§1, §3)
-  count_in_json TEXT,
-  timer_json    TEXT,
-  trainer_json  TEXT                      -- speed-trainer spec, inline; null if none
+  count_in_json TEXT NOT NULL,            -- on or off, unit and length; off keeps the values
+  timer_json    TEXT NOT NULL,            -- on or off, unit, bars and seconds; off keeps the values
+  tempo_trainer_json TEXT NOT NULL        -- speed trainer and Mute bars/beats, inline; off keeps the values
 )
 
 setlist(id TEXT PRIMARY KEY, name TEXT NOT NULL, created_at INTEGER, updated_at INTEGER,
@@ -196,23 +195,27 @@ Not compressed — these files are kilobytes, and plain JSON is inspectable and 
       "name": "Gigue — 6/8 in 2",
       "mode": "STANDARD",
       "bpm": 72,
-      "beatsPerBar": 2,
-      "clicksPerBeat": 3,
       "beats": [
-        { "accent": "ACCENT" },
-        { "accent": "NORMAL" }
+        { "slots": [["ACCENT"], ["SUBDIVISION"], ["SUBDIVISION"]] },
+        { "slots": [["BEAT"], ["SUBDIVISION"], ["SUBDIVISION"]] }
       ],
-      "countIn": { "type": "BARS", "n": 1 },
-      "timer": null,
-      "trainer": null
+      "countIn": { "enabled": true, "type": "BARS", "n": 1 },
+      "timer": { "enabled": false, "type": "BARS", "bars": 16, "seconds": 0 },
+      "tempoTrainer": {
+        "speed": null,
+        "mute": {
+          "enabled": false,
+          "regularBars": { "enabled": false, "playBars": 3, "muteBars": 1 },
+          "randomBars": { "enabled": false, "percent": 20, "increaseOverSeconds": 0 },
+          "randomBeats": { "enabled": false, "percent": 20, "increaseOverSeconds": 0 }
+        }
+      }
     },
     {
       "id": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d002",
       "name": "Shuffle",
       "mode": "ADVANCED",
       "bpm": 96,
-      "beatsPerBar": 4,
-      "clicksPerBeat": 3,
       "beats": [
         { "slots": [["ACCENT"], [], ["SUBDIVISION"]] },
         { "slots": [["BEAT"],   [], ["SUBDIVISION"]] },
@@ -256,11 +259,13 @@ Every numeric field is validated on import. The table is normative.
 | Field | Rule | On violation |
 |---|---|---|
 | `bpm` | 1 – 900 | clamp |
-| `beatsPerBar` | 1 – 16 | clamp |
-| `clicksPerBeat` | 1 – 16 | clamp |
-| `beats[]` length | == `beatsPerBar` | pad with `NORMAL` / truncate |
-| `slots[]` length | == `clicksPerBeat` | pad with `[]` (silence) / truncate |
+| `beats[]` length | 1 – 16 | truncate to 16; an empty list rejects the file |
+| each beat's `slots[]` length | 1 – 16 | truncate to 16; an empty list becomes one silent click `[]` |
 | each slot | 0 – 3 of `ACCENT`, `BEAT`, `SUBDIVISION`, no repeats | drop unknown and repeated names |
+| `countIn.n` | 1 – 99 | clamp |
+| `timer.bars` | 1 – 9999 | clamp |
+| `timer.seconds` | 0 – 5999 (99:59); 0 means no time set | clamp |
+| `countIn`, `timer` absent | off, with the default values (DOMAIN §6) | use the default |
 | `items[]` | ≤ 500 per setlist | reject file |
 | `presets[]` | ≤ 2 000 per file | reject file |
 | `name` | 1 – 120 chars after trim | truncate; blank → generated name |

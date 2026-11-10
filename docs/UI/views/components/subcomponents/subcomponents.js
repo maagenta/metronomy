@@ -24,6 +24,13 @@
     "0.0.8-Switch.js",
     "0.0.9-Rubik.font.js",
     "0.0.10-Lobster.font.js",
+    "0.0.11-Countdown.js",
+    "0.0.12-Number.field.js",
+    "0.0.13-Segmented.buttons.js",
+    "0.0.14-Checkbox.js",
+    "0.0.15-Slider.js",
+    "0.0.16-Dropdown.js",
+    "0.0.17-Pause.icon.js",
   ];
   const base = document.currentScript.src;
   for (const file of files) {

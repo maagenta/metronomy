@@ -21,8 +21,8 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 |---|---|---|---|
 | EN-1 | Sample-accurate scheduling | Beats scheduled on the audio clock (frame counts), never on `Handler`/`postDelayed`. No cumulative drift: ≤1 ms deviation over 10 min at any tempo. | P0 |
 | EN-2 | Low-latency output | `AudioTrack` with `PERFORMANCE_MODE_LOW_LATENCY` at the device's native sample rate. Target 30–40 ms play-press-to-first-click at the default buffer. Latency is not accuracy — see ENGINE.md §6. | P1 |
-| EN-3 | Pure Kotlin engine | No NDK, no C++. Render loop allocates nothing after warm-up (enforced by test), reads an immutable config snapshot per block, blocks only on the sink write. `:core:engine` has no `android.*` dependency. See [ADR-0001](adr/0001-pure-kotlin-audio-engine.md), [ADR-0005](adr/0005-engine-module-has-no-android.md). | P0 |
-| EN-4 | Live parameter changes | Changing BPM, beats/bar, subdivision or sound while playing takes effect without stopping, stuttering or losing phase. | P0 |
+| EN-3 | C++ audio engine | The engine is a C++17 library, `tickwave/`. Render loop allocates nothing after warm-up (enforced by test), reads an immutable config snapshot per block, blocks only on the sink write. The library has no Android or UI dependency. See [ADR-0016](adr/0016-cpp-audio-engine.md), [ADR-0005](adr/0005-engine-module-has-no-android.md). | P0 |
+| EN-4 | Live parameter changes | Changing BPM, beats/bar or subdivision while playing takes effect without stopping, stuttering or losing phase. Sound changes take effect at the next start ([ADR-0018](adr/0018-sound-changes-at-next-start.md)). | P0 |
 | EN-5 | Manual latency offset | Preference to shift the visuals against the audio (± ms) so they line up on laggy outputs, remembered separately for the phone speaker, wired/USB and Bluetooth. | P2 |
 | EN-6 | First-beat integrity | First beat after play must never be clipped or muffled. | P0 |
 | EN-7 | Glitch-free pause/resume | Pausing at the exact instant of a beat must not leave the timer counting or double-fire. | P1 |
@@ -34,7 +34,7 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 | TP-1 | BPM range | 1–300 BPM by default; preference raises ceiling to 900 BPM. Min is 1 BPM, max 300 → 900. | P0 |
 | TP-3 | Slider input | Horizontal slider for coarse sweeps across the range. | P1 |
 | TP-4 | Nudge buttons | −1 / +1 and −5 / +5 buttons flanking the BPM readout, readable at a glance, one-handed reach. These are the primary tempo input. | P0 |
-| TP-5 | Numeric entry | Long-press the BPM readout to type an exact BPM. Must not crash on absurd input. | P1 |
+| TP-5 | Numeric entry | Long-press the BPM readout to open a sheet and type an exact BPM. Must not crash on absurd input. | P1 |
 | TP-6 | Tap tempo | A Tap tempo button in the main screen's stats row averages recent taps into a BPM. | P0 |
 | TP-7 | Tap-to-start | Tapping tempo while stopped starts the metronome; preference to disable this. | P2 |
 | TP-8 | Tap-to-realign | Tapping while playing re-aligns beat phase to the taps. | P2 |
@@ -46,11 +46,11 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| ME-1 | Beats per bar | 1–16 beats per bar, set by −/+ steppers. Must work correctly at 1 beat/bar. The beat lights keep 48 dp each: from 8 beats the row spans the full width, and above 8 it wraps to a second row (UI-SPEC §2.2). | P0 |
-| ME-2 | Clicks per beat | Subdivisions 1–16 clicks per beat, with a distinct subdivision sound. | P0 |
+| ME-1 | Beats per bar | 1–16 beats per bar, chosen from a dropdown in the stats row. Must work correctly at 1 beat/bar. The beat lights keep 48 dp each: from 8 beats the row spans the full width, and above 8 it wraps to a second row (UI-SPEC §2.2). | P0 |
+| ME-2 | Clicks per beat | Subdivisions 1–16 clicks per beat, with a distinct subdivision sound. The main control sets every beat to the same number; the advanced grid lets each beat have its own number. Any click can play any combination of the three sounds, or none, in any position ([ADR-0019](adr/0019-flexible-beat-cells.md)). | P0 |
 | ME-3 | Time-signature agnostic model | No assumption that a beat is a crotchet. The user supplies BPM + beats/bar + subdivision, which must express 4/4, 6/8 (both quaver-beat and dotted-crotchet-beat readings), 5/4, 7/8, compound and odd metres. | P0 |
 | ME-4 | In-app guidance | Help text / link explaining how to map a written time signature onto BPM + beats/bar + subdivision (the single most common support question). | P2 |
-| ME-5 | Per-beat accent cycle | Tapping a beat light cycles **accented → normal → muted**, with distinct colours. Any beat can be accented. A new pattern accents beat 1; changing beats/bar keeps the state of the beats that remain, and new beats come in normal. | P0 |
+| ME-5 | Per-beat accent cycle | Tapping a beat light cycles **accented → normal → muted**, with distinct colours. Any beat can be accented. A new pattern accents beat 1; changing beats/bar keeps the state of the beats that remain, and new beats come in normal. A muted beat silences all its clicks, subdivisions included. | P0 |
 | ME-6 | Beats/bar is audible only via accents | Changing beats/bar changes the audible rhythm only when at least one beat is accented or muted — document this, don't "fix" it. | P1 |
 
 ## 4. Modes
@@ -65,7 +65,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | MO-3 | Advanced rhythms | Grid editor for user-programmed patterns within the bar (e.g. swing). Opened by tapping the advanced grid on the Pattern view, which takes the place of the beat lights. Three rows — the accent, beat and subdivision sounds — and one cell per subdivision slot; a cell plays any of the three sounds, several at once, or none. | P1 |
 | MO-4 | Polyrhythm generator | The user picks two or three voices — 3 over 4, or 3 and 5 over 4 — and the app writes them into the advanced grid, each voice on its own sound, where they play and can be edited like any grid pattern. | P1 |
 
-| MO-5 | Reset | The Reset button in the main screen's action row returns the active mode's pattern to its default (UI-SPEC §2.2). Tempo, volume, trainer and timer are not touched. No confirmation: a snackbar offers Undo. | P1 |
+| MO-5 | Reset | The Reset button in the main screen's action row returns the active mode's pattern to its default (UI-SPEC §2.2). Tempo, volume, tempo trainer and timer are not touched. No confirmation: a snackbar offers Undo. | P1 |
 
 ## 5. Visual feedback
 
@@ -79,30 +79,34 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | VI-6 | Light & dark themes | Material 3 theming, dynamic colour, follows system setting. | P1 |
 | VI-7 | Large-font support | Layout survives "large"/"huge" system font sizes. | P2 |
 
-## 6. Speed trainer
+## 6. Tempo trainer
+
+The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo, plus Mute bars/beats (`ST-7` to `ST-9`), which silences clicks.
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
 | ST-1 | Progressive tempo change | Increase **or** decrease BPM by a step every N bars. | P1 |
 | ST-2 | Time-based stepping | Alternative trigger: step every N seconds; must keep working when a bar is shorter than 1 s. | P2 |
-| ST-3 | Min/max bounds | Typed min and max BPM fields (not slider-only). | P1 |
+| ST-3 | Maximum tempo | Switch for a typed maximum BPM field (not slider-only); off, the maximum is the Max BPM preference. The start is the current tempo. | P1 |
 | ST-4 | Ramp up then down | Option to climb to the max tempo and then come back down. | P2 |
-| ST-5 | Discoverability | Trainer icon sits beside Play and shows an obvious active state — "my BPM keeps changing by itself" is a top FAQ. | P1 |
-| ST-7 | Randomised muting | Mute randomly chosen bars or beats to test internal time; allow multi-select of what to mute. | P2 |
+| ST-5 | Discoverability | Tempo trainer icon sits beside Play and shows an obvious active state while the speed trainer or Mute bars/beats is on — "my BPM keeps changing by itself" is a top FAQ. | P1 |
+| ST-7 | Mute regular bars | Play N bars, then mute M, over and over, to test internal time. | P2 |
+| ST-8 | Mute random bars | Mute bars at random, up to a chosen percentage of the time; optionally rising to it from 0 % over 30 s, 1 m, 2 m or 5 m. | P2 |
+| ST-9 | Mute random beats | As `ST-8`, with single beats. `ST-7`, `ST-8` and `ST-9` can be combined. | P2 |
 
 ## 7. Timer and count-in
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| TM-1 | Stop after N bars | Hourglass icon opens timer settings; metronome stops after the set bar count. | P1 |
-| TM-2 | Stop after duration | Minutes/seconds variant. | P1 |
-| TM-3 | Countdown display | Remaining bars/time shown on the main screen while the timer is armed. | P1 |
-| TM-4 | Elapsed time | Preference-enabled display of the time played since Play, in the main screen's counters row and in live mode. Not on the timer button, which keeps the countdown (`TM-3`). The count-in and pauses are not counted; Stop returns it to 00:00 unless `TM-9` keeps it. | P2 |
-| TM-5 | Count-in | Count-in configurable from the timer or speed-trainer screen; the timer button flashes during the count-in. Count-in measured in bars or beats. | P1 |
+| TM-1 | Stop after N bars | Hourglass icon opens timer settings; metronome stops after the set bar count, 1 to 9999. In live mode it moves on to the next item instead (`TM-7`). Turning it off keeps the value. | P1 |
+| TM-2 | Stop after duration | Minutes/seconds variant, up to 99:59. | P1 |
+| TM-3 | Countdown display | Remaining bars/time shown on the main screen while the timer is armed. Not in live mode (`TM-7`). | P1 |
+| TM-4 | Elapsed time | Preference-enabled display of the time played since Play, in the main screen's counters row; live mode always shows it, as two times (`TM-7`). Not on the timer button, which keeps the countdown (`TM-3`). The count-in and pauses are not counted; Stop returns it to 00:00 unless `TM-9` keeps it. | P2 |
+| TM-5 | Count-in | Count-in configurable from the timer or tempo-trainer screen; during the count-in what is left of it replaces the Pause button, which comes back when it ends. In live mode it takes the place of the beat counter's value instead, in yellow, and an item that changes while playing counts in too (UI-SPEC §6). Count-in measured in bars or beats, 1 to 99 of either: in bars the first beat of each bar is accented, in beats none is. Turning it off keeps the length. | P1 |
 | TM-6 | Pause | Pause button available on the timer whenever playing, even with no timer set. | P1 |
-| TM-7 | Timer in live mode | Timer status (remaining bars or time) shown in live mode. With the elapsed time on (`TM-4`), two times: the current song's, which restarts when the item changes, and the setlist's, which adds up every song played since live mode opened and survives stops. | P2 |
-| TM-8 | Bar & beat counters | Preference-enabled counters showing current beat in bar and total bars played, with optional reset after N bars; 0, the default, means never. | P2 |
-| TM-9 | Keep after stop | One preference for the counters (`TM-8`) and the elapsed time (`TM-4`): off, the default, a stop returns them to 1 and 00:00; on, they keep their final values until the next Play. Pausing keeps them either way. | P2 |
+| TM-7 | Timer in live mode | Live mode shows no stop-after countdown: when an item's timer is reached (`TM-1`, `TM-2`), the next item starts at the end of that bar, and on the last item playback stops. Bar, Beat and two times are always shown there, whatever their preferences: the current song's time, which restarts when the item changes, and the setlist's, which adds up every song played since live mode opened or since the last stop; a change of item and a pause keep it. A stop returns all four to 1 and 00:00: neither the bar counter reset (`TM-8`) nor Keep after stop (`TM-9`) applies in live mode. | P2 |
+| TM-8 | Bar & beat counters | Preference-enabled counters showing current beat in bar and total bars played, with optional reset after N bars; 0, the default, means never. Live mode always shows both and never resets the bar counter (`TM-7`). | P2 |
+| TM-9 | Keep after stop | One preference for the counters (`TM-8`) and the elapsed time (`TM-4`): off, the default, a stop returns them to 1 and 00:00; on, they keep their final values until the next Play. Pausing keeps them either way. Not in live mode, where a stop always returns them to 1 and 00:00 (`TM-7`). | P2 |
 
 ## 8. Sound design
 
@@ -121,12 +125,13 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| PR-1 | Save preset | Save button in the main screen's action row stores the current music and practice settings (tempo, metre, subdivision, accents, mode, count-in, trainer/timer settings) under a name. Sound, volume, mixer and pan are global and not saved in a preset. | P1 |
+| PR-1 | Save preset | Save button in the main screen's action row stores the current music and practice settings (tempo, metre, subdivision, accents, mode, count-in, tempo trainer/timer settings) under a name. Sound, volume, mixer and pan are global and not saved in a preset. | P1 |
 | PR-3 | Setlists | Ordered collections of presets, played one after another. | P1 |
 | PR-4 | Live mode | Tap a setlist name to open gig view: large controls, back/forward stepping through items, current row highlighted, items tappable, long-press to edit in place. | P1 |
 | PR-5 | Navigation | A Library tab in the bottom bar. On phones, Presets and Setlists are two tabs at the top of Library; on large screens, a permanent setlist panel. | P1 |
 | PR-6 | List management | Swipe to delete items from setlists (incl. the last item); copy presets and setlists; bulk delete; edit/delete/copy actions in an overflow context menu; search when adding items; create a preset inline while editing a setlist. | P2 |
 | PR-8 | Scroll position | List scroll position survives app switching. | P3 |
+
 ## 10. Background playback and system integration
 
 | ID | Requirement | Details / acceptance criteria | Pri |
@@ -185,7 +190,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| NF-1 | Accuracy | Click positions computed in integer sample arithmetic from a musical index: error < 1 sample, non-accumulating, at every supported tempo and metre. No audible drift over 30 min at 1, 60, 300 and 900 BPM. Rounding must not shift effective BPM. Proven by JVM unit test, not by ear — TESTING.md §2.1. | P0 |
+| NF-1 | Accuracy | Click positions computed in integer sample arithmetic from a musical index: error < 1 sample, non-accumulating, at every supported tempo and metre. No audible drift over 30 min at 1, 60, 300 and 900 BPM. Rounding must not shift effective BPM. Proven by a host unit test (tickwave), not by ear — TESTING.md §2.1. | P0 |
 | NF-2 | Startup | Cold start to a usable Play button < 1 s on mid-range hardware; play starts immediately on press. | P1 |
 | NF-3 | Memory | Low footprint; sound banks loaded lazily. | P2 |
 | NF-4 | Stability | Crash-free session rate > 99.5%. Known fragile areas: 1 beat/bar, extreme typed numbers, rotation inside editors, Android-version-specific dialog dismissal. | P0 |
@@ -199,7 +204,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 ## Suggested MVP cut (P0 only)
 
-Standard mode only: native Oboe engine, 1–300 BPM with ±1/±5, slider and tap tempo, 1–16 beats per bar,
+Standard mode only: the C++ engine `tickwave` (output backend still open, [ADR-0016](adr/0016-cpp-audio-engine.md)), 1–300 BPM with ±1/±5, slider and tap tempo, 1–16 beats per bar,
 1–16 clicks per beat, per-beat accent/mute cycle, beat lights + animation, preset sounds, mute toggle,
 foreground-service background playback, auto-saved state, Material 3 light/dark.
 
@@ -210,10 +215,10 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 
 | Was open | Resolved | Where |
 |---|---|---|
-| Kotlin vs. C++ engine | **Pure Kotlin.** Accuracy comes from sample-domain scheduling, not the language; the arithmetic is verified exact, and a Kotlin engine is unit-testable with no device. | [ADR-0001](adr/0001-pure-kotlin-audio-engine.md), [ADR-0002](adr/0002-sample-domain-scheduling.md) |
+| Engine language | **C++17 library `tickwave`.** Accuracy comes from sample-domain scheduling, not the language; the arithmetic is verified exact, and the engine is unit-testable on the host with no device. The app stays Kotlin. | [ADR-0016](adr/0016-cpp-audio-engine.md) (supersedes [ADR-0001](adr/0001-pure-kotlin-audio-engine.md)), [ADR-0002](adr/0002-sample-domain-scheduling.md) |
 | minSdk | **26**, so the low-latency path and notification channels are unconditional. | [ADR-0012](adr/0012-minsdk-26.md) |
-| iOS later | Engine is pure Kotlin behind an `AudioSink` seam and the file format is platform-neutral, so the door stays open without paying for it now. | [ADR-0005](adr/0005-engine-module-has-no-android.md), [ADR-0010](adr/0010-json-metronomy-format.md) |
-| Songs and saved speed-trainer exercises | **Out of scope.** Setlists hold presets only; there is no song mode, no song sections and no saved exercises. | — |
+| iOS later | Engine is C++ behind an `AudioSink` seam and the file format is platform-neutral, so the door stays open without paying for it now. | [ADR-0005](adr/0005-engine-module-has-no-android.md), [ADR-0010](adr/0010-json-metronomy-format.md) |
+| Songs and saved tempo-trainer exercises | **Out of scope.** Setlists hold presets only; there is no song mode, no song sections and no saved exercises. | — |
 | Sound: per preset or global | **Global.** Sound set, custom sound, mixer, volume and pan apply to the whole app; a preset keeps the music and the practice settings. | [PREFERENCES.md](PREFERENCES.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |
 | Hiding the tempo slider (`TP-12`) | **Dropped.** The slider is always shown, so `TP-12` is a gap. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
@@ -225,6 +230,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Where navigation and the main controls go | **Bottom bar** with Metronome, Pattern, Library and Menu tabs. No top app bar and no mode row. Presets and setlists are the two tabs of Library. | [ADR-0014](adr/0014-bottom-bar-navigation.md), [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Tempo input | The ±1 / ±5 buttons and the slider. The wheel (`TP-2`) is dropped, so `TP-2` is a gap. The main screen has no flash or mute shortcut. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Where elapsed time goes | **A preference**, beside the counters in the Visuals group, and shown in the counters row. The timer button shows only the countdown. Played time only: no count-in, no pauses; Stop returns it to 00:00. | [PREFERENCES.md](PREFERENCES.md#elapsed-time) |
+| Sound changes while playing | **Apply at the next start.** EN-4 covers BPM, beats per bar and subdivision only; the rhythm changes at the next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)). | [ADR-0018](adr/0018-sound-changes-at-next-start.md) |
 | Counters and elapsed time after a stop | **Reset by default**; a preference keeps their final values until the next Play. One switch for the three. | [PREFERENCES.md](PREFERENCES.md#keep-after-stop) |
 
 ## Open questions

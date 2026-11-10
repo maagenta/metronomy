@@ -1,6 +1,7 @@
 // 0.5.7 Preference row: <mt-preference-row label="Sound set" detail="Woodblock" value="Woodblock"></mt-preference-row>
 // A row of Preferences: a title, an optional subtitle, and on the right a value,
-// a switch or › (UI-SPEC §9). Give it one of value, switch or link.
+// a switch or › (UI-SPEC §9). Give it one of value, switch or link, or none of them
+// for a title over other controls, as in a sheet.
 //   label   the title.
 //   detail  the subtitle, if any.
 //   value   the current value, in blue.

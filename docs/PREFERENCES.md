@@ -16,7 +16,8 @@ in the Preferences screen (`SE-1`, `SE-2`), sometimes with a shortcut on the mai
 
 - Loading a preset or moving through a setlist **never** changes a preference.
 - A change applies at once, while playing too, at the points [ENGINE.md §8](ENGINE.md) defines.
-  The one exception is Audio buffer, which applies at the next start.
+  The exceptions are Audio buffer and the sound (sound set and custom sound), which apply at the next
+  start ([ADR-0018](adr/0018-sound-changes-at-next-start.md)).
 - Preferences are not exported in `.metronomy` files. Android backup carries them to a new
   phone ([DATA-FORMAT.md §5](DATA-FORMAT.md#5-backup)).
 
@@ -28,7 +29,7 @@ persisted continuously so that nothing is lost on rotation or restart (`DP-6`,
 
 | Saved with a preset — loading one replaces them | Global — no preset touches them |
 |---|---|
-| tempo · beats per bar · clicks per beat · accents · mode and pattern · count-in · timer · speed trainer | tempo % in use · master volume · mute · mixer |
+| tempo · beats per bar · clicks per beat · accents · mode and pattern · count-in · timer · tempo trainer | tempo % in use · master volume · mute · mixer |
 
 The sound itself — sound set and custom sound — is a preference (§2), not part of a preset.
 
@@ -50,8 +51,8 @@ neither ([DOMAIN.md §6](DOMAIN.md)).
 - The built-in sets ship as WAV files rendered by a script in the repository
   ([ENGINE.md §5](ENGINE.md)); only Custom is synthesised in the app.
 - The list ends with **Custom**, which plays the custom sound below instead of a built-in set.
-- Changing it while playing applies at the next block; clicks already sounding finish on the old
-  sound ([ENGINE.md §8](ENGINE.md)).
+- Changing it while playing applies the next time playback starts; a running metronome keeps its sound
+  ([ENGINE.md §8](ENGINE.md), [ADR-0018](adr/0018-sound-changes-at-next-start.md)).
 - An unknown id in storage — a set removed in a later version — falls back to the default.
 - **Why this default:** a short, dry sound that is easy to hear against most instruments.
 
@@ -63,7 +64,7 @@ Sound settings, each with a preview click.
 
 - Defines the click played when the sound set is Custom: a synthesised tone whose pitch is set
   per role — accent, beat, subdivision — and whose length is shared by all three. No audio files
-  are involved, so a change costs nothing ([ENGINE.md §5](ENGINE.md)).
+  are involved. A change is heard at the next start; the preview click plays the edited sound at once.
 - Moving any slider selects Custom, so what is heard is what is being edited.
 - The values are kept while another set is in use; choosing Custom again brings them back.
 - **Why these defaults:** accent highest, subdivision lowest, an octave between accent and beat.
@@ -128,7 +129,8 @@ can vary its strength.
 - The phone pulses with each click of the accent sound — a longer pulse — and of the beat
   sound — a shorter one. The subdivision sound never pulses; at most tempos the motor cannot keep
   up with it. In standard mode this mirrors the beat lights; in advanced mode it follows the
-  cells, and a cell holding both takes the longer pulse. The count-in pulses like normal beats.
+  cells, and a cell holding both takes the longer pulse. The count-in pulses like its clicks: in
+  bars the first beat of each bar takes the longer pulse; in beats none does.
 - A pulse never lasts more than half a beat, so consecutive beats stay distinct at high tempos.
   Length, not strength, marks the accent, because every motor can vary its length.
 - **With sound**: the click and the pulse together. Mute (`SN-5`) silences the click, not the
@@ -221,10 +223,11 @@ number dialog.
 
 - **Beat counter**: the current beat within the bar, from 1 to the beats per bar, on the main
   screen.
-- **Bar counter**: bars played since Play, from 1, on the main screen and in live mode
-  (UI-SPEC.md §6).
+- **Bar counter**: bars played since Play, from 1, on the main screen.
 - **Reset bar counter**: the bar counter returns to 1 after this number of bars — for counting
   phrases such as a 12-bar blues. 0 means never: the counter keeps counting up.
+- **Live mode** shows both counters whatever these switches say, and never resets the bar
+  counter: it counts the bars of the current item from 1 (UI-SPEC.md §6, `TM-7`).
 - Neither counter advances during a count-in. Pausing keeps them. A stop returns both to 1,
   unless Keep after stop is on (below).
 - The field takes 0 to 999. An empty, negative or non-numeric entry is rejected and the field
@@ -240,23 +243,25 @@ number dialog.
 **Keys** `show_elapsed_time` · **Requirement** `TM-4`, `TM-7` · **Control** switch in the Visuals
 group of Preferences, after the bar and beat counters.
 
-- Shows how long the metronome has been playing: in the counters row on the main screen, and as
-  two times in live mode (below; UI-SPEC.md §2.2, §6). The timer button never shows it; it keeps
-  the stop-after countdown (`TM-3`).
+- Shows how long the metronome has been playing, in the counters row on the main screen. Live
+  mode shows it whatever this switch says, as two times (below; UI-SPEC.md §2.2, §6). The timer
+  button never shows it; it keeps the stop-after countdown (`TM-3`).
 - Counts played time only. It starts at 00:00 on the first beat of bar 1, so the count-in is not
   counted. It stands still while paused. Every stop — the Stop button, the stop-after timer
   running out, Stop on screen lock — returns it to 00:00, unless Keep after stop is on (below).
-- Independent of the timer: it runs with Stop after set to Off, and with a timer armed both are
+- Independent of the timer: it runs with Stop after off, and with a timer armed both are
   shown.
 - Real time, not musical time: tempo changes, the tempo % buttons and the speed trainer do not
   change its pace.
-- In live mode (`TM-7`), two times, both under this one switch:
-  - **Song**: the time of the current item. It follows the rules above, and also restarts at 00:00
+- In live mode (`TM-7`), two times, always shown:
+  - **Song**: the time of the current item. It follows the rules above, except that every stop
+    returns it to 00:00, as Keep after stop does not apply in live mode. It also restarts at 00:00
     whenever the item changes. While playing, that happens at the bar boundary where the next
     item starts (UI-SPEC.md §6).
-  - **Setlist**: the played time of every item since live mode opened, added up. A stop does not
-    reset it, and Keep after stop does not apply to it; leaving live mode does. Count-ins and
-    pauses are not counted, and neither is the time between songs while stopped.
+  - **Setlist**: the played time of every item since live mode opened or since the last stop,
+    added up. A change of item, by hand or by an item's Stop after, does not reset it, and neither
+    does a pause; a stop does, and so does leaving live mode. Count-ins and pauses are not
+    counted.
 - Turning the switch on while playing shows the time since Play, not since the switch.
 - Shown as mm:ss — 00:00 — and as h:mm:ss from one hour. Whole seconds, rounded down, as on a stopwatch.
 - Measured in audio frames, like the timer ([ENGINE.md §9](ENGINE.md)), never with a wall clock,
@@ -270,8 +275,9 @@ group of Preferences, after the bar and beat counters.
 **Keys** `keep_counters_after_stop` · **Requirement** `TM-9` · **Control** switch in the Visuals
 group of Preferences, after Elapsed time.
 
-- Decides what the bar counter, the beat counter and the elapsed time show once playback stops.
-  In live mode that is the song time; the setlist time never resets on a stop.
+- Decides what the bar counter, the beat counter and the elapsed time show once playback stops,
+  on the main screen. Not in live mode: there a stop always returns Bar, Beat and both times to
+  1 and 00:00 (UI-SPEC.md §6, `TM-7`).
   One switch for the three, so the counters row never mixes a finished session with a fresh one.
 - Off: every stop returns them to their start values, 1 and 00:00.
 - On: they keep the values they had at the stop until the next Play, which restarts them at 1
@@ -327,7 +333,7 @@ group of Preferences, after Elapsed time.
 ### Tempo percentages
 
 **Keys** `tempo_percent_values` · **Requirement** `TP-9`, `TP-10` · **Control** a sub-screen
-(UI-SPEC.md screen 19) with four number fields; 100 % is listed but cannot be edited.
+(UI-SPEC.md screen 20) with four number fields; 100 % is listed but cannot be edited.
 
 - While playing, the main screen shows five buttons in place of the stats row: the four stored
   values and 100 %, in ascending order (UI-SPEC.md §2.2). 100 % is always there, so the full tempo is one tap away.
@@ -441,7 +447,7 @@ Previous/next and the tempo actions split by live mode the way the notification'
 
 ### Key mapping
 
-**Keys** `key_mapping` · **Requirement** `EX-2` · **Control** a sub-screen (UI-SPEC.md screen 20)
+**Keys** `key_mapping` · **Requirement** `EX-2` · **Control** a sub-screen (UI-SPEC.md screen 21)
 listing the actions, each with its keys. Add key waits for a key press; × removes a key; Reset
 restores the default.
 
@@ -461,7 +467,7 @@ restores the default.
 ### MIDI control
 
 **Keys** `midi_control` · `midi_channel` · `midi_mapping` · **Requirement** `EX-3` · **Control** a
-sub-screen (UI-SPEC.md screen 21): a switch, the channel, the connected devices, and the actions,
+sub-screen (UI-SPEC.md screen 22): a switch, the channel, the connected devices, and the actions,
 each with its inputs and a Learn button.
 
 - When on, Metronomy listens to every connected MIDI device and triggers the actions above.

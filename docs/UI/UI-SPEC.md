@@ -14,23 +14,24 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 | 2 | Rhythm editor (advanced) | `editor/rhythm` | `MO-3` |
 | 3 | Polyrhythm generator | sheet | `MO-4` |
 | 4 | Timer | sheet | `TM-1` |
-| 5 | Speed trainer | sheet | `ST-1` |
+| 5 | Tempo trainer | sheet | `ST-1` |
 | 6 | Volume & mixer | sheet | `SN-3` |
-| 7 | Sound settings | `settings/sounds` | `SN-1` |
-| 8 | Preferences | `settings` | `SE-1` |
-| 9 | Library: Presets tab | `library` | `PR-5` |
-| 10 | Library: Setlists tab | `library` | `PR-3` |
-| 11 | Setlist editor | `setlists/{id}/edit` | `PR-3` |
-| 12 | Live mode | `live/{setlistId}` | `PR-4` |
-| 13 | Export / import | `share` | `DP-1` |
-| 14 | Onboarding | `onboarding` | `SE-4` |
-| 15 | Help & about | `help` | `SE-5` |
-| 16 | Preset editor | `presets/{id}/edit` | `PR-1` |
-| 17 | Audio latency | `settings/latency` | `SE-1` |
-| 18 | ~~Bar & beat counters~~ retired: rows of Preferences (§9) | — | `TM-8` |
-| 19 | Tempo percentages | `settings/percentages` | `TP-10` |
-| 20 | Key mapping | `settings/keys` | `EX-2` |
-| 21 | MIDI control | `settings/midi` | `EX-3` |
+| 7 | BPM entry | sheet | `TP-5` |
+| 8 | Sound settings | `settings/sounds` | `SN-1` |
+| 9 | Preferences | `settings` | `SE-1` |
+| 10 | Library: Presets tab | `library` | `PR-5` |
+| 11 | Library: Setlists tab | `library` | `PR-3` |
+| 12 | Setlist editor | `setlists/{id}/edit` | `PR-3` |
+| 13 | Live mode | `live/{setlistId}` | `PR-4` |
+| 14 | Export / import | `share` | `DP-1` |
+| 15 | Onboarding | `onboarding` | `SE-4` |
+| 16 | Help & about | `help` | `SE-5` |
+| 17 | Preset editor | `presets/{id}/edit` | `PR-1` |
+| 18 | Audio latency | `settings/latency` | `SE-1` |
+| 19 | ~~Bar & beat counters~~ retired: rows of Preferences (§9) | — | `TM-8` |
+| 20 | Tempo percentages | `settings/percentages` | `TP-10` |
+| 21 | Key mapping | `settings/keys` | `EX-2` |
+| 22 | MIDI control | `settings/midi` | `EX-3` |
 
 Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Pattern share screen 1; Presets and Setlists share `library`. Menu: Preferences · Sounds · Import · Export · Help · About.
 
@@ -76,7 +77,7 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 - **Bottom bar** (`MO-1`, `PR-5`), four tabs:
   - **Metronome**: standard mode.
   - **Pattern**: advanced mode.
-  - **Library**: presets and setlists, as two tabs at the top of the screen (screens 9 and 10, §5).
+  - **Library**: presets and setlists, as two tabs at the top of the screen (screens 10 and 11, §5).
   - **Menu**: Preferences, Sounds, Import, Export, Help and About, the former drawer.
 - **Shared layout.** Metronome and Pattern share one layout, one tempo, one volume and one action
   row. They differ in two places only: the beat lights (standard) or the mini-grid (advanced), and
@@ -109,7 +110,7 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   applies: the animation hides above `hide_animation_above_bpm`, and it must stay smooth at
   `beatsPerBar == 1`, a case that is easy to regress.
 - **BPM readout** (`TP-5`). The current tempo, large, with the previous and next tempo in grey
-  above and below it. Long-press to type an exact BPM. Reject non-numeric input and clamp
+  above and below it. Long-press to open the BPM entry sheet (4.2) and type an exact BPM. Reject non-numeric input and clamp
   out-of-range input rather than crashing. A tap on the readout does nothing. Tempo taps go to the
   Tap tempo button.
 - **±1 / ±5** (`TP-4`). −1 and −5 sit on the left of the readout; +1 and +5 on the right. They must
@@ -118,8 +119,8 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   Always shown: no preference hides it.
 - **Tempo marking** (`TP-11`). The Italian name for the current tempo, right-aligned above the
   slider.
-- **Stats row**: Beats/bar, Clicks/beat and the Tap tempo button. The first two show their values;
-  how they are changed is open (§12). Tap tempo (`TP-6`) averages recent taps into a BPM. While
+- **Stats row**: Beats/bar, Clicks/beat and the Tap tempo button. Clicks/beat sets the same number of clicks for every beat ([ADR-0019](../adr/0019-flexible-beat-cells.md)). The first two are dropdowns
+  listing 1 to 16 each, showing the chosen value; opening one closes the others. Tap tempo (`TP-6`) averages recent taps into a BPM. While
   stopped, it starts playback if `start_on_tap_tempo` is on (`TP-7`). The row is shown only while
   stopped: while playing, the tempo % buttons take its place, so tap-to-realign (`TP-8`) is
   reached through a pedal, key or MIDI input mapped to Tap tempo
@@ -131,18 +132,18 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   phase-preserving ([ENGINE.md §8](../ENGINE.md)), and the readout shows the effective tempo. The
   tempo slider animates from the old position to the new one; the animation is visual only, the
   click does not ramp. It follows the system animation scale (§8, Motion).
-- **Transport row.** The trainer is on the left, beside Play, and shows an unmistakable active
+- **Transport row.** The tempo trainer is on the left, beside Play, and shows an unmistakable active
   state (`ST-5`). Play is in the centre: the largest control, in the accent colour, in the bottom
   third. The timer is on the right (`TM-1`). It shows the stop-after countdown while armed, as
   remaining bars or remaining time (`TM-3`). Elapsed time is never shown here; it is in the
-  counters row (`TM-4`). Tapping it opens the timer sheet (4.2). It flashes during count-in (`TM-5`).
+  counters row (`TM-4`). Tapping it opens the timer sheet (4.2).
 - **Action row**, left to right. Pattern adds Polyrhythm before Volume
   ([ADR-0015](../adr/0015-polyrhythm-button-in-action-row.md)):
   - **Save** (`PR-1`) stores the current music and practice settings as a preset.
   - **Reset** (`MO-5`) returns the active mode's pattern to its default. In standard mode, that is
-    the standard pattern: accent on beat 1, the rest normal. In advanced mode, it is the standard
-    pattern converted to a grid (DOMAIN.md §5.2), as the rhythm editor's Reset does. Tempo, volume,
-    trainer and timer are not touched. It asks for no confirmation: it applies at once, and a
+    the standard pattern: accent on beat 1, the rest normal. In advanced mode, it is the same standard
+    pattern: both modes share one pattern type (DOMAIN.md §5.2). Tempo, volume,
+    tempo trainer and timer are not touched. It asks for no confirmation: it applies at once, and a
     snackbar offers Undo, which brings the previous pattern back. Its scope is open (§12).
   - **Polyrhythm** (`MO-4`), in the Pattern tab only, opens the polyrhythm generator (4.2).
   - **Volume** opens the Volume & mixer sheet (4.2). It is one volume for both modes (`SN-4`) and
@@ -187,7 +188,9 @@ presets right. Preference forces portrait or landscape (`BG-9`). No presets pane
    PLAYING ──focus lost (and not ignoring focus)──► PAUSED
 ```
 
-- `COUNT_IN` flashes the timer button so it is obvious what is happening.
+- `COUNT_IN` shows what is left of it, counting down to 1, in place of the Pause button, so it is
+  obvious what is happening (`TM-5`). In beats: 4, 3, 2, 1. In bars, bar and beat: 4.4, 4.3, 4.2,
+  4.1, 3.4 … 1.1 in 4/4, so the first number is the length that was set. On the first beat of bar 1 the Pause button comes back.
 - Bar/beat counters, the elapsed time and the timer do **not** advance during `COUNT_IN`.
 - The counters and the elapsed time stand still in `PAUSED`. Every entry into `IDLE` returns them
   to 1 and 00:00, unless `keep_counters_after_stop` is on; then they keep their final values until
@@ -221,39 +224,62 @@ The grid scrolls sideways when the bar does not fit, with the A/B/C labels pinne
   combination, all three included, or nothing.
 - Beats and clicks per beat are set here too. Cells whose position still exists keep their
   sounds — going from 2 to 4 clicks keeps both; going from 3 to 2 keeps only the first — and new
-  cells start empty.
-- Reset returns the grid to the standard pattern, converted (DOMAIN.md §5.2), with no
+  cells play the subdivision sound, C ([ADR-0019](../adr/0019-flexible-beat-cells.md)).
+- Reset returns the grid to the standard pattern (DOMAIN.md §5.2), with no
   confirmation and the same Undo snackbar as the action row's Reset (§2.2).
 - A preview Play scrubs the bar. Tapping a row name auditions its sound.
 
 Must close cleanly with the system back gesture on every supported Android version, and must survive rotation without losing edits.
 
-### 4.2 Sheets (timer, trainer, mixer, polyrhythm)
+### 4.2 Sheets (timer, tempo trainer, mixer, polyrhythm, BPM entry)
 
 Modal bottom sheets. Settings apply **on change**, not on a confirm button, and the system
 back gesture must not discard them.
 
 The polyrhythm generator is the one exception: it replaces the whole advanced pattern with no
-undo, so nothing changes until **Accept**. Closing it any other way — swiping it down, tapping
+undo, so nothing changes until **Generate**. Closing it any other way — swiping it down, tapping
 outside it or the back gesture — discards the choices and leaves the grid as it was.
 
-**Speed trainer (`ST-1` to `ST-7`)**
+**Tempo trainer (`ST-1` to `ST-9`)**
 
-- Start, end (maximum) and step BPM as **text fields**, not slider-only.
+The tempo trainer is two things, each with its own switch: the speed trainer, which moves the
+tempo, and Mute bars/beats, which silences clicks. Turning a switch off keeps its values.
+
+Speed trainer:
+
+- Step BPM and maximum BPM as **text fields**, not slider-only. The start is the current tempo.
+  Maximum tempo is a switch: on, its field sets the maximum; off, the maximum is the Max BPM
+  preference, and the field keeps its value.
 - Trigger: every N bars or every N seconds (`ST-1`, `ST-2`). The seconds trigger must keep
   working when a bar is shorter than one second.
 - Shape: up, down, or up-then-down (`ST-4`).
-- Count-in: optional, in bars or beats (`TM-5`).
-- Randomised muting: mute randomly chosen bars or beats, and choose which of the two to mute
-  (`ST-7`).
-- The trainer icon shows an unmistakable active state: "my BPM keeps changing by itself"
-  is a common support question (`ST-5`).
+
+Mute bars/beats, three checkboxes that can be combined; a click is silent if any of them mutes it:
+
+- Regular bars: play N bars, then mute M, over and over (`ST-7`).
+- Random bars: mute bars at random, up to a percentage of the time (`ST-8`).
+- Random beats: the same with single beats (`ST-9`).
+- Random bars and Random beats each have **Increase over**: Off, 30 s, 1 m, 2 m or 5 m. Off applies
+  the percentage from the start; any other value rises to it from 0 % over that time.
+- A checkbox's controls show only while it is ticked. Unticking keeps their values.
+
+Also in the sheet:
+
+- Count-in: optional, in bars or beats (`TM-5`). It is not part of the tempo trainer, and Mute
+  bars/beats never silences it.
+- The tempo trainer icon shows an unmistakable active state whenever either switch is on: "my BPM
+  keeps changing by itself" is a common support question (`ST-5`).
 
 **Timer (`TM-1` to `TM-7`)**
 
-- Count-in: a switch and a length field, in bars or beats (`TM-5`). The count-in can also be
-  set from the trainer; both places edit the same setting.
-- Stop after: one of Off, N bars, or minutes and seconds (`TM-1`, `TM-2`).
+- Count-in: a switch and, while it is on, a length field, 1 to 99 bars or beats (`TM-5`). In bars
+  the first beat of each bar is accented; in beats none is. The count-in can also be
+  set from the tempo trainer; both places edit the same setting.
+- Stop after: a switch and, while it is on, 1 to 9999 bars or a time as mm:ss, up to 99:59 (`TM-1`,
+  `TM-2`). Off, playback never stops by itself. 00:00 means no time is set: the field starts there,
+  and the timer is not armed.
+- Turning a switch off keeps its values, so turning it back on restores them. An empty or invalid
+  entry is rejected and the old value kept.
 - No elapsed-time switch here: elapsed time is a preference (`TM-4`,
   [PREFERENCES.md](../PREFERENCES.md#elapsed-time)).
 - The pause button is available whenever playing, even with no timer set (`TM-6`).
@@ -267,20 +293,22 @@ outside it or the back gesture — discards the choices and leaves the grid as i
 
 **Polyrhythm generator (`MO-4`)**
 
-- Pickers for the pulse — beats per bar — and one or two more voices, read as "clicks over
-  beats": 3 over 4, or 3 and 5 over 4.
+- Picker A is the pulse, in beats per bar. Picker B is a voice in clicks per bar. Picker C is an
+  optional voice: its default is "-", which leaves it out and gives a two-voice polyrhythm. Read as
+  "clicks over beats": 3 over 4, or 3 and 5 over 4. The sheet shows the clicks per beat,
+  lcm(A, B, C) ÷ A, which must be 16 or less; with C left out, the lcm is of A and B.
 - Only combinations that fit the grid are offered (DOMAIN.md §5.3).
-- Accepting writes the result into the advanced grid, replacing the advanced pattern, and
-  switches to advanced mode. There is no undo. Closing the sheet without Accept changes nothing
+- Generating writes the result into the advanced grid, replacing the advanced pattern, and
+  switches to advanced mode. There is no undo. Closing the sheet without Generate changes nothing
   (above).
-- Opened by the Polyrhythm button in the Pattern tab's action row (§2.2). Which voice takes which
-  row is still open (§12).
+- Opened by the Polyrhythm button in the Pattern tab's action row (§2.2). Voice A, B and C take
+  rows A, B and C, in the order of the pickers (§12, item 3).
 
 ### 4.3 Preset editor (`PR-1`)
 
 Same controls as the main screen: title, mode switch, visual metronome, BPM controls,
-beats/clicks steppers, tap tempo, start/stop, and a save button. Saving stores the preset's full
-state — tempo, metre, subdivision, accents, mode, trainer and timer settings — under its
+beats/clicks dropdowns, tap tempo, start/stop, and a save button. Saving stores the preset's full
+state — tempo, metre, subdivision, accents, mode, tempo trainer and timer settings — under its
 name (`PR-1`). Sound is global and not part of a preset.
 
 ### 4.4 Sound settings (`SN-1`, `SN-2`, `SN-6`)
@@ -316,7 +344,7 @@ buffer delays the start, never the spacing of the clicks.
 
 ## 5. Lists
 
-Presets and setlists are the two tabs of Library (§2.2; screens 9 and 10). Shared behaviour:
+Presets and setlists are the two tabs of Library (§2.2; screens 10 and 11). Shared behaviour:
 
 - A "Create new…" row sits at the top of each list.
 - Swipe to delete, including the **last** item, with undo via snackbar.
@@ -344,27 +372,38 @@ The only screen designed to be read at two metres under stage lighting.
 │   1  Opener                     72   │
 │   3  Slow One                   54   │
 ├──────────────────────────────────────┤
-│   ⏮        [ ▶ / ⏸ ]        ⏭   ⧗   │  stop-after countdown, bottom right
+│   ⏮      [ ▶ / ⏸ ]      ■      ⏭     │  previous · play/pause · stop · next
 └──────────────────────────────────────┘
 ```
 
 - The top area is the beat display: beat lights — the mini-grid in advanced mode — and BPM,
-  plus the bar counter and the song time when they are enabled (`TM-8`, `TM-4`), at a size
-  readable from across a stage.
-- With the elapsed time on, live mode shows two times (`TM-7`,
-  [PREFERENCES.md](../PREFERENCES.md#elapsed-time)): the **song** time in the beat display, which
-  restarts when the current item changes, and the **setlist** time, smaller, which adds up every
-  item played since live mode opened. A stop does not reset the setlist time; leaving live mode
-  does. Where the setlist time sits is open (§12).
+  plus Bar and Beat, at a size readable from across a stage. Live mode always shows the two
+  counters, whatever their preferences, and never resets the bar counter: it counts the bars
+  of the current item from 1 (`TM-7`, `TM-8`).
+- Live mode always shows two times, whatever the elapsed time preference says (`TM-7`,
+  [PREFERENCES.md](../PREFERENCES.md#elapsed-time)): the **song** time, which restarts when the
+  current item changes, and the **setlist** time, smaller, which adds up every item played since
+  live mode opened or since the last stop. A change of item and a pause keep the setlist time; a
+  stop resets it, and so does leaving live mode. Where the setlist time sits is open (§12).
+- A stop — the Stop key, or the end of the last item — returns Bar, Beat and both times to 1
+  and 00:00. Neither Keep after stop nor the bar counter reset applies in live mode (`TM-8`,
+  `TM-9`).
+- **Count-in** (`TM-5`): an item with a count-in plays it whenever it starts — on Play, and when
+  the item changes while playing. What is left of it takes the place of Beat's value, in yellow,
+  under the label Count-in: 2.4, 2.3 … 1.1 in bars, 4, 3, 2, 1 in beats. Bar, Beat and the
+  times do not advance meanwhile, and Pause is off, as there is no pause during a count-in (§3).
+- **Stop after** (`TM-1`, `TM-2`): live mode shows no countdown. When an item's timer is
+  reached, the next item starts at the end of that bar, with its count-in if it has one; on the
+  last item, playback stops.
 - Each row shows position, title and BPM. The current row is highlighted.
 - Rows are tappable to jump; long-press edits in place.
-- Moving the cursor while playing applies at the **next bar boundary**, not instantly.
-- Bottom bar: previous, play/stop (largest button), next, and the stop-after control with its
-  countdown (`TM-3`, `TM-7`).
+- Moving the cursor while playing applies at the **next bar boundary**, not instantly; the new
+  item then starts with its count-in, if it has one.
+- Bottom bar: previous, play/pause, stop and next, four equal keys, play/pause in the accent
+  colour.
 - Pedals, keyboards and MIDI devices drive ⏮ / ⏭ / play-stop: by default the arrows, D-pad,
   Page Up/Down and Space/Enter (`EX-1`); keys can be remapped (`EX-2`) and MIDI inputs assigned
   (`EX-3`) in Preferences (section 9). Key handling must not leak into text fields.
-- All timer information is shown in live mode.
 - Screen flash works here, in the colours chosen in Preferences (`VI-4`).
 
 ---
@@ -425,7 +464,7 @@ its control and its edge cases are defined there; names, types and defaults in
 
 - In the Sound group, the rows open Sound settings (4.4) and Audio latency (4.5) as their own
   screens. Vibration stays in the group itself, because Vibration only hides Sound settings.
-- Tempo percentages, Key mapping and MIDI control open as sub-screens (screens 19 to 21).
+- Tempo percentages, Key mapping and MIDI control open as sub-screens (screens 20 to 22).
 - The counters are rows of the Visuals group: Beat counter, Bar counter, Reset bar counter, then
   Elapsed time and Keep after stop. Reset bar counter shows its value — "Never" for 0 — and opens
   a number dialog.
@@ -463,14 +502,14 @@ its control and its edge cases are defined there; names, types and defaults in
 
 Open questions this spec does not decide yet:
 
-1. **Beats and clicks input.** The guide shows Beats/bar and Clicks/beat as values only, with no
-   steppers or spinners. `ME-1` and `ME-2` say steppers, and this spec follows the requirements.
-   Confirm before building the main screen.
+1. **Beats and clicks input.** Resolved: Beats/bar and Clicks/beat are dropdowns in the stats row,
+   1 to 16 each (`ME-1`, `ME-2`). No separate screen.
 2. **Live mode row content.** Section 6 shows position, title and BPM. The time signature is not
    shown. Decide whether it should be.
 3. **Polyrhythm generator.** Its button is in the Pattern tab's action row (§2.2,
-   [ADR-0015](../adr/0015-polyrhythm-button-in-action-row.md)). Still open: which voice takes which
-   of the three rows (DOMAIN.md §5.3).
+   [ADR-0015](../adr/0015-polyrhythm-button-in-action-row.md)). The mock (2.2) gives Voice A row A,
+   Voice B row B and Voice C row C, in the order of the pickers, and labels each number in its
+   row's colour. To confirm (DOMAIN.md §5.3).
 4. **Beat animation.** The guide has no pendulum or animation area. `VI-2` is kept. Decide where
    the animation goes, or whether it is dropped.
 5. ~~**Tempo % buttons.**~~ Resolved: they take the place of the stats row while playing, with no

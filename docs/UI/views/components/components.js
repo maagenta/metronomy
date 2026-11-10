@@ -10,11 +10,13 @@
   const files = [
     "0.1.1-Bottom.bar.js",
     "0.1.2-Top.tabs.js",
+    "0.1.3-Screen.header.js",
     "0.2.1-Counters.row.js",
     "0.2.2-Beat.lights.js",
     "0.2.3-Animation.track.js",
     "0.2.4-Mini.grid.js",
     "0.2.5-Rhythm.grid.js",
+    "0.2.6-Now.playing.js",
     "0.3.1-BPM.readout.js",
     "0.3.2-Tempo.slider.js",
     "0.3.3-Tempo.marking.js",
@@ -26,6 +28,7 @@
     "0.4.4-Action.row.js",
     "0.4.5-Editor.transport.js",
     "0.4.6-Mixer.button.js",
+    "0.4.7-Live.transport.js",
     "0.5.1-Search.field.js",
     "0.5.2-Group.header.js",
     "0.5.3-Preset.row.js",
@@ -33,6 +36,14 @@
     "0.5.5-Add.button.js",
     "0.5.6-Link.row.js",
     "0.5.7-Preference.row.js",
+    "0.7.1-Bottom.sheet.js",
+    "0.7.2-Length.row.js",
+    "0.7.3-Fields.row.js",
+    "0.7.4-Choice.row.js",
+    "0.7.5-Check.row.js",
+    "0.7.6-Percent.slider.js",
+    "0.7.7-Fader.row.js",
+    "0.7.8-Dropdown.row.js",
   ];
   const base = document.currentScript.src;
   for (const file of files) {
