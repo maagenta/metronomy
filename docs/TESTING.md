@@ -9,21 +9,24 @@ actually in time. Most of this document is about making that provable.
 
 | Level | Where | Speed | Covers |
 |---|---|---|---|
-| **L0** Pure logic | JVM unit | ms | tick maths, schedule compilation, trainer, timer, file format |
-| **L1** Offline render | JVM unit | ms | the real render path, onset positions, gains, limiter |
+| **L0** Pure logic | Host unit (C++, CTest) | ms | tick maths, schedule compilation, tempo trainer, timer, file format |
+| **L1** Offline render | Host unit (C++, CTest) | ms | the real render path, onset positions, gains, limiter |
 | **L2** UI | Robolectric / Compose | s | screens, state retention, interaction rules |
 | **L3** Instrumented | device / emulator | min | AudioTrack, service, notification, focus, Room migrations |
 | **L4** Acoustic | lab, manual | hours | end-to-end against an external reference |
 | **L5** Regression checklist | manual | — | the list in §7, before each release |
 
-The decisive property of the Kotlin engine is that **L0 and L1 need no device**. The whole
+The decisive property of the engine is that **L0 and L1 need no device**. The whole
 timing model is a pure function; it is tested in milliseconds, exhaustively, in CI on every
 commit. This is the main practical argument for
-[ADR-0001](adr/0001-pure-kotlin-audio-engine.md) and it should not be given up lightly.
+[ADR-0016](adr/0016-cpp-audio-engine.md), which supersedes [ADR-0001](adr/0001-pure-kotlin-audio-engine.md), and it should not be given up lightly.
 
 ---
 
 ## 2. L0 — timing, the important part
+
+The code in this section is conceptual: it is written in Kotlin to show what is tested. The real
+tests are C++ tests in `tickwave/tests/`, run by CTest.
 
 ### 2.1 Drift
 
@@ -69,30 +72,31 @@ cannot silently remove it.
 
 ### 2.3 Schedule compilation
 
-Property-based (kotest / jqwik) over arbitrary valid `Pattern`s:
+Property-based (random inputs with a fixed seed, in C++) over arbitrary valid `Pattern`s:
 
 - events sorted ascending by tick
 - `0 <= tick < lengthTicks` for all
 - event count equals the analytically expected count
-- `MUTED` beats and empty cells contribute zero events; a cell holding `k` sounds, `k` events at
+- empty cells (silence) contribute zero events; a cell holding `k` sounds, `k` events at
   the same tick
 - compilation is pure: same input, equal output, twice
-- a standard pattern and its conversion to a grid (`toAdvanced()`, DOMAIN.md §5.2) compile to
+- beats with different numbers of cells compile to the right tick for every cell (`b·T + s·T/k`), and the standard and advanced editors compile to
   **identical** schedules
-- the polyrhythm generator puts each voice on evenly spaced cells, starting with the first;
+- the polyrhythm generator, with two voices (A and B) or three (A, B and C), puts each voice on evenly spaced cells, starting with the first;
   voices share a cell only where they coincide; a spec that does not fit is rejected
-- every tick divides exactly — assert `tick * clicks % TICKS_PER_BEAT == 0`
+- for every beat with `k` cells, `k` divides `TICKS_PER_BEAT` (k from 1 to 16), so every cell sits on a whole tick
 
 ### 2.4 Other pure logic
 
 | Area | Tests |
 |---|---|
-| Speed trainer | step sequence up / down / up-then-down; bounds respected; **seconds trigger with bar shorter than 1 s**; 1 BPM steps at 900 BPM |
-| Timer | bars and seconds; expiry frame; pause exactly on a beat does not advance it |
-| Elapsed time | starts at bar 1, count-in excluded; frozen while paused; zero after stop; same pace across tempo changes and trainer steps; exactly N s at the expiry frame of an N-second timer; 59:59 → 1:00:00 |
-| Live mode times | song time restarts at the bar boundary where the next item starts, and on a jump while stopped; setlist time adds up every start, survives stops, ignores Keep after stop, resets on leaving live mode; count-ins and pauses excluded from both |
+| Speed trainer | step sequence up / down / up-then-down; bounds respected; maximum off follows the Max BPM preference and keeps its typed value; **seconds trigger with bar shorter than 1 s**; 1 BPM steps at 900 BPM |
+| Mute bars/beats | regular cycle from bar 1; a seeded random sequence repeats; the share of silent bars and beats tends to the percentage; Increase over rises from 0 % and stops at it; combined modes silence the union; a silent beat silences its subdivisions; count-in never muted; clock, counters, timer and speed trainer unaffected |
+| Timer | bars and seconds; 9999 bars and 99:59; 00:00 is not armed; expiry frame; pause exactly on a beat does not advance it |
+| Elapsed time | starts at bar 1, count-in excluded; frozen while paused; zero after stop; same pace across tempo changes and speed trainer steps; exactly N s at the expiry frame of an N-second timer; 59:59 → 1:00:00 |
+| Live mode times | song time restarts at the bar boundary where the next item starts, and on a jump while stopped; setlist time adds up every item, survives item changes and pauses, ignores Keep after stop, resets on stop and on leaving live mode; count-ins and pauses excluded from both |
 | Keep after stop | off: counters and elapsed time back to 1 and 00:00 on stop; on: final values held until the next play, then 1 and 00:00; an N-second timer leaves exactly N s; pause unaffected either way |
-| Count-in | bars and beats; counters do not advance |
+| Count-in | bars and beats, 1 and 99; accent on the first beat of each bar in bars, none in beats; counters do not advance |
 | Tempo % | `90 % of 137` stays 123.3 in micro-BPM; round-trips; applies in every mode |
 | Tap tempo | averaging window, outlier rejection, phase alignment (`TP-8`) |
 | `.metronomy` | round-trip every fixture; validation table (DATA-FORMAT.md §4.5) exhaustively; **fuzz**: 10 000 mutated inputs must never throw anything but the declared `ImportException` |
@@ -126,13 +130,13 @@ Also at this level:
 - **Panning** does not silence a channel at centre, and editor previews still sound when
   panned hard
 - **Mute** removes exactly the intended events and nothing else
-- **Parameter change at a bar boundary** produces no discontinuity — assert no sample-to-sample
+- **Parameter change at the next click** produces no discontinuity — assert no sample-to-sample
   jump above a threshold across the seam
 - **Voice stealing** with all three sounds in every cell, at 16 clicks per beat, does not drop a
   downbeat
 
 ### Allocation
-A JVM test runs the render loop for 10 000 blocks under an allocation recorder and asserts
+A host test runs the render loop for 10 000 blocks under an allocation counter and asserts
 **zero** allocations after warm-up. This is the test that keeps ENGINE.md §5 honest; without
 it the no-allocation rule decays within a month.
 
@@ -194,7 +198,7 @@ cases available — someone has already proven each one is reachable.
 ### Timing and audio
 - [ ] Tempo is exact, not "slightly out" — measure, do not eyeball
 - [ ] First beat is not cut off or muffled
-- [ ] Changing clicks per beat while playing does not stick
+- [ ] Changing a beat's number of cells while playing does not stick; the next click is recalculated
 - [ ] Double-tapping ±1 / ±5 gives the right value, without applying twice
 - [ ] Volume above 100 % does not distort harshly
 - [ ] Hard panning does not break previews in the beat editor
@@ -218,13 +222,17 @@ cases available — someone has already proven each one is reachable.
       beat 1 on each new bar; scrolling by hand stops following until the playhead is visible again
 - [ ] List scroll position survives app switching
 
-### Trainer and timer
+### Tempo trainer and timer
 - [ ] "Every N seconds" works when a bar is under 1 s
 - [ ] Pause exactly on a beat does not keep the timer counting
 - [ ] Elapsed time skips the count-in and pauses, and reads 00:00 after Stop
 - [ ] With Keep after stop on, the counters and the time keep their values after Stop, and reset on Play
 - [ ] Count-in controls are hidden where they do not apply
-- [ ] Randomised muting does not always pick the same beats
+- [ ] Turning Count-in or Stop after off and on restores its values
+- [ ] Count-in shows 4, 3, 2, 1 in beats and 4.4, 4.3 … 1.1 in bars, then the Pause button
+- [ ] Random bars and Random beats do not always pick the same bars or beats
+- [ ] Unticking a mute checkbox hides its controls, and ticking it again restores its values
+- [ ] The tempo trainer icon is active with either switch on
 
 ### Lists and files
 - [ ] Swipe-delete works on the **last** setlist item
@@ -251,7 +259,7 @@ cases available — someone has already proven each one is reachable.
 | Nightly | L3 on physical devices; 1-hour soak with underrun count | reported |
 | Release | L4 acoustic + §7 checklist signed off | manual gate |
 
-Coverage targets: `:core:engine` and `:core:io` **90 %** line coverage, enforced.
+Coverage targets: `tickwave` and `:core:io` **90 %** line coverage, enforced.
 Elsewhere, coverage is reported but not gated — the engine and the parser are where a silent
 failure is expensive, and everywhere else a coverage gate mostly produces tests that assert
 nothing.
