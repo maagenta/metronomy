@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-11-05
 - **Supersedes:** [ADR-0001](0001-pure-kotlin-audio-engine.md) (pure Kotlin engine, no NDK)
+- **Amended:** 2026-11-10 — tickwave makes sound and nothing else; what is seen while it plays is worked out by the app ([ADR-0021](0021-sound-only-engine.md)). The decision itself is unchanged.
 
 ## Context
 
@@ -22,7 +23,7 @@ in ENGINE.md §4, and they stay in force. ADR-0002, ADR-0003 and ADR-0004 are un
 
 The audio engine is a **C++17 library**, `tickwave`. It covers the scheduler, the renderer, the
 mixer, the voices and the timing arithmetic, and the logic for the timer, count-in and speed
-tempo trainer (ENGINE.md §4–§9).
+tempo trainer (ENGINE.md §3 to §5, §8 and §9).
 
 - The library has no Android or UI dependency. It renders into buffers handed to it through an
   `AudioSink` interface, as [ADR-0005](0005-engine-module-has-no-android.md) requires, now in C++.
@@ -31,7 +32,9 @@ tempo trainer (ENGINE.md §4–§9).
   (PROPERTIES-1, C12).
 - Everything that decides what the user sees and stores stays in Kotlin: presets, setlists,
   preferences and the file format ([ADR-0009](0009-room-and-datastore.md),
-  [ADR-0010](0010-json-metronomy-format.md)).
+  [ADR-0010](0010-json-metronomy-format.md)). So does what is seen while the engine plays: lights,
+  counters and times are worked out by the app from the frames that have sounded
+  ([ADR-0021](0021-sound-only-engine.md)).
 - R1 (positions are integer arithmetic computed from an index) and R2 (the render loop allocates
   nothing, locks nothing and blocks only on the sink write) apply unchanged.
 

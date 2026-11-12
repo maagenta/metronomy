@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Amended:** 2026-11-10 — the reverse direction, from audio to UI, is no longer a set of loose values: the engine writes marks ([ADR-0021](0021-sound-only-engine.md)). The decision itself, the snapshot from UI to audio, is unchanged.
 
 ## Context
 
@@ -25,9 +26,10 @@ val cfg = configRef.get()
 if (cfg !== applied) { apply(cfg); applied = cfg }
 ```
 
-The reverse direction is `@Volatile` primitives (`currentFrame`, `barIndex`, `beatIndex`,
-`underruns`) that the UI polls in its frame callback. No callbacks from audio into coroutines
-or Compose.
+The reverse direction is the engine's marks: what sounds from which frame, written by the audio
+thread into a fixed ring that the app reads when it draws (ENGINE.md §3,
+[ADR-0021](0021-sound-only-engine.md)). A mark is read whole, for the same reason a config is
+swapped whole. No callbacks from audio into coroutines or Compose.
 
 ## Consequences
 

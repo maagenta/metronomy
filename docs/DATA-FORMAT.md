@@ -202,7 +202,10 @@ Not compressed — these files are kilobytes, and plain JSON is inspectable and 
       "countIn": { "enabled": true, "type": "BARS", "n": 1 },
       "timer": { "enabled": false, "type": "BARS", "bars": 16, "seconds": 0 },
       "tempoTrainer": {
-        "speed": null,
+        "speed": {
+          "enabled": false, "maximumTempoOn": false, "maximumBpm": 135, "stepBpm": 5,
+          "trigger": { "type": "BARS", "bars": 4, "seconds": 30 }, "shape": "UP"
+        },
         "mute": {
           "enabled": false,
           "regularBars": { "enabled": false, "playBars": 3, "muteBars": 1 },
@@ -265,7 +268,13 @@ Every numeric field is validated on import. The table is normative.
 | `countIn.n` | 1 – 99 | clamp |
 | `timer.bars` | 1 – 9999 | clamp |
 | `timer.seconds` | 0 – 5999 (99:59); 0 means no time set | clamp |
+| `tempoTrainer.speed.stepBpm`, `.maximumBpm` | 1 – 900 | clamp |
+| `tempoTrainer.speed.trigger.bars` | 1 – 99 | clamp |
+| `tempoTrainer.speed.trigger.seconds` | 1 – 600 (10 min) | clamp |
+| `tempoTrainer.mute.regularBars.playBars`, `.muteBars` | 1 – 99 | clamp |
+| `tempoTrainer.mute.randomBars.percent`, `randomBeats.percent` | 5 – 95, a multiple of 5 | clamp, then round to the nearest multiple of 5 |
 | `countIn`, `timer` absent | off, with the default values (DOMAIN §6) | use the default |
+| `tempoTrainer.speed` absent or `null` | off, with the default values (DOMAIN §6) | use the default |
 | `items[]` | ≤ 500 per setlist | reject file |
 | `presets[]` | ≤ 2 000 per file | reject file |
 | `name` | 1 – 120 chars after trim | truncate; blank → generated name |

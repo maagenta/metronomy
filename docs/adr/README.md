@@ -11,7 +11,7 @@ stays readable.
 | [0003](0003-integer-tick-grid.md) | Integer tick grid at 720 720 ticks per beat | Accepted |
 | [0004](0004-unified-bar-schedule.md) | One compiled bar schedule for every mode | Accepted |
 | [0005](0005-engine-module-has-no-android.md) | The engine module has no Android dependency | Accepted |
-| [0006](0006-immutable-config-snapshots.md) | Immutable config snapshots for UI → audio | Accepted |
+| [0006](0006-immutable-config-snapshots.md) | Immutable config snapshots for UI → audio | Accepted; the reverse direction amended by 0021 |
 | [0007](0007-compose-single-source-of-truth.md) | Compose with one source of truth per screen | Accepted |
 | [0008](0008-foreground-service-playback.md) | Foreground service + MediaSession | Accepted |
 | [0009](0009-room-and-datastore.md) | Room for the library, DataStore for settings | Accepted |
@@ -25,6 +25,8 @@ stays readable.
 | [0017](0017-rhythm-changes-at-next-click.md) | Rhythm changes apply at the next click; supersedes the next-bar rule of ENGINE §8 | Accepted |
 | [0018](0018-sound-changes-at-next-start.md) | Sound changes apply at the next start; supersedes the next-block rule of ENGINE §8 for sound | Accepted; EN-4 amended to match |
 | [0019](0019-flexible-beat-cells.md) | One pattern format: beats with flexible cells; supersedes the rectangular grid of DOMAIN §3 and §5.2 | Accepted |
-| [0020](0020-live-mode-switches-presets-in-one-run.md) | Live mode switches presets inside one run: one `Config` snapshot, `update(cfg, At)`, setlist time kept by the engine; supersedes the stop between presets of ENGINE §10 | Proposed; open points listed in the ADR |
+| [0020](0020-live-mode-switches-presets-in-one-run.md) | Live mode switches presets inside one run: one `Config` snapshot, `update(cfg, At)`, the played frames of the whole run counted by the engine; supersedes the stop between presets of ENGINE §10 | Proposed; open points listed in the ADR |
+| [0021](0021-sound-only-engine.md) | The engine makes sound only: tickwave marks the frame from which each change holds, the output says which frame is being heard, and the visual render works out what is seen; supersedes the values the UI polled (ENGINE §3, ADR-0006) | Accepted; open points listed in the ADR; the speed trainer amended by 0022 |
+| [0022](0022-speed-trainer-split-app-engine.md) | The speed trainer is split: the app plans the steps, the engine places each on its beat with `setTempoAt`; supersedes the whole-trainer-in-the-engine of ENGINE §2 and §9 | Accepted |
 
 Template: Context → Decision → Consequences → Alternatives considered.

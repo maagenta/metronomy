@@ -4,11 +4,12 @@
 - **Date:** 2026-11-10
 - **Supersedes:** in [ENGINE.md](../ENGINE.md), the setlist time "kept by live mode, not by the engine"
   (§9) and the stop between the presets of a setlist (§10); in tickwave, the per-value setters
-  (`setBpm`, `setMicroBpm`, `setPattern`, `setSound`, `setCountIn`).
+  (`setTempo`, `setTempoPercent`, `setPattern`, `setSound`, `setCountIn`).
 - **Builds on:** [ADR-0006](0006-immutable-config-snapshots.md) (one snapshot),
   [ADR-0017](0017-rhythm-changes-at-next-click.md) (next click),
-  [ADR-0018](0018-sound-changes-at-next-start.md) (sound at the next play) and the transport
-  `play` / `pause` / `resume` / `stop` of 2026-11-10.
+  [ADR-0018](0018-sound-changes-at-next-start.md) (sound at the next play),
+  [ADR-0021](0021-sound-only-engine.md) (the engine makes sound only, and says what it did with
+  marks) and the transport `play` / `pause` / `resume` / `stop` of 2026-11-10.
 
 ## Context
 
@@ -21,7 +22,8 @@ With the engine as it is, an item change is a `stop()` and a `play()`. That has 
 
 - The stop is audible. The first click of the new item comes when the UI gets round to it, not on the
   beat.
-- The UI cannot hit the bar boundary. It polls a clock (ENGINE §7) and lands a block late at best.
+- The UI cannot hit the bar boundary. It is not a real-time thread, and what it follows is the frame
+  being heard (ENGINE §7), which is behind the frame being rendered. It lands a block late at best.
 - The setlist time has to be summed by the UI, start by start (ENGINE §9).
 
 tickwave also takes each value through its own setter, each with its own handoff. The pattern's
@@ -51,8 +53,9 @@ snapshot) rule out.
      a timer in bars; at the end of the bar where it falls for a timer in seconds (`TM-7`).
    - `At::Now` — the next block.
 
-   At that frame the new preset's count-in sounds, if it has one, then its bar 1. `firstBarFrame`,
-   `barIndex`, `beatIndex` and the timer restart from there. The sound does not change (ADR-0018).
+   At that frame the new preset's count-in sounds, if it has one, then its bar 1. The position, the
+   played frames and the timer restart from there, and a mark says so (item 7). The sound does not
+   change (ADR-0018).
    The first click of the new preset lands exactly where the next downbeat of the old one would have
    been: no gap, no double click.
 
@@ -63,18 +66,22 @@ snapshot) rule out.
 6. **Pause.** A pending switch waits while paused. `update(cfg, At::Now)` while paused puts the new
    preset at its start, still paused; `resume()` then plays its count-in.
 
-7. **Polled values** (ENGINE §3), all restarted when a preset starts: `currentFrame`, `firstBarFrame`,
-   `barIndex`, `beatIndex`, and three new ones:
-   - `countInLeft` — beats of the count-in still to sound; 0 when none. During a count-in `barIndex`
-     and `beatIndex` stay at 0.
-   - `presetStarts` — 1 after `play()`, one more at each switch. When it grows, the UI moves the
-     highlight and restarts the song time.
+7. **Marks** (ENGINE §3, [ADR-0021](0021-sound-only-engine.md)). The start of a preset is one more
+   change that writes a mark, at the frame where the preset starts. In it `tick`, `bar` and
+   `playedFrames` begin again, as after `play()`, and the mark gains two fields:
+   - `preset` — 1 after `play()`, one more at each switch. When the frame being heard reaches a mark
+     with a new number, the visual render moves the highlight. The song time restarts by itself,
+     because `playedFrames` does.
    - `runPlayedFrames` — frames played inside bars since `play()`, count-ins and pauses excluded.
-     This is the setlist time, now kept by the engine.
+     The setlist time is made from it, so nothing has to be summed start by start.
+
+   During a count-in `tick` is negative, as on any start (ENGINE §9).
 
 8. **Who uses `At`.** Only live mode: ⏮, ⏭, a row or a pedal while playing → `EndOfBar`; the item
    after one with a timer → `EndOfPreset`, armed when that item starts (the last item arms nothing,
    so the run stops); during a count-in or paused → `Now`. The main screen uses `update(cfg)` only.
+   Live mode learns that an item has started from the newest mark, without waiting to hear it
+   (ENGINE §7).
 
 ### API
 
@@ -83,7 +90,7 @@ namespace tickwave {
 
 struct Preset {
     Pattern pattern;                                   // [a, b, b, b]
-    std::int64_t microBpm = 120000000;                 // 1–900 BPM, as setMicroBpm
+    std::int64_t tempo = bpm(120);                     // 1–900 BPM, in micro-BPM, as setTempo
     struct { bool enabled = false; CountInUnit unit = CountInUnit::Bars; int n = 1; } countIn;
     struct { bool enabled = false; TimerUnit unit = TimerUnit::Bars; int bars = 16; int seconds = 0; } timer;
     // Text form, like Pattern::parse (open, see below):
@@ -97,6 +104,12 @@ struct Config {
 
 enum class At { EndOfBar, EndOfPreset, Now };
 
+struct Mark {                                          // the mark of ADR-0021, with two more fields
+    // frame, state, microBpm, pattern, tick, bar, barTick, countInBar, playedFrames, and:
+    int preset = 1;                                    // 1 after play(), +1 at each switch
+    std::int64_t runPlayedFrames = 0;                  // in bars since play(): the setlist time
+};
+
 class Metronome {
 public:
     void update(const Config& cfg);                    // the same preset, new values
@@ -106,14 +119,8 @@ public:
     void resume() noexcept;
     void stop() noexcept;                              // ends the run; drops the pending preset
 
-    // Polled by the UI. All restart when a preset starts.
-    std::int64_t currentFrame() const noexcept;
-    std::int64_t firstBarFrame() const noexcept;
-    std::int64_t barIndex() const noexcept;
-    int beatIndex() const noexcept;
-    int countInLeft() const noexcept;                  // 0 = none left
-    int presetStarts() const noexcept;                 // 1 after play(), +1 at each switch
-    std::int64_t runPlayedFrames() const noexcept;     // in bars since play(): the setlist time
+    // What sounds from which frame (ADR-0021). Any thread; copies the newest marks, oldest first.
+    std::size_t marks(Mark* out, std::size_t max) const noexcept;
 
     void render(float* dst, std::size_t frames) noexcept;
 };
@@ -136,21 +143,22 @@ met.stop();                                 // whatever is pending is dropped
 
 - An item change is sample-exact and silent in between: the next downbeat is the new item's first
   click, or the first beat of its count-in.
-- The engine owns the setlist time. The UI formats `runPlayedFrames`, and the song time from
-  `firstBarFrame`; it sums nothing.
+- The engine counts the played frames of the whole run as well as those of the preset. The visual
+  render makes the setlist time from `runPlayedFrames` and the song time from `playedFrames`
+  (ENGINE §7); it sums nothing.
 - ENGINE §9's "playback stops when `streamFrame` reaches the timer" gains one exception: unless a
   preset is pending with `EndOfPreset`.
 - ENGINE §10: the service no longer passes through "stopped" between items. "Stopped-but-loaded"
   remains for the time between runs.
-- tickwave gains `Config`, `Preset`, `At`, `update` and the polled values, and loses the setters: one
-  way to set the values, and the pattern's `try_lock` goes with them. Tests: the switch frame for the
-  three `At`; the count-in on a switch; the slot replaced and discarded; the timer with and without a
-  pending preset; pause with a pending preset; block-size independence; `render` still
-  allocation-free.
-- Documents to update when this ADR is accepted: ENGINE §3, §8 (one row: another preset, at the `At`
-  moment), §9 and §10; tickwave README and PROPERTIES.md (B.1, B.2, B.5); PROPERTIES-1
-  (`PREVIOUS_ITEM` / `NEXT_ITEM`, `songTime` / `setlistTime`, `countInLeft`). UI-SPEC §6 and `TM-7`
-  already describe this behaviour and do not change.
+- tickwave gains `Config`, `Preset`, `At`, `update` and two fields in the mark, and loses the setters:
+  one way to set the values, and the pattern's `try_lock` goes with them. Tests: the switch frame for
+  the three `At`; the mark and the count-in on a switch; the slot replaced and discarded; the timer
+  with and without a pending preset; pause with a pending preset; block-size independence; `render`
+  still allocation-free.
+- Documents to update when this ADR is accepted: ENGINE §3 (the two fields), §7 (the setlist time,
+  from the mark), §8 (one row: another preset, at the `At` moment), §9 and §10; tickwave README and
+  PROPERTIES-1 (§13.1 and §13.4, `PREVIOUS_ITEM` / `NEXT_ITEM` in §11, and the two fields in §10).
+  UI-SPEC §6 and `TM-7` already describe this behaviour and do not change.
 - Cost: the app builds a whole `Config` for every change, which ADR-0006 already asks of
   `PlaybackConfig`.
 
@@ -159,7 +167,7 @@ met.stop();                                 // whatever is pending is dropped
 | Option | Rejected because |
 |---|---|
 | `stop()` and `play()` per item | A hole between items; the switch cannot land on the bar boundary; the setlist time summed by the UI |
-| The UI publishes the new config at the bar boundary | The UI polls a clock and lands a block late at best; it is not a real-time thread |
+| The UI publishes the new config at the bar boundary | The UI is not a real-time thread, and it follows the frame being heard, not the one being rendered: it lands a block late at best |
 | A second `Metronome` for the count-in, or a cross-fade | Two schedulers to keep in phase; twice the state |
 | The whole setlist in the engine, as a queue of presets | ENGINE §3 and ADR-0006 reject queues; the engine would hold UI state (order, cursor); a tap or a pedal must override the next item at once, and one slot does that |
 | A `next` field inside the preset | Ties a preset to one setlist order; a preset is reusable on its own. Rejected by the owner |

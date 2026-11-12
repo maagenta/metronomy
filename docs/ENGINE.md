@@ -4,6 +4,11 @@ The engine is a **C++17 library**, `tickwave/`, decided in [ADR-0016](adr/0016-c
 It supersedes [ADR-0001](adr/0001-pure-kotlin-audio-engine.md), which chose Kotlin. The engine has no
 Android or UI dependency. [ADR-0002](adr/0002-sample-domain-scheduling.md) is the idea the whole thing rests on.
 
+The engine makes sound and nothing else. What is seen while it plays — beat lights, counters, times,
+what is left of a count-in — is worked out by the app's visual render from the frames that have
+sounded ([ADR-0021](adr/0021-sound-only-engine.md)). This document covers the three parts and says
+which is which: the engine (§3 to §5, §8, §9), the output (§6, §10) and the visual render (§7).
+
 ---
 
 ## 1. The one idea
@@ -30,11 +35,11 @@ Everything that follows is in service of two rules:
 ## 2. Module layout
 
 ```
-tickwave        C++17         scheduler, mixer, renderer, clock    <-- host-testable, no Android
+tickwave        C++17         the sound: scheduler, mixer, renderer, marks    <-- host-testable, no Android
 :core:model     Kotlin        app domain types (DOMAIN.md)
-:core:audio     Android       platform sink (backend open, see ADR-0016), timestamps, focus, service plumbing
+:core:audio     Android       the output: platform sink (backend open, see ADR-0016), the frame being heard, focus, service plumbing
 :core:data      Android       Room, DataStore
-:app            Android       Compose UI
+:app            Android       Compose UI, and in it the visual render (§7)
 ```
 
 `tickwave` has **no Android dependency**. It renders into a float buffer handed to it by
@@ -47,11 +52,12 @@ class AudioSink {
 public:
     virtual ~AudioSink() = default;
     virtual int sampleRate() const = 0;
-    virtual int channelCount() const = 0;
     virtual int framesPerBlock() const = 0;
+    // Takes mono frames: one float per frame. The sink turns them into the device's channels (§6).
     // Blocks until the frames are queued. Returns frames accepted, or < 0 on error.
     virtual int write(const float* buffer, int frames) = 0;
-    // Best-effort mapping of a stream frame to a presentation time, for visuals. False if unavailable.
+    // Best-effort mapping of a stream frame to a presentation time: which frame is being heard (§7).
+    // False if unavailable.
     virtual bool timestamp(AudioTimestamp& out) const = 0;
     virtual int underrunCount() const = 0;
 };
@@ -60,14 +66,54 @@ public:
 Two implementations: the Android sink (production; its backend is still open, see ADR-0016) and `OfflineSink` (tests — accepts
 everything instantly and keeps the buffer for analysis).
 
+### Three parts
+
+```
+        the app: tempo, pattern, play …
+                    │
+                    ▼
+              ┌──────────┐   frames    ┌────────────┐
+              │ tickwave ├────────────►│ the output ├──► speaker
+              └────┬─────┘             └─────┬──────┘
+                   │ marks: "from frame F    │ the frame
+                   │  on, this sounds"       │ being heard
+                   ▼                         ▼
+              ┌────────────────────────────────────┐
+              │         the visual render          ├──► screen, vibration
+              └────────────────────────────────────┘
+```
+
+- **tickwave** decides at which frame each click sounds and writes it there. It also writes a
+  **mark** each time what sounds changes: from this frame on, this tempo and this rhythm, at this
+  position (§3).
+- **The output**, in `:core:audio`, takes the frames to the speaker (§6) and is the only part that
+  knows which frame is being heard. Everything Android around the sound is here too: the track,
+  audio focus, the service (§10).
+- **The visual render**, in `:app`, draws what moves with the sound. It has no clock: it takes the
+  frame being heard and the marks, and works out the rest (§7).
+
+One question places anything new: **does it change what sounds?** If it does, it is tickwave's. If
+it is only seen or felt, it is the visual render's, and tickwave knows nothing of it
+([ADR-0021](adr/0021-sound-only-engine.md)). One thing that changes what sounds is shared: the
+speed trainer. The app plans its steps and tickwave places each one on its beat
+([ADR-0022](adr/0022-speed-trainer-split-app-engine.md), §9).
+
+| Changes what sounds: tickwave | Only seen or felt: the visual render |
+|---|---|
+| the clicks of a count-in | what is left of the count-in, on screen |
+| the timer that ends the run | the stop-after countdown |
+| the speed trainer's steps, on their beat, and Mute bars/beats | the BPM readout as it moves |
+| the position of the music | beat lights, the playhead, Bar and Beat, screen flash, vibration |
+| the frames played | the elapsed time, and what Keep after stop holds |
+
 ---
 
 ## 3. Threads
 
 | Thread | Owns | May allocate | May block |
 |---|---|---|---|
-| Main / UI | Compose state, user input, building `PlaybackConfig` snapshots | yes | no (normal UI rules) |
-| **Audio** | the render loop, `BarSchedule` consumption, voice slots | **never** | only in `sink.write` |
+| Main / UI | Compose state, user input, building `PlaybackConfig` snapshots, the visual render (§7) | yes | no (normal UI rules) |
+| **Audio** | the render loop, `BarSchedule` consumption, voice slots, writing the marks | **never** | only in `sink.write` |
 | IO | sample decoding, Room, file import/export | yes | yes |
 
 One audio thread, created when playback starts, torn down when it stops.
@@ -89,10 +135,39 @@ if (cfg != appliedConfig) { apply(*cfg); appliedConfig = cfg; }
 No locks, no queues, no partial states. The audio thread never frees a snapshot: superseded ones are released outside it (the mechanism is still open). A config is only published once every sample it
 references is decoded and resident — **sounds are never loaded on the audio thread.**
 
-### Audio → UI communication
+### Audio → UI communication: marks
 
-Plain `@Volatile` primitives the UI polls each frame: `currentFrame`, `barIndex`, `beatIndex`,
-`firstBarFrame`, `underruns`. No callbacks from the audio thread into the UI (coroutines, Compose).
+tickwave says one thing about the sound it has written: **marks**
+([ADR-0021](adr/0021-sound-only-engine.md)). A mark means *from this frame on, this is what
+sounds*. The audio thread writes one each time that changes, at the frame where the change takes
+effect: a run starts, bar 1 starts after a count-in, the tempo or the rhythm in force changes (§8),
+a scheduled tempo step takes effect (§9),
+Mute bars/beats starts or stops silencing (§9), a pause, a resume, the end of the run.
+
+| Field | What it says |
+|---|---|
+| `frame` | The first frame the mark holds for. Frames are counted from `play()`, and every frame rendered counts, paused ones too: it is the count the output reports back as heard (§7). It is not `streamFrame`, which stands still while paused (§9) |
+| `state` | `Playing`, `Paused` or `Ended`. The position moves only while `Playing` |
+| `microBpm` | The tempo from that frame on |
+| `pattern` | The rhythm from that frame on |
+| `tick` | Where the music is at `frame`, in ticks from the first beat of bar 1. Negative during a count-in, which is nothing but the beats before bar 1 (§9) |
+| `bar`, `barTick` | How bars are counted from there: bar `bar` (0 is bar 1) starts at tick `barTick`, and every later bar is as long as `pattern`. A change of rhythm moves them ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)) |
+| `countInBar` | The beats from one accent of the count-in to the next; 0 when it has none (§9) |
+| `playedFrames` | The frames played inside bars up to `frame`: no count-in, no pause (§9) |
+| `muted` | Whether Mute bars/beats silences the bar or beat that starts at `frame` (§9). Its random bars and beats are drawn inside the engine, so only the mark can say so |
+
+- **Self-contained.** The position in a mark is absolute, never a step from the mark before. A
+  reader that misses one is wrong only until the next takes effect, and nothing accumulates.
+- **No lock, no callback.** The marks live in a small fixed ring. The audio thread writes into it
+  and never waits; a reader on any thread copies it and reads again if a write crossed the copy.
+  Nothing is allocated. No callbacks from the audio thread into the UI (coroutines, Compose).
+- **A ring, not the newest mark alone.** The frame being heard is behind the frame being rendered
+  by the depth of the buffer (§6), so the mark that holds for it is often not the newest.
+- **Nothing made for a screen.** No counter, no formatted time, no "what is left of the count-in",
+  no state for a button. Those are worked out from the marks, in §7.
+
+The other half comes from the output, not from tickwave: the frame being heard (§7) and the
+underrun count (§6).
 
 ---
 
@@ -169,7 +244,7 @@ becomes physical time.
 
 ```cpp
 void run() {
-    std::vector<float> buf(sink.framesPerBlock() * sink.channelCount());   // reserved once, before the loop
+    std::vector<float> buf(sink.framesPerBlock());   // mono; reserved once, before the loop
     while (running) {
         const PlaybackConfig* cfg = configRef.load(std::memory_order_acquire);
         if (cfg != applied) { apply(*cfg); applied = cfg; }   // may recompile the bar schedule
@@ -179,7 +254,7 @@ void run() {
 }
 
 void renderBlock(float* buf) {
-    std::fill(buf, buf + framesPerBlock * channelCount, 0.0f);
+    std::fill(buf, buf + framesPerBlock, 0.0f);
     val blockStart = streamFrame
     val blockEnd = blockStart + framesPerBlock
 
@@ -190,12 +265,18 @@ void renderBlock(float* buf) {
     }
     // 2. render every active voice slot into the block
     for (int i = 0; i < MAX_VOICES; ++i) if (slotActive[i]) renderVoice(i, buf);
-    // 3. master gain, pan, soft limiter
+    // 3. master gain, soft limiter
     finish(buf);
 
     streamFrame = blockEnd;
 }
 ```
+
+The engine writes **one channel**: one float per frame. Turning it into the device's channels is
+the output's job (§6).
+
+A change that takes effect inside the block — a tempo, a rhythm, a pause, the end of the run —
+also writes its mark (§3): one copy into the fixed ring, with no allocation and no lock.
 
 ### Allocation rules on the audio thread
 
@@ -224,7 +305,7 @@ The branch between them is hoisted out of the per-sample loop.
 
 ### Cost
 
-16 simultaneous voices × 48 000 frames/s × 2 channels ≈ 1.5 M multiply-adds per second —
+16 simultaneous voices × 48 000 frames/s ≈ 0.8 M multiply-adds per second, in one channel —
 roughly 0.1 % of one modern phone core. The DSP budget is a non-issue; this is why the
 language was never the constraint.
 
@@ -255,6 +336,22 @@ AudioTrack.Builder()
 
 Writes use `WRITE_BLOCKING`, which paces the loop for us.
 
+### Mono to stereo, and panning
+
+The engine hands over one channel (§5). The track is stereo, so the sink duplicates each sample
+into both channels as it writes, and applies the pan preference there (`SN-6`):
+
+```cpp
+// gainLeft, gainRight: 1 and 1 centred; 1 and 0 left; 0 and 1 right
+for (int i = 0; i < frames; ++i) {
+    stereo[2 * i]     = mono[i] * gainLeft;
+    stereo[2 * i + 1] = mono[i] * gainRight;
+}
+```
+
+`stereo` is reserved once, like the engine's buffer. A change of pan applies at the next block.
+Editor previews go through the same sink, so they are panned too (PREFERENCES *Panning*).
+
 ### Buffer sizing
 
 Query `AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER` for the device burst (commonly 96–256
@@ -280,33 +377,84 @@ biggest latency win available and costs nothing.
 
 Poll `getUnderrunCount()` once per second. On a sustained rise: surface a one-time suggestion
 to raise the buffer preference, and record it in diagnostics. Never auto-switch mid-playback.
+What counts as a sustained rise is not defined yet.
 
 ---
 
-## 7. Visual synchronisation
+## 7. The visual render
 
-Animation must **not** run on its own timer; it would drift against the audio and look wrong
+What is seen and felt while the metronome plays — beat lights, the pendulum, the playhead, screen
+flash, the counters, the times, what is left of a count-in, vibration — is not the engine's work
+([ADR-0021](adr/0021-sound-only-engine.md)). The **visual render**, in `:app`, works it out. It
+has no clock of its own: animation on its own timer would drift against the audio and look wrong
 at exactly the moments people are watching it.
 
-`AudioTrack.getTimestamp()` yields a `(framePosition, nanoTime)` pair — the frame that was
-actually presented, and when. The UI, inside a Compose `withFrameNanos` callback, computes:
+Each time the screen draws, it needs two things.
+
+**The frame being heard**, from the output. `AudioTrack.getTimestamp()` yields a
+`(framePosition, nanoTime)` pair — the frame that was actually presented, and when. Inside a
+Compose `withFrameNanos` callback:
 
 ```
 presentedFrame ≈ ts.framePosition + (frameTimeNanos - ts.nanoTime) * sampleRate / 1e9
 ```
 
-and maps that frame back through the schedule to a musical position. The result is animation
-locked to what the speaker is doing, including the hardware output latency, for free.
+counted from the first frame of the run, like the marks. A timestamp is not always available
+(early after start, some devices). Fall back to the frames written so far minus the configured
+buffer depth, and re-acquire.
+
+**The mark that holds for that frame** (§3): the newest one whose `frame` is not after it.
+
+From the two it gets the position of the sound, with the arithmetic of §4.2 run backwards, in
+integers:
+
+```
+n      = presentedFrame - mark.frame                  // frames heard since the mark
+beats  = n * microBpm / (sampleRate * 60'000'000)     // whole beats; `rest` is what the division leaves
+t      = mark.tick + beats * TICKS_PER_BEAT + rest * TICKS_PER_BEAT / (sampleRate * 60'000'000)
+
+barTicks = beats of mark.pattern * TICKS_PER_BEAT     // from bar 1 on:
+bar      = mark.bar + (t - mark.barTick) / barTicks
+inBar    = (t - mark.barTick) % barTicks              // ticks into that bar
+```
+
+`t` moves only while the mark is `Playing`; otherwise it stays at `mark.tick`. Whole beats come
+first because a single multiplication, `n × microBpm × TICKS_PER_BEAT`, leaves `Long` within
+seconds at ordinary tempos.
+
+Everything on screen is a function of that position:
+
+| What is shown | Worked out from |
+|---|---|
+| The current beat, the pendulum, the mini-grid's playhead (`VI-1`, `VI-2`) | `inBar`, over the beats and the cells of `pattern` |
+| Screen flash (`VI-4`) and vibration (`SN-8`) | the clicks of `pattern`, as `inBar` passes them; none while the mark is `muted` |
+| Bar and Beat (`TM-8`) | `bar` and `inBar`. The bar counter's reset is applied here, not in the engine |
+| What is left of a count-in (`TM-5`) | `-t`, the ticks still to go before bar 1, while `t` is negative. `countInBar` splits it into bars and beats |
+| The elapsed time (`TM-4`) | `playedFrames`, plus `n` while the mark is `Playing` and past the count-in |
+| The stop-after countdown (`TM-3`) | the timer that was set, less the bars or the frames played so far |
+| The BPM readout while the speed trainer moves it | `microBpm` |
+| The transport state ([UI-SPEC §3](UI/UI-SPEC.md)) | `state`. `COUNT_IN` is `Playing` with a negative `t`; an `Ended` mark is the way back to `IDLE` when the timer runs out |
+
+The result is animation locked to what the speaker is doing, including the hardware output
+latency, for free. If the audio stalls, the frame being heard stops advancing and everything on
+screen waits with it.
 
 Rendering: beat lights, the pendulum and the advanced mini-grid's playhead are drawn in a
 `Canvas` / `drawBehind` reading a
-single `MutableFloatState`, so a frame costs a draw pass and not a recomposition.
+single `MutableFloatState`, so a frame costs a draw pass and not a recomposition. The elapsed time
+is shown in whole seconds and recomposes only when the second changes.
 
-A timestamp is not always available (early after start, some devices). Fall back to
-`streamFrame` minus the configured buffer depth, and re-acquire.
+**After a stop.** When `keep_counters_after_stop` holds the counters and the elapsed time
+(`TM-9`), the values kept are those of the `Ended` mark — the position and the played frames at
+the frame where the run ended — not those of the last frame drawn. An expired timer leaves its
+exact duration on screen.
 
-Screen flash (`VI-4`), the bar/beat counters (`TM-8`), the elapsed time (`TM-4`) and vibration
-(`SN-8`) read the same clock.
+**Reacting is not showing.** Whatever must react to a change in order to feed the sound — live
+mode starting the next item when a timer runs out — reads the newest mark, without waiting for its
+frame to be heard. Whatever is seen or felt reads the mark for the frame being heard.
+
+**Vibration** (`SN-8`) is not drawn, but it is placed the same way, from the frames heard, and by
+the service, so that it goes on with the screen off.
 
 The manual latency offset (`EN-5`), converted to frames, is subtracted from `presentedFrame` for
 all of them, so a positive offset shows each beat later. It moves the visuals only; audio is never
@@ -320,7 +468,8 @@ shifted. The value used is the one for the active output — speaker, wired or B
 | Change | Takes effect | Why |
 |---|---|---|
 | Tempo, tempo % | immediately, **phase-preserving** — the current beat is not restarted | A tempo nudge mid-bar must not stutter |
-| Volume, mixer, pan | next block (~10 ms) | Inaudible |
+| Scheduled tempo step (`setTempoAt`) | at the first click of its beat (§9) | The speed trainer's steps land on the beat the app chose ([ADR-0022](adr/0022-speed-trainer-split-app-engine.md)) |
+| Volume, mixer | next block (~10 ms) | Inaudible |
 | Sound set, custom sound | next start ([ADR-0018](adr/0018-sound-changes-at-next-start.md)) | A run keeps one sound; a change while playing needs a stop and a start |
 | Accent / mute of a beat | next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)) | Each click sounds with one version of the rhythm |
 | `beatsPerBar`, `clicksPerBeat`, pattern, mode | next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)) | Immediate, like tempo; bars count from the bar that is sounding |
@@ -331,6 +480,9 @@ recompute `num`/`den`, and rebase `barStartFrame` so that fraction is unchanged.
 
 Changing clicks per beat while playing must never leave the metronome stuck. The next click is always computed from the last click that sounded, under the new rhythm, so no change can point at a position that does not exist ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)).
 
+A change of tempo or rhythm writes a mark at the frame where it takes effect (§3). That is how the
+visual render keeps its place across the change (§7).
+
 ---
 
 ## 9. Count-in, timer, tempo trainer
@@ -340,41 +492,57 @@ wall clock.
 
 - **Count-in** — N bars or N beats before bar 1. In bars, the first beat of each bar clicks with
   the accent sound and the rest with the beat sound; in beats, all click with the beat sound.
-  Counters and the timer do not advance during it.
+  The timer does not run during it. The position counts up to bar 1 from below zero (§3), which
+  is how the visual render knows that Bar, Beat and the times do not move yet (§7).
 - **Timer** — a target expressed in bars or seconds, converted to an absolute frame on start.
-  Playback stops when `streamFrame` reaches it. Pausing exactly on a beat must not advance it
- : the timer is evaluated from frames, not from beat events.
-- **Elapsed time** (`TM-4`) — frames played since `firstBarFrame`, the first frame of bar 1,
-  over the sample rate. `streamFrame` does not advance while paused (the timer depends on that
-  too), so the count-in and pauses are left out by construction, and a stop resets it with the
-  stream. It counts frames, not beats, so tempo changes do not affect its pace. The UI shows it
-  through the visual clock (§7), in whole seconds, and recomposes only when the second changes.
-  When `keep_counters_after_stop` holds the values after a stop (`TM-9`), the UI takes them from
-  the last `currentFrame` written, not the last presented frame, so an expired timer leaves its
-  exact duration on screen. The engine itself always starts from zero. Live mode's setlist time
-  (`TM-7`) is the sum of those values over every start, kept by live mode, not by the engine.
-- **Speed trainer** — evaluated at **every beat**, comparing elapsed frames to the step
-  trigger. Evaluating per bar breaks "every N seconds" mode when a bar is shorter than one second. Per-beat evaluation makes it correct by construction.
+  Playback stops when `streamFrame` reaches it, and an `Ended` mark is written at that frame (§3).
+  Pausing exactly on a beat must not advance it: the timer is evaluated from frames, not from beat
+  events.
+- **Played frames** (`TM-4`) — the frames played since the first frame of bar 1. `streamFrame`
+  does not advance while paused (the timer depends on that too), so the count-in and pauses are
+  left out by construction, and each run starts from zero. They count frames, not beats, so tempo
+  changes do not affect their pace. Every mark carries the count (§3). The elapsed time on screen
+  is made from it by the visual render, and so are the values that Keep after stop holds (§7): the
+  engine counts frames and shows nothing. Live mode's setlist time (`TM-7`) is the sum of those
+  values over every start, kept by live mode, not by the engine.
+- **Scheduled tempo step** (`setTempoAt`) — the engine's part of the speed trainer
+  ([ADR-0022](adr/0022-speed-trainer-split-app-engine.md)): a base tempo that starts at the first
+  click of a given beat, counted from bar 1 as in the marks (§3). It is checked at **every beat**,
+  so a step lands on its beat however late the app's thread wakes.
+  - There is only one pending step: a newer one replaces it, and `cancelTempoAt()` clears it.
+  - It changes the base tempo, as a tempo change does: the tempo % still applies on top (§8).
+  - A step is a change of tempo like any other: it writes its mark (§3).
+  - A tempo change by hand does not clear it. If both land on the same click, the user's wins and
+    the step is dropped.
+  - It survives a pause, since the beat does not move. `play()` and `stop()` clear it.
 
-`UP_THEN_DOWN` reverses at the ceiling and stops at the floor.
+  The speed trainer itself — maximum, step, every N bars or N seconds, up, down or up-then-down,
+  what happens when it is switched off or the tempo is changed by hand — is the app's. The app
+  starts from the current tempo, keeps one step scheduled ahead and works out each beat, the
+  seconds trigger included: with per-beat steps it stays correct when a bar is shorter than one
+  second, and it never steps more often than once per beat (ADR-0022).
 
 - **Mute bars/beats** — decides whether a bar or beat sounds, as it begins. Regular bars cycles
   through play N, mute M from bar 1. Random bars draws once per bar and Random beats once per beat,
   with the chance of being silent equal to the percentage in force. That is the set percentage, or,
-  with Increase over, a straight rise to it from 0 % over that much played time, measured in frames
-  from `firstBarFrame`. A click is silent if any of the three mutes it, and a silent beat takes its
-  subdivisions with it. Only the sound stops: the clock, counters, timer, speed trainer and beat
-  lights carry on. The count-in is never muted. The random generator is seedable, so tests can
-  repeat a sequence, and does not allocate.
+  with Increase over, a straight rise to it from 0 % over that much played time, measured in played
+  frames (above). A click is silent if any of the three mutes it, and a silent beat takes its
+  subdivisions with it. Only the sound stops: the position, the timer and the scheduled tempo steps
+  carry on, so the beat lights and the counters carry on too (§7). Screen flash and vibration stop with
+  the sound: the mark says what is silent (`muted`, §3). The count-in is never muted. The
+  random generator is seedable, so tests can repeat a sequence, and does not allocate.
 
-The speed trainer and Mute bars/beats together are the **tempo trainer**.
+The speed trainer and Mute bars/beats together are the **tempo trainer**. Mute bars/beats is the
+engine's whole; the speed trainer is planned by the app and placed on the beat by the engine.
 
 ---
 
 ## 10. Lifecycle
 
 The engine is owned by a foreground `Service` so that playback survives the UI
-(`BG-1`, [ADR-0008](adr/0008-foreground-service-playback.md)).
+(`BG-1`, [ADR-0008](adr/0008-foreground-service-playback.md)). Everything in this section is the
+service's and the output's, in `:core:audio`. tickwave knows nothing of Android: it is told to
+play, pause, resume and stop.
 
 ```
 stopped --play--> [count-in] --> playing <--pause/resume--> paused --stop--> stopped
@@ -396,6 +564,8 @@ stopped --play--> [count-in] --> playing <--pause/resume--> paused --stop--> sto
 
 - Recording or input. (Audio *export* of a pattern, `SN-7`, is offline rendering through
   `OfflineSink` on the IO thread — not an engine feature.)
+- Anything seen or felt. Lights, counters, times and vibration are the visual render's (§7): the
+  engine publishes marks (§3) and nothing made for a screen.
 - Reading or writing MIDI files. MIDI *control* (`EX-3`) is input handling, not audio.
 - Time-stretching, pitch-tracking, tuner. Out of scope.
 - Sub-millisecond latency. Not needed; see §6.
@@ -409,5 +579,8 @@ stopped --play--> [count-in] --> playing <--pause/resume--> paused --stop--> sto
 - [ ] Did I introduce a `Float`/`Double` into a *position* calculation? Positions are `Long`
       frames and `Int` ticks. Floats are for sample values only.
 - [ ] Did I add a lock, a queue, or an object owned by the UI that the audio thread touches?
-- [ ] Does a new parameter have a defined application point in §8?
+- [ ] Does it change what sounds? If it is only seen or felt, it does not belong in the engine
+      (§2, §7).
+- [ ] Does a new parameter have a defined application point in §8, and does it write its mark
+      there if it moves the tempo, the rhythm or the position (§3)?
 - [ ] Is there a host test that proves it, with no device? (TESTING.md §2)

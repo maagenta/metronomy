@@ -129,7 +129,7 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   the place of the stats row: the four values of the Tempo percentages preference and 100 %, in
   ascending order. Stopping brings the stats row back. There is no swipe between the two rows.
   The active button is filled; 100 % is active by default. A tap changes the tempo at once,
-  phase-preserving ([ENGINE.md §8](../ENGINE.md)), and the readout shows the effective tempo. The
+  phase-preserving ([ENGINE.md §8](../ENGINE.md)), and the readout shows the tempo after the percentage (`tempoAfterPercent`). The
   tempo slider animates from the old position to the new one; the animation is visual only, the
   click does not ramp. It follows the system animation scale (§8, Motion).
 - **Transport row.** The tempo trainer is on the left, beside Play, and shows an unmistakable active
@@ -197,6 +197,9 @@ presets right. Preference forces portrait or landscape (`BG-9`). No presets pane
   the next play (`TM-9`).
 - A pause landing exactly on a beat must not advance the timer.
 - The pause button is present whenever playing, even with no timer set.
+- These are the states the screen shows. The engine has no `COUNT_IN` of its own: a count-in is
+  the beats before bar 1. The screen tells the four states apart, and works out what is left of a
+  count-in, from the frames that have sounded ([ENGINE.md §7](../ENGINE.md)).
 
 Live mode adds an item cursor over a setlist.
 
@@ -247,17 +250,25 @@ tempo, and Mute bars/beats, which silences clicks. Turning a switch off keeps it
 
 Speed trainer:
 
-- Step BPM and maximum BPM as **text fields**, not slider-only. The start is the current tempo.
-  Maximum tempo is a switch: on, its field sets the maximum; off, the maximum is the Max BPM
-  preference, and the field keeps its value.
-- Trigger: every N bars or every N seconds (`ST-1`, `ST-2`). The seconds trigger must keep
-  working when a bar is shorter than one second.
-- Shape: up, down, or up-then-down (`ST-4`).
+- Step BPM and maximum BPM as **text fields**, not slider-only; 5 and 135 BPM by default. The
+  start is the current tempo. Maximum tempo is a switch, off by default: on, its field sets the
+  maximum; off, the maximum is the Max BPM preference, and the field keeps its value.
+- Trigger: every N bars, 1 to 99, or every N seconds, 1 to 600 (`ST-1`, `ST-2`); every 4 bars by
+  default. Each unit keeps its own number, 4 bars and 30 seconds at first, so switching units
+  restores it. The seconds trigger must keep working when a bar is shorter than one second. A step
+  lands on a beat, so it never comes more often than once per beat: with fewer seconds than a beat
+  lasts, the trainer steps at every beat.
+- Shape: up, down, or up-then-down (`ST-4`); up by default.
+- Switching it off while playing leaves the tempo where it is. Changing the tempo by hand while it
+  runs keeps the next step where it was, with the new tempo as its base
+  ([ADR-0022](../adr/0022-speed-trainer-split-app-engine.md)).
 
 Mute bars/beats, three checkboxes that can be combined; a click is silent if any of them mutes it:
 
-- Regular bars: play N bars, then mute M, over and over (`ST-7`).
-- Random bars: mute bars at random, up to a percentage of the time (`ST-8`).
+- Regular bars: play N bars, then mute M, over and over (`ST-7`). N and M from 1 to 99; 3 and 1 by
+  default.
+- Random bars: mute bars at random, up to a percentage of the time (`ST-8`): 5 to 95 %, in steps of
+  5; 20 % by default.
 - Random beats: the same with single beats (`ST-9`).
 - Random bars and Random beats each have **Increase over**: Off, 30 s, 1 m, 2 m or 5 m. Off applies
   the percentage from the start; any other value rises to it from 0 % over that time.
@@ -288,7 +299,8 @@ Also in the sheet:
 
 - The mute toggle (`SN-5`). It is the only mute control; the main screen has none (§2.2).
 - Master volume slider. Range runs from silence to a boost above 100 % (`SN-4`).
-- Mixer: one fader per click type — accent, beat, subdivision (`SN-3`). Tapping a click type's
+- Mixer: one fader per click type — accent, beat, subdivision (`SN-3`), each 0 to 100 %, 100 % by
+  default. Tapping a click type's
   name plays that sound so the user can hear it while adjusting.
 
 **Polyrhythm generator (`MO-4`)**

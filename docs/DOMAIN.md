@@ -19,6 +19,7 @@ the types of the app live in the Kotlin `:core:model` module. The types of §5 t
 | **Subdivision** | How many evenly-spaced clicks fill one beat. Set per beat; the main screen's Clicks/beat sets every beat at once ([ADR-0019](adr/0019-flexible-beat-cells.md)). | Tuplet; we do not model tuplets separately |
 | **Accent state** | Per-beat emphasis in standard mode: `ACCENT`, `NORMAL` or `MUTED`. | Volume |
 | **Tick** | The integer time unit of the musical grid. 720 720 ticks per beat. See §4. | A click. Most ticks are silent |
+| **Frame** | One sample instant of the audio stream, 48 000 a second on most devices. Sound is written into frames, and the count of frames that have sounded is the only clock (ENGINE.md §1, §7). | A display frame, one redraw of the screen |
 | **Sound** | One of the three sounds a click can play: accent, beat or subdivision. The app has no others; in the advanced grid they are rows A, B and C. | A sound set, which supplies all three |
 | **Cell** | One click slot of a beat. It plays any of the three sounds, several at once, or none. | A tick |
 | **Voice** | One line of a polyrhythm: clicks spread evenly over the bar. | An engine voice, one sound being played (ENGINE.md §5) |
@@ -28,6 +29,8 @@ the types of the app live in the Kotlin `:core:model` module. The types of §5 t
 | **Preset** | A named snapshot of the music and the practice settings: tempo, metre, accents, mode, count-in, timer, tempo trainer. | Sound set, which is a global preference |
 | **Setlist** | An ordered list of presets, for a rehearsal or a gig. | Preset |
 | **Count-in** | Bars or beats played before the piece proper, excluded from counters and timers. | Timer |
+| **Mark** | What the engine says about its own sound: from this frame on, this tempo and this rhythm, at this position (ENGINE.md §3). | A tempo marking (`TP-11`) |
+| **Visual render** | The part of the app that works out and draws what moves with the sound: lights, counters, times. It follows the frames that have sounded and has no clock of its own (ENGINE.md §7). | The engine's render loop, which writes sound (ENGINE.md §5) |
 
 ---
 
@@ -151,7 +154,9 @@ Polyrhythms are written into the advanced grid (§5.3), so every click sits on a
 nothing more.
 
 Tempo does not appear in this grid at all. Ticks are musical position; samples are physical
-time; the conversion lives in the engine (ENGINE.md §4) and nowhere else.
+time; the conversion is the engine's (ENGINE.md §4). The visual render makes it backwards, from
+the frames that have sounded to ticks, to know where the sound is (ENGINE.md §7). Nothing else
+converts.
 
 > 17-tuplets and beyond are not representable. That matches the 1–16 limit and is intentional.
 
@@ -236,7 +241,7 @@ is opened from is decided in [ADR-0015](adr/0015-polyrhythm-button-in-action-row
 ## 6. Playback state
 
 ```kotlin
-/** The complete snapshot handed to the engine. Immutable. Assembled from the current state
+/** The snapshot of the sound handed to the engine. Immutable. Assembled from the current state
  *  and the global sound preferences — see PREFERENCES.md. */
 data class PlaybackConfig(
     val tempo: Tempo,
@@ -245,10 +250,13 @@ data class PlaybackConfig(
     val sounds: SoundBank,           // synth parameters and any decoded samples; never loaded lazily
     val mixer: MixerSettings,
     val masterGain: Float,
-    val pan: Float,                  // -1f, 0f or +1f: the three-way pan preference
-)
+)   // No pan: the engine writes mono, and the output pans when it duplicates it (ENGINE.md §6)
 
-/** Practice settings that do not reach the audio thread. Saved with a preset. */
+/** Practice settings. Saved with a preset. They change what sounds — the count-in's clicks, the
+ *  stop, the tempo steps, the silenced bars. The engine needs the count-in, the timer and Mute
+ *  bars/beats (ENGINE.md §9); how they reach it beside PlaybackConfig is open (ADR-0020, proposed).
+ *  The speed trainer stays in the app, which sends the engine one scheduled step at a time
+ *  (`setTempoAt`, ADR-0022). */
 data class SessionConfig(
     val countIn: CountIn,
     val timer: TimerSpec,
@@ -272,19 +280,31 @@ data class TimerSpec(
 
 /** The speed trainer plus Mute bars/beats. Each has its own switch; off keeps the values. */
 data class TempoTrainerSpec(
-    val speed: SpeedTrainerSpec?,    // null until first set: its defaults are not defined
+    val speed: SpeedTrainerSpec,
     val mute: MuteSpec,
 ) {
-    val active get() = speed?.enabled == true || mute.enabled
+    val active get() = speed.enabled || mute.enabled
 }
 
+/** Planned by the app, which schedules one step ahead in the engine (ADR-0022). The start is the
+ *  tempo when the speed trainer is switched on; switched off, the tempo stays where it is. */
 data class SpeedTrainerSpec(
-    val enabled: Boolean,
-    val maximumTempoOn: Boolean,     // off: the maximum is the Max BPM preference; maximumBpm keeps its value
-    val maximumBpm: Int,             // the start is the tempo when the speed trainer is switched on
-    val stepBpm: Int,
-    val trigger: Trigger,            // EveryBars(n) | EverySeconds(n)
-    val shape: Shape,                // UP | DOWN | UP_THEN_DOWN
+    val enabled: Boolean,            // default false
+    val maximumTempoOn: Boolean,     // default false; off: the maximum is the Max BPM preference,
+                                     // and maximumBpm keeps its value
+    val maximumBpm: Int,             // 1..maxBpm; default 135
+    val stepBpm: Int,                // 1..maxBpm; default 5
+    val trigger: StepTrigger,
+    val shape: Shape,                // UP | DOWN | UP_THEN_DOWN; default UP
+)
+
+/** When the speed trainer steps. Each unit keeps its own number, so switching units restores it.
+ *  A step lands on a beat, so it never comes more often than once per beat: with fewer seconds
+ *  than a beat lasts, the trainer steps at every beat. */
+data class StepTrigger(
+    val unit: StepUnit,              // BARS | SECONDS; default BARS
+    val bars: Int,                   // 1..99; default 4
+    val seconds: Int,                // 1..600 (10 min); default 30
 )
 
 /** The three can be combined: a click is silent if any of them mutes it. */
@@ -296,17 +316,25 @@ data class MuteSpec(
 )
 data class RegularMute(
     val enabled: Boolean,            // default false
-    val playBars: Int,               // default 3
-    val muteBars: Int,               // default 1
+    val playBars: Int,               // 1..99; default 3
+    val muteBars: Int,               // 1..99; default 1
 )
 data class RandomMute(
     val enabled: Boolean,            // default false
-    val percent: Int,                // default 20
+    val percent: Int,                // 5..95, in steps of 5; default 20
     val increaseOverSeconds: Int,    // 0 (off) | 30 | 60 | 120 | 300; default 0
+)
+
+/** One fader per click type (SN-3). Global, like the volume: not saved in a preset. */
+data class MixerSettings(
+    val accent: Int,                 // 0..100 %; default 100
+    val beat: Int,                   // 0..100 %; default 100
+    val subdivision: Int,            // 0..100 %; default 100
 )
 ```
 
-`effectiveTempo = tempo × tempoPercent / 100`, computed in micro-BPM so that 90 % of 137 BPM
+`tempoAfterPercent = tempo × tempoPercent / 100`, computed by the engine from the two values of
+`PlaybackConfig`, in micro-BPM so that 90 % of 137 BPM
 is 123.3 BPM exactly rather than drifting to an integer. The UI displays the rounded value.
 
 ### Current state

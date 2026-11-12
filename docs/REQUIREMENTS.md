@@ -21,7 +21,7 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 |---|---|---|---|
 | EN-1 | Sample-accurate scheduling | Beats scheduled on the audio clock (frame counts), never on `Handler`/`postDelayed`. No cumulative drift: ≤1 ms deviation over 10 min at any tempo. | P0 |
 | EN-2 | Low-latency output | `AudioTrack` with `PERFORMANCE_MODE_LOW_LATENCY` at the device's native sample rate. Target 30–40 ms play-press-to-first-click at the default buffer. Latency is not accuracy — see ENGINE.md §6. | P1 |
-| EN-3 | C++ audio engine | The engine is a C++17 library, `tickwave/`. Render loop allocates nothing after warm-up (enforced by test), reads an immutable config snapshot per block, blocks only on the sink write. The library has no Android or UI dependency. See [ADR-0016](adr/0016-cpp-audio-engine.md), [ADR-0005](adr/0005-engine-module-has-no-android.md). | P0 |
+| EN-3 | C++ audio engine | The engine is a C++17 library, `tickwave/`. Render loop allocates nothing after warm-up (enforced by test), reads an immutable config snapshot per block, blocks only on the sink write. The library has no Android or UI dependency. It makes sound and nothing else: what is seen while it plays is worked out by the app from the frames that have sounded. See [ADR-0016](adr/0016-cpp-audio-engine.md), [ADR-0005](adr/0005-engine-module-has-no-android.md), [ADR-0021](adr/0021-sound-only-engine.md). | P0 |
 | EN-4 | Live parameter changes | Changing BPM, beats/bar or subdivision while playing takes effect without stopping, stuttering or losing phase. Sound changes take effect at the next start ([ADR-0018](adr/0018-sound-changes-at-next-start.md)). | P0 |
 | EN-5 | Manual latency offset | Preference to shift the visuals against the audio (± ms) so they line up on laggy outputs, remembered separately for the phone speaker, wired/USB and Bluetooth. | P2 |
 | EN-6 | First-beat integrity | First beat after play must never be clipped or muffled. | P0 |
@@ -232,6 +232,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Where elapsed time goes | **A preference**, beside the counters in the Visuals group, and shown in the counters row. The timer button shows only the countdown. Played time only: no count-in, no pauses; Stop returns it to 00:00. | [PREFERENCES.md](PREFERENCES.md#elapsed-time) |
 | Sound changes while playing | **Apply at the next start.** EN-4 covers BPM, beats per bar and subdivision only; the rhythm changes at the next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)). | [ADR-0018](adr/0018-sound-changes-at-next-start.md) |
 | Counters and elapsed time after a stop | **Reset by default**; a preference keeps their final values until the next Play. One switch for the three. | [PREFERENCES.md](PREFERENCES.md#keep-after-stop) |
+| Who works out what is seen while playing | **The app's visual render, not the engine.** tickwave makes sound only and marks the frame from which each change holds; the output says which frame is being heard; lights, counters, times and the count-in on screen are worked out from those two. | [ADR-0021](adr/0021-sound-only-engine.md), [ENGINE.md §7](ENGINE.md) |
 
 ## Open questions
 

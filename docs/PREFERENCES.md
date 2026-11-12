@@ -130,7 +130,8 @@ can vary its strength.
   sound — a shorter one. The subdivision sound never pulses; at most tempos the motor cannot keep
   up with it. In standard mode this mirrors the beat lights; in advanced mode it follows the
   cells, and a cell holding both takes the longer pulse. The count-in pulses like its clicks: in
-  bars the first beat of each bar takes the longer pulse; in beats none does.
+  bars the first beat of each bar takes the longer pulse; in beats none does. A bar or beat that
+  Mute bars/beats silences does not pulse either (`ST-7` to `ST-9`).
 - A pulse never lasts more than half a beat, so consecutive beats stay distinct at high tempos.
   Length, not strength, marks the accent, because every motor can vary its length.
 - **With sound**: the click and the pulse together. Mute (`SN-5`) silences the click, not the
@@ -141,9 +142,10 @@ can vary its strength.
   does nothing. With
   nothing to hear, Metronomy never asks for audio focus, and other apps' audio does not pause it
   (§4).
-- Pulses follow the same clock as the visuals, latency offset included
-  ([ENGINE.md §7](ENGINE.md)); in Vibration only the engine keeps running, silent, to provide that
-  clock. Like the click, they continue in the background and with the screen off, and Stop on
+- Pulses follow the sound the way the visuals do, latency offset included
+  ([ENGINE.md §7](ENGINE.md)): they are placed from the frames that have sounded, never from a
+  timer. In Vibration only the engine keeps running, silent, so that there are frames to follow.
+  Like the click, they continue in the background and with the screen off, and Stop on
   screen lock still applies.
 - Android does not time a vibration to the sample, so a pulse can land a few milliseconds off the
   beat. The accuracy guarantee (`NF-1`) is about the click; in With sound, the click is the
@@ -167,7 +169,7 @@ can vary its strength.
 - Above this tempo the pendulum animation is hidden. The beat lights keep lighting and stay
   tappable, because they are also the accent control (`ME-5`). Screen flash has its own switch
   and is not affected.
-- Compared with the **effective** tempo, after the tempo % buttons
+- Compared with the tempo **after the percentage** (`tempoAfterPercent`), after the tempo % buttons
   ([DOMAIN.md §6](DOMAIN.md)): practising at 50 % brings the animation back.
 - A threshold at or above the maximum BPM never hides anything.
 - **Why this default:** it equals the default maximum BPM, so nothing is hidden until the user
@@ -195,7 +197,8 @@ switches, each opening a palette.
 beat, subdivision — choosing which of them flash. There is no flash shortcut on the main screen (UI-SPEC.md §2.2).
 
 - When on, the whole screen flashes with every click of a chosen sound, in that sound's colour
-  (Sound colours). A muted beat or an empty cell never flashes. The same holds in live mode.
+  (Sound colours). A muted beat or an empty cell never flashes, and neither does a bar or beat
+  that Mute bars/beats silences (`ST-7` to `ST-9`). The same holds in live mode.
 - In standard mode this mirrors the beat lights, plus the subdivisions if they are chosen. In
   advanced mode it follows the cells: a cell holding several chosen sounds flashes once, in the
   colour of the first in the order accent, beat, subdivision.
@@ -283,8 +286,8 @@ group of Preferences, after Elapsed time.
 - On: they keep the values they had at the stop until the next Play, which restarts them at 1
   and 00:00. Seeing where the session ended — "I stopped at bar 37", "I played 12 minutes" — is
   the point.
-- The kept values are the final ones, from the frames actually played, not the last frame drawn.
-  A 5-minute timer that runs out leaves 5:00 on screen, never 4:59.
+- The kept values are the final ones, from the frames actually played, not the last frame drawn
+  ([ENGINE.md §7](ENGINE.md)). A 5-minute timer that runs out leaves 5:00 on screen, never 4:59.
 - Pausing is unaffected: a pause always keeps them, with this switch on or off.
 - The kept values are not stored. After the app is killed or restarted, they start at 1 and 00:00.
 - Has no visible effect while the counters and the elapsed time are all off.
@@ -337,8 +340,9 @@ group of Preferences, after Elapsed time.
 
 - While playing, the main screen shows five buttons in place of the stats row: the four stored
   values and 100 %, in ascending order (UI-SPEC.md §2.2). 100 % is always there, so the full tempo is one tap away.
-- A button scales the tempo by its percentage. The effective tempo stays between 1 BPM and the
-  maximum BPM.
+- A button scales the tempo by its percentage. The tempo after the percentage (`tempoAfterPercent`) may pass the
+  maximum BPM — 300 BPM at 200 % plays at 600 — and stays between 1 and 900 BPM, what the engine
+  can play. The engine works it out, and does it again whenever the tempo changes.
 - The percentage in use is current state, not a preference (§1): it survives a restart, and
   loading a preset does not change it.
 - Each value must be in range, different from the other three and not 100. Anything else is
@@ -522,6 +526,8 @@ Stored with the preferences, never shown in the Preferences screen.
 
 ## 8. Not covered yet
 
+- The length of the vibration pulses. *Vibration* (§2) sets only the rules: the accent longer than
+  the beat, and no pulse longer than half a beat.
 - Wearable pulse hardware, the second half of `SN-8`, is P3 and not designed. Dedicated pulse
   bands speak their makers' own protocols, usually through an SDK, which `NF-8` rules out; a
   Wear OS watch would need a companion app. Once designed, it will add its entry to this document

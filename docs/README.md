@@ -2,6 +2,7 @@
 
 An Android metronome.
 Kotlin for the app: UI, data and file format. The audio engine is a C++17 library, `tickwave` ([ADR-0016](adr/0016-cpp-audio-engine.md)).
+The engine makes the sound and nothing else; what is seen while it plays is the app's work ([ADR-0021](adr/0021-sound-only-engine.md)).
 Open source, every feature free, no ads, no billing, no tracking.
 
 ## Map
@@ -10,7 +11,7 @@ Open source, every feature free, no ads, no billing, no tracking.
 |---|---|---|
 | [REQUIREMENTS.md](REQUIREMENTS.md) | What **we** will build, prioritised, with acceptance criteria | Planning a milestone |
 | [DOMAIN.md](DOMAIN.md) | The vocabulary and the data model: beat, bar, click, tick, accent, preset, setlist | Before naming anything |
-| [ENGINE.md](ENGINE.md) | The audio engine contract: threading, scheduling, the exact timing arithmetic | Touching anything that makes sound |
+| [ENGINE.md](ENGINE.md) | The audio engine contract: threading, scheduling, the exact timing arithmetic; and how the output and the screen follow the sound | Touching anything that makes sound, or that moves with it |
 | [DATA-FORMAT.md](DATA-FORMAT.md) | Room schema, preference keys and defaults, the `.metronomy` file format, validation and import safety | Persisting or exchanging data |
 | [PREFERENCES.md](PREFERENCES.md) | What every preference does, where it appears and why it has its default | Building the Preferences screen, or anything a preference changes |
 | [UI-SPEC.md](UI/UI-SPEC.md) | Screen inventory, layouts, transport state machine, interaction rules | Building a screen |
@@ -24,6 +25,8 @@ Open source, every feature free, no ads, no billing, no tracking.
 
 Those four explain the product and the one idea the whole implementation rests on:
 **beats are rendered at computed sample offsets inside a continuous PCM stream, never fired by a timer.**
+
+Then `adr/0021`: the engine only makes that sound, and the screen follows the frames that have sounded.
 
 ## Status
 

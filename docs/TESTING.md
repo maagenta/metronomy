@@ -9,7 +9,7 @@ actually in time. Most of this document is about making that provable.
 
 | Level | Where | Speed | Covers |
 |---|---|---|---|
-| **L0** Pure logic | Host unit (C++, CTest) | ms | tick maths, schedule compilation, tempo trainer, timer, file format |
+| **L0** Pure logic | Host unit (C++, CTest); JVM unit for the visual render | ms | tick maths, schedule compilation, tempo trainer, timer, marks, file format; the visual render's arithmetic (§2.5) |
 | **L1** Offline render | Host unit (C++, CTest) | ms | the real render path, onset positions, gains, limiter |
 | **L2** UI | Robolectric / Compose | s | screens, state retention, interaction rules |
 | **L3** Instrumented | device / emulator | min | AudioTrack, service, notification, focus, Room migrations |
@@ -21,12 +21,17 @@ timing model is a pure function; it is tested in milliseconds, exhaustively, in 
 commit. This is the main practical argument for
 [ADR-0016](adr/0016-cpp-audio-engine.md), which supersedes [ADR-0001](adr/0001-pure-kotlin-audio-engine.md), and it should not be given up lightly.
 
+The visual render shares that property. What it shows is a pure function of the engine's marks and
+the frame being heard ([ENGINE.md §7](ENGINE.md), [ADR-0021](adr/0021-sound-only-engine.md)), so it
+is tested with no device and no audio (§2.5).
+
 ---
 
 ## 2. L0 — timing, the important part
 
 The code in this section is conceptual: it is written in Kotlin to show what is tested. The real
-tests are C++ tests in `tickwave/tests/`, run by CTest.
+tests are C++ tests in `tickwave/tests/`, run by CTest. The exception is §2.5: the visual render is
+Kotlin, and its tests run on the JVM.
 
 ### 2.1 Drift
 
@@ -90,16 +95,35 @@ Property-based (random inputs with a fixed seed, in C++) over arbitrary valid `P
 
 | Area | Tests |
 |---|---|
-| Speed trainer | step sequence up / down / up-then-down; bounds respected; maximum off follows the Max BPM preference and keeps its typed value; **seconds trigger with bar shorter than 1 s**; 1 BPM steps at 900 BPM |
-| Mute bars/beats | regular cycle from bar 1; a seeded random sequence repeats; the share of silent bars and beats tends to the percentage; Increase over rises from 0 % and stops at it; combined modes silence the union; a silent beat silences its subdivisions; count-in never muted; clock, counters, timer and speed trainer unaffected |
-| Timer | bars and seconds; 9999 bars and 99:59; 00:00 is not armed; expiry frame; pause exactly on a beat does not advance it |
-| Elapsed time | starts at bar 1, count-in excluded; frozen while paused; zero after stop; same pace across tempo changes and speed trainer steps; exactly N s at the expiry frame of an N-second timer; 59:59 → 1:00:00 |
-| Live mode times | song time restarts at the bar boundary where the next item starts, and on a jump while stopped; setlist time adds up every item, survives item changes and pauses, ignores Keep after stop, resets on stop and on leaving live mode; count-ins and pauses excluded from both |
-| Keep after stop | off: counters and elapsed time back to 1 and 00:00 on stop; on: final values held until the next play, then 1 and 00:00; an N-second timer leaves exactly N s; pause unaffected either way |
-| Count-in | bars and beats, 1 and 99; accent on the first beat of each bar in bars, none in beats; counters do not advance |
+| Scheduled tempo step (engine, [ADR-0022](adr/0022-speed-trainer-split-app-engine.md)) | lands on the first click of its beat and writes its mark; a newer step replaces the pending one; `cancelTempoAt` clears it; a tempo change by hand on the same click wins and drops the step; survives a pause; `play()` and `stop()` clear it; the tempo % applies on top |
+| Speed trainer (app, JVM, ADR-0022) | step sequence up / down / up-then-down; bounds respected; maximum off follows the Max BPM preference and keeps its typed value; **seconds trigger with bar shorter than 1 s**; seconds shorter than a beat step once per beat; switching between bars and seconds restores each unit's number; 1 BPM steps at 900 BPM; a tempo change by hand keeps the step's beat with the new tempo as its base; a rhythm change moves the step to a first beat; switched off, the tempo stays |
+| Mute bars/beats | regular cycle from bar 1; a seeded random sequence repeats; the share of silent bars and beats tends to the percentage; Increase over rises from 0 % and stops at it; combined modes silence the union; a silent beat silences its subdivisions; count-in never muted; position, timer and scheduled tempo steps unaffected |
+| Timer | bars and seconds; 9999 bars and 99:59; 00:00 is not armed; expiry frame, with an `Ended` mark at it; pause exactly on a beat does not advance it |
+| Played frames | zero until bar 1, count-in excluded; do not move while paused; each run starts from zero; same pace across tempo changes and speed trainer steps; exactly N s at the expiry frame of an N-second timer |
+| Count-in | bars and beats, 1 and 99; accent on the first beat of each bar in bars, none in beats; the position stays below zero until bar 1, and the timer does not run |
+| Marks | one at each change and only then: start, bar 1 after a count-in, tempo, rhythm, pause, resume, end; `frame` and `tick` are those of the click rendered there; bars counted from `barTick` after a change of rhythm ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)); `playedFrames` as in the row above; a reader racing the audio thread never sees half a mark; a full ring drops the oldest |
 | Tempo % | `90 % of 137` stays 123.3 in micro-BPM; round-trips; applies in every mode |
 | Tap tempo | averaging window, outlier rejection, phase alignment (`TP-8`) |
 | `.metronomy` | round-trip every fixture; validation table (DATA-FORMAT.md §4.5) exhaustively; **fuzz**: 10 000 mutated inputs must never throw anything but the declared `ImportException` |
+
+### 2.5 The visual render
+
+Not the engine: the part of the app that works out what is seen ([ENGINE.md §7](ENGINE.md)). Its
+arithmetic takes marks and a frame and gives a position, so these are JVM unit tests with marks
+written by hand. They need no engine, no audio and no screen.
+
+| Area | Tests |
+|---|---|
+| Position | bar, beat and cell from a mark and a frame, at the frame of every click of the bar and one frame before it; 1 and 900 BPM; 1 and 16 beats; 16 cells; a mark that is hours old stays inside `Long` |
+| Choosing the mark | the newest mark not after the frame heard; a frame before the first mark shows the start; a missed mark is put right by the next one |
+| Counters | Bar and Beat from the position; the reset every N bars, and 0 for never; no reset in live mode; neither moves before bar 1 or under a `Paused` mark |
+| Count-in | what is left, from the ticks before bar 1: 4, 3, 2, 1 in beats and 4.4, 4.3 … 1.1 in bars; Bar, Beat and the times do not move |
+| Elapsed time | `playedFrames` plus the frames heard since the mark; frozen while paused; zero after stop; 59:59 → 1:00:00 |
+| Live mode times | song time restarts at the bar boundary where the next item starts, and on a jump while stopped; setlist time adds up every item, survives item changes and pauses, ignores Keep after stop, resets on stop and on leaving live mode; count-ins and pauses excluded from both |
+| Keep after stop | off: counters and elapsed time back to 1 and 00:00 on stop; on: final values held until the next play, then 1 and 00:00; an N-second timer leaves exactly N s, from the `Ended` mark; pause unaffected either way |
+| Transport state | `IDLE`, `COUNT_IN`, `PLAYING` and `PAUSED` from `state` and the sign of the position; an `Ended` mark returns to `IDLE` |
+| Latency offset | moves every one of the above by the same frames, and nothing in the audio |
+| Flash and vibration | one for each click of a chosen sound, at the frame of that click; none for a muted beat, an empty cell, or a bar or beat silenced by Mute bars/beats (a `muted` mark) |
 
 ---
 
@@ -127,8 +151,9 @@ Also at this level:
   hand-edited file cannot shift the timing unnoticed
 - **No NaN or Inf** anywhere in the output, under any config
 - **Limiter**: master gain at 150 % does not produce samples outside ±1.0
-- **Panning** does not silence a channel at centre, and editor previews still sound when
-  panned hard
+- **Mono to stereo** (the output's duplication, ENGINE.md §6, tested on the host with the
+  engine's output): both channels equal the mono signal at centre, one is silent when panned
+  hard, and editor previews still sound when panned hard
 - **Mute** removes exactly the intended events and nothing else
 - **Parameter change at the next click** produces no discontinuity — assert no sample-to-sample
   jump above a threshold across the seam
