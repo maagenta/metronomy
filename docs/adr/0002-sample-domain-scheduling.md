@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Amended:** 2026-11-13 — the output is Oboe with a data callback ([ADR-0024](0024-android-output-oboe-callback.md)): R2 says the render loop never blocks, and the audio clock is read from the stream's timestamp. The decision itself is unchanged.
 
 ## Context
 
@@ -32,7 +33,8 @@ Two rules follow, and they are the load-bearing constraints of the whole codebas
 > **R1.** Positions are computed from an index, in integers. Never accumulated, never
 > wall-clock, never `Float`/`Double`.
 >
-> **R2.** The render loop allocates nothing, locks nothing, and blocks only on the sink write.
+> **R2.** The render loop allocates nothing, locks nothing, and never blocks: it runs inside the
+> output's callback.
 
 ## Consequences
 
@@ -43,7 +45,7 @@ Two rules follow, and they are the load-bearing constraints of the whole codebas
 - Tempo changes are a change of rate, applied at a defined point (ENGINE.md §8), not a
   rescheduling problem.
 - Visual animation cannot use its own timer either, or it would drift against the audio. It
-  reads the audio clock via `AudioTrack.getTimestamp()` (ENGINE.md §7).
+  reads the audio clock from the output stream's timestamp (ENGINE.md §7).
 - Timer, count-in and speed trainer are all driven from frame counts, which is what makes
   "stop after 32 bars" and "step up every 7 seconds" exact and mutually consistent.
 

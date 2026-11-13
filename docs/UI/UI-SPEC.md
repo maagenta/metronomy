@@ -366,7 +366,8 @@ slider until the sound and the visuals line up, and mentions Bluetooth speakers 
 the usual cause. The offset moves the visuals; it does not change timing accuracy (see
 [ENGINE.md §6](../ENGINE.md)).
 
-Below it, the audio buffer — Low latency, Balanced or Stable — with one line saying that a larger
+Below it, the audio buffer — Minimum, Low latency, Balanced or Stable; Minimum only where the app
+can count dropouts (PREFERENCES *Audio buffer*) — with one line saying that a larger
 buffer delays the start, never the spacing of the clicks.
 
 ### 4.6 Setlist editor (`PR-3`, `PR-6`)

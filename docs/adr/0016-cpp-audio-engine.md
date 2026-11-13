@@ -9,6 +9,8 @@
   be written with designated initializers, `{.tempo = bpm(74), .countIn = {.n = 2}}`: each value
   named, fields left out keep their defaults, and a misspelt or out-of-order field is a compile error.
   The Android NDK supports C++20. The decision itself is unchanged.
+- **Amended:** 2026-11-13 — the Android output backend, left open here, is Oboe with a data callback
+  ([ADR-0024](0024-android-output-oboe-callback.md)). The decision itself is unchanged.
 
 ## Context
 
@@ -17,9 +19,17 @@ Its main arguments were that timing accuracy comes from the scheduling model and
 language ([ADR-0002](0002-sample-domain-scheduling.md)), that the timing model can be tested on
 the JVM with no device, and that one language and one toolchain are simpler.
 
-On 2026-11-05 the project owner decided that the engine is a C++17 library. The reasons for the
-change are not recorded here yet: **[to be completed by the owner]**. The engine already exists as
-the `tickwave/` library, with its tests run by CTest.
+On 2026-11-05 the project owner decided that the engine is a C++17 library (C++20 since
+2026-11-13). The owner gave two reasons, recorded here on 2026-11-13:
+
+- **tickwave is meant to be used outside Android.** A C++ library with no Android dependency
+  ([ADR-0005](0005-engine-module-has-no-android.md)) can be built into other programs and
+  platforms, such as a desktop app written in C++, as well as into the Android app.
+- **The lowest possible latency on Android.** A native engine can write to Android's native audio
+  output (AAudio, directly or through Oboe) from its own thread. ADR-0001 judged that latency
+  unnecessary; the owner wants it.
+
+The engine already exists as the `tickwave/` library, with its tests run by CTest.
 
 The timing rules do not depend on the language. They are R1 and R2 in ADR-0002 and the arithmetic
 in ENGINE.md §4, and they stay in force. ADR-0002, ADR-0003 and ADR-0004 are unchanged.
@@ -33,15 +43,15 @@ tempo trainer (ENGINE.md §3 to §5, §8 and §9).
 - The library has no Android or UI dependency. It renders into buffers handed to it through an
   `AudioSink` interface, as [ADR-0005](0005-engine-module-has-no-android.md) requires, now in C++.
 - The Android app (Kotlin, Compose, Room, DataStore) calls the engine through a JNI boundary.
-  The exact shape of that boundary and of the Android output backend is decided separately
-  (PROPERTIES-1, C12).
+  The exact shape of that boundary is decided separately. The Android output is Oboe, with a
+  data callback ([ADR-0024](0024-android-output-oboe-callback.md)).
 - Everything that decides what the user sees and stores stays in Kotlin: presets, setlists,
   preferences and the file format ([ADR-0009](0009-room-and-datastore.md),
   [ADR-0010](0010-json-metronomy-format.md)). So does what is seen while the engine plays: lights,
   counters and times are worked out by the app from the frames that have sounded
   ([ADR-0021](0021-sound-only-engine.md)).
 - R1 (positions are integer arithmetic computed from an index) and R2 (the render loop allocates
-  nothing, locks nothing and blocks only on the sink write) apply unchanged.
+  nothing, locks nothing and never blocks, since it runs in the output's callback, ADR-0024) apply.
 
 ## Consequences
 
@@ -62,4 +72,4 @@ tempo trainer (ENGINE.md §3 to §5, §8 and §9).
 | Option | Note |
 |---|---|
 | Pure Kotlin engine | Decided in ADR-0001; superseded by this ADR |
-| Oboe / AAudio as the output backend | Rejected for latency in ADR-0001. Whether it is used on Android is open (PROPERTIES-1, C12) |
+| Oboe / AAudio as the output backend | Rejected for latency in ADR-0001; the lowest latency is now one of the reasons for this ADR (Context). Chosen in [ADR-0024](0024-android-output-oboe-callback.md), with a data callback |

@@ -29,5 +29,6 @@ stays readable.
 | [0021](0021-sound-only-engine.md) | The engine makes sound only: tickwave marks the frame from which each change holds, the output says which frame is being heard, and the visual render works out what is seen; supersedes the values the UI polled (ENGINE §3, ADR-0006) | Accepted; open points listed in the ADR; the speed trainer amended by 0022 |
 | [0022](0022-speed-trainer-split-app-engine.md) | The speed trainer is split: the app plans the steps, the engine places each on its beat with `setTempoAt`; supersedes the whole-trainer-in-the-engine of ENGINE §2 and §9 | Accepted |
 | [0023](0023-previews-only-while-stopped.md) | Previews sound only while stopped, and tickwave plays them with `preview(sound, type)`; Preferences, Sound settings and a switch between the Metronome and Pattern tabs stop playback | Accepted; open points listed in the ADR |
+| [0024](0024-android-output-oboe-callback.md) | The Android output is Oboe with a data callback: the engine has no thread of its own and `render()` runs in Oboe's callback, so R2 says it never blocks; a disconnected stream is reopened at the run's rate; a fourth buffer profile, Minimum, only where underruns are counted; resolves PROPERTIES-1 C12 and supersedes the `AudioTrack` output of ENGINE §5 and §6 | Accepted |
 
 Template: Context → Decision → Consequences → Alternatives considered.

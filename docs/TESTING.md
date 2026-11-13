@@ -12,7 +12,7 @@ actually in time. Most of this document is about making that provable.
 | **L0** Pure logic | Host unit (C++, CTest); JVM unit for the visual render | ms | tick maths, schedule compilation, tempo trainer, timer, marks, file format; the visual render's arithmetic (§2.5) |
 | **L1** Offline render | Host unit (C++, CTest) | ms | the real render path, onset positions, gains, limiter |
 | **L2** UI | Robolectric / Compose | s | screens, state retention, interaction rules |
-| **L3** Instrumented | device / emulator | min | AudioTrack, service, notification, focus, Room migrations |
+| **L3** Instrumented | device / emulator | min | the Oboe stream, service, notification, focus, Room migrations |
 | **L4** Acoustic | lab, manual | hours | end-to-end against an external reference |
 | **L5** Regression checklist | manual | — | the list in §7, before each release |
 
@@ -129,7 +129,7 @@ written by hand. They need no engine, no audio and no screen.
 
 ## 3. L1 — offline render
 
-`OfflineSink` accepts writes instantly into a growable buffer, so the real `renderBlock` runs
+`OfflineSink` calls `render()` block after block, as fast as it can, into a growable buffer, so the real `renderBlock` runs
 deterministically with no hardware.
 
 ```kotlin
@@ -176,9 +176,10 @@ it the no-allocation rule decays within a month.
 
 | Area | Assertion |
 |---|---|
-| AudioTrack | `getUnderrunCount()` stays 0 over 5 min at the Balanced buffer on the reference device |
+| Oboe stream | `getXRunCount()` stays 0 over 5 min at the Balanced buffer on the reference device |
 | Timestamp | `getTimestamp()` jitter < 5 ms; visuals derived from it stay within one frame of audio |
-| Buffer profiles | all three profiles start, play and stop cleanly |
+| Buffer profiles | all four profiles start, play and stop cleanly (Minimum where it is offered); on the reference device `getXRunCount()` stays 0 over 5 min at Minimum too |
+| Android 8.0 | on API 26, where Oboe uses OpenSL ES, Minimum is not offered, the other three play and stop cleanly, a stored Minimum plays as Low latency, and no larger buffer is ever suggested (no underrun count there, [ADR-0024](adr/0024-android-output-oboe-callback.md)) |
 | Sample rates | 44.1 / 48 / 96 kHz devices all produce correct onsets |
 | Service | playback survives backgrounding, screen off, and 10 min idle |
 | Service | playback **stops** when the task is removed or the process is killed |

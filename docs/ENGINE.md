@@ -28,7 +28,8 @@ Everything that follows is in service of two rules:
 > **R1.** Beat positions are computed in integer sample arithmetic from a musical index.
 > Never by accumulating a duration, never from a wall clock, never in floating point.
 >
-> **R2.** The render loop allocates nothing, locks nothing, and blocks only on `AudioTrack.write`.
+> **R2.** The render loop allocates nothing, locks nothing, and never blocks: it runs inside the
+> output's callback ([ADR-0024](adr/0024-android-output-oboe-callback.md)).
 
 ---
 
@@ -37,34 +38,39 @@ Everything that follows is in service of two rules:
 ```
 tickwave        C++20         the sound: scheduler, mixer, renderer, marks    <-- host-testable, no Android
 :core:model     Kotlin        app domain types (DOMAIN.md)
-:core:audio     Android       the output: platform sink (backend open, see ADR-0016), the frame being heard, focus, service plumbing
+:core:audio     Android       the output: Oboe sink (native, ADR-0024), the frame being heard, focus, service plumbing
 :core:data      Android       Room, DataStore
 :app            Android       Compose UI, and in it the visual render (§7)
 ```
 
 `tickwave` has **no Android dependency**. It renders into a float buffer handed to it by
-an `AudioSink` interface. That is what lets the entire timing model run in millisecond-fast
-host tests with no device and no hardware (TESTING.md §2–3), and it is a large part of the
-value of keeping the engine free of the platform.
+an `AudioSink`, the output, which calls it for every block the device needs. That is what lets the
+entire timing model run in millisecond-fast host tests with no device and no hardware
+(TESTING.md §2–3), and it is a large part of the value of keeping the engine free of the platform.
 
 ```cpp
+// The output. It owns the device stream and its audio thread, and pulls every block from the
+// engine: render() is called there, with mono frames, one float per frame. The sink turns them
+// into the device's channels (§6).
 class AudioSink {
 public:
     virtual ~AudioSink() = default;
     virtual int getSampleRate() const = 0;
-    virtual int getFramesPerBlock() const = 0;
-    // Takes mono frames: one float per frame. The sink turns them into the device's channels (§6).
-    // Blocks until the frames are queued. Returns frames accepted, or < 0 on error.
-    virtual int write(const float* buffer, int frames) = 0;
+    // Starts calling met.render(dst, frames) for every block the device needs. False if the
+    // stream cannot open.
+    virtual bool start(Metronome& met) = 0;
+    virtual void stop() = 0;
     // Best-effort mapping of a stream frame to a presentation time: which frame is being heard (§7).
     // False if unavailable.
     virtual bool getTimestamp(AudioTimestamp& out) const = 0;
+    // -1 if the backend cannot count them (§6).
     virtual int getUnderrunCount() const = 0;
 };
 ```
 
-Two implementations: the Android sink (production; its backend is still open, see ADR-0016) and `OfflineSink` (tests — accepts
-everything instantly and keeps the buffer for analysis).
+Two implementations: the Android sink, `OboeSink` (production, §6,
+[ADR-0024](adr/0024-android-output-oboe-callback.md)), and `OfflineSink` (tests — calls `render()`
+block after block, as fast as it can, and keeps the buffer for analysis).
 
 ### Three parts
 
@@ -87,7 +93,7 @@ everything instantly and keeps the buffer for analysis).
   **mark** each time what sounds changes: from this frame on, this tempo and this rhythm, at this
   position (§3).
 - **The output**, in `:core:audio`, takes the frames to the speaker (§6) and is the only part that
-  knows which frame is being heard. Everything Android around the sound is here too: the track,
+  knows which frame is being heard. Everything Android around the sound is here too: the Oboe stream,
   audio focus, the service (§10).
 - **The visual render**, in `:app`, draws what moves with the sound. It has no clock: it takes the
   frame being heard and the marks, and works out the rest (§7).
@@ -113,14 +119,13 @@ speed trainer. The app plans its steps and tickwave places each one on its beat
 | Thread | Owns | May allocate | May block |
 |---|---|---|---|
 | Main / UI | Compose state, user input, building `PlaybackConfig` snapshots, the visual render (§7) | yes | no (normal UI rules) |
-| **Audio** | the render loop, `BarSchedule` consumption, voice slots, writing the marks | **never** | only in `sink.write` |
+| **Audio** | the render loop, `BarSchedule` consumption, voice slots, writing the marks | **never** | **never** |
 | IO | sample decoding, Room, file import/export | yes | yes |
 
-One audio thread, created when playback starts, torn down when it stops.
-Priority: `THREAD_PRIORITY_URGENT_AUDIO`, set through the platform layer.
-
-An app cannot obtain `SCHED_FIFO`, in C++ or in Kotlin. The mitigation is buffer depth (§6), not a rewrite —
-and buffer depth costs latency, never accuracy.
+One audio thread: Oboe's callback thread, which exists while the stream is open (§6, §10). The app
+does not create it and does not set its priority: the system raises it to audio priority, and on
+many devices AAudio gives it real-time scheduling. Where it does not, the mitigation is buffer
+depth (§6), not a rewrite — and buffer depth costs latency, never accuracy.
 
 ### UI → audio communication
 
@@ -244,21 +249,23 @@ becomes physical time.
 
 ## 5. The render loop
 
+The engine has no loop and no thread of its own. The output's audio thread calls `render()` each
+time the device needs the next block (§6, [ADR-0024](adr/0024-android-output-oboe-callback.md)),
+with a buffer the output reserved once and a number of frames the output chooses, which can change
+from call to call:
+
 ```cpp
-void run() {
-    std::vector<float> buf(sink.getFramesPerBlock());   // mono; reserved once, before the loop
-    while (running) {
-        const PlaybackConfig* cfg = configRef.load(std::memory_order_acquire);
-        if (cfg != applied) { apply(*cfg); applied = cfg; }   // may recompile the bar schedule
-        renderBlock(buf.data());
-        if (sink.write(buf.data(), sink.getFramesPerBlock()) < 0) break
-    }
+// Called by the output, on its audio thread, for every block. Never waits (R2).
+void render(float* buf, int frames) {
+    const PlaybackConfig* cfg = configRef.load(std::memory_order_acquire);
+    if (cfg != applied) { apply(*cfg); applied = cfg; }   // may recompile the bar schedule
+    renderBlock(buf, frames);
 }
 
-void renderBlock(float* buf) {
-    std::fill(buf, buf + framesPerBlock, 0.0f);
+void renderBlock(float* buf, int frames) {
+    std::fill(buf, buf + frames, 0.0f);
     val blockStart = streamFrame
-    val blockEnd = blockStart + framesPerBlock
+    val blockEnd = blockStart + frames
 
     // 1. start any voices whose event falls inside this block
     while (nextEventFrame >= blockStart && nextEventFrame < blockEnd) {
@@ -316,74 +323,92 @@ language was never the constraint.
 
 ---
 
-## 6. Android output: `AudioTrackSink`
+## 6. Android output: `OboeSink`
 
-> The C++ engine does not own the output. `AudioTrackSink` is the Android implementation of
-> `AudioSink` in `:core:audio`. The code below is the `AudioTrack` configuration it uses. How C++
-> reaches it (JNI to `AudioTrack`, or AAudio/Oboe) is still an open decision (see ADR-0016).
-
-```kotlin
-AudioTrack.Builder()
-    .setAudioAttributes(AudioAttributes.Builder()
-        .setUsage(AudioAttributes.USAGE_MEDIA)
-        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-        .build())
-    .setAudioFormat(AudioFormat.Builder()
-        .setEncoding(AudioFormat.ENCODING_PCM_FLOAT)
-        .setSampleRate(deviceNativeSampleRate)       // PROPERTY_OUTPUT_SAMPLE_RATE
-        .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
-        .build())
-    .setTransferMode(AudioTrack.MODE_STREAM)
-    .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)   // API 26+
-    .setBufferSizeInBytes(bufferFrames * 2 * 4)
-    .build()
-```
-
-Writes use `WRITE_BLOCKING`, which paces the loop for us.
-
-### Mono to stereo, and panning
-
-The engine hands over one channel (§5). The track is stereo, so the sink duplicates each sample
-into both channels as it writes, and applies the pan preference there (`SN-6`):
+> The C++ engine does not own the output. `OboeSink` is the Android implementation of
+> `AudioSink`, in the native part of `:core:audio`, built with the NDK against tickwave and Oboe
+> ([ADR-0024](adr/0024-android-output-oboe-callback.md)). Oboe uses AAudio from Android 8.1
+> (API 27) and OpenSL ES below it. tickwave itself depends on neither (ADR-0005).
 
 ```cpp
-// gainLeft, gainRight: 1 and 1 centred; 1 and 0 left; 0 and 1 right
-for (int i = 0; i < frames; ++i) {
-    stereo[2 * i]     = mono[i] * gainLeft;
-    stereo[2 * i + 1] = mono[i] * gainRight;
+oboe::AudioStreamBuilder builder;
+builder.setDirection(oboe::Direction::Output)
+    ->setPerformanceMode(oboe::PerformanceMode::LowLatency)
+    ->setSharingMode(oboe::SharingMode::Exclusive)   // AAudio falls back to shared if refused
+    ->setFormat(oboe::AudioFormat::Float)
+    ->setChannelCount(oboe::ChannelCount::Stereo)
+    ->setUsage(oboe::Usage::Media)
+    ->setContentType(oboe::ContentType::Music)
+    ->setDataCallback(this)                         // onAudioReady, below
+    ->setErrorCallback(this);                       // a disconnected stream (§10)
+    // No sample rate: the stream opens at the device's native rate. A stream reopened
+    // mid-run asks for the run's rate instead (§10).
+    // No frames per callback: Oboe calls once per burst, the lowest latency.
+builder.openStream(stream);
+stream->setBufferSizeInFrames(bursts * stream->getFramesPerBurst());   // the profile, below
+```
+
+The rate the stream opened at, `stream->getSampleRate()`, is the one the app gives tickwave in
+`ClickConfig::sampleRate` before `play()`.
+
+Nothing waits: Oboe calls `onAudioReady` on its audio thread each time the device needs the next
+block, which paces the engine.
+
+### The callback: mono to stereo, and panning
+
+The engine hands over one channel (§5). The stream is stereo, so the callback duplicates each
+sample into both channels and applies the pan preference there (`SN-6`):
+
+```cpp
+oboe::DataCallbackResult OboeSink::onAudioReady(oboe::AudioStream*, void* data, int32_t frames) {
+    met.render(mono, frames);                       // tickwave, R2: never waits
+    auto* out = static_cast<float*>(data);
+    // gainLeft, gainRight: 1 and 1 centred; 1 and 0 left; 0 and 1 right
+    for (int32_t i = 0; i < frames; ++i) {
+        out[2 * i]     = mono[i] * gainLeft;
+        out[2 * i + 1] = mono[i] * gainRight;
+    }
+    return oboe::DataCallbackResult::Continue;
 }
 ```
 
-`stereo` is reserved once, like the engine's buffer. A change of pan applies at the next block.
-Previews are clicks that tickwave renders (`preview`, [ADR-0023](adr/0023-previews-only-while-stopped.md)),
-so they go through the same sink and are panned too (PREFERENCES *Panning*).
+`mono` is reserved once, as long as the stream's buffer capacity, since the number of frames per
+call can vary. A change of pan applies at the next block. Previews are clicks that tickwave renders
+(`preview`, [ADR-0023](adr/0023-previews-only-while-stopped.md)), so they go through the same
+callback and are panned too (PREFERENCES *Panning*).
 
 ### Buffer sizing
 
-Query `AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER` for the device burst (commonly 96–256
-frames). Then:
+The stream reports the device burst, `getFramesPerBurst()` (commonly 96–256 frames). Then:
 
 | Preference | Buffer | Typical latency | For |
 |---|---|---|---|
+| Minimum | 2 bursts | ~8–12 ms | capable devices, only where underruns are counted |
 | Low latency | 4 bursts | ~15–20 ms | capable devices |
 | **Balanced (default)** | 8 bursts | ~30–40 ms | everything |
 | Stable | 16 bursts | ~60–80 ms | devices that glitch |
 
-Write one burst per iteration so the thread wakes often enough to keep the queue full.
+The profile sets the buffer size when the stream opens; Oboe still calls once per burst. Minimum
+is offered only where the stream counts underruns (`isXRunCountSupported()`): it can drop out on
+slow devices, and only there can the app notice and suggest a larger buffer. Today that leaves it
+out on Android 8.0 (OpenSL ES). A stored Minimum on a stream that cannot count them (a backup
+restored on another device) plays as Low latency ([ADR-0024](adr/0024-android-output-oboe-callback.md)).
 
 > **Latency is not accuracy.** The buffer delays when the first click is *heard* after Play is
 > pressed. It has no effect whatsoever on the spacing between clicks. A user on Bluetooth
 > headphones will hear a 150–250 ms offset and a perfectly steady pulse. Say this in the UI
 > rather than chasing it in the engine.
 
-Matching the device's native sample rate avoids the system resampler, which is the single
-biggest latency win available and costs nothing.
+Opening at the device's native sample rate avoids the system resampler, which is the single
+biggest latency win available and costs nothing. Exclusive mode can also take AAudio's MMAP path,
+straight to the hardware, where the device has it.
 
 ### Underruns
 
-Poll `getUnderrunCount()` once per second. On a sustained rise: surface a one-time suggestion
-to raise the buffer preference, and record it in diagnostics. Never auto-switch mid-playback.
-What counts as a sustained rise is not defined yet.
+Poll `stream->getXRunCount()` once per second, where `isXRunCountSupported()` says the backend
+counts them (AAudio does; OpenSL ES, on Android 8.0, does not, and there no suggestion is ever made).
+On a sustained rise: surface a one-time suggestion to raise the buffer preference, and record it
+in diagnostics. Never auto-switch mid-playback. What counts as a sustained rise is not defined yet.
 
 ---
 
@@ -397,17 +422,17 @@ at exactly the moments people are watching it.
 
 Each time the screen draws, it needs two things.
 
-**The frame being heard**, from the output. `AudioTrack.getTimestamp()` yields a
-`(framePosition, nanoTime)` pair — the frame that was actually presented, and when. Inside a
-Compose `withFrameNanos` callback:
+**The frame being heard**, from the output. The stream's `getTimestamp(CLOCK_MONOTONIC)` yields
+a `(position, timestamp)` pair — the frame that was actually presented, and when, in nanoseconds
+of the same monotonic clock Compose's frame times use. Inside a Compose `withFrameNanos` callback:
 
 ```
-presentedFrame ≈ ts.framePosition + (frameTimeNanos - ts.nanoTime) * sampleRate / 1e9
+presentedFrame ≈ ts.position + (frameTimeNanos - ts.timestamp) * sampleRate / 1e9
 ```
 
 counted from the first frame of the run, like the marks. A timestamp is not always available
-(early after start, some devices). Fall back to the frames written so far minus the configured
-buffer depth, and re-acquire.
+(early after start, some devices). Fall back to the frames rendered so far minus the buffer size,
+and re-acquire.
 
 **The mark that holds for that frame** (§3): the newest one whose `frame` is not after it.
 
@@ -576,13 +601,24 @@ stopped --play--> [count-in] --> playing <--pause/resume--> paused --stop--> sto
   ignore-audio-focus preference is set (`BG-5`).
 - The service stays foregrounded while stopped-but-loaded so it is not reaped between presets
   in a setlist.
-- `onTaskRemoved` / process death must stop the track — a metronome still clicking after the
+- `onTaskRemoved` / process death must stop the stream — a metronome still clicking after the
   app is swept away is the worst possible bug.
-- Release the `AudioTrack` on stop; do not hold a fast track open while idle.
-- A preview while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)) opens the track
-  and calls `render()` while `isPreviewing()` is true. Whether it is released after each preview
-  or kept open while a sound screen is showing, so the first click is not delayed, is the
+- Close the Oboe stream on stop; do not hold an exclusive low-latency stream open while idle.
+- A preview while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)) opens the stream,
+  whose callback calls `render()` while `isPreviewing()` is true. Whether it is closed after each
+  preview or kept open while a sound screen is showing, so the first click is not delayed, is the
   output's choice.
+- A change of device (headphones unplugged, a Bluetooth device connected) disconnects the stream:
+  AAudio does not reroute it. Oboe reports it through the error callback, and the output opens a
+  new stream and the run goes on, without a stop. The new stream asks for the run's sample rate,
+  and Oboe converts if the new device runs at another (`setSampleRateConversionQuality`), so
+  tickwave's sounds and positions stay exact: at 44 100 Hz without conversion, 120 BPM made for
+  48 000 Hz would sound as 110.25. The next `play()` opens at the new device's native rate. The
+  frame being heard (§7) goes on from where it was: the new stream counts from 0, so the output
+  adds the frames tickwave had rendered when the new stream's first callback came. What the old
+  stream had queued and not yet played is lost (about 32 ms with Balanced), and opening the new
+  one leaves a short silence: one stumble, after which the beat is exact again
+  ([ADR-0024](adr/0024-android-output-oboe-callback.md)).
 
 ---
 

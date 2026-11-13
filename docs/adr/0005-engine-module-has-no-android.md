@@ -3,6 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-10-13
 - **Amended:** 2026-11-05 — the engine is a C++17 library ([ADR-0016](0016-cpp-audio-engine.md)). The rule below still holds, with C++ headers in place of Android imports.
+- **Amended:** 2026-11-13 — the Android sink uses Oboe, in the native part of `:core:audio` ([ADR-0024](0024-android-output-oboe-callback.md)). tickwave still depends on neither Oboe nor Android.
 
 ## Context
 
@@ -19,7 +20,7 @@ correctness is least visible by inspection, that is the wrong trade.
 ```
 tickwave        C++20         <-- no Android headers or libraries, enforced
 :core:model     Kotlin        app domain types
-:core:audio     Android       platform sink (AudioTrack, see PROPERTIES-1 C12), timestamps, focus, service
+:core:audio     Android       platform sink (Oboe, native, ADR-0024), timestamps, focus, service
 ```
 
 `tickwave` renders into a float buffer provided by an `AudioSink` interface it does not

@@ -114,12 +114,16 @@ start/stop button so it can be adjusted while listening.
 
 ### Audio buffer
 
-**Keys** `audio_buffer_profile` · **Requirement** `EN-2` · **Control** three-way choice in Audio
-latency: Low latency, Balanced, Stable.
+**Keys** `audio_buffer_profile` · **Requirement** `EN-2` · **Control** four-way choice in Audio
+latency: Minimum, Low latency, Balanced, Stable.
 
 - Sets how much audio is queued ahead of the speaker ([ENGINE.md §6](ENGINE.md)). A smaller
   buffer makes Play respond sooner; a larger one survives devices that stutter. The spacing
-  between clicks is exact with all three — only the delay before the first click changes.
+  between clicks is exact with all four — only the delay before the first click changes.
+- Minimum is offered only where the app can count dropouts ([ENGINE.md §6](ENGINE.md)): it can
+  drop out on slow devices, and only there can the app notice and suggest a larger buffer. Today
+  that hides it on Android 8.0. A stored Minimum on such a device (a restored backup) plays as
+  Low latency.
 - Applies the next time playback starts. The output is never rebuilt mid-playback.
 - After repeated dropouts the app suggests a larger buffer once, with a link to this row
   (`buffer_hint_shown`, §7). It never changes the setting by itself.
