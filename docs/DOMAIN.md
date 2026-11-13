@@ -326,11 +326,14 @@ data class RandomMute(
     val increaseOverSeconds: Int,    // 0 (off) | 30 | 60 | 120 | 300; default 0
 )
 
-/** One fader per click type (SN-3). Global, like the volume: not saved in a preset. */
+/**
+ * One fader per click type (SN-3). Global, like the volume: not saved in a preset.
+ * Restore mixer sets all three back to the defaults below; master volume and mute are not part of it.
+ */
 data class MixerSettings(
-    val accent: Int,                 // 0..100 %; default 100
-    val beat: Int,                   // 0..100 %; default 100
-    val subdivision: Int,            // 0..100 %; default 100
+    val accent: Int,                 // 0..150 %; default 100
+    val beat: Int,                   // 0..150 %; default 100
+    val subdivision: Int,            // 0..150 %; default 100
 )
 ```
 

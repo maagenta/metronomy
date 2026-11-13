@@ -114,7 +114,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 |---|---|---|---|
 | SN-1 | Preset sound sets | A library of sound sets (wood block, beep, cowbell, hi-hats, kick+snare, djembe…). Each has exactly the three sounds the app uses — accent, beat, subdivision — told apart by pitch or timbre, not only by volume. | P0 |
 | SN-2 | Custom sounds | User-built setups: per-role pitch (accent / beat / subdivision) and sound length. | P1 |
-| SN-3 | Mixer | Per-click-type volume faders (accent / beat / subdivision); tap a name to audition it while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)). | P2 |
+| SN-3 | Mixer | Per-click-type volume faders (accent / beat / subdivision), each 0 to 150 %; tap a name to audition it while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)). A **Restore mixer** button in the Volume & mixer sheet returns the faders to 100 %; master volume and mute are not touched. | P2 |
 | SN-4 | Master volume | In-app volume independent of system volume, allowing **>100%** boost. One volume is shared by standard and advanced mode. | P1 |
 | SN-5 | Mute toggle | Sound off/on from the Volume & mixer sheet, which the Volume button opens in both modes. The main screen has no separate mute button (UI-SPEC §2.2). | P0 |
 | SN-6 | Stereo panning | Preference to pan output left / centre / right (practising with one ear free). Must not break sound previews in editors. | P2 |
