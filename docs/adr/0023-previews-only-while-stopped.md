@@ -1,6 +1,6 @@
 # ADR-0023 — Previews sound only while stopped, and tickwave plays them
 
-- **Status:** Accepted; open points listed below
+- **Status:** Accepted
 - **Date:** 2026-11-12
 - **Supersedes:** in [UI-SPEC §4.2](../UI/UI-SPEC.md), the mixer's audition at any time; in
   [ENGINE §8](../ENGINE.md), "mode" among the changes that take effect while the main screen plays.
@@ -55,7 +55,12 @@ metronome plays: mixed with its clicks, or not at all.
        // Returns false and does nothing if not stopped or if `sound` is not valid.
        bool preview(const ClickConfig& sound, ClickType type);
 
-       // True while the preview click still has samples to write.
+       // Same rules as preview(). Plays the accent, beat and subdivision of `sound` in that
+       // order, 250 ms apart, so the three are heard with one tap.
+       bool previewSet(const ClickConfig& sound);
+
+       // True while a preview click still has samples to write, up to the end of the last of
+       // the three for previewSet().
        bool isPreviewing() const noexcept;
    };
 
@@ -71,6 +76,8 @@ metronome plays: mixed with its clicks, or not at all.
    - **It writes no mark.** It is not a run, and there is nothing to show (ADR-0021).
    - **A new preview cuts the one sounding**, with no fade. Every preview comes from a tap
      (decision 7), so only a second tap within the length of a click, 30 ms by default, can do it.
+   - **`previewSet()` is one preview.** Tapping a sound set plays its three sounds in a row;
+     tickwave spaces them, not the app. A new preview or `play()` cuts what is left of the three.
    - **`play()` cuts it**, and the run starts as usual.
    - **While playing or paused it returns `false`.** With decisions 1 to 3 the app only calls it
      while stopped, so it does not have to check first.
@@ -158,8 +165,6 @@ met.preview(met.getSound(), tickwave::ClickType::Subdivision);   // heard at 40 
 | Previews synthesised on the fly inside `render()`, each voice with its own copy of the sound | Lets previews overlap, which buttons do not need; the preview and the run would need one shared synthesis function so they sound the same |
 | A 1 ms fade when a preview cuts another | `render()` would keep reading the old sound during the fade; with buttons the cut is very rare |
 | Custom sound plays while a slider is dragged | A burst of clicks while adjusting, each cutting the last |
-
-## Open
-
-- What tapping a sound set plays: the accent only, or the three sounds in a row. If the three,
-  `preview` takes a short list of sounds, spaced by tickwave.
+| A sound set plays the accent only | The beat and subdivision of a set are not heard until a run |
+| A sound set plays a short bar | Longer than needed, and close to pressing Play; comparing sets in the list gets slow |
+| The app calls `preview()` three times on a timer | The spacing would depend on the app's timer, and a tap in between would mix two sets |

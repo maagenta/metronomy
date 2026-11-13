@@ -348,8 +348,8 @@ Opening it stops playback, so the previews below never sound over the metronome;
 them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
 
 - **Preset sounds**: a single-choice list of sound sets (`SN-1`), ending with **Custom**.
-  Tapping a row auditions it; whether that is the accent only or the three sounds is open
-  (ADR-0023).
+  Tapping a row auditions it: its accent, beat and subdivision in a row, 250 ms apart
+  (`previewSet`, ADR-0023).
 - **Panning**: left, centre or right (`SN-6`). Previews must still work here.
 - **Custom sounds** (`SN-2`): pitch for each role — accent, beat, subdivision — and sound length.
   Each slider has a ▶ beside it that plays its sound with the values on screen; the length's ▶

@@ -514,7 +514,10 @@ Metronome and Pattern tabs stops playback (ADR-0023).
 **Preview.** `preview(sound, type)` plays one sound of `sound` once, now. It does not change the
 sound of the next run, which only `setSound()` does (ADR-0018). A new preview cuts the one
 sounding, with no fade; `play()` cuts it too. While playing or paused it returns `false` and does
-nothing. `isPreviewing()` is true while its click still has samples to write.
+nothing. `previewSet(sound)` follows the same rules and plays the accent, beat and subdivision of
+`sound` in a row, 250 ms apart, for a tap on a sound set; a new preview or `play()` cuts what is
+left. `isPreviewing()` is true while a preview click still has samples to write, up to the end of
+the last of the three.
 
 `preview()` swaps the sound itself, on the control thread, with two atomic flags: *swapping*, which
 it sets, and *mixing*, which `render()` sets for the length of each block. It waits while *mixing*
