@@ -150,8 +150,8 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
     tempo trainer and timer are not touched. It asks for no confirmation: it applies at once, and a
     snackbar offers Undo, which brings the previous pattern back. Its scope is open (§12).
   - **Polyrhythm** (`MO-4`), in the Pattern tab only, opens the polyrhythm generator (4.2).
-  - **Volume** opens the Volume & mixer sheet (4.2). It is one volume for both modes (`SN-4`) and
-    holds the only mute control (`SN-5`). In Vibration only (`SN-8`) it stays, greyed out as
+  - **Volume** opens the Volume & mixer sheet (4.2). It is one volume for both modes (`SN-4`), holds
+    the only mute control (`SN-5`), and holds Restore mixer, which returns the faders to 100 %. In Vibration only (`SN-8`) it stays, greyed out as
     disabled, with a vibration icon in place of the speaker, and a tap does nothing.
 - **Not on the main screen:** a separate mute button, a flash shortcut, a wheel and an overflow
   menu. Mute lives in the Volume sheet. The flash switch lives in Preferences (`VI-4`). The wheel
@@ -309,12 +309,17 @@ Also in the sheet:
 
 - The mute toggle (`SN-5`). It is the only mute control; the main screen has none (§2.2).
 - Master volume slider. Range runs from silence to a boost above 100 % (`SN-4`).
-- Mixer: one fader per click type — accent, beat, subdivision (`SN-3`), each 0 to 100 %, 100 % by
+- Mixer: one fader per click type — accent, beat, subdivision (`SN-3`), each 0 to 150 %, 100 % by
   default. Tapping a click type's
   name plays that sound so the user can hear it while adjusting, only while stopped: while playing
   or paused the tap does nothing, and the fader is heard on the running clicks
   ([ADR-0023](../adr/0023-previews-only-while-stopped.md)). Opening the sheet does not stop
   playback.
+- **Restore mixer**, a small restore icon to the right of the sheet's title, in both modes. It sets the click faders
+  (accent, beat and subdivision; A, B and C in Pattern mode) back to 100 %, at once and with no
+  confirmation, as Reset does: a snackbar offers Undo, which brings the previous levels back
+  (§2.2, `MO-5`). It does not touch Master or Mute: those are the volume and the mute, not the mixer.
+  The button is greyed out while every fader already sits at 100 %.
 
 **Polyrhythm generator (`MO-4`)**
 
