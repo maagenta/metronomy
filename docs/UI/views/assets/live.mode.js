@@ -7,7 +7,8 @@
 // - Play starts the item, after its count-in if it has one: what is left of it shows in place of
 //   Beat, in yellow, and Pause is off until it ends (UI-SPEC §3). Bar, Beat and the times stand
 //   still meanwhile.
-// - Pause holds the item. Stop takes it back to bar 1 and 00:00, the setlist time too.
+// - Pause holds the item. Stop takes it back to bar 1 and 00:00; the setlist time keeps
+//   adding up. Stop setlist goes back to the first item, everything at 1 and 00:00.
 // - Previous and Next move through the setlist. While playing, the move waits for the next bar,
 //   its key ringed in blue until then (4.5.1), and the new item starts with its count-in, if it
 //   has one. During a count-in the move is at once; paused or stopped, the new item waits at its
@@ -144,7 +145,7 @@
         if (jump !== null) go(jump, over);
         else if ((bar + 1) * barMs(it) >= endMs(it)) {
           if (index + 1 < setlist.length) go(index + 1, over);
-          else return stop();
+          else return stop("end");
         }
       }
     }
@@ -175,10 +176,15 @@
     run();
   };
 
-  const stop = () => {
+  // Stops. "item" (Stop): the current item back to its start; the setlist time keeps what was
+  // played, as it adds up. "setlist" (Stop setlist): back to the first item, the setlist time to 00:00.
+  // "end": the last item's Stop after, which stays on it with the setlist time at 00:00.
+  const stop = how => {
+    if (how === "item" && (state === "countin" || state === "playing")) advance(performance.now());
+    if (how !== "item") total = 0;
+    if (how === "setlist") index = 0;
     state = "stopped";
     jump = null;
-    total = 0;
     transport.removeAttribute("queued");
     load();
     draw();
@@ -206,7 +212,8 @@
   transport.addEventListener("click", e => {
     const key = e.target.closest("[data-key]")?.dataset.key;
     if (key === "play" || key === "pause") playPause();
-    else if (key === "stop") stop();
+    else if (key === "stop") stop("item");
+    else if (key === "stop-setlist") stop("setlist");
     else if (key === "previous") step(-1);
     else if (key === "next") step(1);
   });
