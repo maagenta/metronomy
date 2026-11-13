@@ -99,8 +99,11 @@ snapshot) rule out.
 
 9. **Who uses `startPreset`.** Live mode: ⏮, ⏭, a row or a pedal while playing → `EndOfBar`; the item
    after one with a timer → `EndOfPreset`, armed when that item starts (the last item arms nothing,
-   so the run stops); during a count-in or paused → `Now`; the first item, before Play → any. The
-   main screen uses the setters; a Library preset tapped while playing is open (N5, below).
+   so the run stops where its timer ends: for a timer in seconds at that exact frame, even in the
+   middle of a bar, as outside live mode — ENGINE §9, [TESTING §2.4](../TESTING.md): "exactly
+   N s"); during a count-in or paused → `Now`; the first item, before Play → any. The main screen
+   uses the setters. A Library preset tapped while playing → `EndOfBar`, like a row in
+   Live mode: it starts from its beginning, with its count-in (N5).
    Live mode learns that an item has started from the newest mark, without waiting to hear it
    (ENGINE §7).
 
@@ -236,10 +239,4 @@ met.setMute(mute);                             // sent whole: what is left out w
 
 ## Open
 
-- The last item with a timer in seconds: stop at the exact frame (ENGINE §9,
-  [TESTING §2.4](../TESTING.md): "exactly N s") or at the end of the bar, as `TM-7` does for the other
-  items.
 - Whether Stop moves the cursor back to the first item. UI only; nothing for the engine.
-- N5 ([views.md](../UI/views/views.md)): a tap on a Library preset while playing: the setters, one by
-  one, which may sound one click with some of its values and not the others, or
-  `startPreset(preset, At::EndOfBar)`, which starts it from its beginning with its count-in.

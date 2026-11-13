@@ -403,7 +403,7 @@ behaviour is in UI-SPEC §5.
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
 | 4 | Library | Tab | — | `PR-5` · P1 | Top tabs Presets · Setlists over a search field and a list. |
-| 4.1 | Presets | Top tab | ✓ `4.1-Library-presets.html` | `PR-5` · P1 | Rows: name, mode icon, "96 bpm, 4 beats per bar", ⋮. A tap loads the preset (N5). There is no create button: presets come from Save (N6). |
+| 4.1 | Presets | Top tab | ✓ `4.1-Library-presets.html` | `PR-5` · P1 | Rows: name, mode icon, "96 bpm, 4 beats per bar", ⋮. A tap loads the preset; while playing, it starts at the end of the bar, with its count-in (ADR-0020). The tap also switches to its tab, Metronome or Pattern (N5). There is no create button: presets come from Save (N6). |
 | 4.1.1 | Row menu | Menu | `4.1.1-Library-presets-menu.html` | `PR-6` · P2 | Edit · Copy · Delete. |
 | 4.1.2 | Multi-select | State | `4.1.2-Library-presets-select.html` | `PR-6` · P2 | Selected rows marked, their count, and Delete. |
 | 4.1.3 | Swipe to delete | State | `4.1.3-Library-presets-swipe.html` | `PR-6` · P2 | The row sliding away and the undo snackbar (0.6.2). It works on the last row too. |
@@ -422,7 +422,7 @@ behaviour is in UI-SPEC §5.
 | 4.4.1 | Preset chooser | Screen | `4.4.1-Library-setlist.editor-chooser.html` | `PR-3`, `PR-6` · P1 | Search, preset rows with checkboxes, Add. |
 | 4.5 | Live mode | Screen | ✓ `4.5-Library-live.html` | `PR-4`, `TM-4`, `TM-7`, `TM-8` · P1 | Full screen, with no bottom bar. The screen header (0.1.3): ←, the setlist name, and Setlist, which opens 4.5.6. The current item (0.2.6): its place, 2 / 5, its name, and its tempo and beats per bar. The beat lights, or the mini-grid for a pattern item (4.5.3); Bar and Beat, large; the Song and Setlist times; the live transport (0.4.7): Previous · Play/Pause · Stop · Stop setlist · Next. Bar, Beat and both times are always shown, whatever their preferences. Stop returns Bar, Beat and Song to 1 and 00:00, and the Setlist time keeps adding up; Stop setlist returns to the first item, with all four at 1 and 00:00 (`TM-7`). The file shows item 2 of 5 stopped. Mock only (`assets/live.mode.js`): the transport works through a sample setlist, with its count-ins, its Stop afters that move on to the next item, and its pattern item. |
 | 4.5.1 | Jump pending | State | prop `queued` | `PR-4` · P1 | A jump made while playing waits for the next bar: its key, Previous or Next, stays ringed in blue until the item changes. A row tapped in the setlist sheet (4.5.6) waits the same way, shown as queued there. |
-| 4.5.2 | Timer reached | State | in the 4.5 mock | `TM-7` · P2 | No countdown is shown. When an item's Stop after is reached, the next item starts at the end of that bar, with its count-in if it has one; on the last item, playback stops. In the mock, Slow blues moves on after 12 bars. |
+| 4.5.2 | Timer reached | State | in the 4.5 mock | `TM-7` · P2 | No countdown is shown. When an item's Stop after is reached, the next item starts at the end of that bar, with its count-in if it has one; on the last item, playback stops, at the exact frame for a timer in seconds, even in the middle of a bar. In the mock, Slow blues moves on after 12 bars. |
 | 4.5.3 | Pattern item | State | `4.5.3-Library-live-pattern.html` | `PR-4` · P1 | An advanced preset shows the mini-grid in place of the lights, with its playhead while playing. The 4.5 mock reaches it with Next: Funk groove, item 3. |
 | 4.5.4 | ⋮ menu | Menu | `4.5.4-Library-live-menu.html` | — | Not drawn: the header has Setlist where UI-SPEC §6 has ⋮. Whether ⋮ stays beside it, and what it holds, is open (N7). |
 | 4.5.5 | Empty setlist | State | prop | `PR-4` · P1 | A setlist with no presets yet, pointing to its editor. |
@@ -569,7 +569,7 @@ are new, from the mockups:
 | N2 | ~~Where Help and About go in the Menu~~ Resolved: rows of the General tab | — |
 | N3 | Whether the bottom bar stays on screens that open on top, and how they go back | 4.3, 4.4, 4.4.1, 5.1.1, 5.2.1–5.2.7 |
 | N4 | Whether Save can update the preset that was loaded, or always makes a new one | 1.11 |
-| N5 | What a tap on a preset does: load it and switch to its tab? | 4.1 |
+| N5 | ~~What a tap on a preset does~~ Resolved: it loads the preset and switches to its tab, Metronome or Pattern; while playing, `startPreset` at the end of the bar (ADR-0020) | — |
 | N6 | Whether Presets gets a + button that opens the preset editor | 4.1, 4.3 |
 | N7 | In Live mode, what a long-press on a setlist row opens (the preset editor or a sheet), and whether the header keeps ⋮ beside Setlist, and what it holds | 4.5.4, 4.5.6 |
 | N8 | Whether the maximized grid is the rhythm editor, reached by the chevron, by a tap on the mini-grid, or both; where Reset goes in it, and whether it repeats the Polyrhythm button of the action row; what Mixer opens | 2.1, 2.1.1, 2.2 |

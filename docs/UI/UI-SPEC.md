@@ -431,7 +431,7 @@ The only screen designed to be read at two metres under stage lighting.
   times do not advance meanwhile, and Pause is off, as there is no pause during a count-in (§3).
 - **Stop after** (`TM-1`, `TM-2`): live mode shows no countdown. When an item's timer is
   reached, the next item starts at the end of that bar, with its count-in if it has one; on the
-  last item, playback stops.
+  last item, playback stops, at the exact frame for a timer in seconds, even in the middle of a bar.
 - Each row shows position, title and BPM. The current row is highlighted.
 - Rows are tappable to jump; long-press edits in place.
 - Moving the cursor while playing applies at the **next bar boundary**, not instantly; the new
