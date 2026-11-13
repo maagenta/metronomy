@@ -1,9 +1,14 @@
-# ADR-0016 — C++17 audio engine (supersedes ADR-0001)
+# ADR-0016 — C++20 audio engine (supersedes ADR-0001)
 
 - **Status:** Accepted
 - **Date:** 2026-11-05
 - **Supersedes:** [ADR-0001](0001-pure-kotlin-audio-engine.md) (pure Kotlin engine, no NDK)
 - **Amended:** 2026-11-10 — tickwave makes sound and nothing else; what is seen while it plays is worked out by the app ([ADR-0021](0021-sound-only-engine.md)). The decision itself is unchanged.
+- **Amended:** 2026-11-13 — C++20 instead of C++17, decided by the owner, so that tickwave's plain
+  structs (a `Preset` of [ADR-0020](0020-live-mode-switches-presets-in-one-run.md), a `MuteSpec`) can
+  be written with designated initializers, `{.tempo = bpm(74), .countIn = {.n = 2}}`: each value
+  named, fields left out keep their defaults, and a misspelt or out-of-order field is a compile error.
+  The Android NDK supports C++20. The decision itself is unchanged.
 
 ## Context
 
@@ -21,7 +26,7 @@ in ENGINE.md §4, and they stay in force. ADR-0002, ADR-0003 and ADR-0004 are un
 
 ## Decision
 
-The audio engine is a **C++17 library**, `tickwave`. It covers the scheduler, the renderer, the
+The audio engine is a **C++20 library**, `tickwave`. It covers the scheduler, the renderer, the
 mixer, the voices and the timing arithmetic, and the logic for the timer, count-in and speed
 tempo trainer (ENGINE.md §3 to §5, §8 and §9).
 

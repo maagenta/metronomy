@@ -1,6 +1,6 @@
 # Audio engine contract
 
-The engine is a **C++17 library**, `tickwave/`, decided in [ADR-0016](adr/0016-cpp-audio-engine.md).
+The engine is a **C++20 library**, `tickwave/`, decided in [ADR-0016](adr/0016-cpp-audio-engine.md).
 It supersedes [ADR-0001](adr/0001-pure-kotlin-audio-engine.md), which chose Kotlin. The engine has no
 Android or UI dependency. [ADR-0002](adr/0002-sample-domain-scheduling.md) is the idea the whole thing rests on.
 
@@ -35,7 +35,7 @@ Everything that follows is in service of two rules:
 ## 2. Module layout
 
 ```
-tickwave        C++17         the sound: scheduler, mixer, renderer, marks    <-- host-testable, no Android
+tickwave        C++20         the sound: scheduler, mixer, renderer, marks    <-- host-testable, no Android
 :core:model     Kotlin        app domain types (DOMAIN.md)
 :core:audio     Android       the output: platform sink (backend open, see ADR-0016), the frame being heard, focus, service plumbing
 :core:data      Android       Room, DataStore

@@ -17,7 +17,7 @@ correctness is least visible by inspection, that is the wrong trade.
 ## Decision
 
 ```
-tickwave        C++17         <-- no Android headers or libraries, enforced
+tickwave        C++20         <-- no Android headers or libraries, enforced
 :core:model     Kotlin        app domain types
 :core:audio     Android       platform sink (AudioTrack, see PROPERTIES-1 C12), timestamps, focus, service
 ```

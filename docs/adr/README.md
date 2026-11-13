@@ -21,11 +21,11 @@ stays readable.
 | [0013](0013-open-source-and-licensing.md) | Open source, licensing, asset provenance | Accepted |
 | [0014](0014-bottom-bar-navigation.md) | Bottom-bar navigation, no top app bar on the main screen | Accepted; amended by 0015 |
 | [0015](0015-polyrhythm-button-in-action-row.md) | Polyrhythm button in the Pattern tab's action row | Accepted |
-| [0016](0016-cpp-audio-engine.md) | C++17 audio engine (`tickwave`), supersedes 0001 | Accepted |
+| [0016](0016-cpp-audio-engine.md) | C++20 audio engine (`tickwave`), supersedes 0001 | Accepted |
 | [0017](0017-rhythm-changes-at-next-click.md) | Rhythm changes apply at the next click; supersedes the next-bar rule of ENGINE §8 | Accepted |
 | [0018](0018-sound-changes-at-next-start.md) | Sound changes apply at the next start; supersedes the next-block rule of ENGINE §8 for sound | Accepted; EN-4 amended to match |
 | [0019](0019-flexible-beat-cells.md) | One pattern format: beats with flexible cells; supersedes the rectangular grid of DOMAIN §3 and §5.2 | Accepted |
-| [0020](0020-live-mode-switches-presets-in-one-run.md) | Live mode switches presets inside one run: one `Config` snapshot, `update(cfg, At)`, the played frames of the whole run counted by the engine; supersedes the stop between presets of ENGINE §10 | Proposed; open points listed in the ADR |
+| [0020](0020-live-mode-switches-presets-in-one-run.md) | Live mode switches presets inside one run: `startPreset(preset, At)` beside the setters, a `Preset` written with designated initializers, the played frames of the whole run counted by the engine; supersedes the stop between presets of ENGINE §10 | Proposed; open points listed in the ADR |
 | [0021](0021-sound-only-engine.md) | The engine makes sound only: tickwave marks the frame from which each change holds, the output says which frame is being heard, and the visual render works out what is seen; supersedes the values the UI polled (ENGINE §3, ADR-0006) | Accepted; open points listed in the ADR; the speed trainer amended by 0022 |
 | [0022](0022-speed-trainer-split-app-engine.md) | The speed trainer is split: the app plans the steps, the engine places each on its beat with `setTempoAt`; supersedes the whole-trainer-in-the-engine of ENGINE §2 and §9 | Accepted |
 | [0023](0023-previews-only-while-stopped.md) | Previews sound only while stopped, and tickwave plays them with `preview(sound, type)`; Preferences, Sound settings and a switch between the Metronome and Pattern tabs stop playback | Accepted; open points listed in the ADR |
