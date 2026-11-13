@@ -32,6 +32,7 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 | 20 | Tempo percentages | `settings/percentages` | `TP-10` |
 | 21 | Key mapping | `settings/keys` | `EX-2` |
 | 22 | MIDI control | `settings/midi` | `EX-3` |
+| 23 | My sounds | `settings/sounds/mine` | `SN-9` |
 
 Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Pattern share screen 1; Presets and Setlists share `library`. Menu: Preferences · Sounds · Import · Export · Help · About.
 
@@ -281,8 +282,15 @@ Mute bars/beats, three checkboxes that can be combined; a click is silent if any
   5; 20 % by default.
 - Random beats: the same with single beats (`ST-9`).
 - Random bars and Random beats each have **Increase over**: Off, 30 s, 1 m, 2 m or 5 m. Off applies
-  the percentage from the start; any other value rises to it from 0 % over that time.
+  the percentage from the start; any other value rises to it from 0 % over that time. Ticking the
+  box or changing its time while playing starts the rise again from 0 %; changing only the
+  percentage keeps the rise where it was, towards the new value.
 - A checkbox's controls show only while it is ticked. Unticking keeps their values.
+- While playing, ticking a box or changing a value applies from the next bar (Regular bars,
+  Random bars) or the next beat (Random beats). Unticking the box that silences what is sounding,
+  or switching Mute bars/beats off, brings the sound back at the next click. Changing N or M
+  starts Regular bars' cycle again, with its N bars first
+  ([ADR-0025](../adr/0025-mute-one-seed-a-die-per-number.md)).
 
 Also in the sheet:
 
@@ -341,7 +349,7 @@ beats/clicks dropdowns, tap tempo, start/stop, and a save button. Saving stores 
 state — tempo, metre, subdivision, accents, mode, tempo trainer and timer settings — under its
 name (`PR-1`). Sound is global and not part of a preset.
 
-### 4.4 Sound settings (`SN-1`, `SN-2`, `SN-6`)
+### 4.4 Sound settings (`SN-1`, `SN-2`, `SN-6`, `SN-9`)
 
 Global: the same sound for every preset ([PREFERENCES.md §2](../PREFERENCES.md#2-sound)). Opened from Menu → Sounds (§2.2).
 Opening it stops playback, so the previews below never sound over the metronome; tickwave plays
@@ -351,10 +359,27 @@ them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
   Tapping a row auditions it: its accent, beat and subdivision in a row, 250 ms apart
   (`previewSet`, ADR-0023).
 - **Panning**: left, centre or right (`SN-6`). Previews must still work here.
-- **Custom sounds** (`SN-2`): pitch for each role — accent, beat, subdivision — and sound length.
-  Each slider has a ▶ beside it that plays its sound with the values on screen; the length's ▶
-  plays the beat sound. Nothing sounds while a slider is dragged
+- **Custom sounds** (`SN-2`): for each role — accent, beat, subdivision — the sound it plays, its
+  pitch and its length ([ADR-0027](../adr/0027-custom-sound-recorded-sounds-and-my-sounds.md),
+  [ADR-0029](../adr/0029-custom-sound-length-per-role-to-uncut.md),
+  [ADR-0030](../adr/0030-pitch-keeps-length-signalsmith-stretch.md)).
+  Each role shows its sound in a field, with a ▶ beside it that plays the sound with the values on
+  screen, and under it its pitch slider and its length slider. The pitch runs from C1 to C7, every
+  octave the same width and C4 in the middle, and reads in Hz with the nearest note,
+  `262 Hz (C4)`; every sound is treated as C4, and changing the pitch keeps its length. A notch
+  marks C4, labelled under the track like the two ends: let go less than 3 dp from it, and the
+  knob settles on C4 exactly, as recorded; it catches only on release. The length
+  runs from 5 ms to uncut, at the right end, which plays the whole sound and shows how long it
+  lasts, `96 ms (uncut)`; the end moves when the sound changes, not the pitch. A tap on the field opens a
+  sheet with every sound in three groups — My sounds, Metronome, Drum kit; a tap on a sound
+  chooses it and plays it, and the sheet stays open until a tap outside it. The screen scrolls.
+  Nothing sounds while a slider is dragged
   ([ADR-0023](../adr/0023-previews-only-while-stopped.md), [views.md](views/views.md) 5.2.2).
+- **My sounds** (`SN-9`): a screen of its own (screen 23). It explains that each sound is treated
+  as C4 and gives the limits (Ogg Vorbis, up to 2 seconds); lists the user's sounds with their
+  length, a ▶ that plays each as recorded and a delete button, with Undo in a snackbar; and has a
+  + that opens the file picker. A refused file gets an inline message that says why, and nothing
+  is added ([PREFERENCES.md](../PREFERENCES.md#my-sounds), [views.md](views/views.md) 5.2.13).
 
 ### 4.5 Audio latency (`SE-1`)
 
@@ -432,6 +457,9 @@ The only screen designed to be read at two metres under stage lighting.
 - **Stop after** (`TM-1`, `TM-2`): live mode shows no countdown. When an item's timer is
   reached, the next item starts at the end of that bar, with its count-in if it has one; on the
   last item, playback stops, at the exact frame for a timer in seconds, even in the middle of a bar.
+- **Tempo trainer:** it does not apply in live mode, neither the speed trainer nor Mute bars/beats
+  ([ADR-0020](../adr/0020-live-mode-switches-presets-in-one-run.md)). The presets keep their settings for when
+  they are played from the main screen.
 - Each row shows position, title and BPM. The current row is highlighted.
 - Rows are tappable to jump; long-press edits in place.
 - Moving the cursor while playing applies at the **next bar boundary**, not instantly; the new
@@ -499,8 +527,8 @@ showing the rows of [PREFERENCES.md](../PREFERENCES.md) in the same order. What 
 its control and its edge cases are defined there; names, types and defaults in
 [DATA-FORMAT.md §3](../DATA-FORMAT.md).
 
-- In the Sound group, the rows open Sound settings (4.4) and Audio latency (4.5) as their own
-  screens. Vibration stays in the group itself, because Vibration only hides Sound settings.
+- In the Sound group, the rows open Sound settings (4.4), My sounds (4.4) and Audio latency (4.5)
+  as their own screens. Vibration stays in the group itself, because Vibration only hides Sound settings.
 - Tempo percentages, Key mapping and MIDI control open as sub-screens (screens 20 to 22).
 - The counters are rows of the Visuals group: Beat counter, Bar counter, Reset bar counter, then
   Elapsed time and Keep after stop. Reset bar counter shows its value — "Never" for 0 — and opens

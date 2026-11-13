@@ -11,7 +11,9 @@ Covers the on-device database, the user preference store, and the `.metronomy` i
 | Presets, setlists | **Room** (SQLite) | relational, referenced by id, needs transactions |
 | App preferences — [PREFERENCES.md](PREFERENCES.md) | **DataStore (Proto)** | small, typed, no relations |
 | Current state: what a preset saves (tempo, metre, accents, mode, count-in, timer, tempo trainer), the patterns of **both** modes, plus tempo %, volume, mute and mixer | **DataStore** | must survive process death and restore exactly (`DP-6`); switching modes loses neither pattern (DOMAIN.md §6) |
-| Sound sets: three WAV files each | assets, decoded into memory | not user data; rendered by our own script (ENGINE.md §5) |
+| Sound sets: three Ogg Vorbis files each | assets, decoded into memory at load | not user data; rendered by our own script (ENGINE.md §5, ADR-0026) |
+| Custom sound's built-in sounds: one Ogg Vorbis file each, in two groups (Metronome, Drum kit) | assets, decoded into memory at load when chosen | not user data; each with its `ASSETS.md` row (ADR-0027) |
+| My sounds: the user's own Ogg Vorbis files | app-private files, `filesDir/sounds/<uuid>.ogg`, listed in DataStore (`my_sounds`, §3.2) | user data, added by the user; carried by backup (§5), never by `.metronomy` files |
 
 The *current state* is deliberately not a Room row. Settings must never be lost on rotation or after loading a preset. One typed, continuously-persisted state object with a single writer removes that class.
 
@@ -78,16 +80,24 @@ are defined. What each one does, where it appears and why it has its default:
 [PREFERENCES.md](PREFERENCES.md).
 
 On read, a number out of range is clamped, and an unknown enum value or sound set id falls back
-to the default, so a value written by another app version never breaks the app.
+to the default, so a value written by another app version never breaks the app. A Custom sound id
+that is unknown, or names one of My sounds whose file is missing, falls back to its role's default
+sound.
 
 | Key | Type | Allowed values | Default |
 |---|---|---|---|
 | **Sound** | | | |
 | [`sound_set`](PREFERENCES.md#sound-set) | string | a built-in sound set id (`SN-1`), or `custom` | `woodblock` |
-| [`custom_accent_hz`](PREFERENCES.md#custom-sound) | int | 200 – 4 000 | 2 000 |
-| [`custom_beat_hz`](PREFERENCES.md#custom-sound) | int | 200 – 4 000 | 1 000 |
-| [`custom_subdivision_hz`](PREFERENCES.md#custom-sound) | int | 200 – 4 000 | 750 |
-| [`custom_length_ms`](PREFERENCES.md#custom-sound) | int | 5 – 200 | 30 |
+| [`custom_accent_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.clave_ff` |
+| [`custom_beat_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.wittner` |
+| [`custom_subdivision_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.hi_hat_closed` |
+| [`custom_accent_hz`](PREFERENCES.md#custom-sound) | float | 32.7032 – 2 093.0048 (C1 – C7) | 261.6256 (C4: as recorded) |
+| [`custom_beat_hz`](PREFERENCES.md#custom-sound) | float | as `custom_accent_hz` | 261.6256 |
+| [`custom_subdivision_hz`](PREFERENCES.md#custom-sound) | float | as `custom_accent_hz` | 261.6256 |
+| [`custom_accent_length_ms`](PREFERENCES.md#custom-sound) | int | `0` (uncut), or 5 – 2 000 | `0` |
+| [`custom_beat_length_ms`](PREFERENCES.md#custom-sound) | int | as `custom_accent_length_ms` | `0` |
+| [`custom_subdivision_length_ms`](PREFERENCES.md#custom-sound) | int | as `custom_accent_length_ms` | `0` |
+| [`my_sounds`](PREFERENCES.md#my-sounds) | list | the user's sounds, each `id`, `name`, `length_ms` (§3.2) | empty |
 | [`pan`](PREFERENCES.md#panning) | enum | `CENTER` · `LEFT` · `RIGHT` | `CENTER` |
 | [`latency_offset_speaker_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
 | [`latency_offset_wired_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
@@ -162,6 +172,38 @@ Every other action has no key.
 Change number. The channel is not part of the input; `midi_channel` filters it. Default: empty.
 
 ---
+
+### 3.2 My sounds
+
+What [PREFERENCES *My sounds*](PREFERENCES.md#my-sounds) adds, and the ids Custom sound stores
+([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)).
+
+**Sound ids.** A built-in sound is its group and its name, in lower case with spaces and dashes
+as `_`: `metronome.clave_ff`, `drums.808_kick_2`. One of My sounds is `user.` and a UUID:
+`user.3f2a…`. `custom_*_sound` stores the id, not the name, and a built-in id never changes once
+shipped, even if the name shown does.
+
+**`my_sounds`** lists the user's sounds in the order they were added: `id` (the UUID), `name` (as
+shown, unique in the list) and `length_ms` (as decoded, to show without decoding). It lives in
+DataStore beside the `custom_*_sound` keys, so deleting a sound and sending its role back to the
+default is **one write**.
+
+**Adding a sound** treats the file as untrusted input, as §4.6 does:
+
+1. **No path is ever derived from the file.** The copy is `filesDir/sounds/<uuid>.ogg`, with a
+   fresh UUID; the file's name is only shown, never used to build a path.
+2. **Size cap** of 1 MB, enforced on the stream before decoding.
+3. **Decoded on the IO thread** with `decodeOgg` (ADR-0026) before anything is written. It must be
+   Ogg Vorbis and decode to at most 2 seconds; a stereo file is mixed down to one channel.
+4. **All or nothing.** The file is copied to a temporary name and renamed into place, then
+   `my_sounds` is written. A refused or failed add leaves no file and no entry.
+5. **No crash on malformed input, ever** — fuzz-tested with the `.metronomy` fuzzer (TESTING.md
+   §2.4).
+
+**Deleting a sound** removes its entry, and sends to the default every `custom_*_sound` that named
+it, in one DataStore write. The file stays while the snackbar offers Undo, which writes the entry
+and those roles back; then it is deleted. A file with no entry, left by a crash in between, is
+deleted at the next start.
 
 ## 4. The `.metronomy` export file
 
@@ -273,6 +315,7 @@ Every numeric field is validated on import. The table is normative.
 | `tempoTrainer.speed.trigger.seconds` | 1 – 600 (10 min) | clamp |
 | `tempoTrainer.mute.regularBars.playBars`, `.muteBars` | 1 – 99 | clamp |
 | `tempoTrainer.mute.randomBars.percent`, `randomBeats.percent` | 5 – 95, a multiple of 5 | clamp, then round to the nearest multiple of 5 |
+| `tempoTrainer.mute.randomBars.increaseOverSeconds`, `randomBeats.increaseOverSeconds` | 0 (Off), 30, 60, 120 or 300 | any other value becomes 0, Off |
 | `countIn`, `timer` absent | off, with the default values (DOMAIN §6) | use the default |
 | `tempoTrainer.speed` absent or `null` | off, with the default values (DOMAIN §6) | use the default |
 | `items[]` | ≤ 500 per setlist | reject file |
@@ -314,6 +357,7 @@ opens the app directly, plus an **Import** item in the Menu tab as the fallback.
 
 ## 5. Backup
 
-`android:allowBackup="true"` with a Data Extraction Rules file covering the Room database and
-DataStore, excluding caches. Cloud sync (`DP-5`) is a later, separate concern and must not be
+`android:allowBackup="true"` with a Data Extraction Rules file covering the Room database,
+DataStore and the `sounds/` folder of My sounds (§3.2), excluding caches. A restore that brings
+the preferences but not a sound's file plays that role's default sound (§3). Cloud sync (`DP-5`) is a later, separate concern and must not be
 a prerequisite for a user keeping their setlists across a phone upgrade.

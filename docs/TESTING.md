@@ -97,13 +97,14 @@ Property-based (random inputs with a fixed seed, in C++) over arbitrary valid `P
 |---|---|
 | Scheduled tempo step (engine, [ADR-0022](adr/0022-speed-trainer-split-app-engine.md)) | lands on the first click of its beat and writes its mark; a newer step replaces the pending one; `cancelTempoAt` clears it; a tempo change by hand on the same click wins and drops the step; survives a pause; `play()` and `stop()` clear it; the tempo % applies on top |
 | Speed trainer (app, JVM, ADR-0022) | step sequence up / down / up-then-down; bounds respected; maximum off follows the Max BPM preference and keeps its typed value; **seconds trigger with bar shorter than 1 s**; seconds shorter than a beat step once per beat; switching between bars and seconds restores each unit's number; 1 BPM steps at 900 BPM; a tempo change by hand keeps the step's beat with the new tempo as its base; a rhythm change moves the step to a first beat; switched off, the tempo stays |
-| Mute bars/beats | regular cycle from bar 1; a seeded random sequence repeats; the share of silent bars and beats tends to the percentage; Increase over rises from 0 % and stops at it; combined modes silence the union; a silent beat silences its subdivisions; count-in never muted; position, timer and scheduled tempo steps unaffected |
+| Mute bars/beats ([ADR-0025](adr/0025-mute-one-seed-a-die-per-number.md)) | regular cycle from bar 1, and again from the bar where it is switched on or N or M changes, playing its N bars first; a change of rhythm does not restart it; the same seed gives the same silent bars and beats; switching Random beats on changes no silenced bar, and the other way round; a change with no seed draws nothing again; a seed given while playing applies from the next bar or beat; with no seed, two runs draw different seeds and `getMuteSeed()` returns each, also after `stop()`, and nothing before the first `play()`; a preset started inside a run does not repeat the silences of the run's start; the share of silent bars and beats tends to the percentage; Increase over rises from 0 % and stops at it, and starts again from 0 % when the mode is switched on or its time changes while playing, but not when only the percentage changes; switching on applies at the next bar or beat, switching off or unticking the mode that silences what is sounding at the next click; `setMute()` rejects every out-of-range value and changes nothing; combined modes silence the union; a silent beat silences its subdivisions; count-in never muted; position, timer and scheduled tempo steps unaffected; the die allocates nothing |
 | Timer | bars and seconds; 9999 bars and 99:59; 00:00 is not armed; expiry frame, with an `Ended` mark at it; pause exactly on a beat does not advance it |
 | Played frames | zero until bar 1, count-in excluded; do not move while paused; each run starts from zero; same pace across tempo changes and speed trainer steps; exactly N s at the expiry frame of an N-second timer |
 | Count-in | bars and beats, 1 and 99; accent on the first beat of each bar in bars, none in beats; the position stays below zero until bar 1, and the timer does not run |
 | Marks | one at each change and only then: start, bar 1 after a count-in, tempo, rhythm, pause, resume, end; `frame` and `tick` are those of the click rendered there; bars counted from `barTick` after a change of rhythm ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)); `playedFrames` as in the row above; a reader racing the audio thread never sees half a mark; a full ring drops the oldest |
 | Tempo % | `90 % of 137` stays 123.3 in micro-BPM; round-trips; applies in every mode |
 | Tap tempo | averaging window, outlier rejection, phase alignment (`TP-8`) |
+| My sounds ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md), DATA-FORMAT §3.2) | a valid mono and a valid stereo file are added, the stereo one as one channel; a file that is not Ogg Vorbis, is cut inside its headers, is over 1 MB or decodes to more than 2 s is refused with its own reason and leaves no file and no entry; a name already taken gets " (2)"; no path is made from the file's name (a name with `../` is only shown); deleting a sound sends every role that used it to its default in one write, and Undo puts both back; an unknown or missing sound id loads as the role's default; the same fuzzer as `.metronomy` never makes adding throw anything but the declared error |
 | `.metronomy` | round-trip every fixture; validation table (DATA-FORMAT.md §4.5) exhaustively; **fuzz**: 10 000 mutated inputs must never throw anything but the declared `ImportException` |
 
 ### 2.5 The visual render
@@ -146,9 +147,41 @@ Also at this level:
 
 - **First beat is never clipped** — assert a non-zero sample within the attack window of
   frame 0
-- **Sound assets**: every bundled WAV is mono, at 44.1 or 48 kHz, starts on its first sample
-  with no leading silence, ends at zero and peaks within the agreed range — so a regenerated or
-  hand-edited file cannot shift the timing unnoticed
+- **Sound assets**: every sound set's Ogg Vorbis file, decoded with `decodeOgg` as the app does
+  (ADR-0026), is mono, at 44.1 or 48 kHz, exactly as long as the script rendered it, starts on its
+  first sample with no leading silence, ends near zero and peaks within the agreed range — so a
+  regenerated, re-encoded or cut file cannot shift the timing unnoticed. The test checks the
+  decoded sound, not the file, because lossy coding can move what plays
+- **Custom sound's built-in sounds** (ADR-0027): every one decodes with `decodeOgg`, is mono,
+  lasts at most 2 seconds and starts with no leading silence, so a re-encoded file cannot shift the
+  click
+- **Pitch change** (`tickwave/tests/PitchShiftTest.cpp`, ADR-0030): `shiftPitch` gives back
+  exactly as many frames as it took, at any pitch; a 440 Hz sine an octave up comes out within 1 %
+  of 880 Hz, and taken down to the lowest pitch within 2 %, because short blocks are less exact
+  going down; a click three octaves up keeps its attack within 2 ms of where it was (0.38 ms
+  measured); at 261.63 Hz the sound comes back untouched; a sound shorter than one block still
+  works; nothing is NaN; a pitch outside the range or an empty sound throws. *Today the test uses
+  the old range, 200–4 000 Hz; it follows the constants when they move to C1–C7.*
+- **Custom sound's pitch and length** (ADR-0027, ADR-0029, ADR-0030): a sound at 261.63 Hz at the
+  output's rate is used as decoded; at 523.25 Hz it is an octave higher and as long as recorded; a
+  44.1 kHz file on a 48 kHz output is pitched at its own rate first, then converted; each sound is
+  cut at its own length with a fade that ends at zero, so three different lengths give three
+  different clicks; a length of 0, or one longer than the sound, leaves it whole
+- **Preparing ahead** (ADR-0031): `setSound()` on one thread while `play()` runs on another never
+  crashes or mixes two sounds (ThreadSanitizer); `play()` uses the last sound fully prepared; a
+  second `setSound()` with only a new length does not pitch the sound again
+- **Ogg decoding** (`tickwave/tests/OggDecoderTest.cpp`, on files made from a formula by
+  `tests/data/make_fixtures.sh`): a mono click comes back at its own rate, with its length, on its
+  first frame and with the same shape; stereo, non-Ogg bytes and a file cut inside its headers are
+  rejected; with `Channels::MixDown` a stereo file comes back as the average of its two channels,
+  and three channels are still rejected ([ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md))
+- **`setSound()` and the `SoundSet`** (ADR-0028): every invalid case (rate, null or empty sample,
+  pitch outside C1–C7, a length neither 0 nor 5–2 000) throws and changes nothing, and `preview()`
+  returns `false` for the same; the first frame of a resampled sound is the first frame of the
+  recording; a 23 kHz sine in a 48 kHz file converted to 44.1 kHz comes out below −60 dB, because
+  it would fold back; `play()` after `setSound()` allocates nothing; a `Metronome` with no
+  `setSound()` plays the default set; two `SoundSet`s sharing one sample keep it alive while
+  either is in use, and `render()` never releases one (ThreadSanitizer, allocation counter)
 - **No NaN or Inf** anywhere in the output, under any config
 - **Limiter**: master gain at 150 % does not produce samples outside ±1.0
 - **Mono to stereo** (the output's duplication, ENGINE.md §6, tested on the host with the
@@ -273,6 +306,8 @@ cases available — someone has already proven each one is reachable.
 - [ ] Importing a preset does not crash
 - [ ] No path traversal from file content — **security test, not a unit test**
 - [ ] Every list has its empty state
+- [ ] Adding a sound that is not Ogg Vorbis, is broken, over 1 MB or over 2 s says which and adds nothing
+- [ ] Deleting one of My sounds that a role uses: that role plays its default sound at the next start
 
 ### Platform
 - [ ] Editors close with the back gesture on current Android

@@ -4,6 +4,11 @@
 - **Date:** 2026-11-12
 - **Supersedes:** in [UI-SPEC §4.2](../UI/UI-SPEC.md), the mixer's audition at any time; in
   [ENGINE §8](../ENGINE.md), "mode" among the changes that take effect while the main screen plays.
+- **Amended by:** [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), item 7: Custom
+  sound's ▶ buttons, and the previews of its sound list and of My sounds.
+  [ADR-0028](0028-sound-reaches-tickwave-decoded.md): `preview()` and `previewSet()` take a
+  `SoundSet`, not a `ClickConfig`; the rules below do not change.
+  [ADR-0029](0029-custom-sound-length-per-role-to-uncut.md), item 7: the length's own ▶ goes.
 - **Builds on:** [ADR-0004](0004-unified-bar-schedule.md) (the engine sees the pattern, not the
   mode), [ADR-0018](0018-sound-changes-at-next-start.md) (the sound changes at the next start) and
   [ADR-0021](0021-sound-only-engine.md) (tickwave makes the sound; the output pans it).
@@ -96,6 +101,14 @@ metronome plays: mixed with its clicks, or not at all.
    pitch, and the shared length) has a Play button beside it, which plays that sound with the
    values on screen. The length's ▶ plays the beat sound. Nothing sounds while a slider is
    dragged. Mockup: [views.md](../UI/views/views.md) 5.2.2.
+   *Amended by [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md):* each role's ▶
+   sits beside its sound, above its pitch slider, and plays that sound with the values on screen;
+   the length keeps its own ▶, which plays the beat. A tap on a sound in the list plays it as
+   that role would, and My sounds (views 5.2.13) has a ▶ per sound that plays it as recorded.
+   All of them are previews, so they sound only while stopped.
+   *Amended by [ADR-0029](0029-custom-sound-length-per-role-to-uncut.md):* each role has its own
+   length slider, under its pitch, and the role's ▶ plays the sound at that length; the shared
+   length and its ▶ are gone.
 
 8. **tickwave swaps the sound inside `preview()`.** The app only calls `preview()`; it does not
    have to know when `render()` is mixing. Two atomic flags make the swap safe:
@@ -136,7 +149,7 @@ met.preview(met.getSound(), tickwave::ClickType::Subdivision);   // heard at 40 
   Preferences or Sound settings is heard, or seen, from the next start.
 - The mixer's audition is only right once tickwave has the master volume and the faders
   ([PROPERTIES-1](../../tickwave/docs/PROPERTIES-1.md) C10). Auditioning a built-in set needs its
-  WAV files (C9).
+  sound files, decoded (C9; Ogg Vorbis since [ADR-0026](0026-sound-sets-ogg-vorbis.md)).
 - A new sound for a preview is built and freed on the control thread, never on the audio thread,
   and `render()` never reads one that is being freed (decision 8). For previews, that settles the
   question the config snapshots still have (ENGINE §3, PROPERTIES-1 C14).

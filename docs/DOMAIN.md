@@ -21,6 +21,7 @@ the types of the app live in the Kotlin `:core:model` module. The types of §5 t
 | **Tick** | The integer time unit of the musical grid. 720 720 ticks per beat. See §4. | A click. Most ticks are silent |
 | **Frame** | One sample instant of the audio stream, 48 000 a second on most devices. Sound is written into frames, and the count of frames that have sounded is the only clock (ENGINE.md §1, §7). | A display frame, one redraw of the screen |
 | **Sound** | One of the three sounds a click can play: accent, beat or subdivision. The app has no others; in the advanced grid they are rows A, B and C. | A sound set, which supplies all three |
+| **Sample** | One recorded sound that Custom plays for a sound: built in, or one of My sounds, treated as C4 ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). The screens call it a sound ("My sounds"). | A Sound: the accent, beat or subdivision it plays as |
 | **Cell** | One click slot of a beat. It plays any of the three sounds, several at once, or none. | A tick |
 | **Voice** | One line of a polyrhythm: clicks spread evenly over the bar. | An engine voice, one sound being played (ENGINE.md §5) |
 | **Pattern** | The contents of one bar, before it is compiled for playback. The same type in both modes. | Schedule |
@@ -279,7 +280,8 @@ data class TimerSpec(
     val armed get() = enabled && (unit == TimerUnit.BARS || seconds > 0)
 }
 
-/** The speed trainer plus Mute bars/beats. Each has its own switch; off keeps the values. */
+/** The speed trainer plus Mute bars/beats. Each has its own switch; off keeps the values.
+ *  Not applied in live mode (ADR-0020): the app sends Mute bars/beats off and plans no steps. */
 data class TempoTrainerSpec(
     val speed: SpeedTrainerSpec,
     val mute: MuteSpec,

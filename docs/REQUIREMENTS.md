@@ -81,7 +81,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 ## 6. Tempo trainer
 
-The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo, plus Mute bars/beats (`ST-7` to `ST-9`), which silences clicks.
+The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo, plus Mute bars/beats (`ST-7` to `ST-9`), which silences clicks. Neither applies in live mode ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)): each preset keeps its settings for when it is played outside live mode.
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
@@ -113,13 +113,14 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
 | SN-1 | Preset sound sets | A library of sound sets (wood block, beep, cowbell, hi-hats, kick+snare, djembe…). Each has exactly the three sounds the app uses — accent, beat, subdivision — told apart by pitch or timbre, not only by volume. | P0 |
-| SN-2 | Custom sounds | User-built setups: per-role pitch (accent / beat / subdivision) and sound length. | P1 |
+| SN-2 | Custom sounds | User-built setups: per role (accent / beat / subdivision), a recorded sound — built in, or one of the user's own (`SN-9`) — its pitch, from C1 to C7 (33–2 093 Hz) with the nearest note shown and a notch at C4, which keeps the sound's length, and its length, from 5 ms to uncut, which plays the whole sound and shows how long it lasts. Every sound is treated as C4: at C4 it plays as recorded. By default every role is at C4 and uncut ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md), [ADR-0029](adr/0029-custom-sound-length-per-role-to-uncut.md), [ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)). | P1 |
 | SN-3 | Mixer | Per-click-type volume faders (accent / beat / subdivision), each 0 to 150 %; tap a name to audition it while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)). A **Restore mixer** button in the Volume & mixer sheet returns the faders to 100 %; master volume and mute are not touched. | P2 |
 | SN-4 | Master volume | In-app volume independent of system volume, allowing **>100%** boost. One volume is shared by standard and advanced mode. | P1 |
 | SN-5 | Mute toggle | Sound off/on from the Volume & mixer sheet, which the Volume button opens in both modes. The main screen has no separate mute button (UI-SPEC §2.2). | P0 |
 | SN-6 | Stereo panning | Preference to pan output left / centre / right (practising with one ear free). Must not break sound previews in editors. | P2 |
 | SN-7 | Audio export | Export a beat pattern as an audio file. | P3 |
 | SN-8 | Haptic / wearable pulse | Support a vibration-only mode and wearable pulse hardware (hide sound screens in that mode). | P3 |
+| SN-9 | My sounds | The user adds their own Ogg Vorbis files (up to 2 s, 1 MB) from the file picker, deletes them, and chooses them in Custom sound (`SN-2`). A refused file says why and adds nothing; deleting a sound in use sends its role back to the default sound ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). | P2 |
 
 ## 9. Presets and setlists
 
@@ -226,10 +227,12 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Scope of the latency offset | **One value per output type**: phone speaker, wired/USB, Bluetooth. | [PREFERENCES.md](PREFERENCES.md) |
 | Sounds in the app | **Three**, app-wide: accent, beat, subdivision. Sound sets, Custom, the mixer, the flash colours and the advanced grid's rows all use those three. | [DOMAIN.md §3](DOMAIN.md) |
 | Advanced grid and polyrhythms | **A cell plays any combination of the three sounds.** Polyrhythms are a generator that writes two or three voices into the grid, not a mode. | [DOMAIN.md §5](DOMAIN.md) |
-| Sound assets (`DI-5`) | **WAV files rendered by a script in the repository**, three per set, at 44.1 and 48 kHz. Self-made, so `DI-5` is met by construction. Custom sounds are synthesised in the app. | [ENGINE.md §5](ENGINE.md), [ADR-0013](adr/0013-open-source-and-licensing.md) |
+| Sound assets (`DI-5`) | **Ogg Vorbis files rendered by a script in the repository**, three per set, mono, at 44.1 and 48 kHz, decoded once at load by `tickwave_ogg` (stb_vorbis). Self-made, so `DI-5` is met by construction. Custom sound plays recorded sounds: the built-in ones need their own `ASSETS.md` rows, and their origin is still to be recorded; the user's own (`SN-9`) are not bundled. | [ENGINE.md §5](ENGINE.md), [ADR-0013](adr/0013-open-source-and-licensing.md), [ADR-0026](adr/0026-sound-sets-ogg-vorbis.md) |
 | Where navigation and the main controls go | **Bottom bar** with Metronome, Pattern, Library and Menu tabs. No top app bar and no mode row. Presets and setlists are the two tabs of Library. | [ADR-0014](adr/0014-bottom-bar-navigation.md), [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Tempo input | The ±1 / ±5 buttons and the slider. The wheel (`TP-2`) is dropped, so `TP-2` is a gap. The main screen has no flash or mute shortcut. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Where elapsed time goes | **A preference**, beside the counters in the Visuals group, and shown in the counters row. The timer button shows only the countdown. Played time only: no count-in, no pauses; Stop returns it to 00:00. | [PREFERENCES.md](PREFERENCES.md#elapsed-time) |
+| Custom sound | **A recorded sound per role, treated as C4**, with its pitch in Hz and its own length, from 5 ms to uncut; built-in sounds plus the user's own (My sounds). Replaces the synthesised tone. tickwave keeps nothing: the app reads each sound with `load()` and gives it, with its pitch and its length, to `setSound()`, which prepares it as soon as it changes, on the IO thread, so Play only starts. | [ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md), [ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md), [ADR-0029](adr/0029-custom-sound-length-per-role-to-uncut.md), [ADR-0031](adr/0031-sound-loaded-and-prepared-ahead.md) |
+| Changing a sound's pitch | **Keeps its length**, with Signalsmith Stretch (MIT) and 30 ms blocks, copied into tickwave; from C1 to C7. Rubber Band was not taken: it is GPL. | [ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md) |
 | Sound changes while playing | **Apply at the next start.** EN-4 covers BPM, beats per bar and subdivision only; the rhythm changes at the next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)). | [ADR-0018](adr/0018-sound-changes-at-next-start.md) |
 | Counters and elapsed time after a stop | **Reset by default**; a preference keeps their final values until the next Play. One switch for the three. | [PREFERENCES.md](PREFERENCES.md#keep-after-stop) |
 | Who works out what is seen while playing | **The app's visual render, not the engine.** tickwave makes sound only and marks the frame from which each change holds; the output says which frame is being heard; lights, counters, times and the count-in on screen are worked out from those two. | [ADR-0021](adr/0021-sound-only-engine.md), [ENGINE.md §7](ENGINE.md) |

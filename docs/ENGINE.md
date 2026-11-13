@@ -36,7 +36,8 @@ Everything that follows is in service of two rules:
 ## 2. Module layout
 
 ```
-tickwave        C++20         the sound: scheduler, mixer, renderer, marks    <-- host-testable, no Android
+tickwave        C++20         the sound: scheduler, mixer, renderer, marks, pitch change    <-- host-testable, no Android
+tickwave_ogg    C++20         reads and decodes Ogg Vorbis sounds — sets, Custom's, My sounds — at load, load() (ADR-0026, -0027, -0031); optional
 :core:model     Kotlin        app domain types (DOMAIN.md)
 :core:audio     Android       the output: Oboe sink (native, ADR-0024), the frame being heard, focus, service plumbing
 :core:data      Android       Room, DataStore
@@ -120,7 +121,7 @@ speed trainer. The app plans its steps and tickwave places each one on its beat
 |---|---|---|---|
 | Main / UI | Compose state, user input, building `PlaybackConfig` snapshots, the visual render (§7) | yes | no (normal UI rules) |
 | **Audio** | the render loop, `BarSchedule` consumption, voice slots, writing the marks | **never** | **never** |
-| IO | sample decoding, Room, file import/export | yes | yes |
+| IO | sample decoding (`tickwave_ogg`, ADR-0026), Room, file import/export | yes | yes |
 
 One audio thread: Oboe's callback thread, which exists while the stream is open (§6, §10). The app
 does not create it and does not set its priority: the system raises it to audio priority, and on
@@ -304,16 +305,33 @@ touches no objects.
 
 ### Voice slots
 
-Fixed pool, `MAX_VOICES = 16`. Oldest-first stealing when exhausted. Two kinds:
+Fixed pool, `MAX_VOICES = 16`. Oldest-first stealing when exhausted. One kind, the **sample
+voice**: a `FloatArray` holding one of the three sounds of the run. Once decoded it is a plain
+float array, so the file format adds no latency and costs nothing while playing. Played as is:
+nothing changes its pitch on the audio thread. The sound comes from one of two places:
 
-- **Synth voice** — an enveloped oscillator. Cheap, and pitch and length are free parameters,
-  which is exactly what the custom-sounds feature needs (`SN-2`). No assets required.
-- **Sample voice** — a `FloatArray` holding one of the three sounds of a built-in sound set
-  (`SN-1`). The sets ship as WAV files rendered offline by a script in the repository, at 44.1
-  and 48 kHz; the file for the device's rate is loaded, and any other rate is converted once, at
-  load. Played as is: nothing changes its pitch on the audio thread.
+- **A built-in sound set** (`SN-1`). The sets ship as mono Ogg Vorbis files rendered offline by a
+  script in the repository, at 44.1 and 48 kHz ([ADR-0026](adr/0026-sound-sets-ogg-vorbis.md));
+  the file for the device's rate is decoded once, at load, by `tickwave_ogg` (stb_vorbis), and any
+  other rate is converted once, by `setSound()` ([ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md)).
+- **Custom sound** (`SN-2`, [ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)): for
+  each role, a recorded sound — built in, or one of the user's own (`SN-9`) — decoded at load the
+  same way. It is treated as C4 (261.63 Hz). Each sound is prepared once, in three steps: its pitch
+  is changed with `shiftPitch` (Signalsmith Stretch, 30 ms blocks), which keeps its length, unless
+  it is C4; it is converted to the device's rate; and it is cut at its own length, with a short
+  fade, unless that length is uncut ([ADR-0029](adr/0029-custom-sound-length-per-role-to-uncut.md),
+  [ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)). By default every role is at C4
+  and uncut, so nothing is processed. The synthesised tone Custom used before ADR-0027 is gone.
 
-The branch between them is hoisted out of the per-sample loop.
+tickwave keeps nothing between launches of the app. The app reads each sound with `load()` and
+gives the three to `setSound()` as a `SoundSet` — each with its pitch, gain and length, plus the
+output's rate — at launch and as soon as one changes, on the IO thread. `setSound()` changes the
+pitch, converts the rate and cuts, reusing what did not change; it runs on any thread but the
+audio one, also while `play()` is called, and `play()` only swaps in the last sound fully
+prepared, so the first click is not delayed and the render loop reads plain float arrays and frees
+nothing ([ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md),
+[ADR-0031](adr/0031-sound-loaded-and-prepared-ahead.md)). Until the app calls it, a `Metronome`
+plays a default set synthesised in code, so the host tests need no files.
 
 ### Cost
 
@@ -504,6 +522,8 @@ shifted. The value used is the one for the active output — speaker, wired or B
 | Sound set, custom sound | next start ([ADR-0018](adr/0018-sound-changes-at-next-start.md)) | A run keeps one sound; a change while playing needs a stop and a start |
 | Accent / mute of a beat | next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)) | Each click sounds with one version of the rhythm |
 | `beatsPerBar`, `clicksPerBeat`, pattern | next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)) | Immediate, like tempo; bars count from the bar that is sounding |
+| Mute bars/beats: switched on, or a value changed (percentage, Increase over, N, M, seed) | next bar for Regular and Random bars, next beat for Random beats; a change to Regular bars restarts its cycle there (§9) | A bar or beat sounds, or is silent, as a whole ([ADR-0025](adr/0025-mute-one-seed-a-die-per-number.md)) |
+| Mute bars/beats: switched off, or the mode that silences what is sounding unticked | next click (§9) | Silence that outlasts the switch sounds broken: a bar lasts 6 s at 40 BPM in 4/4 (ADR-0025) |
 | Play, pause, resume, stop | immediately | — |
 | Preview (`preview`) | immediately, and only while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)) | It is heard to adjust a sound, so it never sounds over a run |
 
@@ -572,18 +592,40 @@ wall clock.
   seconds trigger included: with per-beat steps it stays correct when a bar is shorter than one
   second, and it never steps more often than once per beat (ADR-0022).
 
-- **Mute bars/beats** — decides whether a bar or beat sounds, as it begins. Regular bars cycles
-  through play N, mute M from bar 1. Random bars draws once per bar and Random beats once per beat,
-  with the chance of being silent equal to the percentage in force. That is the set percentage, or,
-  with Increase over, a straight rise to it from 0 % over that much played time, measured in played
-  frames (above). A click is silent if any of the three mutes it, and a silent beat takes its
-  subdivisions with it. Only the sound stops: the position, the timer and the scheduled tempo steps
-  carry on, so the beat lights and the counters carry on too (§7). Screen flash and vibration stop with
-  the sound: the mark says what is silent (`muted`, §3). The count-in is never muted. The
-  random generator is seedable, so tests can repeat a sequence, and does not allocate.
+- **Mute bars/beats** — decides whether a bar or beat sounds, as it begins
+  ([ADR-0025](adr/0025-mute-one-seed-a-die-per-number.md)). A click is silent if any of the three
+  modes mutes it, and a silent beat takes its subdivisions with it.
+  - **Regular bars** plays N bars and mutes M, over and over. Its cycle starts at bar 1, and again
+    at the bar where a change applies when it is switched on or N or M changes, playing its N bars
+    first. A change of rhythm does not restart it.
+  - **Random bars and Random beats** roll a die when each bar or beat begins. Bars and beats are
+    numbered from bar 1, the count-in left out; beats one after another, whatever their bar. The
+    die is a hash of the seed, the mode (bars or beats), the preset (the mark's `preset`, so a
+    preset started inside a run does not repeat its start) and the number: 0 to 9999, the same
+    every time for the same four. The bar or beat is silent when the roll is below the chance in
+    force, in hundredths of a percent: the set percentage, or, with Increase over, a straight rise
+    to it from 0 % over that much played time, measured in played frames (above) from where the
+    rise starts: bar 1, or the bar or beat where the mode is switched on or its Increase over time
+    changes. A change of the percentage alone keeps the rise where it was, towards the new
+    percentage. The two dice are
+    independent, so one mode never changes what the other silences. The die keeps no state and
+    allocates nothing (R2).
+  - **The seed** comes in the mute settings (`MuteSpec::seed`). When none is given, the engine draws
+    one at each `play()`, on the control thread (`std::random_device`, mixed with the clock). A
+    change of settings with no seed keeps the run's seed, so moving a slider never draws again.
+    `getMuteSeed()` returns the seed in use, also after `stop()`, so a run can be repeated.
+  - **Changes while playing**: switching on, or changing a value, applies at the next bar or beat;
+    switching off, or unticking the mode that silences what is sounding, at the next click (§8).
+
+  Only the sound stops: the position, the timer and the scheduled tempo steps carry on, so the beat
+  lights and the counters carry on too (§7). Screen flash and vibration stop with the sound: the mark
+  says what is silent (`muted`, §3). The count-in is never muted.
 
 The speed trainer and Mute bars/beats together are the **tempo trainer**. Mute bars/beats is the
-engine's whole; the speed trainer is planned by the app and placed on the beat by the engine.
+engine's whole; the speed trainer is planned by the app and placed on the beat by the engine. The
+tempo trainer does not apply in live mode
+([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)): the app sends Mute bars/beats off
+there and plans no steps.
 
 ---
 
@@ -632,7 +674,9 @@ stopped --play--> [count-in] --> playing <--pause/resume--> paused --stop--> sto
 - Anything seen or felt. Lights, counters, times and vibration are the visual render's (§7): the
   engine publishes marks (§3) and nothing made for a screen.
 - Reading or writing MIDI files. MIDI *control* (`EX-3`) is input handling, not audio.
-- Time-stretching, pitch-tracking, tuner. Out of scope.
+- Time-stretching (making a sound last longer or shorter), pitch-tracking, tuner. Out of scope.
+  Changing a sound's pitch while keeping its length is in scope, for Custom sound
+  ([ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)).
 - Sub-millisecond latency. Not needed; see §6.
 
 ---

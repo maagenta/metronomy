@@ -52,8 +52,8 @@ neither ([DOMAIN.md §6](DOMAIN.md)).
 - Chooses the timbre of the three sounds every click is made of — accent, beat and subdivision —
   in every mode and for every preset. Each set has exactly those three, told apart by pitch or
   timbre and not only by volume, because in advanced mode any of them can sound anywhere.
-- The built-in sets ship as WAV files rendered by a script in the repository
-  ([ENGINE.md §5](ENGINE.md)); only Custom is synthesised in the app.
+- The built-in sets ship as Ogg Vorbis files rendered by a script in the repository and decoded
+  at load ([ENGINE.md §5](ENGINE.md), [ADR-0026](adr/0026-sound-sets-ogg-vorbis.md)).
 - The list ends with **Custom**, which plays the custom sound below instead of a built-in set.
 - Changing it while playing applies the next time playback starts; a running metronome keeps its sound
   ([ENGINE.md §8](ENGINE.md), [ADR-0018](adr/0018-sound-changes-at-next-start.md)).
@@ -62,19 +62,69 @@ neither ([DOMAIN.md §6](DOMAIN.md)).
 
 ### Custom sound
 
-**Keys** `custom_accent_hz` · `custom_beat_hz` · `custom_subdivision_hz` · `custom_length_ms` ·
-**Requirement** `SN-2` · **Control** a pitch slider for each role and one length slider, in
-Sound settings, each with a ▶ button beside it.
+**Keys** `custom_accent_sound` · `custom_beat_sound` · `custom_subdivision_sound` ·
+`custom_accent_hz` · `custom_beat_hz` · `custom_subdivision_hz` · `custom_accent_length_ms` ·
+`custom_beat_length_ms` · `custom_subdivision_length_ms` · **Requirement** `SN-2` · **Control** for
+each role, the sound it plays, with a ▶ beside it, and under it a pitch slider and a length slider
+(views 5.2.2).
 
-- Defines the click played when the sound set is Custom: a synthesised tone whose pitch is set
-  per role — accent, beat, subdivision — and whose length is shared by all three. No audio files
-  are involved. A change is heard at the next start; a slider's ▶ plays its sound at once, with
-  the values on screen. The length's ▶ plays the beat sound. Nothing sounds while a slider is
-  dragged ([ADR-0023](adr/0023-previews-only-while-stopped.md)).
-- Moving any slider selects Custom, so what is heard is what is being edited.
+- Defines the click played when the sound set is Custom: for each role — accent, beat,
+  subdivision — a recorded sound, the pitch it plays at and its length
+  ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md),
+  [ADR-0029](adr/0029-custom-sound-length-per-role-to-uncut.md),
+  [ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)).
+- **The sound.** A tap on it opens a sheet with every sound in three groups: My sounds (the
+  user's own, below), Metronome and Drum kit (built in). A tap on a sound chooses it and plays it
+  as that role will; the sheet stays open to try others, and a tap outside closes it. My sounds
+  ends with a row that opens the My sounds screen.
+- **The pitch.** Every sound is treated as C4 (261.63 Hz): at C4 it plays as recorded, untouched.
+  Any other pitch moves it up or down and **keeps its length**: the Wittner at C5 sounds an
+  octave higher and still lasts 96 ms. The slider runs from C1 to C7 (33 to 2 093 Hz), three
+  octaves each way, with every octave the same width and C4 in the middle. The value shows the
+  nearest note in parentheses, `523 Hz (C5)`, and so do the ends of the range. For a sound with no
+  note, such as a hi-hat, C4 just means "as recorded".
+- **A notch marks C4** on the pitch slider, with `262 Hz (C4)` under it. Let go less than 3 dp
+  from it, and the knob settles on C4 exactly, so the sound plays as recorded. A semitone is about
+  4 dp on a phone, so C#4 and B3 can still be chosen.
+- **The length** cuts the sound, with a short fade. Its slider runs from 5 ms to **uncut**, at the
+  right end, which plays the whole sound. The end shows how long the sound lasts, and so does the
+  value while the knob is there: `96 ms (uncut)`. The pitch does not change it.
+- A length longer than the sound plays it whole, and reads uncut. Choosing another sound keeps the
+  length, so a longer sound brings the cut back. A sound of 5 ms or less has nothing to cut, and
+  its slider stays at uncut.
+- A change is heard at the next start; a role's ▶ plays its sound at once, with its sound, pitch
+  and length as on screen. Nothing sounds while a slider is dragged
+  ([ADR-0023](adr/0023-previews-only-while-stopped.md)).
+- Choosing a sound or moving any slider selects Custom, so what is heard is what is being edited.
 - The values are kept while another set is in use; choosing Custom again brings them back.
-- **Why these defaults:** accent highest, subdivision lowest, an octave between accent and beat.
-  The three roles can be told apart by pitch alone, before the mixer is touched.
+- A sound that is missing — deleted from My sounds, or not brought back by a restore — plays as
+  its role's default sound.
+- **Why these defaults:** three different timbres from the Metronome group — Clave ff, Wittner and
+  Hi-Hat Closed — so the roles can be told apart before the pitch or the mixer is touched. Every
+  pitch is C4 and every length uncut, so each sound plays exactly as recorded and whole, with
+  nothing processed.
+
+### My sounds
+
+**Storage** the files and their list ([DATA-FORMAT.md §3.2](DATA-FORMAT.md#32-my-sounds)) ·
+**Requirement** `SN-9` · **Control** a screen of its own, from the My sounds row of the Sound group,
+under Custom sound (views 5.2.13).
+
+- The user's own sounds, to choose in Custom sound. Not a setting in itself: the screen adds and
+  deletes them.
+- The screen says that the app treats each sound as C4 (261.63 Hz): at C4 it plays as recorded,
+  and the pitch of each role moves it up or down from there. It also gives the limits: Ogg Vorbis
+  files, up to 2 seconds.
+- Each sound shows its name and its length, a ▶ that plays it as recorded, and a delete button.
+- **+** opens Android's file picker. A file that is not Ogg Vorbis, is broken, is over 1 MB or
+  decodes to more than 2 seconds is refused, with a message that says which, and nothing is added.
+  A stereo file is mixed down to one channel. The name is the file's name without its extension,
+  with " (2)", " (3)"… when it is already taken.
+- **Delete** removes the sound at once, with Undo in a snackbar. A role of Custom sound that used
+  it goes back to its default sound.
+- With no sounds, the screen says so and points to +.
+- My sounds are not exported in `.metronomy` files, as the sound is not part of a preset; Android
+  backup carries them (§1).
 
 ### Panning
 

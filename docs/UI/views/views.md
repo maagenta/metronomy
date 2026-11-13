@@ -195,7 +195,8 @@ Views
 │   │   ├── 5.2.7 MIDI mapping .................. screen
 │   │   │   └── 5.2.7.1 learn ................... prop
 │   │   ├── 5.2.8–5.2.11 dialogs: single choice · slider · number · flash warning
-│   │   └── 5.2.12 search results
+│   │   ├── 5.2.12 search results
+│   │   └── 5.2.13 my sounds .................... ✓ 5.2.13-Menu-Preferences-my.sounds.html
 ├── 6  Onboarding
 ├── 7  System: notification · share sheet · file picker · MIDI picker · permission · icon
 └── 8  Layouts: phone landscape · tablet · split screen · light theme · large font · long text
@@ -242,12 +243,12 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 
 | ID | Subcomponent | Kind | File | Used in | Material 3 | Req | Behaviour in the app |
 |---|---|---|---|---|---|---|---|
-| 0.0.1 | Play icon | Icon | ✓ `0.0.1-Play.icon.js` | 0.0.7, 0.4.7, 5.2.2 | `Icon` | — | The triangle on the Play button while stopped, and on Live mode's Play/Pause key while not playing. |
+| 0.0.1 | Play icon | Icon | ✓ `0.0.1-Play.icon.js` | 0.0.7, 0.4.7, 5.2.2, 5.2.13 | `Icon` | — | The triangle on the Play button while stopped, and on Live mode's Play/Pause key while not playing. |
 | 0.0.2 | Stop icon | Icon | ✓ `0.0.2-Stop.icon.js` | 0.0.7, 0.4.7 | `Icon` | — | The square on the Play button while playing, and on Live mode's Stop key. |
-| 0.0.3 | Chevron | Icon | ✓ `0.0.3-Chevron.js` | 0.5.6, 0.5.7 | `Icon` | — | The grey › at the end of a row that opens another screen. The row takes the tap; the › only marks it. |
+| 0.0.3 | Chevron | Icon | ✓ `0.0.3-Chevron.js` | 0.5.6, 0.5.7, 5.2.2 | `Icon` | — | The grey › at the end of a row that opens another screen. The row takes the tap; the › only marks it. |
 | 0.0.4 | More button | Button | ✓ `0.0.4-More.button.js` | 0.5.3, 0.5.4 | `IconButton`, `DropdownMenu` | `PR-6` | ⋮ at the end of a Library row. A tap opens the row's menu: edit, copy, delete, in place of inline icons (UI-SPEC §5). |
 | 0.0.5 | Step button | Button | ✓ `0.0.5-Step.button.js` | 0.3.1 | `OutlinedButton` | `TP-4` | −1, +1, −5 or +5 beside the BPM readout: a tap moves the tempo by that step. Readable at arm's length on a music stand, and a fast double tap must not double-apply (UI-SPEC §2.2). |
-| 0.0.6 | Icon button | Button | ✓ `0.0.6-Icon.button.js` | 0.1.3, 0.4.3, 0.4.4 | `IconButton` | `NF-6` | A grey icon in a 48 dp touch target, with a TalkBack label; light grey in the screen header. What a tap does is each button's own: Back, Setlist, tempo trainer, timer, Pause, Save, Reset, Polyrhythm, Volume (UI-SPEC §2.2). |
+| 0.0.6 | Icon button | Button | ✓ `0.0.6-Icon.button.js` | 0.1.3, 0.4.3, 0.4.4, 5.2.13 | `IconButton` | `NF-6` | A grey icon in a 48 dp touch target, with a TalkBack label; light grey in the screen header. What a tap does is each button's own: Back, Setlist, tempo trainer, timer, Pause, Save, Reset, Polyrhythm, Volume (UI-SPEC §2.2). |
 | 0.0.7 | Play button | Button | ✓ `0.0.7-Play.button.js` | 0.4.3, 0.4.5 | `FilledIconButton` | `NF-2` | The largest control, in the accent colour (UI-SPEC §2.2). Play while stopped, Stop while playing; what it shows while paused is open (N1). Playback starts at once on press. |
 | 0.0.8 | Switch | Control | ✓ `0.0.8-Switch.js` | 0.5.7 | `Switch` | — | On or off; a tap flips it. In Preferences the change applies at once, while playing too (PREFERENCES.md). |
 | 0.0.9 | Rubik font | Font | ✓ `0.0.9-Rubik.font.js` | every file | `Typography` | — | The app's typeface, upright and italic, weights 300 to 900: every text but the tempo marking, the group headers and the sheet titles. |
@@ -266,7 +267,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 |---|---|---|---|---|---|
 | 0.1.1 | Bottom bar | ✓ `0.1.1-Bottom.bar.js` | every file | `MO-1`, `PR-5` | Metronome · Pattern · Library · Menu, the `active` tab in blue. Live mode replaces it with its own transport (0.4.7); on the other screens that open on top it is open (N3). |
 | 0.1.2 | Top tabs | ✓ `0.1.2-Top.tabs.js` | 4.1, 4.2, 5.1, 5.2; later 4.4.1, 5.1.1 | `PR-5` | The `tabs` across the top, the `selected` one underlined in blue. |
-| 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.5, 4.5.7, 5.2.2; later the other screens that open on top (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. |
+| 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.5, 4.5.7, 5.2.2, 5.2.13; later the other screens that open on top (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. |
 
 ### 0.2 Beat display
 
@@ -309,7 +310,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.5.2 | Group header | ✓ `0.5.2-Group.header.js` | 5.1, 5.2; later 5.2.1–5.2.7 | `SE-2` | The blue Lobster (0.0.10) title over a group of rows. |
 | 0.5.3 | Preset row | ✓ `0.5.3-Preset.row.js` | 4.1; later 4.4, 4.4.1, 4.5.6, 5.1.1 | `PR-5`, `PR-6` | Name, mode icon, "96 bpm, 4 beats per bar" and ⋮ (0.0.4). |
 | 0.5.4 | Setlist row | ✓ `0.5.4-Setlist.row.js` | 4.2; later 5.1.1 | `PR-3`, `PR-6` | Name and ⋮ (0.0.4); every second row a shade darker. |
-| 0.5.5 | Add button | ✓ `0.5.5-Add.button.js` | 4.2; later 4.1 (N6) | `PR-3` | The round + button over the list. |
+| 0.5.5 | Add button | ✓ `0.5.5-Add.button.js` | 4.2, 5.2.13; later 4.1 (N6) | `PR-3` | The round + button over the list. |
 | 0.5.6 | Link row | ✓ `0.5.6-Link.row.js` | 5.1 | `DP-1`, `DP-2`, `SE-5` | An icon, a title, a subtitle and › (0.0.3): the row opens a screen. |
 | 0.5.7 | Preference row | ✓ `0.5.7-Preference.row.js` | 3.1, 3.2, 5.2; later 5.2.1–5.2.7 | `SE-1` | A title, an optional subtitle, and a value, a switch (0.0.8) or › (0.0.3); or the title alone, over other controls in a sheet. |
 
@@ -328,7 +329,7 @@ Not drawn yet: each becomes a component when it is.
 
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
-| 0.7.1 | Bottom sheet | ✓ `0.7.1-Bottom.sheet.js` | 3.1, 3.2; later 2.2, 3.3, 4.5.6 | UI-SPEC §4.2 | A modal sheet over the view and the bottom bar: the scrim, the drag handle, the `heading` in Lobster (0.0.10) and its content, which scrolls when it does not fit. It closes by swiping it down, tapping outside it or the back gesture. |
+| 0.7.1 | Bottom sheet | ✓ `0.7.1-Bottom.sheet.js` | 3.1, 3.2, 5.2.2; later 2.2, 3.3, 4.5.6 | UI-SPEC §4.2 | A modal sheet over the view and the bottom bar: the scrim, the drag handle, the `heading` in Lobster (0.0.10) and its content, which scrolls when it does not fit. It closes by swiping it down, tapping outside it or the back gesture. |
 | 0.7.2 | Length row | ✓ `0.7.2-Length.row.js` | 3.1, 3.2 | `TM-1`, `TM-2`, `TM-5`, `ST-1`, `ST-2` | How long, under the switch row it belongs to, and only while that switch is on (`off`): a number field (0.0.12), showing the `time` when the `unit` is Time, and the `units` to choose from (0.0.13). Turning the switch off keeps its values. |
 | 0.7.3 | Fields row | ✓ `0.7.3-Fields.row.js` | 3.1; later 5.2.5 | `ST-3` | Number fields (0.0.12) side by side, each with its name above it; with `inline`, one row per field, its name on the left and its field on the right. |
 | 0.7.4 | Choice row | ✓ `0.7.4-Choice.row.js` | 3.1 | `ST-4`, `ST-8`, `ST-9` | Options across the sheet (0.0.13), under the row that names them or beside its own `name`; only while its switch is on (`off`), if it has one. |
@@ -448,7 +449,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.1.5 | Import error | Inline | `5.1.5-Menu-general-error.html` | `DP-3` · P1 | A malformed file, one over 5 MB, or one with a broken reference: a specific message, and nothing imported. |
 | 5.2 | Preferences | Top tab | ✓ `5.2-Menu-Preferences.html` | `SE-1`, `SE-2` · P1 | Search; the groups Sound, Visuals, Playback, Controls and Layout; rows that show a value, a switch or ›. Rows that do not apply are hidden: tablet orientation on a phone, vibration without a motor, the sound rows in Vibration only. |
 | 5.2.1 | Sound set | Screen or dialog | `5.2.1-Menu-Preferences-sound.set.html` | `SN-1` · P0 | A single choice; a tap on a row plays it; the list ends with Custom. |
-| 5.2.2 | Custom sound | Screen | ✓ `5.2.2-Menu-Preferences-custom.sound.html` | `SN-2` · P1 | A pitch slider for each sound (accent, beat, subdivision; 200–4 000 Hz) and one length slider (5–200 ms), each with its value and its range, and a round ▶ beside it in the sound's colour; the length's ▶ plays the beat ([ADR-0023](../../adr/0023-previews-only-while-stopped.md)). Nothing sounds while a slider is dragged. Any change selects Custom. |
+| 5.2.2 | Custom sound | Screen | ✓ `5.2.2-Menu-Preferences-custom.sound.html` | `SN-2` · P1 | For each sound (accent, beat, subdivision): a field with the sound it plays and its group, a round ▶ beside it in the sound's colour that plays it with its pitch and length ([ADR-0023](../../adr/0023-previews-only-while-stopped.md)), and under it a pitch slider from C1 to C7 (33–2 093 Hz), every octave the same width and C4 in the middle, whose value and range show the nearest note, `262 Hz (C4)`, with a notch at C4, a mark across the track labelled under it, that catches the knob let go less than 3 dp from it, so the sound plays as recorded; and a length slider from 5 ms to uncut, whose end shows how long the whole sound lasts, `96 ms (uncut)`, and moves with the sound, not the pitch: the pitch keeps the length ([ADR-0029](../../adr/0029-custom-sound-length-per-role-to-uncut.md), [ADR-0030](../../adr/0030-pitch-keeps-length-signalsmith-stretch.md)). By default every role is at C4 and uncut. In the mock the pitch sliders can be dragged to try the notch, and `#edited` shows the accent an octave up and the beat cut at 60 ms. The screen scrolls. A tap on a field opens a sheet (0.7.1) with every sound in three groups, My sounds, Metronome and Drum kit, the chosen one in blue with ✓; a tap on a sound chooses and plays it, and My sounds ends with a row to 5.2.13. Every sound is treated as C4 ([ADR-0027](../../adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). Nothing sounds while a slider is dragged. Any change selects Custom. In the mock, `#accent`, `#beat` or `#subdivision` opens that sheet. |
 | 5.2.3 | Audio latency | Screen | `5.2.3-Menu-Preferences-latency.html` | `EN-5` · P2 | The active output (speaker, wired/USB, Bluetooth); an offset slider from −200 to +500 ms with Start/Stop beside it; help text that names Bluetooth as the usual cause. |
 | 5.2.4 | Sound colours | Screen | `5.2.4-Menu-Preferences-sound.colours.html` | `VI-4`, `ME-5` · P2 | Accent, beat and subdivision rows with their colour. A preview of the lights and the grid would help. |
 | 5.2.4.1 | Palette | Dialog | `5.2.4.1-Menu-Preferences-sound.colours-palette.html` | `VI-4` · P2 | Seven named colours: red, orange, yellow, green, blue, purple, white. |
@@ -462,6 +463,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.2.10 | Number | Dialog | `5.2.10-Menu-Preferences-number.html` | `TM-8` · P2 | The bar counter reset, 0 to 999 bars; a line says that 0 means never. An empty or invalid entry is rejected and the old value kept. |
 | 5.2.11 | Flash warning | Dialog | `5.2.11-Menu-Preferences-flash.warning.html` | `VI-4` · P2 | The photosensitivity warning, every time the flash is turned on. Cancel leaves it off. |
 | 5.2.12 | Search results | State | prop | not in the docs | Matching rows under their group, and a no-match state. |
+| 5.2.13 | My sounds | Screen | ✓ `5.2.13-Menu-Preferences-my.sounds.html` | `SN-9` · P2 | A line saying the app treats each sound as C4 (261.6 Hz), and the limits: Ogg Vorbis, up to 2 seconds. The user's sounds, each with its name, its length, a ▶ that plays it as recorded and a delete button; + (0.5.5) opens the file picker (7.3). States in the mock: `#empty`, with no sounds, and `#error`, a refused file with its reason inline. Deleting offers Undo in a snackbar (0.6.2, not drawn) ([ADR-0027](../../adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). |
 | 5.3 | Help | Screen | `5.3-Menu-general-help.html` | `SE-5`, `ME-4` · P2 | User guide; how a written time signature maps to BPM, beats and clicks (DOMAIN §2). Links open the browser. |
 | 5.4 | About | Screen | `5.4-Menu-general-about.html` | `SE-5` · P2 | Version; privacy policy; a feedback contact; open-source licences (not in the docs). |
 
@@ -479,7 +481,7 @@ Android draws these. Only the notification has content of ours to design.
 |---|---|---|---|---|---|
 | 7.1 | Notification | System | `7.1-System-notification.html` | `BG-1`, `BG-2` · P0 | "Metronomy · 120 BPM · 4/4" with −5 · ⏸ · +5 · Stop; previous and next instead of ±5 in Live mode; fixed text when `show_bpm_in_notification` is off; paused; on the lock screen. A tap opens the app. UI-SPEC §7 writes "4/4", but the app has no time signature (DOMAIN §2). |
 | 7.2 | Share sheet | System | — | `DP-1` | After Export (5.1.1). |
-| 7.3 | File picker | System | — | `DP-2` | Import. |
+| 7.3 | File picker | System | — | `DP-2`, `SN-9` | Import; adding a sound in My sounds (5.2.13). |
 | 7.4 | Bluetooth MIDI picker | System | — | `EX-3` | From 5.2.7. |
 | 7.5 | Notification permission | System | — | `BG-1` · P0 | Android 13 and later, asked at the right moment ([ADR-0008](../../adr/0008-foreground-service-playback.md)), most likely the first Play. |
 | 7.6 | Icon and splash | Asset | — | `DI-6` · P0 | Our own launcher icon, which Android 12 and later also shows on the splash screen. |
@@ -529,8 +531,8 @@ To settle one way or the other before building:
 1. **Menu.** Two top tabs, General and Preferences, where UI-SPEC §2.2 and ADR-0014 list six
    entries. All six are covered (Help and About are rows of General), but the shape
    differs: record it in ADR-0014 or UI-SPEC.
-2. **Sound settings** (UI-SPEC screen 8) is no longer a screen: Sound set, Custom sound and
-   Panning are rows of the Sound group in Preferences.
+2. **Sound settings** (UI-SPEC screen 8) is no longer a screen: Sound set, Custom sound, My sounds
+   and Panning are rows of the Sound group in Preferences.
 3. **MIDI control** (screen 22) is rows in Preferences, not a sub-screen. Only MIDI mapping keeps
    one. Bar & beat counters (screen 19) are settled: UI-SPEC now has them as rows too.
 4. **Audio buffer** is its own row; UI-SPEC §4.5 puts it inside Audio latency.
@@ -596,7 +598,7 @@ are new, from the mockups:
 | 4 | Timer | 3.2 |
 | 5 | Tempo trainer | 3.1 |
 | 6 | Volume & mixer | 3.3 |
-| 7 | Sound settings | 5.2.1, 5.2.2, the Panning row of 5.2 |
+| 7 | Sound settings | 5.2.1, 5.2.2, 5.2.13, the Panning row of 5.2 |
 | 8 | Preferences | 5.2 |
 | 9 | Library: Presets | 4.1 |
 | 10 | Library: Setlists | 4.2 |
