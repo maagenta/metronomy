@@ -352,7 +352,7 @@ data class CurrentState(
     val tempo: Tempo,
     val tempoPercent: Int,
     val session: SessionConfig,
-    val masterVolume: Int,                 // 0..150 %, SN-4
+    val masterVolume: Int,                 // 0..150 %, starts at 100 %, SN-4
     val muted: Boolean,
     val mixer: MixerSettings,
 )
