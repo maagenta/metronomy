@@ -159,6 +159,11 @@ Also at this level:
   jump above a threshold across the seam
 - **Voice stealing** with all three sounds in every cell, at 16 clicks per beat, does not drop a
   downbeat
+- **Preview** ([ADR-0023](adr/0023-previews-only-while-stopped.md)): sounds only while stopped,
+  and returns `false` while playing or paused; the master volume, the fader of its sound and the
+  limiter apply; a new preview cuts the one sounding; `play()` cuts it; it writes no mark;
+  `isPreviewing()` turns false when its click ends; previews sent in a burst from another thread
+  while `render()` runs never read a freed sound (ThreadSanitizer)
 
 ### Allocation
 A host test runs the render loop for 10 000 blocks under an allocation counter and asserts

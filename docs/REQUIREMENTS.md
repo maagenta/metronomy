@@ -60,7 +60,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| MO-1 | Mode switcher | Bottom tabs switch between standard (Metronome tab) and advanced (Pattern tab). The main screen has no top bar and no mode row. The polyrhythm generator (`MO-4`) is opened by a button in the Pattern tab's action row (UI-SPEC §2.2). | P0 |
+| MO-1 | Mode switcher | Bottom tabs switch between standard (Metronome tab) and advanced (Pattern tab). Switching between the two stops playback ([ADR-0023](adr/0023-previews-only-while-stopped.md)). The main screen has no top bar and no mode row. The polyrhythm generator (`MO-4`) is opened by a button in the Pattern tab's action row (UI-SPEC §2.2). | P0 |
 | MO-2 | Standard metronome | Beat lights + animation, accents, subdivisions. The default mode. | P0 |
 | MO-3 | Advanced rhythms | Grid editor for user-programmed patterns within the bar (e.g. swing). Opened by tapping the advanced grid on the Pattern view, which takes the place of the beat lights. Three rows — the accent, beat and subdivision sounds — and one cell per subdivision slot; a cell plays any of the three sounds, several at once, or none. | P1 |
 | MO-4 | Polyrhythm generator | The user picks two or three voices — 3 over 4, or 3 and 5 over 4 — and the app writes them into the advanced grid, each voice on its own sound, where they play and can be edited like any grid pattern. | P1 |
@@ -114,7 +114,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 |---|---|---|---|
 | SN-1 | Preset sound sets | A library of sound sets (wood block, beep, cowbell, hi-hats, kick+snare, djembe…). Each has exactly the three sounds the app uses — accent, beat, subdivision — told apart by pitch or timbre, not only by volume. | P0 |
 | SN-2 | Custom sounds | User-built setups: per-role pitch (accent / beat / subdivision) and sound length. | P1 |
-| SN-3 | Mixer | Per-click-type volume faders (accent / beat / subdivision); tap a name to audition. | P2 |
+| SN-3 | Mixer | Per-click-type volume faders (accent / beat / subdivision); tap a name to audition it while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)). | P2 |
 | SN-4 | Master volume | In-app volume independent of system volume, allowing **>100%** boost. One volume is shared by standard and advanced mode. | P1 |
 | SN-5 | Mute toggle | Sound off/on from the Volume & mixer sheet, which the Volume button opens in both modes. The main screen has no separate mute button (UI-SPEC §2.2). | P0 |
 | SN-6 | Stereo panning | Preference to pan output left / centre / right (practising with one ear free). Must not break sound previews in editors. | P2 |
@@ -233,6 +233,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Sound changes while playing | **Apply at the next start.** EN-4 covers BPM, beats per bar and subdivision only; the rhythm changes at the next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)). | [ADR-0018](adr/0018-sound-changes-at-next-start.md) |
 | Counters and elapsed time after a stop | **Reset by default**; a preference keeps their final values until the next Play. One switch for the three. | [PREFERENCES.md](PREFERENCES.md#keep-after-stop) |
 | Who works out what is seen while playing | **The app's visual render, not the engine.** tickwave makes sound only and marks the frame from which each change holds; the output says which frame is being heard; lights, counters, times and the count-in on screen are worked out from those two. | [ADR-0021](adr/0021-sound-only-engine.md), [ENGINE.md §7](ENGINE.md) |
+| Sound previews | **tickwave plays them, only while stopped**, with `preview(sound, type)`, so they are mixed and panned like the metronome. Opening Preferences or Sound settings stops playback, and so does switching between the Metronome and Pattern tabs; the mixer auditions only while stopped. | [ADR-0023](adr/0023-previews-only-while-stopped.md) |
 
 ## Open questions
 

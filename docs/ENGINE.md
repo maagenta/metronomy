@@ -165,6 +165,8 @@ Mute bars/beats starts or stops silencing (§9), a pause, a resume, the end of t
   by the depth of the buffer (§6), so the mark that holds for it is often not the newest.
 - **Nothing made for a screen.** No counter, no formatted time, no "what is left of the count-in",
   no state for a button. Those are worked out from the marks, in §7.
+- **A preview writes none.** It is not a run (§8,
+  [ADR-0023](adr/0023-previews-only-while-stopped.md)).
 
 The other half comes from the output, not from tickwave: the frame being heard (§7) and the
 underrun count (§6).
@@ -275,6 +277,9 @@ void renderBlock(float* buf) {
 The engine writes **one channel**: one float per frame. Turning it into the device's channels is
 the output's job (§6).
 
+A preview (`preview`, §8) is one more click through this same loop, so the master gain, the mixer
+and the limiter apply to it ([ADR-0023](adr/0023-previews-only-while-stopped.md)).
+
 A change that takes effect inside the block — a tempo, a rhythm, a pause, the end of the run —
 also writes its mark (§3): one copy into the fixed ring, with no allocation and no lock.
 
@@ -350,7 +355,8 @@ for (int i = 0; i < frames; ++i) {
 ```
 
 `stereo` is reserved once, like the engine's buffer. A change of pan applies at the next block.
-Editor previews go through the same sink, so they are panned too (PREFERENCES *Panning*).
+Previews are clicks that tickwave renders (`preview`, [ADR-0023](adr/0023-previews-only-while-stopped.md)),
+so they go through the same sink and are panned too (PREFERENCES *Panning*).
 
 ### Buffer sizing
 
@@ -472,8 +478,24 @@ shifted. The value used is the one for the active output — speaker, wired or B
 | Volume, mixer | next block (~10 ms) | Inaudible |
 | Sound set, custom sound | next start ([ADR-0018](adr/0018-sound-changes-at-next-start.md)) | A run keeps one sound; a change while playing needs a stop and a start |
 | Accent / mute of a beat | next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)) | Each click sounds with one version of the rhythm |
-| `beatsPerBar`, `clicksPerBeat`, pattern, mode | next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)) | Immediate, like tempo; bars count from the bar that is sounding |
+| `beatsPerBar`, `clicksPerBeat`, pattern | next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)) | Immediate, like tempo; bars count from the bar that is sounding |
 | Play, pause, resume, stop | immediately | — |
+| Preview (`preview`) | immediately, and only while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)) | It is heard to adjust a sound, so it never sounds over a run |
+
+The mode never reaches the engine: it gets the pattern only
+([ADR-0004](adr/0004-unified-bar-schedule.md)). On the main screen, switching between the
+Metronome and Pattern tabs stops playback (ADR-0023).
+
+**Preview.** `preview(sound, type)` plays one sound of `sound` once, now. It does not change the
+sound of the next run, which only `setSound()` does (ADR-0018). A new preview cuts the one
+sounding, with no fade; `play()` cuts it too. While playing or paused it returns `false` and does
+nothing. `isPreviewing()` is true while its click still has samples to write.
+
+`preview()` swaps the sound itself, on the control thread, with two atomic flags: *swapping*, which
+it sets, and *mixing*, which `render()` sets for the length of each block. It waits while *mixing*
+is set, one block at most, then frees the old sound and puts the new one in place. While
+*swapping* is set, `render()` leaves the preview sound alone. `render()` never waits, allocates or
+frees (ADR-0023).
 
 Phase-preserving tempo change: keep the current position within the bar as a *fraction*,
 recompute `num`/`den`, and rebase `barStartFrame` so that fraction is unchanged.
@@ -557,6 +579,10 @@ stopped --play--> [count-in] --> playing <--pause/resume--> paused --stop--> sto
 - `onTaskRemoved` / process death must stop the track — a metronome still clicking after the
   app is swept away is the worst possible bug.
 - Release the `AudioTrack` on stop; do not hold a fast track open while idle.
+- A preview while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)) opens the track
+  and calls `render()` while `isPreviewing()` is true. Whether it is released after each preview
+  or kept open while a sound screen is showing, so the first click is not delayed, is the
+  output's choice.
 
 ---
 

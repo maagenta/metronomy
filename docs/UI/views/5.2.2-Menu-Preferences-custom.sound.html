@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+<mt-screen-header heading="Custom sound"></mt-screen-header>
+<p id='csnte' style="margin: 4px 20px 20px; font-size: 14px; line-height: 1.4; color: #9a9a9a">Plays when the sound set is Custom. A change is heard at the next start; ▶ plays it now.</p>
+<div id='csrws'></div>
+
+</div>
+<script>
+// Mock only: the four rows of Custom sound (PREFERENCES Custom sound, SN-2). Each slider has its
+// own ▶, which plays that sound with the values on screen (ADR-0023: only while stopped, and
+// opening this screen stops playback). Nothing sounds while a slider is dragged.
+(() => {
+  const rows = [
+    { label: "Accent", value: 2000, min: 200, max: 4000, unit: "Hz", color: "#f07a12", play: "Play the accent" },
+    { label: "Beat", value: 1000, min: 200, max: 4000, unit: "Hz", color: "#e3cf1a", play: "Play the beat" },
+    { label: "Subdivision", value: 750, min: 200, max: 4000, unit: "Hz", color: "#6bb7d9", play: "Play the subdivision" },
+    { label: "Length", value: 30, min: 5, max: 200, unit: "ms", color: "#f2f2f2", play: "Play the beat at this length" },
+  ];
+  const num = n => n.toLocaleString("en").replace(",", " ");
+  document.getElementById("csrws").innerHTML = rows.map(r => `
+<div style="padding: 0 12px 0 20px; margin-bottom: 22px">
+  <div style="display: flex; align-items: baseline; justify-content: space-between; padding-right: 60px">
+    <span style="font-size: 18px">${r.label}</span>
+    <span style="font-size: 15px; color: #6bb7d9">${num(r.value)} ${r.unit}</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px">
+    ${mt.slider({ label: r.label, value: r.value, min: r.min, max: r.max, color: r.color })}
+    <button aria-label="${r.play}" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; border: 0; background: #3a3936; color: ${r.color}; display: flex; align-items: center; justify-content: center; padding-left: 4px"><span style="display: flex; transform: scale(0.8)">${mt.playIcon}</span></button>
+  </div>
+  <div style="display: flex; justify-content: space-between; padding-right: 60px; margin-top: -4px; font-size: 12px; color: #7a7874">
+    <span>${num(r.min)} ${r.unit}</span><span>${num(r.max)} ${r.unit}</span>
+  </div>
+</div>`).join("");
+})();
+</script>
+</body>
+</html>

@@ -354,8 +354,8 @@ data class CurrentState(
 )
 ```
 
-Both patterns are kept at once: switching modes changes `mode` and nothing else, so neither is
-lost. The first time advanced mode is opened, its grid starts as a copy of the standard pattern (§5.2).
+Both patterns are kept at once: switching modes changes `mode` and stops playback
+([ADR-0023](adr/0023-previews-only-while-stopped.md)), and neither pattern is lost. The first time advanced mode is opened, its grid starts as a copy of the standard pattern (§5.2).
 Each pattern keeps its own beats and cells; tempo and the session settings are
 shared by both modes.
 

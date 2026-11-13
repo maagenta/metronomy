@@ -184,8 +184,16 @@ Views
 │   │   │         5.1.2–5.1.5 import: importing → duplicate ids → result or error
 │   │   └── App:  5.3 help · 5.4 about
 │   ├── 5.2  Preferences ........................ ✓ 5.2-Menu-Preferences.html
-│   │   ├── 5.2.1–5.2.7  sound set · custom sound · audio latency · sound colours (+ palette)
-│   │   │                · tempo % · key mapping (+ press a key) · MIDI mapping (+ learn)
+│   │   ├── 5.2.1 sound set ..................... screen or dialog
+│   │   ├── 5.2.2 custom sound .................. ✓ 5.2.2-Menu-Preferences-custom.sound.html
+│   │   ├── 5.2.3 audio latency ................. screen
+│   │   ├── 5.2.4 sound colours ................. screen
+│   │   │   └── 5.2.4.1 palette ................. dialog
+│   │   ├── 5.2.5 tempo percentages ............. screen
+│   │   ├── 5.2.6 key mapping ................... screen
+│   │   │   └── 5.2.6.1 press a key ............. dialog
+│   │   ├── 5.2.7 MIDI mapping .................. screen
+│   │   │   └── 5.2.7.1 learn ................... prop
 │   │   ├── 5.2.8–5.2.11 dialogs: single choice · slider · number · flash warning
 │   │   └── 5.2.12 search results
 ├── 6  Onboarding
@@ -234,7 +242,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 
 | ID | Subcomponent | Kind | File | Used in | Material 3 | Req | Behaviour in the app |
 |---|---|---|---|---|---|---|---|
-| 0.0.1 | Play icon | Icon | ✓ `0.0.1-Play.icon.js` | 0.0.7, 0.4.7 | `Icon` | — | The triangle on the Play button while stopped, and on Live mode's Play/Pause key while not playing. |
+| 0.0.1 | Play icon | Icon | ✓ `0.0.1-Play.icon.js` | 0.0.7, 0.4.7, 5.2.2 | `Icon` | — | The triangle on the Play button while stopped, and on Live mode's Play/Pause key while not playing. |
 | 0.0.2 | Stop icon | Icon | ✓ `0.0.2-Stop.icon.js` | 0.0.7, 0.4.7 | `Icon` | — | The square on the Play button while playing, and on Live mode's Stop key. |
 | 0.0.3 | Chevron | Icon | ✓ `0.0.3-Chevron.js` | 0.5.6, 0.5.7 | `Icon` | — | The grey › at the end of a row that opens another screen. The row takes the tap; the › only marks it. |
 | 0.0.4 | More button | Button | ✓ `0.0.4-More.button.js` | 0.5.3, 0.5.4 | `IconButton`, `DropdownMenu` | `PR-6` | ⋮ at the end of a Library row. A tap opens the row's menu: edit, copy, delete, in place of inline icons (UI-SPEC §5). |
@@ -248,7 +256,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.0.12 | Number field | Control | ✓ `0.0.12-Number.field.js` | 0.7.2, 0.7.3; later 1.9, 5.2.5, 5.2.10 | `OutlinedTextField` | — | A field for a whole number or a time as 00:00. A tap opens the number keyboard. |
 | 0.0.13 | Segmented buttons | Control | ✓ `0.0.13-Segmented.buttons.js` | 0.7.2, 0.7.4 | `SingleChoiceSegmentedButtonRow` | — | Options of which one is always chosen, side by side, the chosen one filled. A tap chooses another. |
 | 0.0.14 | Checkbox | Control | ✓ `0.0.14-Checkbox.js` | 0.7.5 | `Checkbox` | `ST-7`–`ST-9` | Ticked or not; a tap flips it. Several can be ticked at once. |
-| 0.0.15 | Slider | Control | ✓ `0.0.15-Slider.js` | 0.7.6, 0.7.7 | `Slider` | `SN-3`–`SN-4`, `ST-8`, `ST-9` | A track with its thumb, filled up to the value, from `min` to `max`; it fills the width it is given. |
+| 0.0.15 | Slider | Control | ✓ `0.0.15-Slider.js` | 0.7.6, 0.7.7, 5.2.2 | `Slider` | `SN-3`–`SN-4`, `ST-8`, `ST-9` | A track with its thumb, filled up to the value, from `min` to `max`; it fills the width it is given. |
 | 0.0.16 | Dropdown | Control | ✓ `0.0.16-Dropdown.js` | 0.4.2 | `DropdownMenu` | `TP-6`, `TP-7` | The chosen value, drawn as the stats row's numbers; a tap opens its options as a 4 × 4 grid, built from those given; opening one grid closes the others. A grid that would cross a screen edge shrinks to fit and scrolls along each axis it lost. |
 | 0.0.17 | Pause icon | Icon | ✓ `0.0.17-Pause.icon.js` | 0.4.3, 0.4.7 | `Icon` | `TM-6` | The two bars on the Pause button while playing, and on Live mode's Play/Pause key while playing. |
 
@@ -258,7 +266,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 |---|---|---|---|---|---|
 | 0.1.1 | Bottom bar | ✓ `0.1.1-Bottom.bar.js` | every file | `MO-1`, `PR-5` | Metronome · Pattern · Library · Menu, the `active` tab in blue. Live mode replaces it with its own transport (0.4.7); on the other screens that open on top it is open (N3). |
 | 0.1.2 | Top tabs | ✓ `0.1.2-Top.tabs.js` | 4.1, 4.2, 5.1, 5.2; later 4.4.1, 5.1.1 | `PR-5` | The `tabs` across the top, the `selected` one underlined in blue. |
-| 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.5, 4.5.7; later the other screens that open on top (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. |
+| 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.5, 4.5.7, 5.2.2; later the other screens that open on top (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. |
 
 ### 0.2 Beat display
 
@@ -440,7 +448,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.1.5 | Import error | Inline | `5.1.5-Menu-general-error.html` | `DP-3` · P1 | A malformed file, one over 5 MB, or one with a broken reference: a specific message, and nothing imported. |
 | 5.2 | Preferences | Top tab | ✓ `5.2-Menu-Preferences.html` | `SE-1`, `SE-2` · P1 | Search; the groups Sound, Visuals, Playback, Controls and Layout; rows that show a value, a switch or ›. Rows that do not apply are hidden: tablet orientation on a phone, vibration without a motor, the sound rows in Vibration only. |
 | 5.2.1 | Sound set | Screen or dialog | `5.2.1-Menu-Preferences-sound.set.html` | `SN-1` · P0 | A single choice; a tap on a row plays it; the list ends with Custom. |
-| 5.2.2 | Custom sound | Screen | `5.2.2-Menu-Preferences-custom.sound.html` | `SN-2` · P1 | A pitch slider for each sound (accent, beat, subdivision; 200–4 000 Hz) and one length slider (5–200 ms), each with a preview. Any change selects Custom. |
+| 5.2.2 | Custom sound | Screen | ✓ `5.2.2-Menu-Preferences-custom.sound.html` | `SN-2` · P1 | A pitch slider for each sound (accent, beat, subdivision; 200–4 000 Hz) and one length slider (5–200 ms), each with its value and its range, and a round ▶ beside it in the sound's colour; the length's ▶ plays the beat ([ADR-0023](../../adr/0023-previews-only-while-stopped.md)). Nothing sounds while a slider is dragged. Any change selects Custom. |
 | 5.2.3 | Audio latency | Screen | `5.2.3-Menu-Preferences-latency.html` | `EN-5` · P2 | The active output (speaker, wired/USB, Bluetooth); an offset slider from −200 to +500 ms with Start/Stop beside it; help text that names Bluetooth as the usual cause. |
 | 5.2.4 | Sound colours | Screen | `5.2.4-Menu-Preferences-sound.colours.html` | `VI-4`, `ME-5` · P2 | Accent, beat and subdivision rows with their colour. A preview of the lights and the grid would help. |
 | 5.2.4.1 | Palette | Dialog | `5.2.4.1-Menu-Preferences-sound.colours-palette.html` | `VI-4` · P2 | Seven named colours: red, orange, yellow, green, blue, purple, white. |

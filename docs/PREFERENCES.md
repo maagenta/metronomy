@@ -18,6 +18,10 @@ in the Preferences screen (`SE-1`, `SE-2`), sometimes with a shortcut on the mai
 - A change applies at once, while playing too, at the points [ENGINE.md §8](ENGINE.md) defines.
   The exceptions are Audio buffer and the sound (sound set and custom sound), which apply at the next
   start ([ADR-0018](adr/0018-sound-changes-at-next-start.md)).
+- Opening Preferences or Sound settings stops playback
+  ([ADR-0023](adr/0023-previews-only-while-stopped.md)), so a change made there is heard, or seen,
+  from the next start. Audio latency is the exception: its own start/stop button plays while its
+  slider is moved.
 - Preferences are not exported in `.metronomy` files. Android backup carries them to a new
   phone ([DATA-FORMAT.md §5](DATA-FORMAT.md#5-backup)).
 
@@ -60,11 +64,13 @@ neither ([DOMAIN.md §6](DOMAIN.md)).
 
 **Keys** `custom_accent_hz` · `custom_beat_hz` · `custom_subdivision_hz` · `custom_length_ms` ·
 **Requirement** `SN-2` · **Control** a pitch slider for each role and one length slider, in
-Sound settings, each with a preview click.
+Sound settings, each with a ▶ button beside it.
 
 - Defines the click played when the sound set is Custom: a synthesised tone whose pitch is set
   per role — accent, beat, subdivision — and whose length is shared by all three. No audio files
-  are involved. A change is heard at the next start; the preview click plays the edited sound at once.
+  are involved. A change is heard at the next start; a slider's ▶ plays its sound at once, with
+  the values on screen. The length's ▶ plays the beat sound. Nothing sounds while a slider is
+  dragged ([ADR-0023](adr/0023-previews-only-while-stopped.md)).
 - Moving any slider selects Custom, so what is heard is what is being edited.
 - The values are kept while another set is in use; choosing Custom again brings them back.
 - **Why these defaults:** accent highest, subdivision lowest, an octave between accent and beat.
@@ -78,6 +84,8 @@ centre, right.
 - Left or right sends every click to that channel only, so one ear stays free — one earbud in,
   or headphones half on. Centre plays both channels equally.
 - Applies to everything that makes sound, editor previews included: they share one render path.
+  Previews are clicks that tickwave renders, played through the same output
+  ([ADR-0023](adr/0023-previews-only-while-stopped.md)).
 - Has no audible effect on a mono speaker.
 - Three positions rather than a slider: keeping one ear free is the only use case, and the
   positions in between serve none.

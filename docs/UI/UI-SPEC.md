@@ -78,7 +78,11 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   - **Metronome**: standard mode.
   - **Pattern**: advanced mode.
   - **Library**: presets and setlists, as two tabs at the top of the screen (screens 10 and 11, §5).
-  - **Menu**: Preferences, Sounds, Import, Export, Help and About, the former drawer.
+  - **Menu**: Preferences, Sounds, Import, Export, Help and About, the former drawer. Opening
+    Preferences or Sounds stops playback ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
+- **Switching between Metronome and Pattern stops playback**, both ways
+  ([ADR-0023](../adr/0023-previews-only-while-stopped.md)). The mode never changes while the main
+  screen plays.
 - **Shared layout.** Metronome and Pattern share one layout, one tempo, one volume and one action
   row. They differ in two places only: the beat lights (standard) or the mini-grid (advanced), and
   the polyrhythm button, which appears in advanced mode only. There is no drum mode.
@@ -197,6 +201,9 @@ presets right. Preference forces portrait or landscape (`BG-9`). No presets pane
   the next play (`TM-9`).
 - A pause landing exactly on a beat must not advance the timer.
 - The pause button is present whenever playing, even with no timer set.
+- From `COUNT_IN`, `PLAYING` or `PAUSED`, opening Preferences or Sound settings, or switching
+  between the Metronome and Pattern tabs, goes to `IDLE` like Stop
+  ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
 - These are the states the screen shows. The engine has no `COUNT_IN` of its own: a count-in is
   the beats before bar 1. The screen tells the four states apart, and works out what is left of a
   count-in, from the frames that have sounded ([ENGINE.md §7](../ENGINE.md)).
@@ -230,7 +237,10 @@ The grid scrolls sideways when the bar does not fit, with the A/B/C labels pinne
   cells play the subdivision sound, C ([ADR-0019](../adr/0019-flexible-beat-cells.md)).
 - Reset returns the grid to the standard pattern (DOMAIN.md §5.2), with no
   confirmation and the same Undo snackbar as the action row's Reset (§2.2).
-- A preview Play scrubs the bar. Tapping a row name auditions its sound.
+- Its Play is the normal Play: it plays the pattern being edited, the playhead scrubs the bar, and
+  an edit applies at the next click ([ADR-0023](../adr/0023-previews-only-while-stopped.md),
+  [ADR-0017](../adr/0017-rhythm-changes-at-next-click.md)). Tapping a row name auditions its
+  sound, only while stopped (ADR-0023).
 
 Must close cleanly with the system back gesture on every supported Android version, and must survive rotation without losing edits.
 
@@ -301,7 +311,10 @@ Also in the sheet:
 - Master volume slider. Range runs from silence to a boost above 100 % (`SN-4`).
 - Mixer: one fader per click type — accent, beat, subdivision (`SN-3`), each 0 to 100 %, 100 % by
   default. Tapping a click type's
-  name plays that sound so the user can hear it while adjusting.
+  name plays that sound so the user can hear it while adjusting, only while stopped: while playing
+  or paused the tap does nothing, and the fader is heard on the running clicks
+  ([ADR-0023](../adr/0023-previews-only-while-stopped.md)). Opening the sheet does not stop
+  playback.
 
 **Polyrhythm generator (`MO-4`)**
 
@@ -326,17 +339,23 @@ name (`PR-1`). Sound is global and not part of a preset.
 ### 4.4 Sound settings (`SN-1`, `SN-2`, `SN-6`)
 
 Global: the same sound for every preset ([PREFERENCES.md §2](../PREFERENCES.md#2-sound)). Opened from Menu → Sounds (§2.2).
+Opening it stops playback, so the previews below never sound over the metronome; tickwave plays
+them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
 
 - **Preset sounds**: a single-choice list of sound sets (`SN-1`), ending with **Custom**.
-  Tapping a row auditions it.
+  Tapping a row auditions it; whether that is the accent only or the three sounds is open
+  (ADR-0023).
 - **Panning**: left, centre or right (`SN-6`). Previews must still work here.
 - **Custom sounds** (`SN-2`): pitch for each role — accent, beat, subdivision — and sound length.
-  Changes are audible on the preview click.
+  Each slider has a ▶ beside it that plays its sound with the values on screen; the length's ▶
+  plays the beat sound. Nothing sounds while a slider is dragged
+  ([ADR-0023](../adr/0023-previews-only-while-stopped.md), [views.md](views/views.md) 5.2.2).
 
 ### 4.5 Audio latency (`SE-1`)
 
 A slider for the latency offset, with a start/stop button beside it so the user adjusts while
-hearing the click. Above it, the name of the active output — phone speaker, wired/USB or
+hearing the click. Opening Preferences stopped playback; this button starts it again here
+([ADR-0023](../adr/0023-previews-only-while-stopped.md)). Above it, the name of the active output — phone speaker, wired/USB or
 Bluetooth; the slider edits that output's offset only (`EN-5`). The help text says to move the
 slider until the sound and the visuals line up, and mentions Bluetooth speakers and headphones as
 the usual cause. The offset moves the visuals; it does not change timing accuracy (see
