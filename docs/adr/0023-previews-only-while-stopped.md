@@ -64,7 +64,7 @@ metronome plays: mixed with its clicks, or not at all.
 
    - **It takes the whole sound**, not only the type, so it can play a sound that is not set yet:
      the custom sound being edited, or a set from the list.
-   - **It does not change `sound()`.** To keep the new sound, the app also calls `setSound()`,
+   - **It does not change `getSound()`.** To keep the new sound, the app also calls `setSound()`,
      heard at the next `play()` (ADR-0018).
    - **It goes through `render()`**, like every click: the master volume, the fader of that sound
      and the limiter apply (ENGINE §5), and the output pans it (ENGINE §6).
@@ -106,18 +106,18 @@ Examples:
 
 ```cpp
 // Custom sound: the accent slider goes to 2 500 Hz, with the metronome stopped.
-tickwave::ClickConfig edited = met.sound();
+tickwave::ClickConfig edited = met.getSound();
 edited.accentHz = 2500.0f;
 met.setSound(edited);                                    // kept for the next play(); silent
 
 // Then a tap on the accent's ▶.
-met.preview(met.sound(), tickwave::ClickType::Accent);   // heard now
+met.preview(met.getSound(), tickwave::ClickType::Accent);   // heard now
 
 // A tap on the length's ▶: it plays the beat sound.
-met.preview(met.sound(), tickwave::ClickType::Beat);
+met.preview(met.getSound(), tickwave::ClickType::Beat);
 
 // Mixer: Subdivision down to 40 %, then a tap on its name.
-met.preview(met.sound(), tickwave::ClickType::Subdivision);   // heard at 40 %
+met.preview(met.getSound(), tickwave::ClickType::Subdivision);   // heard at 40 %
 ```
 
 ## Consequences

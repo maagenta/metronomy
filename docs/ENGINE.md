@@ -51,15 +51,15 @@ value of keeping the engine free of the platform.
 class AudioSink {
 public:
     virtual ~AudioSink() = default;
-    virtual int sampleRate() const = 0;
-    virtual int framesPerBlock() const = 0;
+    virtual int getSampleRate() const = 0;
+    virtual int getFramesPerBlock() const = 0;
     // Takes mono frames: one float per frame. The sink turns them into the device's channels (§6).
     // Blocks until the frames are queued. Returns frames accepted, or < 0 on error.
     virtual int write(const float* buffer, int frames) = 0;
     // Best-effort mapping of a stream frame to a presentation time: which frame is being heard (§7).
     // False if unavailable.
-    virtual bool timestamp(AudioTimestamp& out) const = 0;
-    virtual int underrunCount() const = 0;
+    virtual bool getTimestamp(AudioTimestamp& out) const = 0;
+    virtual int getUnderrunCount() const = 0;
 };
 ```
 
@@ -246,12 +246,12 @@ becomes physical time.
 
 ```cpp
 void run() {
-    std::vector<float> buf(sink.framesPerBlock());   // mono; reserved once, before the loop
+    std::vector<float> buf(sink.getFramesPerBlock());   // mono; reserved once, before the loop
     while (running) {
         const PlaybackConfig* cfg = configRef.load(std::memory_order_acquire);
         if (cfg != applied) { apply(*cfg); applied = cfg; }   // may recompile the bar schedule
         renderBlock(buf.data());
-        if (sink.write(buf.data(), sink.framesPerBlock()) < 0) break
+        if (sink.write(buf.data(), sink.getFramesPerBlock()) < 0) break
     }
 }
 
