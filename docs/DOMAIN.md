@@ -376,8 +376,15 @@ data class Preset(
     val tempo: Tempo, val pattern: Pattern, val session: SessionConfig,
 )
 
-data class Setlist(val id: Uuid, val name: String, val presetIds: List<Uuid>)     // references, not copies
+data class Setlist(
+    val id: Uuid, val name: String,
+    val presetIds: List<Uuid>,                  // references, not copies
+    val pauseBetweenItemsSeconds: Int = 0,      // 0..60; 0 is none (TM-10): the setlist's, not a preset's
+)
 ```
+
+The pause between items belongs to the setlist: it is set for an occasion, and a preset is reused
+across setlists. It is the app's, not the engine's (ADR-0020 item 10).
 
 Loading a preset replaces the pattern of its mode, switches to that mode, and leaves the other
 mode's pattern alone (§6).

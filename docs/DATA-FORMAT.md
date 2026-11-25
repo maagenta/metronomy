@@ -39,7 +39,8 @@ preset(
 )
 
 setlist(id TEXT PRIMARY KEY, name TEXT NOT NULL, created_at INTEGER, updated_at INTEGER,
-        sort_index INTEGER NOT NULL)
+        sort_index INTEGER NOT NULL,
+        pause_between_items_seconds INTEGER NOT NULL DEFAULT 0)   -- 0..60, 0 is none (TM-10)
 
 setlist_item(
   id TEXT PRIMARY KEY,
@@ -66,6 +67,8 @@ with its own `v` field, validated on read.
 ### 2.3 Migrations
 
 - Room auto-migrations where the change is additive; hand-written `Migration` otherwise.
+  `setlist.pause_between_items_seconds` is additive, with default 0 (TM-10): an auto-migration,
+  and a setlist from before it plays as it always did.
 - `fallbackToDestructiveMigration` is **forbidden** in release builds. A user's setlist is
   the output of hours of work.
 - Every migration gets a test that opens a v(N−1) fixture database and asserts the result
@@ -273,6 +276,7 @@ Not compressed — these files are kilobytes, and plain JSON is inspectable and 
     {
       "id": "b23f88a1-0c6d-4e5a-8f90-6d2b41c7e9aa",
       "name": "Friday rehearsal",
+      "pauseBetweenItemsSeconds": 5,
       "items": [
         { "presetId": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d001" },
         { "presetId": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d002" }
@@ -316,6 +320,8 @@ Every numeric field is validated on import. The table is normative.
 | `tempoTrainer.mute.regularBars.playBars`, `.muteBars` | 1 – 99 | clamp |
 | `tempoTrainer.mute.randomBars.percent`, `randomBeats.percent` | 5 – 95, a multiple of 5 | clamp, then round to the nearest multiple of 5 |
 | `tempoTrainer.mute.randomBars.increaseOverSeconds`, `randomBeats.increaseOverSeconds` | 0 (Off), 30, 60, 120 or 300 | any other value becomes 0, Off |
+| `pauseBetweenItemsSeconds` | 0 – 60; 0 means none | clamp |
+| `pauseBetweenItemsSeconds` absent | 0, none: a file from before the field reads as it always played | use the default |
 | `countIn`, `timer` absent | off, with the default values (DOMAIN §6) | use the default |
 | `tempoTrainer.speed` absent or `null` | off, with the default values (DOMAIN §6) | use the default |
 | `items[]` | ≤ 500 per setlist | reject file |

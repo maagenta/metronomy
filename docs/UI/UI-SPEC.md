@@ -209,7 +209,55 @@ presets right. Preference forces portrait or landscape (`BG-9`). No presets pane
   the beats before bar 1. The screen tells the four states apart, and works out what is left of a
   count-in, from the frames that have sounded ([ENGINE.md §7](../ENGINE.md)).
 
-Live mode adds an item cursor over a setlist.
+Live mode adds an item cursor over a setlist, and one more state.
+
+### 3.1 `WAITING` (live mode only)
+
+The silence between two items, when the setlist has a pause between items of more than 0 seconds
+(`TM-10`). The engine is stopped meanwhile: the count is the app's own, not the
+engine's ([ADR-0020](../adr/0020-live-mode-switches-presets-in-one-run.md)).
+
+```
+   PLAYING ──timer of an item expires, an item follows, pause > 0──► WAITING
+   WAITING ──count reaches 0──► COUNT_IN        (PLAYING if the item has no count-in)
+   WAITING ──Pause, or focus lost──► PAUSED     (the count stands still)
+   PAUSED (from WAITING) ──Play──► COUNT_IN     (the marked item at once; what was left is dropped)
+   WAITING ──⏮, ⏭ or a row──► COUNT_IN          (that item at once, with no pause)
+   WAITING ──Stop──► IDLE
+```
+
+- **The cursor moves at the start of the wait,** to the item that follows. The highlighted row is
+  the one that is coming, so ⏮ goes to the item that has just ended and ⏭ skips the one that is
+  waiting.
+- **Display.** What is left of the pause, in whole seconds, takes the place of Beat's value, as the
+  count-in does, under the label Next in; its colour is open. Bar, Beat and the song time are those
+  of the item that follows, 1 and 00:00. The setlist time stands still.
+- **Pause** freezes the count. **Play** after that does not resume it: it starts the marked item
+  at once, with its count-in. This is the one place where Play after a pause does not continue
+  where it stopped.
+- **Stop** cancels the wait and leaves the cursor on the marked item, stopped. The setlist time
+  keeps what it had, as in any Stop (`TM-7`); Stop setlist takes the setlist back to its first item.
+- Opening Preferences or Sound settings goes to `IDLE`, as in the other states
+  ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
+
+**The `Ended` mark and `WAITING`.** The engine writes `Ended` when a timer runs out and when
+`stop()` is called, and the mark does not say which. The app tells the cases apart itself, from
+what it knows:
+
+| What the app knows when it sees `Ended` | What follows |
+|---|---|
+| It called `stop()` (the user pressed Stop, or a screen change did) | `IDLE` |
+| A timer ran out and no item follows | `IDLE`: the end of the setlist |
+| A timer ran out, an item follows and the pause is more than 0 | `WAITING` |
+| A timer ran out, an item follows and the pause is 0 | No `Ended` at all: the app armed that item with `startPreset(…, EndOfPreset)` and the run goes on |
+
+A jump made with ⏮, ⏭ or a row while the item plays leaves a preset pending in the engine
+(`startPreset(…, EndOfBar)`). When the timer is reached the engine switches to it at the end of the
+bar and writes no `Ended`, so no pause is made. The app only starts a pause when nothing is
+pending.
+
+A timer in seconds with a pause cuts the item at that exact frame, even in the middle of a bar, as
+the last item of a setlist does (`TM-7`); a timer in bars ends at the end of its last bar.
 
 ---
 
@@ -454,14 +502,30 @@ The only screen designed to be read at two metres under stage lighting.
   the item changes while playing. What is left of it takes the place of Beat's value, in yellow,
   under the label Count-in: 2.4, 2.3 … 1.1 in bars, 4, 3, 2, 1 in beats. Bar, Beat and the
   times do not advance meanwhile, and Pause is off, as there is no pause during a count-in (§3).
-- **Stop after** (`TM-1`, `TM-2`): live mode shows no countdown. When an item's timer is
-  reached, the next item starts at the end of that bar, with its count-in if it has one; on the
-  last item, playback stops, at the exact frame for a timer in seconds, even in the middle of a bar.
+- **Stop after** (`TM-1`, `TM-2`): live mode shows no stop-after countdown. When an item's timer is
+  reached, the next item starts at the end of that bar, with its count-in if it has one, unless
+  the setlist has a pause between items: then there is a wait first (below). On the last item,
+  playback stops, at the exact frame for a timer in seconds, even in the middle of a bar.
+- **Pause between items** (`TM-10`): the setlist's, in whole seconds from 0 to 60, 0 meaning none.
+  It is edited in the Setlist sheet (4.5.6), in a row fixed under the sheet's title and above the
+  items, so that it stays in view however long the list: an icon of two blocks with a space
+  between them, the label Pause between items and the value on the right, 5 s, or Off at 0. A tap
+  on the row opens a field for whole seconds; the value is saved when it is confirmed, with the
+  keyboard's Done or a tap outside the field, with no Save button, and an empty or out-of-range
+  entry is rejected and the old value kept (§4.2). It is saved with the setlist (DOMAIN §7).
+  - It is read when each item starts, and again when it is changed while an item plays, so a
+    change holds from the end of the item that is sounding (ADR-0020 item 10).
+  - It applies only when an item's timer ends it. ⏮, ⏭ and a tap on a row move to their item at
+    the end of the bar, with no pause, as above, and during the wait itself they start their item
+    at once (§3.1).
+  - During the wait the screen is in `WAITING` (§3.1): Next in, the seconds left, in place of
+    Beat's value (4.5.8).
 - **Tempo trainer:** it does not apply in live mode, neither the speed trainer nor Mute bars/beats
   ([ADR-0020](../adr/0020-live-mode-switches-presets-in-one-run.md)). The presets keep their settings for when
   they are played from the main screen.
 - Each row shows position, title and BPM. The current row is highlighted.
-- Rows are tappable to jump; long-press edits in place.
+- Rows are tappable to jump; long-press edits in place. The items are listed in the Setlist sheet
+  (4.5.6), which opens from the header; the pause between items is its first row (above).
 - Moving the cursor while playing applies at the **next bar boundary**, not instantly; the new
   item then starts with its count-in, if it has one.
 - Bottom bar: previous, play/pause, stop and next, four equal keys, play/pause in the accent

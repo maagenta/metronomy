@@ -111,7 +111,8 @@ Components (Shared Pieces)
 │   ├── 0.5.4 Setlist row ....................... ✓ 0.5.4-Setlist.row.js
 │   ├── 0.5.5 Add button ........................ ✓ 0.5.5-Add.button.js
 │   ├── 0.5.6 Link row .......................... ✓ 0.5.6-Link.row.js
-│   └── 0.5.7 Preference row .................... ✓ 0.5.7-Preference.row.js
+│   ├── 0.5.7 Preference row .................... ✓ 0.5.7-Preference.row.js
+│   └── 0.5.8 Item row .......................... ✓ 0.5.8-Item.row.js
 ├── 0.6  Feedback, not drawn yet
 │   ├── 0.6.1 Long-press help ................... overlay
 │   ├── 0.6.2 Snackbar .......................... snackbar
@@ -174,9 +175,10 @@ Views
 │   │   └── 4.4.1 preset chooser
 │   └── 4.5  live mode .......................... ✓ 4.5-Library-live.html
 │       ├── 4.5.3 pattern item .................. 4.5.3-Library-live-pattern.html
-│       ├── 4.5.6 setlist ....................... sheet
+│       ├── 4.5.6 setlist ....................... ✓ 4.5.6-Library-live-setlist.html
 │       │   └── 4.5.6.1 maximized ............... full screen
 │       ├── 4.5.7 count-in ...................... ✓ 4.5.7-Library-live-countIn.html
+│       ├── 4.5.8 pause between items ........... 4.5.8-Library-live-waiting.html
 │       └── jump pending · timer · ⋮ menu · empty setlist
 ├── 5  Menu
 │   ├── 5.1  General ............................ ✓ 5.1-Menu-general.html
@@ -312,7 +314,8 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.5.4 | Setlist row | ✓ `0.5.4-Setlist.row.js` | 4.2; later 5.1.1 | `PR-3`, `PR-6` | Name and ⋮ (0.0.4); every second row a shade darker. |
 | 0.5.5 | Add button | ✓ `0.5.5-Add.button.js` | 4.2, 5.2.13; later 4.1 (N6) | `PR-3` | The round + button over the list. |
 | 0.5.6 | Link row | ✓ `0.5.6-Link.row.js` | 5.1 | `DP-1`, `DP-2`, `SE-5` | An icon, a title, a subtitle and › (0.0.3): the row opens a screen. |
-| 0.5.7 | Preference row | ✓ `0.5.7-Preference.row.js` | 3.1, 3.2, 5.2; later 5.2.1–5.2.7 | `SE-1` | A title, an optional subtitle, and a value, a switch (0.0.8) or › (0.0.3); or the title alone, over other controls in a sheet. |
+| 0.5.7 | Preference row | ✓ `0.5.7-Preference.row.js` | 3.1, 3.2, 4.5.6, 5.2; later 5.2.1–5.2.7 | `SE-1`, `TM-10` | A title, an optional subtitle, and a value, a switch (0.0.8) or › (0.0.3); or the title alone, over other controls in a sheet. With `icon="gap"`, an icon before the title, two blocks with a space between them, as the pause between items has it in 4.5.6. |
+| 0.5.8 | Item row | ✓ `0.5.8-Item.row.js` | 4.5.6 | `PR-4` | A row of the setlist sheet in Live mode: the item's place, its name, cut with … when it does not fit, and its tempo. The current item has a blue ▶ before its place and a lighter row; `queued` rings the place of an item that a jump waits for (4.5.1). |
 
 ### 0.6 Feedback
 
@@ -423,13 +426,14 @@ behaviour is in UI-SPEC §5.
 | 4.4.1 | Preset chooser | Screen | `4.4.1-Library-setlist.editor-chooser.html` | `PR-3`, `PR-6` · P1 | Search, preset rows with checkboxes, Add. |
 | 4.5 | Live mode | Screen | ✓ `4.5-Library-live.html` | `PR-4`, `TM-4`, `TM-7`, `TM-8` · P1 | Full screen, with no bottom bar. The screen header (0.1.3): ←, the setlist name, and Setlist, which opens 4.5.6. The current item (0.2.6): its place, 2 / 5, its name, and its tempo and beats per bar. The beat lights, or the mini-grid for a pattern item (4.5.3); Bar and Beat, large; the Song and Setlist times; the live transport (0.4.7): Previous · Play/Pause · Stop · Stop setlist · Next. Bar, Beat and both times are always shown, whatever their preferences. Stop returns Bar, Beat and Song to 1 and 00:00, and the Setlist time keeps adding up; Stop setlist returns to the first item, with all four at 1 and 00:00 (`TM-7`). The file shows item 2 of 5 stopped. Mock only (`assets/live.mode.js`): the transport works through a sample setlist, with its count-ins, its Stop afters that move on to the next item, and its pattern item. |
 | 4.5.1 | Jump pending | State | prop `queued` | `PR-4` · P1 | A jump made while playing waits for the next bar: its key, Previous or Next, stays ringed in blue until the item changes. A row tapped in the setlist sheet (4.5.6) waits the same way, shown as queued there. |
-| 4.5.2 | Timer reached | State | in the 4.5 mock | `TM-7` · P2 | No countdown is shown. When an item's Stop after is reached, the next item starts at the end of that bar, with its count-in if it has one; on the last item, playback stops, at the exact frame for a timer in seconds, even in the middle of a bar. In the mock, Slow blues moves on after 12 bars. |
+| 4.5.2 | Timer reached | State | in the 4.5 mock | `TM-7` · P2 | No stop-after countdown is shown. When an item's Stop after is reached, the next item starts at the end of that bar, with its count-in if it has one, or after the pause between items if the setlist has one (4.5.8); on the last item, playback stops, at the exact frame for a timer in seconds, even in the middle of a bar. In the mock, Slow blues moves on after 12 bars. |
 | 4.5.3 | Pattern item | State | `4.5.3-Library-live-pattern.html` | `PR-4` · P1 | An advanced preset shows the mini-grid in place of the lights, with its playhead while playing. The 4.5 mock reaches it with Next: Funk groove, item 3. |
 | 4.5.4 | ⋮ menu | Menu | `4.5.4-Library-live-menu.html` | — | Not drawn: the header has Setlist where UI-SPEC §6 has ⋮. Whether ⋮ stays beside it, and what it holds, is open (N7). |
 | 4.5.5 | Empty setlist | State | prop | `PR-4` · P1 | A setlist with no presets yet, pointing to its editor. |
-| 4.5.6 | Setlist | Sheet | `4.5.6-Library-live-setlist.html` | `PR-4` · P1 | Opened by Setlist in the header, over 4.5: the items in order, each with its position, name and BPM, the current one highlighted. A tap on a row jumps to it, at the next bar while playing (4.5.1); a long-press edits it (N7). Whether rows show beats per bar is open (UI-SPEC §12.2). |
+| 4.5.6 | Setlist | Sheet | ✓ `4.5.6-Library-live-setlist.html` | `PR-4`, `TM-10` · P1 | Opened by Setlist in the header, over 4.5: the items in order, each with its position, name and BPM, the current one highlighted. A tap on a row jumps to it, at the next bar while playing (4.5.1); a long-press edits it (N7). Whether rows show beats per bar is open (UI-SPEC §12.2). Fixed under the title, above the items, the pause between items: an icon, its name and its seconds, 5 s in the file, or Off at 0; a tap opens a field for whole seconds, saved when confirmed (UI-SPEC §6). The file draws the sheet over item 2 of 5, stopped; the items do not scroll yet and the field is not drawn. |
 | 4.5.6.1 | Setlist maximized | State | `4.5.6.1-Library-live-setlist-maximized.html` | `PR-4` · P1 | The sheet dragged up to full screen, for a long setlist: one of 500 items must stay usable (§9). |
 | 4.5.7 | Count-in | State | ✓ `4.5.7-Library-live-countIn.html` | `TM-5`, `PR-4` · P1 | What is left of the count-in in place of Beat's value, in yellow, under the label Count-in: 2.4, 2.3 … 1.1 in bars, 4, 3, 2, 1 in beats. Bar, Song and Setlist stand still, and the Pause key is dimmed and off until the item starts (UI-SPEC §3). It plays on Play and whenever the item changes while playing. The file shows item 2 counting in its 2 bars after item 1 moved on by its Stop after, so the setlist time holds at 02:24; it plays from there. In the mock, Previous or Next during a count-in move at once, and the new item counts in from its start. |
+| 4.5.8 | Pause between items | State | `4.5.8-Library-live-waiting.html` | `TM-10` · P2 | Not drawn yet. The wait of UI-SPEC §3.1: item 3, Funk groove, already highlighted and shown, and Next in, the seconds left of the pause, in place of Beat's value, in blue so as not to be taken for the yellow count-in (the colour is open). Bar, Beat and Song at 1 and 00:00 and the Setlist time standing still; Pause on, Previous and Next start an item at once. Needs a `next-in` value in the counters row (0.2.1). |
 
 ## 5. Menu
 

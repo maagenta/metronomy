@@ -36,6 +36,7 @@
     "0.5.5-Add.button.js",
     "0.5.6-Link.row.js",
     "0.5.7-Preference.row.js",
+    "0.5.8-Item.row.js",
     "0.7.1-Bottom.sheet.js",
     "0.7.2-Length.row.js",
     "0.7.3-Fields.row.js",

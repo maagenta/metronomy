@@ -131,7 +131,8 @@ depth (§6), not a rewrite — and buffer depth costs latency, never accuracy.
 ### UI → audio communication
 
 The UI calls the engine's setters — `setTempo`, `setPattern`, `setMute` … — and `startPreset` for
-a whole preset ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)). Each setter
+a whole preset, and `cancelPending` to withdraw the one that waits
+([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)). Each setter
 changes one value in the control thread's copy of the whole configuration and publishes that copy
 at once, so the snapshot of [ADR-0006](adr/0006-immutable-config-snapshots.md) is tickwave's own
 and the app never builds one. It is a plain value with nothing on the heap (`Pattern` is
@@ -142,7 +143,10 @@ same way, in a slot of its own. The audio thread reads both **once per block**:
 Settings s;
 if (settingsBox.take(seenSettings, s)) apply(s);   // only the values whose number changed
 PendingPreset p;
-if (presetBox.take(seenPresets, p)) pending = p;   // one slot: it replaces the one waiting
+if (presetBox.take(seenPresets, p)) {
+    if (p.cancel) hasPending = false;               // withdrawn: the one waiting never starts
+    else pending = p;                               // one slot: it replaces the one waiting
+}
 ```
 
 No locks, no queues, no partial states, and nothing to free. If the control thread is filling the
@@ -548,6 +552,7 @@ shifted. The value used is the one for the active output — speaker, wired or B
 | Mute bars/beats: switched off, or the mode that silences what is sounding unticked | next click (§9) | Silence that outlasts the switch sounds broken: a bar lasts 6 s at 40 BPM in 4/4 (ADR-0025) |
 | Count-in, timer | next start of a preset: the next `play()`, or a preset's own count-in and timer with `startPreset` ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)) | A count-in only sounds at a start, and the timer counts from bar 1 |
 | Another preset (`startPreset`) | at its `At`: the first frame of the next bar (during a count-in, its end), the end of the timer of the preset that is sounding, or the next block; while stopped, at the next `play()` (ADR-0020) | Its first click takes the place of the next downbeat: no gap, no double click. The tempo % and the sound stay |
+| Withdraw the pending preset (`cancelPending`) | the next block; a preset that has already started stays (ADR-0020) | It only takes back what has not happened: the switch is made at its own frame, and the app learns that it was made from the mark |
 | Play, pause, resume, stop | immediately | — |
 | Preview (`preview`) | immediately, and only while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)) | It is heard to adjust a sound, so it never sounds over a run |
 
@@ -594,8 +599,10 @@ wall clock.
   stops there and an `Ended` mark is written at that frame (§3), unless a preset is pending
   (`startPreset`, [ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)): then that preset
   starts at the end of the bar where the timer is reached, which for a timer in bars is that same
-  frame. Pausing exactly on a beat must not advance it: the timer is evaluated from frames, not
-  from beat events.
+  frame. `cancelPending` takes that preset back, and the timer then ends the run as if none had
+  been asked for; a timer in seconds that was already reached with the preset waiting ends the
+  run at the end of that bar, since its own frame has gone. Pausing exactly on a beat must not
+  advance it: the timer is evaluated from frames, not from beat events.
 - **Played frames** (`TM-4`) — the frames played since the first frame of bar 1. `streamFrame`
   does not advance while paused (the timer depends on that too), so the count-in and pauses are
   left out by construction, and each run starts from zero. They count frames, not beats, so tempo

@@ -9,6 +9,9 @@
   `update(cfg)`; a `Preset` carries Mute bars/beats and is written with designated initializers
   (C++20, [ADR-0016](0016-cpp-audio-engine.md)); `Preset::parse` is dropped. The first version is
   under *Alternatives considered*.
+- **Revised:** 2026-11-25 — `cancelPending()` joins `startPreset` (item 6), and the pause between
+  items of live mode is made by the app, with the engine stopped (item 10). The engine learns
+  nothing about the pause.
 - **Supersedes:** in [ENGINE.md](../ENGINE.md), the setlist time "kept by live mode, not by the engine"
   (§9) and the stop between the presets of a setlist (§10).
 - **Builds on:** [ADR-0006](0006-immutable-config-snapshots.md) (one snapshot),
@@ -83,8 +86,12 @@ snapshot) rule out.
    live mode (decided by the owner on 2026-11-13).
 
 6. **One pending slot, not a queue.** A later `startPreset` replaces the earlier one. `stop()`
-   discards it. When the timer is reached and nothing is pending, the run stops (ENGINE §9). The
-   setters never touch the slot.
+   discards it, and so does `cancelPending()`, which withdraws the preset that waits and leaves the
+   run as if it had not been asked for: when the timer is reached with nothing pending, the run
+   stops (ENGINE §9). `cancelPending()` does nothing with no preset waiting, and while stopped,
+   where `startPreset` does not leave a preset waiting but the one the next `play()` starts. A
+   preset that has already started stays: the switch is made at its own frame, and the app learns
+   that it was made from the mark. The setters never touch the slot.
 
 7. **Pause.** A pending switch waits while paused. `startPreset(preset, At::Now)` while paused puts the
    new preset at its start, still paused; `resume()` then plays its count-in.
@@ -101,7 +108,8 @@ snapshot) rule out.
    During a count-in `tick` is negative, as on any start (ENGINE §9).
 
 9. **Who uses `startPreset`.** Live mode: ⏮, ⏭, a row or a pedal while playing → `EndOfBar`; the item
-   after one with a timer → `EndOfPreset`, armed when that item starts (the last item arms nothing,
+   after one with a timer → `EndOfPreset`, armed when that item starts, and only while the pause
+   between items is 0 (item 10) (the last item arms nothing,
    so the run stops where its timer ends: for a timer in seconds at that exact frame, even in the
    middle of a bar, as outside live mode — ENGINE §9, [TESTING §2.4](../TESTING.md): "exactly
    N s"); during a count-in or paused → `Now`; the first item, before Play → any. The main screen
@@ -109,6 +117,31 @@ snapshot) rule out.
    Live mode: it starts from its beginning, with its count-in (N5).
    Live mode learns that an item has started from the newest mark, without waiting to hear it
    (ENGINE §7).
+
+10. **A pause between items is the app's.** A setlist has a pause between items, in whole seconds,
+    0 meaning none (`TM-10`). The engine knows nothing of it: it is silence while the engine is
+    stopped, and the app counts it. It applies to the change that the timer of an item makes, not to
+    ⏮, ⏭ or a row, which start their item at once (item 9). The app reads the pause when an item
+    starts, and again whenever it is changed while the item plays:
+    - **Pause 0:** the app arms the next item with `startPreset(next, EndOfPreset)`, as in item 9,
+      and the switch is continuous.
+    - **Pause above 0:** it arms nothing. The timer ends the run, the engine writes `Ended` and is
+      stopped, and the app counts the pause on its own clock (UI-SPEC §3.1). When it reaches 0 the app
+      calls `startPreset(next, At::Now)` and `play()`: the engine, stopped, loads the item and plays
+      its count-in and bar 1.
+    - **Changed while an item plays:** from 0 to above 0 the app calls `cancelPending()`, so the
+      engine stops at the timer instead of switching; from above 0 to 0 it arms the next item with
+      `startPreset(next, EndOfPreset)`. The change then holds from the very next change of item. It
+      comes too late only if the engine has already switched, and the app sees that in the mark.
+    - **A jump of the user** (⏮, ⏭, a row) leaves its own preset pending, `EndOfBar`. The app
+      withdraws only what it armed itself, never the user's jump, and starts no pause while one is
+      pending: the engine switches at the end of the bar without writing `Ended`.
+
+    So a run is one per setlist only for the items joined with no pause. A pause ends the run, and
+    the next item starts another: `preset` and `runPlayedFrames` begin again, and the app adds up the
+    setlist time over the runs, as it did before this ADR but only across a pause. The pause itself
+    is not counted. A timer in seconds then ends its item at that exact frame, even in the middle
+    of a bar, as the last item of a setlist does.
 
 ### API
 
@@ -159,6 +192,9 @@ public:
     // Another preset, from its beginning, at `when` (item 4). false if a value is out of range.
     bool startPreset(const Preset& preset, At when) noexcept;
 
+    // Withdraws the preset that waits (item 6). Nothing if none waits, or while stopped.
+    void cancelPending() noexcept;
+
     void play();                                       // starts the run: count-in, then bar 1
     void pause() noexcept;
     void resume() noexcept;
@@ -190,6 +226,20 @@ met.startPreset(funkGroove, At::EndOfPreset);  // armed: Funk groove when the 12
 met.startPreset(funkGroove, At::EndOfBar);     // ⏭ pressed: the same, at the end of this bar instead
 met.startPreset(encore, At::Now);              // ⏭ again, during Funk groove's count-in: at once
 met.stop();                                    // whatever is pending is dropped
+```
+
+A pause between items (item 10), with the same setlist and a pause of 5 s:
+
+```cpp
+// Slow blues starts. The pause is 0, so the app arms Funk groove:
+met.startPreset(funkGroove, At::EndOfPreset);
+// The pause is changed to 5 s while Slow blues plays: the app takes the arming back.
+met.cancelPending();
+// The 12 bars are up: the engine stops and writes Ended. The app counts 5, 4, 3, 2, 1 on its own
+// clock, with nothing sounding, and then:
+met.startPreset(funkGroove, At::Now);          // stopped: the preset that play() starts
+met.play();                                    // its count-in, then bar 1 (a new run)
+// Changed back to 0 while Slow blues plays: the app arms Funk groove again with EndOfPreset.
 ```
 
 The main screen, while playing:
@@ -228,6 +278,16 @@ met.setMute(mute);                             // sent whole: what is left out w
   trainer does not apply in live mode.
 - Cost: each setter copies the whole configuration on the control thread, a few hundred bytes with
   no heap.
+- The pause between items (2026-11-25) adds to tickwave one call, `cancelPending()`, and one field
+  in the handoff slot (`cancel`). Tests in `PresetTest.cpp`: the run ends at the timer in bars and
+  in seconds after a withdrawal, at the exact frame; at the end of the bar if the timer in seconds
+  had been reached; the whole slot is dropped, also when a preset was asked for and withdrawn with
+  no block between; nothing pending changes nothing; a preset already started stays; while paused;
+  while stopped; a preset asked for again after a withdrawal; the getters keep the values asked for;
+  the split run of live mode; `render` and `cancelPending` allocation-free.
+- Documents updated 2026-11-25: ENGINE §3, §8 and §9; tickwave README and PROPERTIES-1 (§7.1, §13.1
+  and §13.4); TESTING §2.4; UI-SPEC §3.1 and §6; `TM-10`; DOMAIN §7 and DATA-FORMAT (the pause is
+  saved with the setlist).
 
 ## Settled while implementing (2026-11-24)
 
@@ -250,6 +310,25 @@ met.setMute(mute);                             // sent whole: what is left out w
 - **`setTimer` and `setCountIn`** apply at the next `play()`; a preset started inside the run
   brings its own (item 3). `TimerUnit` is `Bars` or `Time`, as DOMAIN's `TimerSpec`.
 
+## Settled while implementing `cancelPending` (2026-11-25)
+
+- **It goes through the same handoff as `startPreset`,** as one more value of the slot, so the audio
+  thread sees the two in order. It takes only the newest value, so a preset asked for and
+  withdrawn before the next block never starts, and a withdrawal followed by a new request leaves
+  the new one.
+- **It is a no-op when nothing waits,** and while stopped, with no return value: the control thread
+  cannot know whether the audio thread has already taken the preset, so a result would mislead.
+  What happened is read from the marks.
+- **A preset that has started stays.** If the switch was made before the withdrawal reached the
+  audio thread, the mark with the next `preset` number says so, and the app starts no pause.
+- **A timer in seconds already reached with the preset waiting** (see "A timer reached with a
+  preset pending", above) ends the run at the end of that bar when the preset is withdrawn, not at the timer's frame, which
+  has gone.
+- **The values asked for stay.** `cancelPending()` does not touch what the getters return or what
+  the next `play()` starts: they remain those of the preset withdrawn, until something asks for
+  others. The app asks for the item it wants (`startPreset(…, At::Now)`) before each `play()`.
+- **Threads.** Safe while `render()` runs, like `startPreset`; only the control thread calls it.
+
 ## Alternatives considered
 
 | Option | Rejected because |
@@ -261,6 +340,10 @@ met.setMute(mute);                             // sent whole: what is left out w
 | A `next` field inside the preset | Ties a preset to one setlist order; a preset is reusable on its own. Rejected by the owner |
 | One `Config` passed whole with `update(cfg)` and `update(cfg, At)`, in place of the setters (the first version of this ADR) | The app would build and send the whole configuration for every single change. Rejected by the owner, who keeps the setters; their handoff is still one snapshot, inside tickwave |
 | `Preset::parse`, a text form of a preset | Its errors show only when it runs. Designated initializers read as well, and the compiler checks them |
+| The pause between items inside the engine: `startPreset(preset, At, silenceSeconds)`, or `setGap(seconds)` | The engine would learn a live-mode idea (a pause between items of a setlist), and ADR-0021 keeps it to sound. The pause needs no sample accuracy: a few milliseconds of the app's clock are not heard in seconds of silence |
+| The pause as a silent preset the app puts between two items | It needs a preset with no clicks and a timer, and a mark the screen must ignore; more moving parts than a stopped engine and a clock |
+| The pause made by the app, but arming the next item late, a moment before the timer | It needs no new call, but the app must work out how much is left from the marks and a change in the last moment holds only from the next item. `cancelPending()` is one small call that makes the change hold at once |
+| Reading the pause only when each item starts, with no withdrawal | The change would hold from the next item, and an item already armed could not be unarmed; the musician sets 5 s and the next change has none |
 
 ## Open
 
