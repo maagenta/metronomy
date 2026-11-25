@@ -229,8 +229,8 @@ engine's ([ADR-0020](../adr/0020-live-mode-switches-presets-in-one-run.md)).
 - **The cursor moves at the start of the wait,** to the item that follows. The highlighted row is
   the one that is coming, so ⏮ goes to the item that has just ended and ⏭ skips the one that is
   waiting.
-- **Display.** What is left of the pause, in whole seconds, takes the place of Beat's value, as the
-  count-in does, under the label Next in; its colour is open. Bar, Beat and the song time are those
+- **Display.** What is left of the pause takes the place of Beat's value, as the
+  count-in does, under the label Next in, always as mm:ss (00:05, 03:00), in a smaller type so that it fits the column; its colour is open. Bar, Beat and the song time are those
   of the item that follows, 1 and 00:00. The setlist time stands still.
 - **Pause** freezes the count. **Play** after that does not resume it: it starts the marked item
   at once, with its count-in. This is the one place where Play after a pause does not continue
@@ -506,11 +506,12 @@ The only screen designed to be read at two metres under stage lighting.
   reached, the next item starts at the end of that bar, with its count-in if it has one, unless
   the setlist has a pause between items: then there is a wait first (below). On the last item,
   playback stops, at the exact frame for a timer in seconds, even in the middle of a bar.
-- **Pause between items** (`TM-10`): the setlist's, in whole seconds from 0 to 60, 0 meaning none.
+- **Pause between items** (`TM-10`): the setlist's, in whole seconds, written as mm:ss up to 59:59, 0 meaning none; the same field as Stop after's time (§4.2).
   It is edited in the Setlist sheet (4.5.6), in a row fixed under the sheet's title and above the
-  items, so that it stays in view however long the list: an icon of two blocks with a space
-  between them, the label Pause between items and the value on the right, 5 s, or Off at 0. A tap
-  on the row opens a field for whole seconds; the value is saved when it is confirmed, with the
+  items, so that it stays in view however long the list: the quarter rest of music notation,
+  the zigzag with a curl, as the icon (not two bars, which read as the Pause key),
+  the label Pause between items and the value on the right as m:ss, 0:05 or 3:00, or Off at 0. A tap
+  on the row opens an mm:ss field; the value is saved when it is confirmed, with the
   keyboard's Done or a tap outside the field, with no Save button, and an empty or out-of-range
   entry is rejected and the old value kept (§4.2). It is saved with the setlist (DOMAIN §7).
   - It is read when each item starts, and again when it is changed while an item plays, so a

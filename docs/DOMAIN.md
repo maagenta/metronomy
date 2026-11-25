@@ -379,7 +379,7 @@ data class Preset(
 data class Setlist(
     val id: Uuid, val name: String,
     val presetIds: List<Uuid>,                  // references, not copies
-    val pauseBetweenItemsSeconds: Int = 0,      // 0..60; 0 is none (TM-10): the setlist's, not a preset's
+    val pauseBetweenItemsSeconds: Int = 0,      // 0..3599 (59:59); 0 is none (TM-10): the setlist's, not a preset's
 )
 ```
 

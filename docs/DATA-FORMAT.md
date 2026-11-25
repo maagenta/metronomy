@@ -40,7 +40,7 @@ preset(
 
 setlist(id TEXT PRIMARY KEY, name TEXT NOT NULL, created_at INTEGER, updated_at INTEGER,
         sort_index INTEGER NOT NULL,
-        pause_between_items_seconds INTEGER NOT NULL DEFAULT 0)   -- 0..60, 0 is none (TM-10)
+        pause_between_items_seconds INTEGER NOT NULL DEFAULT 0)   -- 0..3599 (59:59), 0 is none (TM-10)
 
 setlist_item(
   id TEXT PRIMARY KEY,
@@ -320,7 +320,7 @@ Every numeric field is validated on import. The table is normative.
 | `tempoTrainer.mute.regularBars.playBars`, `.muteBars` | 1 – 99 | clamp |
 | `tempoTrainer.mute.randomBars.percent`, `randomBeats.percent` | 5 – 95, a multiple of 5 | clamp, then round to the nearest multiple of 5 |
 | `tempoTrainer.mute.randomBars.increaseOverSeconds`, `randomBeats.increaseOverSeconds` | 0 (Off), 30, 60, 120 or 300 | any other value becomes 0, Off |
-| `pauseBetweenItemsSeconds` | 0 – 60; 0 means none | clamp |
+| `pauseBetweenItemsSeconds` | 0 – 3599 (59:59); 0 means none | clamp |
 | `pauseBetweenItemsSeconds` absent | 0, none: a file from before the field reads as it always played | use the default |
 | `countIn`, `timer` absent | off, with the default values (DOMAIN §6) | use the default |
 | `tempoTrainer.speed` absent or `null` | off, with the default values (DOMAIN §6) | use the default |

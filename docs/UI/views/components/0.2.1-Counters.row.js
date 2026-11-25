@@ -11,6 +11,11 @@
 //   count-in         Live mode's count-in: what is left of it in place of the beat's value, in
 //                    yellow (#e3cf1a) under the label Count-in: 2.4 … 1.1 in bars, 4, 3, 2, 1 in
 //                    beats (4.5.7). The longer it is, the smaller the type; the row keeps its height.
+//   next-in          Live mode's pause between items: the whole seconds left of it in place of the
+//                    beat's value, in blue (#6bb7d9, not the count-in's yellow) under the label
+//                    Next in (4.5.8), always as mm:ss, 00:05 or 12:30, up to 59:59, at 55 % of the size
+//                    of the values so that its five characters fit the column. It wins over count-in; the two
+//                    never show together.
 //   value-size       font size of the values (default 30px).
 //   time-row         Time on its own row, above Bar and Beat.
 //   style            added to the row's own style.
@@ -25,7 +30,7 @@ mt-counters-row{display:contents !important}
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-counters-row">${css}</style>`);
 
   customElements.define("mt-counters-row", class extends HTMLElement {
-    static observedAttributes = ["show", "elapsed", "time-label", "setlist-elapsed", "bar", "beat", "count-in", "value-size", "time-row", "style"];
+    static observedAttributes = ["show", "elapsed", "time-label", "setlist-elapsed", "bar", "beat", "count-in", "next-in", "value-size", "time-row", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
@@ -46,8 +51,15 @@ mt-counters-row{display:contents !important}
       // The count-in, when there is one, in the beat's cell: the smaller type sits in a line
       // of the full size, so the row does not move as the text grows or shrinks.
       const countIn = this.getAttribute("count-in");
-      const beatCell = countIn === null
-        ? `<div id='dzltl' style="font-size: 16px; color: #bdbdbd">Beat</div><div id='curql' style="font-size: ${size}; margin-top: 4px">${beat}</div>`
+      const nextIn = this.getAttribute("next-in");
+      // The pause's seconds, always as mm:ss (up to 59:59): five characters, so 55 % of the size.
+      const left = nextIn === null ? 0 : Math.max(0, Math.floor(Number(nextIn)));
+      const leftText = `${p2(Math.floor(left / 60))}:${p2(left % 60)}`;
+      const leftScale = 0.55;
+      const beatCell = nextIn !== null
+        ? `<div id='dzltl' style="font-size: 16px; color: #bdbdbd">Next in</div><div id='curql' role="timer" aria-label="Next item in ${left} seconds" style="font-size: ${size}; margin-top: 4px; color: #6bb7d9; white-space: nowrap; font-variant-numeric: tabular-nums"><span style="font-size: ${leftScale}em">${leftText}</span></div>`
+        : countIn === null
+        ?`<div id='dzltl' style="font-size: 16px; color: #bdbdbd">Beat</div><div id='curql' style="font-size: ${size}; margin-top: 4px">${beat}</div>`
         : (() => {
             const [b, k] = countIn.split(".");
             const label = k ? `Count-in, bar ${b}, beat ${k}` : `Count-in, ${countIn}`;
