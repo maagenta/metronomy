@@ -140,7 +140,7 @@ frame 60 000 is being heard, the visual render sees 12 000 frames since the mark
 - Tests: tickwave is tested for its marks, on the host, like the rest of its timing. The visual
   render's arithmetic is a pure function of marks and a frame, tested on the JVM with no device and no
   audio ([TESTING.md §2.5](../TESTING.md)).
-- [ADR-0020](0020-live-mode-switches-presets-in-one-run.md), still proposed, adds two fields to the
+- [ADR-0020](0020-live-mode-switches-presets-in-one-run.md) adds two fields to the
   mark, `preset` and `runPlayedFrames`, in place of the polled values it listed.
 - Documents changed with this ADR: ENGINE (§2, §3, §5 to §12), REQUIREMENTS (`EN-3` and the
   decisions table), DOMAIN (§1, §4, §6), TESTING (§1, §2, §2.4, §2.5), PREFERENCES (*Vibration*,
@@ -162,8 +162,9 @@ frame 60 000 is being heard, the visual render sees 12 000 frames since the mark
 
 ## Open
 
-- The exact fields of a mark and the size of the ring are settled when tickwave implements them. The
-  list above is what the visual render needs today.
+- ~~The exact fields of a mark and the size of the ring are settled when tickwave implements them.~~
+  Settled 2026-11-24, when tickwave implemented them: the fields above, `preset` and
+  `runPlayedFrames` from ADR-0020, and a ring of 64 whose oldest mark is written over (ENGINE §3).
 - Whether tickwave also ships the conversion from a mark and a frame to a position, as a pure function
   tested against `render` on the host, or the app writes its own.
 - Which module holds the visual render's arithmetic. Vibration and the notification use it from the

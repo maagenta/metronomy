@@ -138,8 +138,8 @@ and that the random generator is seedable. That left four questions:
   keeps the rise where it was.
 - Increase over is measured in played frames from where its rise starts (item 6). Played frames
   restart with each preset (ADR-0020), and so does every rise.
-- tickwave gains `MuteSpec::seed`, `setMute()` and `getMuteSeed()`, none implemented yet
-  (PROPERTIES-1 C10).
+- tickwave gains `MuteSpec::seed`, `setMute()` and `getMuteSeed()`, implemented on 2026-11-24 with
+  ADR-0020 (`tickwave/tests/MuteTest.cpp`).
 - Documents changed with this ADR: ENGINE §8 (two rows) and §9; PROPERTIES-1 §9, §9.3, §13.1, §13.4
   and §14; TESTING §2.4; DATA-FORMAT §4.5 (Increase over on import); REQUIREMENTS (the tempo
   trainer, §6); UI-SPEC §4.2 and §6; DOMAIN (`TempoTrainerSpec`); the ADR index.

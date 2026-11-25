@@ -256,7 +256,7 @@ data class PlaybackConfig(
 /** Practice settings. Saved with a preset. They change what sounds — the count-in's clicks, the
  *  stop, the tempo steps, the silenced bars. The engine needs the count-in, the timer and Mute
  *  bars/beats (ENGINE.md §9). They reach it through its setters, and a whole preset through
- *  `startPreset` (ADR-0020, proposed).
+ *  `startPreset` (ADR-0020).
  *  The speed trainer stays in the app, which sends the engine one scheduled step at a time
  *  (`setTempoAt`, ADR-0022). */
 data class SessionConfig(

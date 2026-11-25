@@ -1,7 +1,10 @@
 # ADR-0020 — Live mode switches presets inside one run
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-11-10
+- **Accepted:** 2026-11-24 by the owner, and implemented in tickwave the same day
+  (`tickwave/tests/PresetTest.cpp`). What the implementation had to settle is under *Settled while
+  implementing*.
 - **Revised:** 2026-11-13 — the setters stay; `startPreset(preset, At)` replaces `Config` and
   `update(cfg)`; a `Preset` carries Mute bars/beats and is written with designated initializers
   (C++20, [ADR-0016](0016-cpp-audio-engine.md)); `Preset::parse` is dropped. The first version is
@@ -205,7 +208,8 @@ met.setMute(mute);                             // sent whole: what is left out w
   render makes the setlist time from `runPlayedFrames` and the song time from `playedFrames`
   (ENGINE §7); it sums nothing.
 - ENGINE §9's "playback stops when `streamFrame` reaches the timer" gains one exception: unless a
-  preset is pending with `EndOfPreset`.
+  preset is pending (item 6). That preset then starts at the end of the bar where the timer is
+  reached, which for a timer in bars is the timer's own frame (item 4).
 - ENGINE §10: the service no longer passes through "stopped" between items. "Stopped-but-loaded"
   remains for the time between runs.
 - Two ways in, each for one thing: a setter changes a value of what is sounding; `startPreset` starts
@@ -217,13 +221,34 @@ met.setMute(mute);                             // sent whole: what is left out w
   and not the pending preset; `startPreset` while stopped and while paused; the timer with and without
   a pending preset; block-size independence; `render` still allocation-free; a `Preset` written with
   designated initializers keeps the defaults of the fields left out.
-- Documents to update when this ADR is accepted: ENGINE §3 (the two fields), §7 (the setlist time,
+- Documents updated on acceptance, 2026-11-24: ENGINE §3 (the two fields), §7 (the setlist time,
   from the mark), §8 (one row: another preset, at the `At` moment), §9 and §10; tickwave README and
   PROPERTIES-1 (§13.1 and §13.4 with `setTimer`, `setMute` and `startPreset`, `PREVIOUS_ITEM` /
   `NEXT_ITEM` in §11, and the two fields in §10). UI-SPEC §6 and `TM-7` gain one line: the tempo
   trainer does not apply in live mode.
 - Cost: each setter copies the whole configuration on the control thread, a few hundred bytes with
   no heap.
+
+## Settled while implementing (2026-11-24)
+
+- **What the getters return.** `getTempo()`, `getPattern()` and the values the next `play()` starts
+  with are the last ones asked for, by a setter or by `startPreset`. So a preset tapped while
+  playing is also what Play starts after a Stop. A setter called while a preset is pending changes
+  what is sounding until the preset starts (item 3), so the getter can then differ from what
+  sounds.
+- **A value set before `startPreset`** never applies once the preset has started, even if the audio
+  thread takes it late; a value set after it applies to what is sounding then. Each value carries
+  the number of the call that set it (ENGINE §3).
+- **A timer reached with a preset pending,** whatever its `At` (item 6): the preset starts at the
+  end of the bar where the timer is reached.
+- **`stop()` writes an `Ended` mark,** at the frame where it stops, as the end of a timer does, so
+  every run ends with one.
+- **The ring holds 64 marks** (`kMaxMarks`), and the oldest is written over
+  ([ADR-0021](0021-sound-only-engine.md), ENGINE §3).
+- **Threads.** Every setter is safe while `render()` runs, and so are `startPreset`, `pause` and
+  `resume`. `play()` and `stop()` still must not run during `render()`.
+- **`setTimer` and `setCountIn`** apply at the next `play()`; a preset started inside the run
+  brings its own (item 3). `TimerUnit` is `Bars` or `Time`, as DOMAIN's `TimerSpec`.
 
 ## Alternatives considered
 

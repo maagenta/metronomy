@@ -119,7 +119,7 @@ speed trainer. The app plans its steps and tickwave places each one on its beat
 
 | Thread | Owns | May allocate | May block |
 |---|---|---|---|
-| Main / UI | Compose state, user input, building `PlaybackConfig` snapshots, the visual render (§7) | yes | no (normal UI rules) |
+| Main / UI | Compose state, user input, the engine's setters and `startPreset`, the visual render (§7) | yes | no (normal UI rules) |
 | **Audio** | the render loop, `BarSchedule` consumption, voice slots, writing the marks | **never** | **never** |
 | IO | sample decoding (`tickwave_ogg`, ADR-0026), Room, file import/export | yes | yes |
 
@@ -130,16 +130,28 @@ depth (§6), not a rewrite — and buffer depth costs latency, never accuracy.
 
 ### UI → audio communication
 
-A single atomic pointer to an immutable `PlaybackConfig` snapshot. The UI builds a complete snapshot and
-swaps it in. The audio thread reads it **once per block** and compares by identity:
+The UI calls the engine's setters — `setTempo`, `setPattern`, `setMute` … — and `startPreset` for
+a whole preset ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)). Each setter
+changes one value in the control thread's copy of the whole configuration and publishes that copy
+at once, so the snapshot of [ADR-0006](adr/0006-immutable-config-snapshots.md) is tickwave's own
+and the app never builds one. It is a plain value with nothing on the heap (`Pattern` is
+fixed-size), handed over in two slots and an atomic index; a pending preset is handed over the
+same way, in a slot of its own. The audio thread reads both **once per block**:
 
 ```cpp
-const PlaybackConfig* cfg = configRef.load(std::memory_order_acquire);
-if (cfg != appliedConfig) { apply(*cfg); appliedConfig = cfg; }
+Settings s;
+if (settingsBox.take(seenSettings, s)) apply(s);   // only the values whose number changed
+PendingPreset p;
+if (presetBox.take(seenPresets, p)) pending = p;   // one slot: it replaces the one waiting
 ```
 
-No locks, no queues, no partial states. The audio thread never frees a snapshot: superseded ones are released outside it (the mechanism is still open). A config is only published once every sample it
-references is decoded and resident — **sounds are never loaded on the audio thread.**
+No locks, no queues, no partial states, and nothing to free. If the control thread is filling the
+slot the audio thread reads, the audio thread keeps what it had and takes the new copy at the next
+block. Each value carries the number of the call that set it, so the audio thread applies only
+what changed, and never a value set before the preset in force started. The sound does not travel
+this way: `setSound()` prepares it off the audio thread and `play()` swaps it in
+([ADR-0031](adr/0031-sound-loaded-and-prepared-ahead.md)) — **sounds are never loaded on the audio
+thread.**
 
 ### Audio → UI communication: marks
 
@@ -148,7 +160,9 @@ tickwave says one thing about the sound it has written: **marks**
 sounds*. The audio thread writes one each time that changes, at the frame where the change takes
 effect: a run starts, bar 1 starts after a count-in, the tempo or the rhythm in force changes (§8),
 a scheduled tempo step takes effect (§9),
-Mute bars/beats starts or stops silencing (§9), a pause, a resume, the end of the run.
+Mute bars/beats starts or stops silencing (§9), a pause, a resume, another preset starts
+(`startPreset`, [ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)), the end of the run
+— a stop, or the timer.
 
 | Field | What it says |
 |---|---|
@@ -159,14 +173,19 @@ Mute bars/beats starts or stops silencing (§9), a pause, a resume, the end of t
 | `tick` | Where the music is at `frame`, in ticks from the first beat of bar 1. Negative during a count-in, which is nothing but the beats before bar 1 (§9) |
 | `bar`, `barTick` | How bars are counted from there: bar `bar` (0 is bar 1) starts at tick `barTick`, and every later bar is as long as `pattern`. A change of rhythm moves them ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)) |
 | `countInBar` | The beats from one accent of the count-in to the next; 0 when it has none (§9) |
-| `playedFrames` | The frames played inside bars up to `frame`: no count-in, no pause (§9) |
+| `playedFrames` | The frames played inside bars of the preset up to `frame`: no count-in, no pause (§9). They start again with each preset |
 | `muted` | Whether Mute bars/beats silences the bar or beat that starts at `frame` (§9). Its random bars and beats are drawn inside the engine, so only the mark can say so |
+| `preset` | 1 after `play()`, one more at each preset started inside the run (ADR-0020). A new number in the mark for the frame heard is the next item on screen; in the newest mark, it tells live mode that the item has started |
+| `runPlayedFrames` | The frames played inside bars since `play()`, over every preset of the run: no count-in, no pause. Live mode's setlist time is made from it (§7) |
 
 - **Self-contained.** The position in a mark is absolute, never a step from the mark before. A
   reader that misses one is wrong only until the next takes effect, and nothing accumulates.
-- **No lock, no callback.** The marks live in a small fixed ring. The audio thread writes into it
-  and never waits; a reader on any thread copies it and reads again if a write crossed the copy.
-  Nothing is allocated. No callbacks from the audio thread into the UI (coroutines, Compose).
+- **No lock, no callback.** The marks live in a fixed ring of 64 (`kMaxMarks`). The audio thread
+  writes into it and never waits; a reader on any thread copies it and reads again if a write
+  crossed the copy. Nothing is allocated. When the ring is full, the new mark is written over the
+  oldest: the audio thread neither waits for room nor drops the new one. 64 is several seconds of
+  marks even at 900 BPM with a mark on every beat, far more than the depth of any buffer (§6). No
+  callbacks from the audio thread into the UI (coroutines, Compose).
 - **A ring, not the newest mark alone.** The frame being heard is behind the frame being rendered
   by the depth of the buffer (§6), so the mark that holds for it is often not the newest.
 - **Nothing made for a screen.** No counter, no formatted time, no "what is left of the count-in",
@@ -258,8 +277,8 @@ from call to call:
 ```cpp
 // Called by the output, on its audio thread, for every block. Never waits (R2).
 void render(float* buf, int frames) {
-    const PlaybackConfig* cfg = configRef.load(std::memory_order_acquire);
-    if (cfg != applied) { apply(*cfg); applied = cfg; }   // may recompile the bar schedule
+    Settings s;
+    if (settingsBox.take(seenSettings, s)) apply(s);   // §3; may recompile the bar schedule
     renderBlock(buf, frames);
 }
 
@@ -480,6 +499,8 @@ Everything on screen is a function of that position:
 | Bar and Beat (`TM-8`) | `bar` and `inBar`. The bar counter's reset is applied here, not in the engine |
 | What is left of a count-in (`TM-5`) | `-t`, the ticks still to go before bar 1, while `t` is negative. `countInBar` splits it into bars and beats |
 | The elapsed time (`TM-4`) | `playedFrames`, plus `n` while the mark is `Playing` and past the count-in |
+| Live mode's song and setlist times (`TM-7`) | The song time as the elapsed time: `playedFrames` starts again with each item. The setlist time the same way from `runPlayedFrames`, which adds up every item of the run ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)). A stop ends the run, so what the setlist time keeps across a Stop is live mode's, taken from the `Ended` mark |
+| The current item in live mode | `preset`: the item changes on screen when the frame heard reaches a mark with a new number |
 | The stop-after countdown (`TM-3`) | the timer that was set, less the bars or the frames played so far |
 | The BPM readout while the speed trainer moves it | `microBpm` |
 | The transport state ([UI-SPEC §3](UI/UI-SPEC.md)) | `state`. `COUNT_IN` is `Playing` with a negative `t`; an `Ended` mark is the way back to `IDLE` when the timer runs out |
@@ -499,8 +520,9 @@ the frame where the run ended — not those of the last frame drawn. An expired 
 exact duration on screen.
 
 **Reacting is not showing.** Whatever must react to a change in order to feed the sound — live
-mode starting the next item when a timer runs out — reads the newest mark, without waiting for its
-frame to be heard. Whatever is seen or felt reads the mark for the frame being heard.
+mode arming the item after the one that has just started, which a new `preset` in the newest mark
+tells it (ADR-0020) — reads the newest mark, without waiting for its frame to be heard. Whatever is
+seen or felt reads the mark for the frame being heard.
 
 **Vibration** (`SN-8`) is not drawn, but it is placed the same way, from the frames heard, and by
 the service, so that it goes on with the screen off.
@@ -524,6 +546,8 @@ shifted. The value used is the one for the active output — speaker, wired or B
 | `beatsPerBar`, `clicksPerBeat`, pattern | next click ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)) | Immediate, like tempo; bars count from the bar that is sounding |
 | Mute bars/beats: switched on, or a value changed (percentage, Increase over, N, M, seed) | next bar for Regular and Random bars, next beat for Random beats; a change to Regular bars restarts its cycle there (§9) | A bar or beat sounds, or is silent, as a whole ([ADR-0025](adr/0025-mute-one-seed-a-die-per-number.md)) |
 | Mute bars/beats: switched off, or the mode that silences what is sounding unticked | next click (§9) | Silence that outlasts the switch sounds broken: a bar lasts 6 s at 40 BPM in 4/4 (ADR-0025) |
+| Count-in, timer | next start of a preset: the next `play()`, or a preset's own count-in and timer with `startPreset` ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)) | A count-in only sounds at a start, and the timer counts from bar 1 |
+| Another preset (`startPreset`) | at its `At`: the first frame of the next bar (during a count-in, its end), the end of the timer of the preset that is sounding, or the next block; while stopped, at the next `play()` (ADR-0020) | Its first click takes the place of the next downbeat: no gap, no double click. The tempo % and the sound stay |
 | Play, pause, resume, stop | immediately | — |
 | Preview (`preview`) | immediately, and only while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)) | It is heard to adjust a sound, so it never sounds over a run |
 
@@ -564,17 +588,22 @@ wall clock.
   the accent sound and the rest with the beat sound; in beats, all click with the beat sound.
   The timer does not run during it. The position counts up to bar 1 from below zero (§3), which
   is how the visual render knows that Bar, Beat and the times do not move yet (§7).
-- **Timer** — a target expressed in bars or seconds, converted to an absolute frame on start.
-  Playback stops when `streamFrame` reaches it, and an `Ended` mark is written at that frame (§3).
-  Pausing exactly on a beat must not advance it: the timer is evaluated from frames, not from beat
-  events.
+- **Timer** — a target in bars or in seconds, counted from bar 1. In bars it is reached at the
+  first frame of the bar after the last, the bars counted as in the marks (§3); in seconds, when
+  the played frames (below) reach it, at that exact frame, even in the middle of a bar. Playback
+  stops there and an `Ended` mark is written at that frame (§3), unless a preset is pending
+  (`startPreset`, [ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)): then that preset
+  starts at the end of the bar where the timer is reached, which for a timer in bars is that same
+  frame. Pausing exactly on a beat must not advance it: the timer is evaluated from frames, not
+  from beat events.
 - **Played frames** (`TM-4`) — the frames played since the first frame of bar 1. `streamFrame`
   does not advance while paused (the timer depends on that too), so the count-in and pauses are
   left out by construction, and each run starts from zero. They count frames, not beats, so tempo
   changes do not affect their pace. Every mark carries the count (§3). The elapsed time on screen
   is made from it by the visual render, and so are the values that Keep after stop holds (§7): the
-  engine counts frames and shows nothing. Live mode's setlist time (`TM-7`) is the sum of those
-  values over every start, kept by live mode, not by the engine.
+  engine counts frames and shows nothing. They start again with each preset started inside the
+  run; the run's own count goes on in `runPlayedFrames`, from which live mode makes its setlist
+  time (`TM-7`, ADR-0020), with nothing to add up start by start.
 - **Scheduled tempo step** (`setTempoAt`) — the engine's part of the speed trainer
   ([ADR-0022](adr/0022-speed-trainer-split-app-engine.md)): a base tempo that starts at the first
   click of a given beat, counted from bar 1 as in the marks (§3). It is checked at **every beat**,
@@ -600,9 +629,9 @@ wall clock.
     first. A change of rhythm does not restart it.
   - **Random bars and Random beats** roll a die when each bar or beat begins. Bars and beats are
     numbered from bar 1, the count-in left out; beats one after another, whatever their bar. The
-    die is a hash of the seed, the mode (bars or beats), the preset (the mark's `preset`, so a
-    preset started inside a run does not repeat its start) and the number: 0 to 9999, the same
-    every time for the same four. The bar or beat is silent when the roll is below the chance in
+    die is a hash of the seed, the mode (bars or beats), the preset (the mark's `preset`: 1 after
+    `play()`, one more at each preset started inside the run, ADR-0020, so that one does not
+    repeat the run's start) and the number: 0 to 9999, the same every time for the same four. The bar or beat is silent when the roll is below the chance in
     force, in hundredths of a percent: the set percentage, or, with Increase over, a straight rise
     to it from 0 % over that much played time, measured in played frames (above) from where the
     rise starts: bar 1, or the bar or beat where the mode is switched on or its Increase over time
@@ -644,8 +673,9 @@ stopped --play--> [count-in] --> playing <--pause/resume--> paused --stop--> sto
   (`streamFrame` stands still, §9); resume goes on from it, with no count-in.
 - Audio focus is requested on start and **abandoned on stop**, unless the
   ignore-audio-focus preference is set (`BG-5`).
-- The service stays foregrounded while stopped-but-loaded so it is not reaped between presets
-  in a setlist.
+- A setlist plays as one run: its items change inside it, without a stop
+  ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)). Between runs, the service
+  stays foregrounded while stopped-but-loaded so it is not reaped.
 - `onTaskRemoved` / process death must stop the stream — a metronome still clicking after the
   app is swept away is the worst possible bug.
 - Close the Oboe stream on stop; do not hold an exclusive low-latency stream open while idle.
