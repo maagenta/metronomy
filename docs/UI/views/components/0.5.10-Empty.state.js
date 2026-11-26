@@ -5,7 +5,10 @@
 //   icon     presets | setlists | search.
 //   heading  what is missing, in one short line.
 //   text     what to do about it.
+//   action   a filled blue button under the text, with that word, when the way out is one tap away:
+//            Add presets in an empty setlist (4.5.5).
 //   top      where the block starts, in px from the top of the view (default 132: under the search).
+//   bottom   where it ends, in px from the bottom of the view (default 84: above the bottom bar).
 //   style    added to the block's own style.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
@@ -24,15 +27,16 @@ mt-empty-state{display:contents !important}
   };
 
   customElements.define("mt-empty-state", class extends HTMLElement {
-    static observedAttributes = ["icon", "heading", "text", "top", "style"];
+    static observedAttributes = ["icon", "heading", "text", "action", "top", "bottom", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
-      this.innerHTML = `<div style="position: absolute; left: 0; right: 0; top: ${this.getAttribute("top") ?? 132}px; bottom: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 40px 40px; box-sizing: border-box; text-align: center${more}">
+      this.innerHTML = `<div style="position: absolute; left: 0; right: 0; top: ${this.getAttribute("top") ?? 132}px; bottom: ${this.getAttribute("bottom") ?? 84}px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 40px 40px; box-sizing: border-box; text-align: center${more}">
 <div style="width: 112px; height: 112px; border-radius: 50%; background: #33322f; color: #8a8883; display: flex; align-items: center; justify-content: center; margin-bottom: 8px">${icons[this.getAttribute("icon")] ?? icons.presets}</div>
 <div style="font-size: 20px; font-weight: 500; color: #f2f2f2">${this.getAttribute("heading") ?? ""}</div>
-<div style="font-size: 15px; line-height: 1.45; color: #9a9a9a">${this.getAttribute("text") ?? ""}</div>
+<div style="font-size: 15px; line-height: 1.45; color: #9a9a9a">${this.getAttribute("text") ?? ""}</div>${this.getAttribute("action") ? `
+<button style="margin-top: 12px; height: 48px; padding: 0 28px; border: 0; border-radius: 24px; background: #6bb7d9; color: #1c1b1a; font-size: 16px; font-weight: 500">${this.getAttribute("action")}</button>` : ""}
 </div>`;
     }
   });

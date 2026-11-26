@@ -558,9 +558,15 @@ The only screen designed to be read at two metres under stage lighting.
 Ongoing, from the foreground service, with a MediaSession:
 
 ```
-Metronomy · 120 BPM · 4/4
+120 BPM
+4 beats per bar · Metronome
 [ −5 ]  [ ⏸ ]  [ +5 ]        [ Stop ]
 ```
+
+The app has no time signature (DOMAIN §2), so the text gives the beats per bar, not "4/4". In
+Live mode the title is the item, the text "With the band · 2 / 5 · 74 BPM", and the buttons
+Previous · Pause · Next · Stop. Paused shows Play and says Paused
+([views.md](views/views.md) 7.1).
 
 The skip controls are ±5 or previous/next, as `BG-2` allows. Tempo is adjustable from the lock
 screen. `show_bpm_in_notification` can turn the tempo text off for devices where frequent

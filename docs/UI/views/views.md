@@ -164,7 +164,7 @@ Views
 │   │   └── 1.7.2 16 beats per bar .............. ✓ 1.7.2-Main-beats.per.bar-16.html
 │   │       └── 1.7.2.1 with counters ........... ✓ 1.7.2.1-Main-beats.per.bar-16-counters.html
 │   ├── 1.8  vibration only ..................... ✓ 1.8-Main-vibration.only.html
-│   ├── 1.9  BPM entry .......................... sheet
+│   ├── 1.9  BPM entry .......................... ✓ 1.9-Main-bpm.entry.html
 │   ├── 1.11 save preset ........................ ✓ 1.11-Main-save.html
 │   └── 1.12 reset .............................. ✓ 1.12-Main-reset.html
 ├── 2  Pattern tab .............................. ✓ 2-Patterns.html
@@ -176,7 +176,7 @@ Views
 ├── 3  Sheets
 │   ├── 3.1  tempo trainer ...................... ✓ 3.1-Main-tempo.trainer.html
 │   ├── 3.2  timer .............................. ✓ 3.2-Main-timer.html
-│   └── 3.3  volume & mixer ..................... sheet
+│   └── 3.3  volume & mixer ..................... ✓ 3.3-Main-volume.html, 3.3-Patterns-volume.html
 ├── 4  Library
 │   ├── 4.1  Presets ............................ ✓ 4.1-Library-presets.html
 │   │   ├── 4.1.1 row menu ...................... ✓ 4.1.1-Library-presets-menu.html
@@ -196,9 +196,10 @@ Views
 │   ├── 4.4  setlist editor ..................... ✓ 4.4-Library-setlist.editor.html (#empty: new)
 │   │   └── 4.4.1 preset chooser ................ ✓ 4.4.1-Library-setlist.editor-chooser.html
 │   └── 4.5  live mode .......................... ✓ 4.5-Library-live.html
-│       ├── 4.5.3 pattern item .................. 4.5.3-Library-live-pattern.html
+│       ├── 4.5.3 pattern item .................. ✓ 4.5.3-Library-live-pattern.html
+│       ├── 4.5.5 empty setlist ................. ✓ 4.5.5-Library-live-empty.html
 │       ├── 4.5.6 setlist ....................... ✓ 4.5.6-Library-live-setlist.html
-│       │   └── 4.5.6.1 maximized ............... full screen
+│       │   └── 4.5.6.1 maximized ............... ✓ 4.5.6.1-Library-live-setlist-maximized.html
 │       ├── 4.5.7 count-in ...................... ✓ 4.5.7-Library-live-countIn.html
 │       ├── 4.5.8 pause between items ........... ✓ 4.5.8-Library-live-waiting.html
 │       └── jump pending · timer · ⋮ menu · empty setlist
@@ -230,7 +231,9 @@ Views
 │   │   ├── 5.2.12 search results
 │   │   └── 5.2.13 my sounds .................... ✓ 5.2.13-Menu-Preferences-my.sounds.html
 ├── 6  Onboarding
-├── 7  System: notification · share sheet · file picker · MIDI picker · permission · icon
+├── 7  System
+│   ├── 7.1  notification ....................... ✓ 7.1-System-notification.html (#paused, #live, #off, #lock)
+│   └── share sheet · file picker · MIDI picker · permission · icon
 └── 8  Layouts: phone landscape · tablet · split screen · light theme · large font · long text
 ```
 
@@ -349,7 +352,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.5.7 | Preference row | ✓ `0.5.7-Preference.row.js` | 3.1, 3.2, 4.5.6, 5.2; later 5.2.1–5.2.7 | `SE-1`, `TM-10` | A title, an optional subtitle, and a value, a switch (0.0.8) or › (0.0.3); or the title alone, over other controls in a sheet. With `icon="rest"`, an icon before the title, the quarter rest of music notation (the zigzag with a curl), as the pause between items has it in 4.5.6. |
 | 0.5.8 | Item row | ✓ `0.5.8-Item.row.js` | 4.4, 4.5.6 | `PR-4`, `PR-3` | A row of the setlist sheet in Live mode: the item's place, its name, cut with … when it does not fit, and its tempo. The current item has a blue ▶ before its place and a lighter row; `queued` rings the place of an item that a jump waits for (4.5.1). With `handle`, a row of the setlist editor (4.4): no ▶ column, and a ≡ at the right to drag it. |
 | 0.5.9 | Row menu | ✓ `0.5.9-Row.menu.js` | 4.1.1, 4.2.1, 5.2.1 | `PR-6`, `SN-1` | The menu that a row's ⋮ (0.0.4) opens, under it at the right: one line per action. A tap on an action does it; a tap anywhere else closes it. Drawn first for My sets: Rename, Copy to Custom, Delete. |
-| 0.5.10 | Empty state | ✓ `0.5.10-Empty.state.js` | 4.1.5, 4.1.6, 4.2.4 | `PR-5`, `PR-6` | A large grey icon in a circle (presets, setlists or search), a heading and a line that says what to do, centred under the tabs. One design for both lists and for a search that finds nothing. |
+| 0.5.10 | Empty state | ✓ `0.5.10-Empty.state.js` | 4.1.5, 4.1.6, 4.2.4, 4.5.5 | `PR-5`, `PR-6` | A large grey icon in a circle (presets, setlists or search), a heading and a line that says what to do, centred under the tabs. One design for both lists and for a search that finds nothing. `action` adds a filled blue button: Add presets in 4.5.5. |
 
 ### 0.6 Feedback
 
@@ -415,7 +418,7 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 | 1.7.2 | 16 beats per bar | State | ✓ `1.7.2-Main-beats.per.bar-16.html` | `ME-1`, `NF-6` · P0 | Two compact rows of eight (UI-SPEC §2.2): full width with 3 px side margins, 48 dp per light, 24 px between rows; the current beat grows 15 % with a 2 px white ring, so it neither overlaps nor is cut off. Playing. |
 | 1.7.2.1 | 16 beats with counters | State | ✓ `1.7.2.1-Main-beats.per.bar-16-counters.html` | `ME-1`, `TM-4`, `TM-8`, `VI-2` · P2 | 1.7.2 with Time · Bar · Beat above the two rows of lights and the animation track below them, as 1.4.2; vertical spacing tightened so the page still fits. Playing. |
 | 1.8 | Vibration only | State | ✓ `1.8-Main-vibration.only.html` | `SN-8` · P3 | The Volume button stays in the action row, greyed out as disabled, with a vibration icon in place of the speaker: it shows the mode and does nothing on a tap. |
-| 1.9 | BPM entry | Sheet | `1.9-Main-bpm.entry.html` | `TP-5` · P1 | Opened by a long-press on the readout. A number field; letters rejected, values outside 1 to Maximum BPM clamped. |
+| 1.9 | BPM entry | Sheet | ✓ `1.9-Main-bpm.entry.html` | `TP-5` · P1 | Opened by a long-press on the readout. A number field; letters rejected, values outside 1 to Maximum BPM clamped. |
 | 1.11 | Save preset | Dialog | ✓ `1.11-Main-save.html` | `PR-1` · P1 | A name field, filled in with a generated name such as "74 bpm, 4 beats per bar", as Library-presets shows. Whether it can update the preset that was loaded is open (N4). |
 | 1.12 | Reset | Snackbar | ✓ `1.12-Main-reset.html` | `MO-5` · P1 | No confirmation: the pattern resets at once and the snackbar (0.6.2) offers Undo. What else Reset covers is open (UI-SPEC §12.7). |
 
@@ -444,7 +447,7 @@ editor, and 3.2 from Live mode. Changes apply at once and the back gesture keeps
 |---|---|---|---|---|---|
 | 3.1 | Tempo trainer | Sheet | ✓ `3.1-Main-tempo.trainer.html` | `ST-1`–`ST-4`, `ST-7`–`ST-9`, `TM-5` · P1 | Over view 1, stopped; it scrolls when it does not fit. Speed trainer, on or off: step BPM as one row, then Step every (N bars or N seconds), then Maximum tempo, a switch with a maximum BPM text field (off: the Max BPM preference); the start is the current tempo; up, down, or up then down. Mute bars/beats, on or off, with three checkboxes that can be combined: Regular bars (play N, mute M), Random bars and Random beats (up to a percentage of the time, and Increase over: Off, 30 s, 1 m, 2 m, 5 m). Count-in in bars or beats, the same setting as the timer's. Defaults (UI-SPEC §4.2): step 5 BPM, every 4 bars (1 to 99) or 30 seconds (1 to 600), each unit keeping its own number, maximum 135 BPM with its switch off, up; play 3 and mute 1, each 1 to 99; random 20 %, from 5 to 95 % in steps of 5. The file shows every switch and checkbox on, with the default numbers. |
 | 3.2 | Timer | Sheet | ✓ `3.2-Main-timer.html` | `TM-1`, `TM-2`, `TM-5` · P1 | Over view 1, stopped. Count-in: a switch and, while on, 1 to 99 bars or beats. Stop after: a switch and, while on, 1 to 9999 bars or a time up to 99:59; off, it never stops by itself. Turning a switch off keeps its values. No elapsed-time switch: it is a preference (5.2). The file shows Count-in at 1 bar and Stop after on Time at 00:00, which means no time is set; bars are `unit` and `value`, and a switch turned off is `switch="off"` with `off` on its length row. |
-| 3.3 | Volume & mixer | Sheet | `3.3-Main-volume.html`; Pattern mode `3.3-Patterns-volume.html` | `SN-3`–`SN-5` · P0 | Mute, the only one in the app; master volume from 0 to 150 %; accent, beat and subdivision faders, each 0 to 150 % and each name playing its sound (A, B and C in Pattern mode). Under the faders, a full-width **Restore mixer** button, greyed out when they all sit at 100 %: it sets the click faders back to 100 % at once, with no confirmation and an Undo snackbar (0.6.2), as Reset does (1.12). Master and mute are not touched. Gone in Vibration only. |
+| 3.3 | Volume & mixer | Sheet | ✓ `3.3-Main-volume.html`; Pattern mode ✓ `3.3-Patterns-volume.html` | `SN-3`–`SN-5` · P0 | Mute, the only one in the app; master volume from 0 to 150 %; accent, beat and subdivision faders, each 0 to 150 % and each name playing its sound (A, B and C in Pattern mode). Under the faders, a full-width **Restore mixer** button, greyed out when they all sit at 100 %: it sets the click faders back to 100 % at once, with no confirmation and an Undo snackbar (0.6.2), as Reset does (1.12). Master and mute are not touched. Gone in Vibration only. |
 
 ## 4. Library
 
@@ -475,11 +478,11 @@ behaviour is in UI-SPEC §5.
 | 4.5 | Live mode | Screen | ✓ `4.5-Library-live.html` | `PR-4`, `TM-4`, `TM-7`, `TM-8` · P1 | Full screen, with no bottom bar. The screen header (0.1.3): ←, the setlist name, and Setlist, which opens 4.5.6. The current item (0.2.6): its place, 2 / 5, its name, and its tempo and beats per bar. The beat lights, or the mini-grid for a pattern item (4.5.3); Bar and Beat, large; the Song and Setlist times; the live transport (0.4.7): Previous · Play/Pause · Stop · Stop setlist · Next. Bar, Beat and both times are always shown, whatever their preferences. Stop returns Bar, Beat and Song to 1 and 00:00, and the Setlist time keeps adding up; Stop setlist returns to the first item, with all four at 1 and 00:00 (`TM-7`). The file shows item 2 of 5 stopped. Mock only (`assets/live.mode.js`): the transport works through a sample setlist, with its count-ins, its Stop afters that move on to the next item, and its pattern item. |
 | 4.5.1 | Jump pending | State | prop `queued` | `PR-4` · P1 | A jump made while playing waits for the next bar: its key, Previous or Next, stays ringed in blue until the item changes. A row tapped in the setlist sheet (4.5.6) waits the same way, shown as queued there. |
 | 4.5.2 | Timer reached | State | in the 4.5 mock | `TM-7` · P2 | No stop-after countdown is shown. When an item's Stop after is reached, the next item starts at the end of that bar, with its count-in if it has one, or after the pause between items if the setlist has one (4.5.8); on the last item, playback stops, at the exact frame for a timer in seconds, even in the middle of a bar. In the mock, Slow blues moves on after 12 bars. |
-| 4.5.3 | Pattern item | State | `4.5.3-Library-live-pattern.html` | `PR-4` · P1 | An advanced preset shows the mini-grid in place of the lights, with its playhead while playing. The 4.5 mock reaches it with Next: Funk groove, item 3. |
+| 4.5.3 | Pattern item | State | ✓ `4.5.3-Library-live-pattern.html` | `PR-4` · P1 | An advanced preset shows the mini-grid in place of the lights, with its playhead while playing. The 4.5 mock reaches it with Next: Funk groove, item 3. Drawn static at bar 3, playing, with the slot being played outlined. |
 | 4.5.4 | ⋮ menu | Menu | `4.5.4-Library-live-menu.html` | — | Not drawn: the header has Setlist where UI-SPEC §6 has ⋮. Whether ⋮ stays beside it, and what it holds, is open (N7). |
-| 4.5.5 | Empty setlist | State | prop | `PR-4` · P1 | A setlist with no presets yet, pointing to its editor. |
+| 4.5.5 | Empty setlist | State | ✓ `4.5.5-Library-live-empty.html` | `PR-4` · P1 | No item, lights, counters or transport: the empty state (0.5.10) says the setlist has no presets, and Add presets opens its editor (4.4). Setlist goes from the header. Whether a setlist can be saved empty is open (N13). |
 | 4.5.6 | Setlist | Sheet | ✓ `4.5.6-Library-live-setlist.html` | `PR-4`, `TM-10` · P1 | Opened by Setlist in the header, over 4.5: the items in order, each with its position, name and BPM, the current one highlighted. A tap on a row jumps to it, at the next bar while playing (4.5.1); a long-press edits it (N7). Whether rows show beats per bar is open (UI-SPEC §12.2). Fixed under the title, above the items, the pause between items: an icon, its name and its value as m:ss, 0:05 in the file, or Off at 0; a tap opens an mm:ss field, up to 59:59, saved when confirmed (UI-SPEC §6). The file draws the sheet over item 2 of 5, stopped; the items do not scroll yet and the field is not drawn. |
-| 4.5.6.1 | Setlist maximized | State | `4.5.6.1-Library-live-setlist-maximized.html` | `PR-4` · P1 | The sheet dragged up to full screen, for a long setlist: one of 500 items must stay usable (§9). |
+| 4.5.6.1 | Setlist maximized | State | ✓ `4.5.6.1-Library-live-setlist-maximized.html` | `PR-4` · P1 | The sheet dragged up to full screen, for a long setlist: one of 500 items must stay usable (§9). Drawn with 20 items, opened on the current one, 14; the handle, the title and the pause row stay at the top, square corners. |
 | 4.5.7 | Count-in | State | ✓ `4.5.7-Library-live-countIn.html` | `TM-5`, `PR-4` · P1 | What is left of the count-in in place of Beat's value, in yellow, under the label Count-in: 2.4, 2.3 … 1.1 in bars, 4, 3, 2, 1 in beats. Bar, Song and Setlist stand still, and the Pause key is dimmed and off until the item starts (UI-SPEC §3). It plays on Play and whenever the item changes while playing. The file shows item 2 counting in its 2 bars after item 1 moved on by its Stop after, so the setlist time holds at 02:24; it plays from there. In the mock, Previous or Next during a count-in move at once, and the new item counts in from its start. |
 | 4.5.8 | Pause between items | State | ✓ `4.5.8-Library-live-waiting.html` | `TM-10` · P2 | The wait of UI-SPEC §3.1: item 3, Funk groove, already highlighted and shown, and Next in, the seconds left of the pause, in place of Beat's value, in blue so as not to be taken for the yellow count-in (the colour is open). Bar, Beat and Song at 1 and 00:00 and the Setlist time standing still, at 03:03 in the file; Pause on, Previous and Next start an item at once. The counters row (0.2.1) draws it with `next-in`. The file is static: item 3 of 5, Funk groove, with the 5 not counting down. |
 
@@ -533,7 +536,7 @@ Android draws these. Only the notification has content of ours to design.
 
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
-| 7.1 | Notification | System | `7.1-System-notification.html` | `BG-1`, `BG-2` · P0 | "Metronomy · 120 BPM · 4/4" with −5 · ⏸ · +5 · Stop; previous and next instead of ±5 in Live mode; fixed text when `show_bpm_in_notification` is off; paused; on the lock screen. A tap opens the app. UI-SPEC §7 writes "4/4", but the app has no time signature (DOMAIN §2). |
+| 7.1 | Notification | System | ✓ `7.1-System-notification.html` | `BG-1`, `BG-2` · P0 | Android's media template in the shade: "120 BPM", "4 beats per bar · Metronome", −5 · Pause · +5 and Stop. Paused shows Play and says Paused (#paused); Live mode shows the item, "With the band · 2 / 5 · 74 BPM", and Previous · Pause · Next (#live); fixed text "Metronome · Playing" with BPM in notification off (#off); the same card on the lock screen (#lock). A tap opens the app. No "4/4", which UI-SPEC §7 sketches: the app has no time signature (DOMAIN §2). |
 | 7.2 | Share sheet | System | — | `DP-1` | After Export (5.1.1). |
 | 7.3 | File picker | System | — | `DP-2`, `SN-9` | Import; adding a sound in My sounds (5.2.13). |
 | 7.4 | Bluetooth MIDI picker | System | — | `EX-3` | From 5.2.7. |
