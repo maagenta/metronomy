@@ -225,7 +225,8 @@ replaces the advanced pattern with it:
   when `clicksPerBeat` is 16 or less: 3 and 5 over 4 fit (15 clicks per beat), 7 and 8 over 9 do not
   (56), and 5 and 7 over 1 do not (35).
 
-Which voice takes which row is proposed in UI-SPEC.md §12.3 and still to confirm. Where the generator
+Voice A writes row A, Voice B row B and Voice C row C, in the order of the pickers (UI-SPEC.md
+§12.3, view 2.2). Where the generator
 is opened from is decided in [ADR-0015](adr/0015-polyrhythm-button-in-action-row.md).
 
 ### Invariants (property-tested — see TESTING.md §2)

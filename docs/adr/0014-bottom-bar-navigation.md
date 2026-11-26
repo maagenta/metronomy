@@ -1,6 +1,6 @@
 # ADR-0014 — Bottom-bar navigation, no top app bar
 
-- **Status:** Accepted; points 6 and 8 amended by [ADR-0015](0015-polyrhythm-button-in-action-row.md)
+- **Status:** Accepted; points 6 and 8 amended by [ADR-0015](0015-polyrhythm-button-in-action-row.md); point 5 amended on 2026-11-26 (the Menu's two tabs, UI-SPEC §2.2)
 - **Date:** 2026-11-02
 - **Supersedes:** none. The earlier layout (top mode row, app bar, side drawer, rotary wheel) was never recorded as a decision. It lived only in UI-SPEC.md and REQUIREMENTS.md.
 - **Amends:** the mode, tempo, mute, save, library and menu requirements in REQUIREMENTS.md (`MO-1`, `TP-2`, `TP-4`–`TP-6`, `SN-5`, `PR-1`, `PR-5`, `DP-1`, `DP-2`), and adds `MO-5`.
@@ -17,7 +17,7 @@ The design guide, [`UI/views/1-Main.html`](../UI/views/1-Main.html), drops the t
 2. **A bottom bar with four tabs:** Metronome (standard mode), Pattern (advanced mode), Library and Menu.
 3. **Metronome and Pattern are one screen with one state holder** ([ADR-0007](0007-compose-single-source-of-truth.md)). The mode is a field of the current state (DOMAIN.md §6).
 4. **Library holds Presets and Setlists** as two tabs at the top of the screen.
-5. **Menu holds** Preferences, Sounds, Import, Export, Help and About, which were the side drawer.
+5. **Menu holds** Preferences, Sounds, Import, Export, Help and About, which were the side drawer. *Amended 2026-11-26:* as two top tabs, General (Import, Export, Help, About) and Preferences, where the sounds are rows of the Sound group; there is no Sounds entry.
 6. **The action row** on the main screen is Save, Reset and Volume, in both modes. Volume is one volume for both modes and opens the Volume & mixer sheet, which holds the only mute control.
 7. **Tempo** is set with the ±1 / ±5 buttons and the slider. A long-press on the BPM readout types a value. There is no rotary wheel. Tap tempo is a button in the stats row.
 8. **The polyrhythm generator** is opened from the advanced view only.

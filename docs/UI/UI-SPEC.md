@@ -11,13 +11,13 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 | # | Screen | Route | Req |
 |---|---|---|---|
 | 1 | Main: standard and advanced | `metronome` | `MO-1`, `MO-2`, `MO-3` |
-| 2 | Rhythm editor (advanced) | `editor/rhythm` | `MO-3` |
+| 2 | Rhythm editor (advanced): a state of the Pattern tab, the grid maximized, with the bottom bar (§4.1) | — | `MO-3` |
 | 3 | Polyrhythm generator | sheet | `MO-4` |
 | 4 | Timer | sheet | `TM-1` |
 | 5 | Tempo trainer | sheet | `ST-1` |
 | 6 | Volume & mixer | sheet | `SN-3` |
 | 7 | BPM entry | sheet | `TP-5` |
-| 8 | Sound settings | `settings/sounds` | `SN-1` |
+| 8 | ~~Sound settings~~ retired: Sound set, Custom sound, My sounds and Panning are rows of the Sound group of Preferences (§4.4, §9) | — | `SN-1` |
 | 9 | Preferences | `settings` | `SE-1` |
 | 10 | Library: Presets tab | `library` | `PR-5` |
 | 11 | Library: Setlists tab | `library` | `PR-3` |
@@ -31,10 +31,10 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 | 19 | ~~Bar & beat counters~~ retired: rows of Preferences (§9) | — | `TM-8` |
 | 20 | Tempo percentages | `settings/percentages` | `TP-10` |
 | 21 | Key mapping | `settings/keys` | `EX-2` |
-| 22 | MIDI control | `settings/midi` | `EX-3` |
+| 22 | MIDI | `settings/midi` | `EX-3` |
 | 23 | My sounds | `settings/sounds/mine` | `SN-9` |
 
-Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Pattern share screen 1; Presets and Setlists share `library`. Menu: Preferences · Sounds · Import · Export · Help · About.
+Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Pattern share screen 1; Presets and Setlists share `library`. Menu: two top tabs, General (Import · Export · Help · About) and Preferences (§9).
 
 ---
 
@@ -79,8 +79,14 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   - **Metronome**: standard mode.
   - **Pattern**: advanced mode.
   - **Library**: presets and setlists, as two tabs at the top of the screen (screens 10 and 11, §5).
-  - **Menu**: Preferences, Sounds, Import, Export, Help and About, the former drawer. Opening
-    Preferences or Sounds stops playback ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
+  - **Menu**: two tabs at the top of the screen, as Library has. **General** holds Import and
+    Export, under Data, and Help and About, under App (view 5.1). **Preferences** is the whole list
+    of preferences (§9), the sound rows included (view 5.2). Opening Preferences stops playback
+    ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
+- **Hiding the controls** (`VI-8`). The chevron ∨ under the tempo marking hides the stats row,
+  the tempo trainer, the timer and the action row: Play, or Stop, stays alone in the centre, and the
+  lights, the counters and the tempo grow into the space, to be read from further away (view 1.5).
+  ∧ brings the controls back. In the Pattern tab the same chevron opens the rhythm editor (§4.1).
 - **Screens that open on top** (the editors, Live mode, Export, Help, About, the Preferences
   screens) have no bottom bar: a screen header with ← Back, and the back gesture, take the user back
   where they were (views 4.3, 5.1.1, 5.2.1). Nothing on them jumps to another tab by mistake.
@@ -219,7 +225,7 @@ presets right. Preference forces portrait or landscape (`BG-9`). No presets pane
   the next play (`TM-9`).
 - A pause landing exactly on a beat must not advance the timer.
 - The pause button is present whenever playing, even with no timer set.
-- From `COUNT_IN`, `PLAYING` or `PAUSED`, opening Preferences or Sound settings, or switching
+- From `COUNT_IN`, `PLAYING` or `PAUSED`, opening Preferences, or switching
   between the Metronome and Pattern tabs, goes to `IDLE` like Stop
   ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
 - These are the states the screen shows. The engine has no `COUNT_IN` of its own: a count-in is
@@ -254,7 +260,7 @@ engine's ([ADR-0020](../adr/0020-live-mode-switches-presets-in-one-run.md)).
   where it stopped.
 - **Stop** cancels the wait and leaves the cursor on the marked item, stopped. The setlist time
   keeps what it had, as in any Stop (`TM-7`); Stop setlist takes the setlist back to its first item.
-- Opening Preferences or Sound settings goes to `IDLE`, as in the other states
+- Opening Preferences goes to `IDLE`, as in the other states
   ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
 
 **The `Ended` mark and `WAITING`.** The engine writes `Ended` when a timer runs out and when
@@ -419,9 +425,11 @@ beats/clicks dropdowns, tap tempo, start/stop, and a save button. Saving stores 
 state — tempo, metre, subdivision, accents, mode, tempo trainer and timer settings — under its
 name (`PR-1`). Sound is global and not part of a preset.
 
-### 4.4 Sound settings (`SN-1`, `SN-2`, `SN-6`, `SN-9`)
+### 4.4 Sound rows (`SN-1`, `SN-2`, `SN-6`, `SN-9`)
 
-Global: the same sound for every preset ([PREFERENCES.md §2](../PREFERENCES.md#2-sound)). Opened from Menu → Sounds (§2.2).
+Global: the same sound for every preset ([PREFERENCES.md §2](../PREFERENCES.md#2-sound)). Not a
+screen of its own: Sound set, Custom sound, My sounds and Panning are rows of the Sound group of
+Preferences (§9, view 5.2), each opening its own screen or dialog.
 Opening it stops playback, so the previews below never sound over the metronome; tickwave plays
 them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
 
@@ -466,9 +474,7 @@ slider until the sound and the visuals line up, and mentions Bluetooth speakers 
 the usual cause. The offset moves the visuals; it does not change timing accuracy (see
 [ENGINE.md §6](../ENGINE.md)).
 
-Below it, the audio buffer — Minimum, Low latency, Balanced or Stable; Minimum only where the app
-can count dropouts (PREFERENCES *Audio buffer*) — with one line saying that a larger
-buffer delays the start, never the spacing of the clicks.
+The audio buffer is not here: it is a row of its own in the Sound group (§9).
 
 ### 4.6 Setlist editor (`PR-3`, `PR-6`)
 
@@ -539,7 +545,7 @@ The only screen designed to be read at two metres under stage lighting.
   [PREFERENCES.md](../PREFERENCES.md#elapsed-time)): the **song** time, which restarts when the
   current item changes, and the **setlist** time, smaller, which adds up every item played since
   live mode opened or since the last stop. A change of item and a pause keep the setlist time; a
-  stop resets it, and so does leaving live mode. Where the setlist time sits is open (§12).
+  stop resets it, and so does leaving live mode. It sits beside the song time, its value in grey (view 4.5).
 - A stop — the Stop key, or the end of the last item — returns Bar, Beat and both times to 1
   and 00:00. Neither Keep after stop nor the bar counter reset applies in live mode (`TM-8`,
   `TM-9`).
@@ -647,9 +653,21 @@ showing the rows of [PREFERENCES.md](../PREFERENCES.md) in the same order. What 
 its control and its edge cases are defined there; names, types and defaults in
 [DATA-FORMAT.md §3](../DATA-FORMAT.md).
 
-- In the Sound group, the rows open Sound settings (4.4), My sounds (4.4) and Audio latency (4.5)
-  as their own screens. Vibration stays in the group itself, because Vibration only hides Sound settings.
-- Tempo percentages, Key mapping and MIDI control open as sub-screens (screens 20 to 22).
+- **Search** (`SE-6`). A search field above the groups narrows the list as each letter is typed: a
+  row stays when its title or subtitle holds the words, ignoring case and accents, under its group
+  header; a group with no row left goes. Rows keep working in the results. Only rows are searched,
+  not what is inside the screens they open (views 5.2, 5.2.12).
+- In the Sound group, Sound set, Custom sound and My sounds open their own screens (4.4), and
+  Latency offset opens Audio latency (4.5). **Audio buffer** is a row of its own: Minimum, Low
+  latency, Balanced or Stable, in a single-choice dialog, Minimum only where the app can count
+  dropouts, with one line saying that a larger buffer delays the start, never the spacing of the
+  clicks (PREFERENCES *Audio buffer*, view 5.2.8). Vibration stays in the group itself, because
+  Vibration only hides the sound rows.
+- Tempo percentages and Key mapping open as sub-screens (screens 20 and 21).
+- **MIDI** is one row of the Controls group, split as Android's Wi-Fi row: its switch turns MIDI on
+  or off without leaving the list, and the rest of the row opens the MIDI screen (screen 22). There,
+  Use MIDI is the main switch at the top; off, the default, the channel, the devices and the actions
+  under it are greyed out and keep their values (views 5.2.7 to 5.2.7.3).
 - The counters are rows of the Visuals group: Beat counter, Bar counter, Reset bar counter, then
   Elapsed time and Keep after stop. Reset bar counter shows its value — "Never" for 0 — and opens
   a number dialog.
@@ -714,23 +732,22 @@ Open questions this spec does not decide yet:
 
 1. **Beats and clicks input.** Resolved: Beats/bar and Clicks/beat are dropdowns in the stats row,
    1 to 16 each (`ME-1`, `ME-2`). No separate screen.
-2. **Live mode row content.** Section 6 shows position, title and BPM. The time signature is not
-   shown. Decide whether it should be.
-3. **Polyrhythm generator.** Its button is in the Pattern tab's action row (§2.2,
-   [ADR-0015](../adr/0015-polyrhythm-button-in-action-row.md)). The mock (2.2) gives Voice A row A,
-   Voice B row B and Voice C row C, in the order of the pickers, and labels each number in its
-   row's colour. To confirm (DOMAIN.md §5.3).
+2. ~~**Live mode row content.**~~ Resolved: position, title and BPM only; the current item shows its
+   beats per bar above, in the beat display (§6, view 4.5.6).
+3. ~~**Polyrhythm generator.**~~ Resolved: Voice A writes row A, Voice B row B and Voice C row C, in
+   the order of the pickers, each number in its row's colour (view 2.2, DOMAIN.md §5.3,
+   [ADR-0015](../adr/0015-polyrhythm-button-in-action-row.md) for its button).
 4. ~~**Beat animation.**~~ Resolved: a line under the beat lights with a ball, behind a preference
    that is off by default, in the Metronome tab only (§2.2, PREFERENCES *Beat animation*).
 5. ~~**Tempo % buttons.**~~ Resolved: they take the place of the stats row while playing, with no
    swipe, and a tap animates the tempo slider (§2.2).
-6. **Wheel.** The guide has no wheel, so `TP-2` is retired and tempo is set by the ±1 / ±5 buttons
-   and the slider. `TP-5` now uses long-press on the BPM readout only. Confirm.
+6. ~~**Wheel.**~~ Resolved: no wheel; `TP-2` is retired. The tempo is set by ±1 / ±5, the slider,
+   Tap tempo and a long-press on the BPM readout to type it (`TP-5`, view 1.9).
 7. ~~**Reset scope.**~~ Resolved: a tap resets the pattern; holding it until its ring is full, 1.5 s,
    resets the tempo too, to 120 BPM; Undo either way (§2.2).
-8. **Mute and flash.** The main screen has no one-tap mute (it is in the Volume sheet only) and no
-   flash shortcut. `SN-5` is changed to match. Confirm, or add a shortcut back.
+8. ~~**Mute and flash.**~~ Resolved: no shortcut on the main screen. Mute is in the Volume sheet,
+   one tap away, and the flash switch in Preferences (`SN-5`, `VI-4`).
 9. **Tablet and landscape.** The guide covers phone portrait only. §2.3 and §2.4 must be redone to
    fit the bottom bar.
-10. **Setlist time in live mode.** Where the second time goes (§6): in the header beside the
-    setlist name, in the beat display under the song time, or in the bottom bar.
+10. ~~**Setlist time in live mode.**~~ Resolved: beside the song time, in the counters row of the
+    beat display, its value in grey (§6, view 4.5).

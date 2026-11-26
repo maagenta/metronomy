@@ -78,6 +78,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | VI-5 | Silent operation | Sound can be muted entirely and the app used on visual cues alone. | P0 |
 | VI-6 | Light & dark themes | Material 3 theming, dynamic colour, follows system setting. | P1 |
 | VI-7 | Large-font support | Layout survives "large"/"huge" system font sizes. | P2 |
+| VI-8 | Hide controls | The chevron under the tempo marking hides the stats row, the tempo trainer, the timer and the action row, leaving Play or Stop alone in the centre and the lights, counters and tempo larger; the chevron brings them back (UI-SPEC §2.2). | P2 |
 
 ## 6. Tempo trainer
 
@@ -176,6 +177,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 | SE-3 | Long-press help | Press and hold any control or icon to get a description of what it does. Holding never does the control's action, except Reset: held on until its ring fills, it resets the tempo too (`MO-5`). | P2 |
 | SE-4 | Onboarding | First-run flow introducing modes and the main controls. | P2 |
 | SE-5 | Help page | Help/manual screen with a feedback contact route. No video tutorials. | P2 |
+| SE-6 | Preferences search | A search field above the groups of Preferences narrows the list to the rows whose title or subtitle holds the words, ignoring case and accents (UI-SPEC §9). | P2 |
 
 ## 14. Distribution and licensing
 
@@ -230,6 +232,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | The rhythm editor | **Opens with the chevron or a tap on the mini-grid**, and over the preset editor from its mini-grid. Reset at the top left, Mixer (Volume & mixer) at the top right; no Polyrhythm, which stays in the Pattern tab's action row. | [UI-SPEC.md §4.1](UI/UI-SPEC.md) |
 | Beat animation | **A line under the lights, with a ball that crosses it once per beat.** A switch in Preferences > Visuals, off by default; Metronome tab only. | [PREFERENCES.md](PREFERENCES.md#beat-animation) |
 | Reset | **A tap resets the pattern; holding it 1.5 s, until its ring fills, resets the tempo too**, to 120 BPM, the default tempo. Undo either way. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
+| Shape of the Menu tab | **Two top tabs**: General (Import, Export, Help, About) and Preferences, the sound rows included; no Sounds entry and no Sound settings screen. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Editing from Live mode | **None but the pause between items.** A tap on a row jumps to it; no long-press edit and no ⋮ menu. Presets and items are edited in Library; the pause is in both the Setlist sheet and the setlist editor. | [UI-SPEC.md §6](UI/UI-SPEC.md) |
 | Two presets, or two setlists, with the same name | **Not allowed.** A taken name cannot be saved; copies and imports get " (2)". A setlist may be empty. | [ADR-0034](adr/0034-preset-and-setlist-names-are-unique.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |

@@ -34,7 +34,7 @@ mt-action-row{display:contents !important}
       this.innerHTML = `<div id='gxcjt' style="display: flex; justify-content: space-between; align-items: center; padding: 0 44px; margin-top: 15px; flex-shrink: 0${more}">
 ${mt.iconButton({ label: "Save preset", icon: icons.save })}
 ${mt.iconButton({ label: "Reset", icon: icons.reset })}${polyrhythm}
-${this.hasAttribute("vibration") ? mt.iconButton({ label: "Volume, unavailable: vibration only", icon: icons.vibration, style: "color: #5e5d5a" }) : mt.iconButton({ label: "Sound", icon: icons.sound })}
+${this.hasAttribute("vibration") ? mt.iconButton({ label: "Volume, unavailable: vibration only", icon: icons.vibration, style: "color: #5e5d5a" }) : mt.iconButton({ label: "Volume", icon: icons.sound })}
 </div>`;
     }
   });

@@ -7,6 +7,8 @@
 //   value   the current value, in blue.
 //   switch  on | off: a switch (0.0.8) instead of a value.
 //   link    a › (0.0.3) instead of a value: the row opens a screen.
+//           With switch too, a split row, as Android's Wi-Fi row: the text opens the screen, and a
+//           thin divider sets off the switch, which turns it on or off without opening it (MIDI).
 //   icon    rest: an icon before the title, in blue: the quarter rest of music notation, a filled
 //           glyph, the sign of silence, for the pause between items of the
 //           setlist sheet (4.5.6). Not two bars, which read as the Pause key. None by default.
@@ -28,7 +30,10 @@ mt-preference-row{display:contents !important}
     render() {
       const more = this.getAttribute("style") ? ";" + this.getAttribute("style") : "";
       const detail = this.hasAttribute("detail") ? `<div style="margin-top:4px;font-size:14px;color:#9a9a9a">${this.getAttribute("detail")}</div>` : "";
-      const end = this.hasAttribute("switch") ? mt.switch({ on: this.getAttribute("switch") === "on" })
+      const sw = this.hasAttribute("switch") ? mt.switch({ on: this.getAttribute("switch") === "on" }) : "";
+      const end = this.hasAttribute("switch") && this.hasAttribute("link")
+        ? `<span aria-hidden="true" style="flex-shrink:0;width:1px;height:32px;background:#4a4845;margin-right:4px"></span>${sw}`
+        : this.hasAttribute("switch") ? sw
         : this.hasAttribute("link") ? mt.chevron
         : `<span style="flex-shrink:0;font-size:15px;color:#6bb7d9">${this.getAttribute("value") ?? ""}</span>`;
       const icon = this.getAttribute("icon") === "rest"

@@ -42,6 +42,7 @@
     "0.5.8-Item.row.js",
     "0.5.9-Row.menu.js",
     "0.5.10-Empty.state.js",
+    "0.5.11-Main.switch.js",
     "0.6.1-Help.tip.js",
     "0.6.2-Snackbar.js",
     "0.6.4-Screen.flash.js",

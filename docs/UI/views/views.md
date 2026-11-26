@@ -118,7 +118,8 @@ Components (Shared Pieces)
 │   ├── 0.5.7 Preference row .................... ✓ 0.5.7-Preference.row.js
 │   ├── 0.5.8 Item row .......................... ✓ 0.5.8-Item.row.js
 │   ├── 0.5.9 Row menu .......................... ✓ 0.5.9-Row.menu.js
-│   └── 0.5.10 Empty state ...................... ✓ 0.5.10-Empty.state.js
+│   ├── 0.5.10 Empty state ...................... ✓ 0.5.10-Empty.state.js
+│   └── 0.5.11 Main switch ...................... ✓ 0.5.11-Main.switch.js
 ├── 0.6  Feedback
 │   ├── 0.6.1 Long-press help ................... ✓ 0.6.1-Help.tip.js
 │   ├── 0.6.2 Snackbar .......................... ✓ 0.6.2-Snackbar.js
@@ -236,8 +237,10 @@ Views
 │   │   ├── 5.2.5 tempo percentages ............. ✓ 5.2.5-Menu-Preferences-tempo.percentages.html (#error)
 │   │   ├── 5.2.6 key mapping ................... ✓ 5.2.6-Menu-Preferences-key.mapping.html (#moved)
 │   │   │   └── 5.2.6.1 press a key ............. ✓ 5.2.6.1-Menu-Preferences-key.mapping-listen.html (#refused)
-│   │   ├── 5.2.7 MIDI mapping .................. ✓ 5.2.7-Menu-Preferences-midi.mapping.html
-│   │   │   └── 5.2.7.1 learn ................... ✓ 5.2.7.1-Menu-Preferences-midi.mapping-learn.html
+│   │   ├── 5.2.7 MIDI .......................... ✓ 5.2.7-Menu-Preferences-midi.html
+│   │   │   ├── 5.2.7.1 learn ................... ✓ 5.2.7.1-Menu-Preferences-midi-learn.html
+│   │   │   ├── 5.2.7.2 channel ................. ✓ 5.2.7.2-Menu-Preferences-midi-channel.html
+│   │   │   └── 5.2.7.3 off ..................... ✓ 5.2.7.3-Menu-Preferences-midi-off.html
 │   │   ├── 5.2.8 single choice ................. ✓ 5.2.8-Menu-Preferences-choice.html (#panning … #tablet)
 │   ├── 5.2.9 slider ........................ ✓ 5.2.9-Menu-Preferences-slider.html (#cutoff, #never)
 │   ├── 5.2.10 number ....................... ✓ 5.2.10-Menu-Preferences-number.html (#error)
@@ -346,7 +349,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
-| 0.4.1 | Collapse chevron | ✓ `0.4.1-Collapse.chevron.js` | every Metronome and Pattern file | not in the docs | The chevron that hides the stats, transport and action rows; pointing up in the `collapsed` view (1.5, 1.5.1); the small one of the `maximized` grid (2.1, 2.1.2). |
+| 0.4.1 | Collapse chevron | ✓ `0.4.1-Collapse.chevron.js` | every Metronome and Pattern file | `VI-8` | The chevron that hides the stats, transport and action rows; pointing up in the `collapsed` view (1.5, 1.5.1); the small one of the `maximized` grid (2.1, 2.1.2). |
 | 0.4.2 | Stats row | ✓ `0.4.2-Stats.row.js` | 1, 1.4, 1.8, 2, 3.1, 3.2; later 4.3 | `TP-6`, `TP-7` | Beats/bar and Clicks/beat as dropdowns (0.0.16), each listing 1 to 16, with the chosen value shown; Tap tempo, while stopped. |
 | 0.4.3 | Transport row | ✓ `0.4.3-Transport.row.js` | every Metronome file, 2, 2.3; later 4.3 | `ST-5`, `TM-1`, `TM-3`, `TM-5` | Tempo trainer · Play (0.0.7) · Timer; `playing`: Stop and Pause; with `paused`, ▶ (Resume) in Pause's place; with `count-in`, what is left of it (0.0.11) in place of Pause (1.2.2, 1.2.3). `timer-left`: what is left of Stop after under that button, in blue after a small hourglass, "1:30" or "12 bars"; a tap does nothing (1.2, 1.2.1). `collapsed`: Play or Stop alone, centred (1.5, 1.5.1). |
 | 0.4.4 | Action row | ✓ `0.4.4-Action.row.js` | 1–1.4.3, 1.7.1–1.8, 2, 2.3, 3.1, 3.2; later 4.3 | `PR-1`, `MO-5`, `MO-4`, `SN-4`, `SN-5`, `SN-8` | Save · Reset · Volume, icon buttons (0.0.6), with Polyrhythm before Volume in the Pattern tab (`polyrhythm`). In Vibration only, Volume is greyed out with a vibration icon (`vibration`, 1.8). |
@@ -365,10 +368,11 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.5.4 | Setlist row | ✓ `0.5.4-Setlist.row.js` | 4.2, 4.2.1, 4.2.2, 5.1.1 | `PR-3`, `PR-6`, `DP-1` | Name and ⋮ (0.0.4); every second row a shade darker. With `select`, a checkbox (0.0.14) before the name in place of ⋮, a ticked row a shade lighter; `detail` adds a grey line under the name, "6 presets" (5.1.1). |
 | 0.5.5 | Add button | ✓ `0.5.5-Add.button.js` | 4.1, 4.1.1, 4.1.3–4.1.6, 4.2, 5.2.13 | `PR-3` | The round + button over the list. |
 | 0.5.6 | Link row | ✓ `0.5.6-Link.row.js` | 4.4, 5.1, 5.3, 5.4 | `DP-1`, `DP-2`, `SE-5`, `PR-3` | An icon, a title, a subtitle and › (0.0.3): the row opens a screen. With `plain`, no ›: the row does something in place, as Create new preset in 4.4.. More icons for Help and About: guide, feedback, privacy, licences, code; with `external`, ↗ in place of ›, for a row that opens the browser or another app. |
-| 0.5.7 | Preference row | ✓ `0.5.7-Preference.row.js` | 3.1, 3.2, 4.4, 4.5.6, 5.2; later 5.2.1–5.2.7 | `SE-1`, `TM-10` | A title, an optional subtitle, and a value, a switch (0.0.8) or › (0.0.3); or the title alone, over other controls in a sheet. With `icon="rest"`, an icon before the title, the quarter rest of music notation (the zigzag with a curl), as the pause between items has it in 4.5.6. |
+| 0.5.7 | Preference row | ✓ `0.5.7-Preference.row.js` | 3.1, 3.2, 4.4, 4.5.6, 5.2; later 5.2.1–5.2.7 | `SE-1`, `TM-10` | A title, an optional subtitle, and a value, a switch (0.0.8) or › (0.0.3); with both a switch and a link, a split row: the text opens the screen and the switch, behind a divider, turns it on or off (MIDI); or the title alone, over other controls in a sheet. With `icon="rest"`, an icon before the title, the quarter rest of music notation (the zigzag with a curl), as the pause between items has it in 4.5.6. |
 | 0.5.8 | Item row | ✓ `0.5.8-Item.row.js` | 4.4, 4.5.6 | `PR-4`, `PR-3` | A row of the setlist sheet in Live mode: the item's place, its name, cut with … when it does not fit, and its tempo. The current item has a blue ▶ before its place and a lighter row; `queued` rings the place of an item that a jump waits for (4.5.1). With `handle`, a row of the setlist editor (4.4): no ▶ column, and a ≡ at the right to drag it. |
 | 0.5.9 | Row menu | ✓ `0.5.9-Row.menu.js` | 4.1.1, 4.2.1, 5.2.1 | `PR-6`, `SN-1` | The menu that a row's ⋮ (0.0.4) opens, under it at the right: one line per action. A tap on an action does it; a tap anywhere else closes it. Drawn first for My sets: Rename, Copy to Custom, Delete. |
 | 0.5.10 | Empty state | ✓ `0.5.10-Empty.state.js` | 4.1.5, 4.1.6, 4.2.4, 4.5.5 | `PR-5`, `PR-6` | A large grey icon in a circle (presets, setlists or search), a heading and a line that says what to do, centred under the tabs. One design for both lists and for a search that finds nothing. `action` adds a filled blue button: Add presets in 4.5.5. |
+| 0.5.11 | Main switch | ✓ `0.5.11-Main.switch.js` | 5.2.7–5.2.7.3 | `EX-3` | The switch at the top of a screen that turns the whole feature on or off, as Android's settings have it: a wide rounded bar, tinted while on. |
 
 ### 0.6 Feedback
 
@@ -428,7 +432,7 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 | 1.4.1 | Counters playing | State | ✓ `1.4.1-Main-counters-playing.html` | `TM-8` · P2 | Bar and Beat while playing, as 1.1. |
 | 1.4.2 | Counters with elapsed time | State | ✓ `1.4.2-Main-counters-elapsed.time.html` | `TM-4`, `TM-8` · P2 | Time · Bar · Beat in three equal columns. |
 | 1.4.3 | Elapsed time alone | State | ✓ `1.4.3-Main-counters-elapsed.time.alone.html` | `TM-4` · P2 | Time on its own, centred, with Bar and Beat off; playing. |
-| 1.5 | Controls collapsed | State | ✓ `1.5-Main-buttons.hidden.html` | not in the docs | The chevron hides the stats row, the tempo trainer, the timer and the action row. Play stays, centred, and the counters and the elapsed time grow. |
+| 1.5 | Controls collapsed | State | ✓ `1.5-Main-buttons.hidden.html` | `VI-8` · P2 | The chevron hides the stats row, the tempo trainer, the timer and the action row. Play stays, centred, and the counters and the elapsed time grow. |
 | 1.5.1 | Collapsed, with elapsed time | State | ✓ `1.5.1-Main-buttons.hidden-elapsed.time.html` | `TM-4` · P2 | Time takes its own row above Bar and Beat: at that size 00:00 does not fit a third of the width. Playing, with the current beat lit. |
 | 1.6 | Tempo % buttons | State | ✓ in `1.1-Main-playing.html` | `TP-9` · P1 | Five buttons, four editable and a fixed 100 %, in place of Beats/bar, Clicks/beat and Tap tempo while playing; the active one filled. No swipe. A tap animates the tempo slider to the new tempo: not drawn, the mockups are static. |
 | 1.7 | Beats per bar limits | State | prop `beats-per-bar` | `ME-1` · P0 | The two ends of the 1–16 range, below. |
@@ -458,7 +462,7 @@ polyrhythm button appears only here, in the action row between Reset and Volume
 | 2.1 | Rhythm editor | State | ✓ `2.1-Patterns-maximized.html` | `MO-3` · P1 | The grid maximized: A/B/C labels (a tap plays the sound), beat numbers and separators, playhead; a Mixer button; Beats/bar · Play · Clicks/beat; a − BPM + strip. A tap on a cell turns that sound on or off. While playing, the grid scrolls by itself to follow the playhead (UI-SPEC §4.1); the static mockup cannot show it. It opens with the chevron ∨, as 1.5, or a tap on the mini-grid; ∧ goes back. Reset (0.4.8) at the top left, Mixer at the top right; Polyrhythm stays in the Pattern tab (N8). |
 | 2.1.1 | Reset grid | Snackbar | ✓ `2.1.1-Patterns-maximized-reset.html` | `MO-5` · P1 | Back to the standard pattern (DOMAIN §5.2). Its button is ↺ at the top left of the editor (0.4.8, N8); no confirmation, and the Undo snackbar as in 1.12. |
 | 2.1.2 | Editor with counters | State | ✓ `2.1.2-Patterns-maximized-counters.html` | `TM-4`, `TM-8` · P2 | The counters row, Time · Bar · Beat, across the top beside Mixer. |
-| 2.2 | Polyrhythm generator | Sheet | ✓ `2.2-Patterns-polyrhythm.html` | `MO-4` · P1 | Three pickers in one centred row: Voice A (the pulse, beats per bar), Voice B and Voice C, each number in the colour of its row in the mini-grid; Voice C is optional, "-" by default, which makes it a two-voice polyrhythm; a caption such as "4 over 6", and below it the clicks per beat, lcm(A, B, C) ÷ A (2 here); only combinations that fit are offered; a line saying the grid will be replaced with no undo; Generate. Which voice takes which row: UI-SPEC §12.3. |
+| 2.2 | Polyrhythm generator | Sheet | ✓ `2.2-Patterns-polyrhythm.html` | `MO-4` · P1 | Three pickers in one centred row: Voice A (the pulse, beats per bar), Voice B and Voice C, each number in the colour of its row in the mini-grid; Voice C is optional, "-" by default, which makes it a two-voice polyrhythm; a caption such as "4 over 6", and below it the clicks per beat, lcm(A, B, C) ÷ A (2 here); only combinations that fit are offered; a line saying the grid will be replaced with no undo; Generate. Voice A writes row A, B row B, C row C (UI-SPEC §12.3). |
 | 2.3 | Pattern playing | State | ✓ `2.3-Patterns-playing.html` | `MO-3` · P1 | As 1.1, in the Pattern tab: Stop, Pause, the tempo % buttons, and the playhead on the mini-grid. |
 
 ## 3. Sheets
@@ -507,7 +511,7 @@ behaviour is in UI-SPEC §5.
 | 4.5.3 | Pattern item | State | ✓ `4.5.3-Library-live-pattern.html` | `PR-4` · P1 | An advanced preset shows the mini-grid in place of the lights, with its playhead while playing. The 4.5 mock reaches it with Next: Funk groove, item 3. Drawn static at bar 3, playing, with the slot being played outlined. |
 | 4.5.4 | ~~⋮ menu~~ | — | — | — | Dropped: the header has Setlist and no ⋮; Live mode edits nothing but the pause between items (N7, UI-SPEC §6). |
 | 4.5.5 | Empty setlist | State | ✓ `4.5.5-Library-live-empty.html` | `PR-4` · P1 | No item, lights, counters or transport: the empty state (0.5.10) says the setlist has no presets, and Add presets opens its editor (4.4). Setlist goes from the header. A setlist may be saved empty, and deleting its last preset leaves it empty (ADR-0033, ADR-0034). |
-| 4.5.6 | Setlist | Sheet | ✓ `4.5.6-Library-live-setlist.html` | `PR-4`, `TM-10` · P1 | Opened by Setlist in the header, over 4.5: the items in order, each with its position, name and BPM, the current one highlighted. A tap on a row jumps to it, at the next bar while playing (4.5.1), and that is all a row does: no long-press edit (N7). Whether rows show beats per bar is open (UI-SPEC §12.2). Fixed under the title, above the items, the pause between items: an icon, its name and its value as m:ss, 0:05 in the file, or Off at 0; a tap opens an mm:ss field, up to 59:59, saved when confirmed (UI-SPEC §6). The same row is in the setlist editor (4.4). The file draws the sheet over item 2 of 5, stopped; the items do not scroll yet and the field is not drawn. |
+| 4.5.6 | Setlist | Sheet | ✓ `4.5.6-Library-live-setlist.html` | `PR-4`, `TM-10` · P1 | Opened by Setlist in the header, over 4.5: the items in order, each with its position, name and BPM, the current one highlighted. A tap on a row jumps to it, at the next bar while playing (4.5.1), and that is all a row does: no long-press edit (N7). Rows show no beats per bar: the current item shows them above (UI-SPEC §12.2). Fixed under the title, above the items, the pause between items: an icon, its name and its value as m:ss, 0:05 in the file, or Off at 0; a tap opens an mm:ss field, up to 59:59, saved when confirmed (UI-SPEC §6). The same row is in the setlist editor (4.4). The file draws the sheet over item 2 of 5, stopped; the items do not scroll yet and the field is not drawn. |
 | 4.5.6.1 | Setlist maximized | State | ✓ `4.5.6.1-Library-live-setlist-maximized.html` | `PR-4` · P1 | The sheet dragged up to full screen, for a long setlist: one of 500 items must stay usable (§9). Drawn with 20 items, opened on the current one, 14; the handle, the title and the pause row stay at the top, square corners. |
 | 4.5.7 | Count-in | State | ✓ `4.5.7-Library-live-countIn.html` | `TM-5`, `PR-4` · P1 | What is left of the count-in in place of Beat's value, in yellow, under the label Count-in: 2.4, 2.3 … 1.1 in bars, 4, 3, 2, 1 in beats. Bar, Song and Setlist stand still, and the Pause key is dimmed and off until the item starts (UI-SPEC §3). It plays on Play and whenever the item changes while playing. The file shows item 2 counting in its 2 bars after item 1 moved on by its Stop after, so the setlist time holds at 02:24; it plays from there. In the mock, Previous or Next during a count-in move at once, and the new item counts in from its start. |
 | 4.5.8 | Pause between items | State | ✓ `4.5.8-Library-live-waiting.html` | `TM-10` · P2 | The wait of UI-SPEC §3.1: item 3, Funk groove, already highlighted and shown, and Next in, the seconds left of the pause, in place of Beat's value, in blue so as not to be taken for the yellow count-in (the colour is open). Bar, Beat and Song at 1 and 00:00 and the Setlist time standing still, at 03:03 in the file; Pause on, Previous and Next start an item at once. The counters row (0.2.1) draws it with `next-in`. The file is static: item 3 of 5, Funk groove, with the 5 not counting down. |
@@ -539,9 +543,11 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.2.5 | Tempo percentages | Screen | ✓ `5.2.5-Menu-Preferences-tempo.percentages.html` | `TP-10` · P2 | Four number fields and a fixed 100 %. A rejected value (outside 10–200, repeated, or 100) says why and keeps the old one. |
 | 5.2.6 | Key mapping | Screen | ✓ `5.2.6-Menu-Preferences-key.mapping.html` | `EX-2` · P3 | The nine actions, each with its keys as chips with ×, and Add key; Reset. |
 | 5.2.6.1 | Press a key | Dialog | ✓ `5.2.6.1-Menu-Preferences-key.mapping-listen.html` | `EX-2` · P3 | Waits for a key. Back, Home, Power, the app switcher and media keys are refused, with the reason. |
-| 5.2.7 | MIDI mapping | Screen | ✓ `5.2.7-Menu-Preferences-midi.mapping.html` | `EX-3` · P3 | The connected devices and Add Bluetooth device (7.4); the actions with their Note or CC inputs and a Learn button. |
-| 5.2.7.1 | Learn | State | ✓ `5.2.7.1-Menu-Preferences-midi.mapping-learn.html` | `EX-3` · P3 | Waiting for the next Note On or CC. |
-| 5.2.8 | Single choice | Dialog | ✓ `5.2.8-Menu-Preferences-choice.html` | `EN-2`, `VI-6`, `BG-9`, `SN-6`, `SN-8`, `EX-3` · P1 | One template for Panning, Audio buffer, Vibration, Vibration strength, Theme, MIDI channel and Tablet orientation. Audio buffer adds one line: a larger buffer delays the start, never the spacing. |
+| 5.2.7 | MIDI | Screen | ✓ `5.2.7-Menu-Preferences-midi.html` | `EX-3` · P3 | Everything about MIDI, opened by the MIDI row of Preferences, whose own switch turns it on or off. Use MIDI at the top (0.5.11); Channel (5.2.7.2); the connected devices and Add Bluetooth device (7.4); the actions with their Note or CC inputs and a Learn button. |
+| 5.2.7.1 | Learn | State | ✓ `5.2.7.1-Menu-Preferences-midi-learn.html` | `EX-3` · P3 | Waiting for the next Note On or CC. |
+| 5.2.7.2 | Channel | Dialog | ✓ `5.2.7.2-Menu-Preferences-midi-channel.html` | `EX-3` · P3 | All, or one of 1 to 16, in the single-choice dialog of 5.2.8. |
+| 5.2.7.3 | MIDI off | State | ✓ `5.2.7.3-Menu-Preferences-midi-off.html` | `EX-3` · P3 | Use MIDI off, the default: a line says what it is for, and the rest is greyed out, keeping its values. |
+| 5.2.8 | Single choice | Dialog | ✓ `5.2.8-Menu-Preferences-choice.html` | `EN-2`, `VI-6`, `BG-9`, `SN-6`, `SN-8`, `EX-3` · P1 | One template for Panning, Audio buffer, Vibration, Vibration strength, Theme and Tablet orientation, and the MIDI channel (5.2.7.2). Audio buffer adds one line: a larger buffer delays the start, never the spacing. |
 | 5.2.9 | Slider | Dialog | ✓ `5.2.9-Menu-Preferences-slider.html` | `TP-1`, `VI-3` · P0 | Maximum BPM, 300–900; Animation cutoff, whose top reads "Never". Both move in steps of 10. |
 | 5.2.10 | Number | Dialog | ✓ `5.2.10-Menu-Preferences-number.html` | `TM-8` · P2 | The bar counter reset, 0 to 999 bars; a line says that 0 means never. An empty or invalid entry is rejected and the old value kept. |
 | 5.2.11 | Flash warning | Dialog | ✓ `5.2.11-Menu-Preferences-flash.warning.html` | `VI-4` · P2 | The photosensitivity warning, every time the flash is turned on. Cancel leaves it off. |
@@ -615,29 +621,27 @@ tooltip (0.6.1), stepper. Drawn with Import and Export (5.1.1 to 5.1.5): the pro
 
 To settle one way or the other before building:
 
-1. **Menu.** Two top tabs, General and Preferences, where UI-SPEC §2.2 and ADR-0014 list six
-   entries. All six are covered (Help and About are rows of General), but the shape
-   differs: record it in ADR-0014 or UI-SPEC.
-2. **Sound settings** (UI-SPEC screen 8) is no longer a screen: Sound set, Custom sound, My sounds
-   and Panning are rows of the Sound group in Preferences.
-3. **MIDI control** (screen 22) is rows in Preferences, not a sub-screen. Only MIDI mapping keeps
-   one. Bar & beat counters (screen 19) are settled: UI-SPEC now has them as rows too.
-4. **Audio buffer** is its own row; UI-SPEC §4.5 puts it inside Audio latency.
-5. **Rhythm editor** (screen 2, route `editor/rhythm`) is drawn as the maximized Pattern tab,
-   reached by the chevron, with the bottom bar still there and a Mixer button the spec does not
-   have.
-6. **Collapsed controls** (`1.5-Main-buttons.hidden.html`) are in neither UI-SPEC nor REQUIREMENTS.
+1. **Menu.** Settled: two top tabs, General and Preferences, now in UI-SPEC §2.2 and ADR-0014.
+2. **Sound settings.** Settled: no screen; Sound set, Custom sound, My sounds and Panning are rows
+   of the Sound group in Preferences (UI-SPEC screen 8 retired, §4.4, §9).
+3. **MIDI.** Settled: one MIDI row in Preferences, with its own switch, opens one MIDI screen with
+   the main switch, the channel, the devices and the actions (UI-SPEC screen 22, §9; 5.2.7). Bar &
+   beat counters (screen 19) are settled: UI-SPEC has them as rows.
+4. **Audio buffer.** Settled: a row of its own, out of Audio latency (UI-SPEC §4.5, §9).
+5. **Rhythm editor.** Settled: a state of the Pattern tab, with the bottom bar, Reset and Mixer
+   (UI-SPEC screen 2, §4.1, N8).
+6. **Collapsed controls.** Settled: in UI-SPEC §2.2 and REQUIREMENTS `VI-8` (1.5).
 7. **Beat animation.** Settled: under the lights, behind the Beat animation preference, off by
    default, so `1-Main.html` has none and 1.4 to 1.5.1 and 1.7.2.1 draw it on (UI-SPEC §2.2).
 8. **Create buttons.** Settled: both lists have a + button, Presets opening New preset (4.3.3),
    instead of a "Create new…" row (UI-SPEC §5, N6).
-9. **Preferences search** is new.
+9. **Preferences search.** Settled: in UI-SPEC §9 and REQUIREMENTS `SE-6` (5.2.12).
 10. **Beat lights.** Accented and normal lights differ only in colour, orange and yellow, by the
     beat's state (beat 1 accented by default). UI-SPEC §2.2 and `NF-6`
     also want a difference in shape: filled, outlined or hollow.
 11. **Pause.** Settled: it takes the timer button's place while playing, ▶ there while paused, and
     the stop-after countdown sits under it (UI-SPEC §2.2, N1, N10).
-12. **Volume button** is labelled "Sound" in the markup.
+12. **Volume button.** Fixed: its label is Volume.
 13. **Stale links.** Fixed: they now point to `views/1-Main.html`.
 14. **Elapsed time** is now a preference (`TM-4`). `5.2-Menu-Preferences.html` has its Elapsed
     time and Keep after stop rows (Visuals, after Reset bar counter); the Time cell is drawn in
@@ -689,7 +693,7 @@ are new, from the mockups:
 | 4 | Timer | 3.2 |
 | 5 | Tempo trainer | 3.1 |
 | 6 | Volume & mixer | 3.3 |
-| 7 | Sound settings | 5.2.1, 5.2.1.1, 5.2.2, 5.2.2.1, 5.2.13, the Panning row of 5.2 |
+| 7 | ~~Sound settings~~ the sound rows of Preferences | 5.2.1, 5.2.1.1, 5.2.2, 5.2.2.1, 5.2.13, the Panning row of 5.2 |
 | 8 | Preferences | 5.2 |
 | 9 | Library: Presets | 4.1 |
 | 10 | Library: Setlists | 4.2 |
@@ -703,5 +707,5 @@ are new, from the mockups:
 | 18 | Bar & beat counters | rows of 5.2, 5.2.10 |
 | 19 | Tempo percentages | 5.2.5 |
 | 20 | Key mapping | 5.2.6 |
-| 21 | MIDI control | rows of 5.2, 5.2.7 |
+| 21 | MIDI | the MIDI row of 5.2, 5.2.7–5.2.7.3 |
 | §7 | Notification | 7.1 |

@@ -18,7 +18,7 @@ in the Preferences screen (`SE-1`, `SE-2`), sometimes with a shortcut on the mai
 - A change applies at once, while playing too, at the points [ENGINE.md §8](ENGINE.md) defines.
   The exceptions are Audio buffer and the sound (sound set and custom sound), which apply at the next
   start ([ADR-0018](adr/0018-sound-changes-at-next-start.md)).
-- Opening Preferences or Sound settings stops playback
+- Opening Preferences stops playback
   ([ADR-0023](adr/0023-previews-only-while-stopped.md)), so a change made there is heard, or seen,
   from the next start. Audio latency is the exception: its own start/stop button plays while its
   slider is moved.
@@ -46,8 +46,8 @@ neither ([DOMAIN.md §6](DOMAIN.md)).
 
 ### Sound set
 
-**Keys** `sound_set` · `my_sets` · **Requirement** `SN-1` · **Control** single-choice list in Sound
-settings, in two groups (UI-SPEC.md §4.4, views 5.2.1). The Sounds entry in the Menu tab opens the same screen (UI-SPEC.md §2.2).
+**Keys** `sound_set` · `my_sets` · **Requirement** `SN-1` · **Control** single-choice list in a
+screen of its own, opened by the Sound set row of Preferences, in two groups (UI-SPEC.md §4.4, views 5.2.1).
 
 - Chooses the timbre of the three sounds every click is made of — accent, beat and subdivision —
   in every mode and for every preset. Each set has exactly those three, told apart by pitch or
@@ -143,7 +143,7 @@ under Custom sound (views 5.2.13).
 
 ### Panning
 
-**Keys** `pan` · **Requirement** `SN-6` · **Control** three-way choice in Sound settings: left,
+**Keys** `pan` · **Requirement** `SN-6` · **Control** three-way choice, a row of the Sound group: left,
 centre, right.
 
 - Left or right sends every click to that channel only, so one ear stays free — one earbud in,
@@ -199,8 +199,8 @@ latency: Minimum, Low latency, Balanced, Stable.
 
 **Keys** `vibration_mode` · `vibration_strength` · **Requirement** `SN-8` · **Control** a
 three-way choice — Off, With sound, Vibration only — and a strength choice — Light, Medium,
-Strong. Both are rows of the Sound group in Preferences, not part of Sound settings, which
-Vibration only hides. Shown only on devices with a vibration motor; strength only where the motor
+Strong. Both are rows of the Sound group in Preferences, which stay when Vibration only hides the
+other sound rows. Shown only on devices with a vibration motor; strength only where the motor
 can vary its strength.
 
 - The phone pulses with each click of the accent sound — a longer pulse — and of the beat
@@ -213,8 +213,8 @@ can vary its strength.
   Length, not strength, marks the accent, because every motor can vary its length.
 - **With sound**: the click and the pulse together. Mute (`SN-5`) silences the click, not the
   pulse.
-- **Vibration only**: no sound at all. Sound settings, the volume & mixer sheet and mute disappear
-  from the app, along with the Sounds entry in the Menu tab (`SN-8`). The Volume button stays,
+- **Vibration only**: no sound at all. The other sound rows of Preferences, the volume & mixer sheet
+  and mute disappear from the app (`SN-8`). The Volume button stays,
   greyed out as disabled and with a vibration icon, so the mode shows on the main screen; a tap
   does nothing. With
   nothing to hear, Metronomy never asks for audio focus, and other apps' audio does not pause it
@@ -567,9 +567,11 @@ restores the default.
 
 ### MIDI control
 
-**Keys** `midi_control` · `midi_channel` · `midi_mapping` · **Requirement** `EX-3` · **Control** a
-sub-screen (UI-SPEC.md screen 22): a switch, the channel, the connected devices, and the actions,
-each with its inputs and a Learn button.
+**Keys** `midi_control` · `midi_channel` · `midi_mapping` · **Requirement** `EX-3` · **Control** one row
+in the Controls group, with its own switch that turns MIDI on or off, and a screen it opens (UI-SPEC.md
+screen 22, views 5.2.7): the same switch at the top, the channel, the connected devices, and the
+actions, each with its inputs and a Learn button. While it is off, all of that is greyed out and
+keeps its values.
 
 - When on, Metronomy listens to every connected MIDI device and triggers the actions above.
 - USB devices work as soon as they are plugged in. Bluetooth MIDI devices are chosen once on this
