@@ -16,7 +16,10 @@ button{font-family:inherit;cursor:pointer}
      ("74 bpm, 4 beats per bar"), selected so that typing replaces it. Save writes a new preset with the
      tempo, metre, clicks, accents, mode, tempo trainer and timer, and the dialog closes; a snackbar says
      "Saved" (0.6.2). Whether Save can instead update the preset that was loaded is open (N4); until it is
-     settled, this dialog always makes a new one. Cancel, Back and a tap outside close it with nothing saved. -->
+     settled, this dialog always makes a new one. Cancel, Back and a tap outside close it with nothing saved.
+     Names are unique among presets, without regard to case (ADR-0034): when the name worked out is taken, it
+     gets " (2)", " (3)"…; a name typed that another preset has, or an empty one, cannot be saved: the field
+     says why and Save is greyed out (#taken). -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
 <mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
@@ -29,9 +32,18 @@ button{font-family:inherit;cursor:pointer}
 <mt-action-row></mt-action-row>
 </div>
 <mt-bottom-bar active="metronome"></mt-bottom-bar>
-<mt-dialog heading="Save preset" buttons="Cancel, Save" primary="Save">
-<mt-text-field label="Name" value="74 bpm, 4 beats per bar" helper="Saves the tempo, the beats, the accents, the trainer and the timer." focused surface="#2f2e2c" style="margin: 8px 0 0"></mt-text-field>
+<mt-dialog id='svdlg' heading="Save preset" buttons="Cancel, Save" primary="Save">
+<mt-text-field id='svfld' label="Name" value="74 bpm, 4 beats per bar" helper="Saves the tempo, the beats, the accents, the trainer and the timer." focused surface="#2f2e2c" style="margin: 8px 0 0"></mt-text-field>
 </mt-dialog>
 </div>
+<script>
+// Mock only: #taken, the name of another preset typed in.
+if (location.hash === "#taken") {
+  document.getElementById("svdlg").setAttribute("disabled", "Save");
+  const field = document.getElementById("svfld");
+  field.setAttribute("value", "Funk groove");
+  field.setAttribute("error", "You already have a preset called Funk groove.");
+}
+</script>
 </body>
 </html>

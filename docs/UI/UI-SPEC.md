@@ -450,8 +450,9 @@ buffer delays the start, never the spacing of the clicks.
 
 ### 4.6 Setlist editor (`PR-3`, `PR-6`)
 
-- Title field, a "Select presets" row that opens the chooser, a "Create new preset" row, and a
-  reorderable list of the chosen presets (`PR-3`). Search works in the chooser (`PR-6`).
+- Title field, the pause between items (`TM-10`, the same row as in Live mode, §6), a "Select
+  presets" row that opens the chooser, a "Create new preset" row, and a reorderable list of the
+  chosen presets (`PR-3`). Search works in the chooser (`PR-6`).
 - Swipe deletes a row, including the last one (section 5).
 - Save button.
 
@@ -469,15 +470,19 @@ Presets and setlists are the two tabs of Library (§2.2; screens 10 and 11). Sha
 - Create a preset inline while editing a setlist.
 - Scroll position survives app switching.
 - A designed empty state, consistent across both lists.
-- Deleting a preset that is referenced is blocked, naming what uses it (DOMAIN.md §7). Whether it
-  should instead warn and offer to take the preset out of those setlists is open
-  ([views.md](views/views.md) N14).
+- Deleting a preset that setlists use asks first, naming them; Delete takes it out of them and
+  deletes it, with Undo (DOMAIN.md §7, 4.1.4,
+  [ADR-0033](../adr/0033-deleting-a-preset-in-use-takes-it-out-of-its-setlists.md)).
+- **Names** are unique, a preset's among presets and a setlist's among setlists, without regard to
+  case. A name that is empty or taken cannot be saved: the field says why and Save is greyed out.
+  Names the app makes up, and imported ones, get " (2)" when taken. A setlist may be saved with no
+  items ([ADR-0034](../adr/0034-preset-and-setlist-names-are-unique.md)).
 - **Row menu**: Edit opens the editor; Copy adds the copy right under the original, named with
   " (2)", " (3)"…; Delete deletes at once with Undo, as a swipe does (views 4.1.1, 4.2.1).
 - **Swipe**: past half the width the row is deleted; before that it springs back (4.1.3).
 - **Multi-select** starts with a long-press. A bar in place of the top tabs shows how many are
   selected, Select all and Delete; a tap ticks a row instead of opening it. Delete removes them
-  all with one Undo, or none if any preset is in a setlist (4.1.2, 4.2.2).
+  all with one Undo; if some presets are in setlists, it asks first, once (4.1.2, 4.1.4, 4.2.2).
 - **Empty**: the search goes, and the list says what is missing and how to add it; a search that
   finds nothing says so and offers to clear it (4.1.5, 4.1.6, 4.2.4).
 
@@ -489,7 +494,7 @@ The only screen designed to be read at two metres under stage lighting.
 
 ```
 ┌──────────────────────────────────────┐
-│  ←   Friday rehearsal            ⋮   │
+│  ←   Friday rehearsal        Setlist │
 ├──────────────────────────────────────┤
 │   1 2 3 4        120        bar 7    │  beat display, oversized
 ├──────────────────────────────────────┤
@@ -522,7 +527,8 @@ The only screen designed to be read at two metres under stage lighting.
   the setlist has a pause between items: then there is a wait first (below). On the last item,
   playback stops, at the exact frame for a timer in seconds, even in the middle of a bar.
 - **Pause between items** (`TM-10`): the setlist's, in whole seconds, written as mm:ss up to 59:59, 0 meaning none; the same field as Stop after's time (§4.2).
-  It is edited in the Setlist sheet (4.5.6), in a row fixed under the sheet's title and above the
+  It is edited in two places, the same row in each: in the setlist editor (§4.6), saved with the
+  setlist, and in the Setlist sheet (4.5.6), in a row fixed under the sheet's title and above the
   items, so that it stays in view however long the list: the quarter rest of music notation,
   the zigzag with a curl, as the icon (not two bars, which read as the Pause key),
   the label Pause between items and the value on the right as m:ss, 0:05 or 3:00, or Off at 0. A tap
@@ -540,8 +546,11 @@ The only screen designed to be read at two metres under stage lighting.
   ([ADR-0020](../adr/0020-live-mode-switches-presets-in-one-run.md)). The presets keep their settings for when
   they are played from the main screen.
 - Each row shows position, title and BPM. The current row is highlighted.
-- Rows are tappable to jump; long-press edits in place. The items are listed in the Setlist sheet
-  (4.5.6), which opens from the header; the pause between items is its first row (above).
+- Rows are tappable to jump, and that is all they do: no long-press edit, and the header has no ⋮
+  menu, only Setlist. Nothing on stage opens an editor by mistake; presets and the order of the
+  items are edited in Library (§4.6). The pause between items is the one setting here. The items
+  are listed in the Setlist sheet (4.5.6), which opens from the header; the pause between items is
+  its first row (above).
 - Moving the cursor while playing applies at the **next bar boundary**, not instantly; the new
   item then starts with its count-in, if it has one.
 - Bottom bar: previous, play/pause, stop and next, four equal keys, play/pause in the accent

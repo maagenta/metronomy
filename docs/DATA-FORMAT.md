@@ -60,8 +60,13 @@ with its own `v` field, validated on read.
 
 ### 2.2 Referential rules
 
-- `ON DELETE RESTRICT` on preset references: deleting an in-use preset is **blocked**, and
-  the UI must name the setlists that use it (DOMAIN.md §7).
+- `ON DELETE RESTRICT` on preset references. Deleting a preset in use first names the setlists
+  that use it (DOMAIN.md §7); on Delete the app removes its items, closes the gaps and deletes the
+  preset in one transaction. The rule is a guard: a delete that forgets the items fails instead of
+  leaving a hole ([ADR-0033](adr/0033-deleting-a-preset-in-use-takes-it-out-of-its-setlists.md)).
+- **Names are unique**: a preset's among presets, a setlist's among setlists, trimmed and compared
+  without case. The app checks it in the transaction that writes, not an index: SQLite's `NOCASE`
+  folds only ASCII ([ADR-0034](adr/0034-preset-and-setlist-names-are-unique.md)).
 - `ON DELETE CASCADE` for children of a setlist.
 - `position` is dense and 0-based; reordering rewrites the affected rows in one transaction.
 
@@ -353,7 +358,7 @@ Every numeric field is validated on import. The table is normative.
 | `tempoTrainer.speed` absent or `null` | off, with the default values (DOMAIN §6) | use the default |
 | `items[]` | ≤ 500 per setlist | reject file |
 | `presets[]` | ≤ 2 000 per file | reject file |
-| `name` | 1 – 120 chars after trim | truncate; blank → generated name |
+| `name` | 1 – 120 chars after trim; not taken by another preset, or setlist, of the library | truncate; blank → generated name; taken → the first free " (2)", " (3)"… (ADR-0034) |
 | ids | RFC 4122 UUID | reject file |
 | any reference | present in the file | reject file |
 

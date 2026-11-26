@@ -312,6 +312,8 @@ cases available — someone has already proven each one is reachable.
 - [ ] Deleting one of My sounds that a saved set uses: that role of the set plays its default sound, and Undo brings it back
 - [ ] Deleting the set in use selects the default set; Undo selects it again
 - [ ] Save as set, then a change in Custom: the saved set still sounds as it was saved
+- [ ] Deleting a preset that is in two setlists takes it out of both, the other items close the gap, and Undo puts it back at the same positions
+- [ ] A preset or setlist name that is taken, in another case too, cannot be saved; an imported one gets " (2)"
 
 ### Platform
 - [ ] Editors close with the back gesture on current Android

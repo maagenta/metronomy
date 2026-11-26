@@ -15,8 +15,8 @@ button{font-family:inherit;cursor:pointer}
      came from this phone, or were imported before), the app asks before writing anything. Add copies, the
      default, keeps the user's and adds the file's beside them, with new ids (DATA-FORMAT §4.6). Merge replaces
      the user's with the file's. Only the ones with the same id are concerned; the rest of the file is added in
-     both cases. Import goes on to the result (5.1.4); Cancel, Back and a tap outside import nothing. Whether
-     copies keep the same name is open (N13).
+     both cases. Import goes on to the result (5.1.4); Cancel, Back and a tap outside import nothing. Names stay
+     unique (ADR-0034): a copy, or a preset or setlist whose name another one already has, gets " (2)", " (3)"….
      The import starts from the Import row of Menu > General (5.1), after the file picker (7.3), or when a .metronomy file is opened from another app (mail, Drive, Bluetooth): then the app opens on Menu > General and the import runs there, so every import state is drawn over 5.1. -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
 
@@ -34,7 +34,7 @@ button{font-family:inherit;cursor:pointer}
 <mt-dialog heading="Already in your library" buttons="Cancel, Import" primary="Import">
 <div>3 presets and 1 setlist of this file are already in your library.</div>
 <mt-radio-list label="What to do with them" options="Add copies, Merge" selected="Add copies" style="margin: 12px -24px 0"></mt-radio-list>
-<div style="margin-top: 8px; font-size: 13px; line-height: 1.4; color: #9a9a9a">Add copies keeps yours and adds the file's beside them. Merge replaces yours with the file's.</div>
+<div style="margin-top: 8px; font-size: 13px; line-height: 1.4; color: #9a9a9a">Add copies keeps yours and adds the file's beside them, as "Ballad (2)". Merge replaces yours with the file's.</div>
 </mt-dialog>
 </div>
 </body>

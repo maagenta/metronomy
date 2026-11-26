@@ -15,8 +15,8 @@ button{font-family:inherit;cursor:pointer}
      (0.1.4) takes the place of the top tabs: ×, how many are selected, Select all and Delete. Every row gets
      a checkbox, and a tap on a row ticks or unticks it instead of loading it; ⋮ goes. The search still
      narrows the list, and keeps what is ticked. Delete deletes them all at once, with one Undo in a
-     snackbar ("2 presets deleted"). If some of them are in a setlist, none is deleted and the dialog names
-     the presets and their setlists (4.1.4). ×, Back, or unticking the last row leave the selection. While it
+     snackbar ("2 presets deleted"). If some of them are in setlists, one dialog asks first, naming each of those
+     presets and its setlists (4.1.4#several); Delete then takes them out of the setlists too. ×, Back, or unticking the last row leave the selection. While it
      lasts, the bottom bar stays and still switches tabs, which leaves the selection. -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
 
@@ -24,7 +24,7 @@ button{font-family:inherit;cursor:pointer}
 <mt-search-field label="Search presets"></mt-search-field>
 <div id='lblst' style="position: absolute; left: 0; top: 132px; width: 390px">
 <mt-preset-row name="50 bpm, 4 beats per bar" bpm="50" beats-per-bar="4" mode="pattern" select="off"></mt-preset-row>
-<mt-preset-row name="50 bpm, 4 beats per bar" bpm="50" beats-per-bar="4" mode="metronome" select="off"></mt-preset-row>
+<mt-preset-row name="50 bpm, 4 beats per bar (2)" bpm="50" beats-per-bar="4" mode="metronome" select="off"></mt-preset-row>
 <mt-preset-row name="Funk groove" bpm="96" beats-per-bar="4" mode="pattern" select="on"></mt-preset-row>
 <mt-preset-row name="Waltz practice" bpm="120" beats-per-bar="3" mode="metronome" select="on"></mt-preset-row>
 </div>

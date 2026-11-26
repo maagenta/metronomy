@@ -396,7 +396,9 @@ This is what makes a preset library worth keeping.
 
 Three consequences, all of which must be handled:
 
-1. **Deleting** a preset that is in use must warn and name the setlists affected.
+1. **Deleting** a preset that is in use must warn and name the setlists affected; on Delete it is
+   taken out of them in the same write, and Undo puts it back where it was
+   ([ADR-0033](adr/0033-deleting-a-preset-in-use-takes-it-out-of-its-setlists.md)).
 2. **Exporting** a setlist must transitively include every preset it references
    (DATA-FORMAT.md §4.3).
 3. **Importing** must re-link references to the ids as they land in the local database.
