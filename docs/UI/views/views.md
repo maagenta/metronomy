@@ -791,8 +791,8 @@ changes is where things sit and how they are reached:
   editor's − 74 + at 65 %, with an arrow that opens the tempo slider in a card over the bar (1,
   `#slider`); and Tap tempo in the right corner, each group set apart by a divider. While playing,
   Stop takes Play's place, Pause the timer's, and the tempo % buttons those of Beats/bar and
-  Clicks/beat; Tap tempo goes, as on a phone. A tab over Play hides the bar, leaving Play or Stop
-  alone (1.5).
+  Clicks/beat; Tap tempo goes, as on a phone. A tab over Play hides the whole bar, Play and Stop
+  with it, leaving only the tab at the foot to bring it back; Space still plays and stops (1.5).
 - **Rhythm editor** (2.1): the grid across the view and its own bar across the foot: Mixer and
   Reset at the left, Beats/bar · Play · Clicks/beat in the middle, the tempo at the right, and ∧ on
   a tab in the middle of the bar's top edge, right over Play.

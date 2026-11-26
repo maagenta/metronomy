@@ -7,23 +7,11 @@
 body{margin:0}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
-/* The transport in the bar: the trainer and the timer in the left group, after Volume; Play taken
-   out of the flow and put in the middle of the bar, under the tab. While playing, Pause takes the
-   timer's place, beside the trainer. */
-#mnbar #zayxs{gap:8px}
-#mnbar #zayxs > :nth-child(2){position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-/* The stats row in the bar: its three columns join the bar, Beats/bar and Clicks/beat right against
-   the tempo, Tap tempo at the right end, set apart by a line. */
-#mnbar mt-stats-row > #ahugx{display:contents !important}
-#mnbar #olkmq,#mnbar #crfxj,#mnbar #oxetz{width:100px;text-align:center}
-#mnbar #olkmq{margin-left:0}
-#mnbar #crfxj{margin-right:16px;padding-right:0;border-right:1px solid #3a3936;width:116px;box-sizing:border-box}
-#mnbar #oxetz{order:1;margin-left:20px;padding-left:20px;border-left:1px solid #3a3936}
 </style>
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 1.5.1 web: the controls hidden, with the elapsed time beside the counters. Same view as mobile/1.5.1-Main-buttons.hidden-elapsed.time.html, which says what it does; UI-SPEC §2.2. -->
+<!-- 1.5.1 web: the controls hidden, Stop with them, with the elapsed time beside the counters. Same view as mobile/1.5.1-Main-buttons.hidden-elapsed.time.html, which says what it does; UI-SPEC §2.2. -->
 <div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-top-nav active="metronome"></mt-top-nav>
 <main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 64px">
@@ -33,16 +21,11 @@ button{font-family:inherit;cursor:pointer}
 <mt-animation-track playing bpm="74"></mt-animation-track>
 </div>
 </main>
-<div id='mnbar' style="position: relative; flex-shrink: 0; height: 112px; display: flex; justify-content: center">
+<div id='mnfoot' style="position: relative; flex-shrink: 0; height: 0">
 <div id='mntab' title="Show the controls" style="position: absolute; left: 50%; bottom: 100%; width: 72px; height: 28px; margin-bottom: 1px; transform: translateX(-50%); border-radius: 14px 14px 0 0; background: #2f2e2c; box-shadow: 0 -1px 0 #3a3936, 1px 0 0 #3a3936, -1px 0 0 #3a3936; display: flex; align-items: center; justify-content: center">
 <mt-collapse-chevron collapsed style="margin: 0"></mt-collapse-chevron>
 </div>
-<mt-transport-row playing collapsed style="flex: none; width: 112px; height: 112px"></mt-transport-row>
 </div>
 </div>
-<script>
-document.querySelector("#mnbar mt-bpm-strip")?.addEventListener("change", e =>
-  document.querySelectorAll("#tmpop mt-tempo-slider, #tmpop mt-tempo-marking").forEach(el => el.setAttribute("bpm", e.detail.bpm)));
-</script>
 </body>
 </html>
