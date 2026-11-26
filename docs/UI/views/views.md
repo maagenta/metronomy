@@ -397,7 +397,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.3.2 | Tempo slider | ✓ `0.3.2-Tempo.slider.js` | as 0.3.1 | `TP-3` | The track and its thumb at `bpm`. |
 | 0.3.3 | Tempo marking | ✓ `0.3.3-Tempo.marking.js` | as 0.3.1 | `TP-11` | The Italian name of the tempo, right-aligned, in Lobster (0.0.10). |
 | 0.3.4 | Tempo % buttons | ✓ `0.3.4-Tempo.percent.buttons.js` | 1.1, 1.2.2, 1.2.3, 1.4.1–1.4.3, 1.7.1–1.7.2.1, 2.3 | `TP-9` | Five buttons in place of the stats row while playing, the active `percent` filled. |
-| 0.3.5 | BPM strip | ✓ `0.3.5-BPM.strip.js` (mobile and web) | 2.1, 2.1.2; on the web also the bar of 1, 2, 3 | `MO-3` | The − BPM + strip of the rhythm editor. The web's has its parts centred, − and + as buttons, and its number is a field: a click or Tab selects it, the digits typed replace it, three at most, and Enter applies it, kept between 1 and `max`; Esc puts the old one back; ↑ ↓ and Page Up / Page Down move it by 1 and 5. Each new tempo is its `bpm` and a `change` event; `typing` draws it being typed. |
+| 0.3.5 | BPM strip | ✓ `0.3.5-BPM.strip.js` (mobile and web) | 2.1, 2.1.2; on the web also the bar of 1, 2, 3 and the preset editor, 4.3 to 4.3.3 | `MO-3` | The − BPM + strip of the rhythm editor. The web's has its parts centred, − and + as buttons, and its number is a field: a click or Tab selects it, the digits typed replace it, three at most, and Enter applies it, kept between 1 and `max`; Esc puts the old one back; ↑ ↓ and Page Up / Page Down move it by 1 and 5. Each new tempo is its `bpm` and a `change` event; `typing` draws it being typed. |
 
 ### 0.4 Controls
 
@@ -807,10 +807,11 @@ changes is where things sit and how they are reached:
   half a second; holding a button down shows it too, and Reset held down still resets the tempo
   (1.12.1).
 - **The tempo is typed in place**: the number of the tempo in the bar is a field, the web's BPM
-  strip (0.3.5), in every view with a bar, the rhythm editor's too. A click on it, or Tab,
-  selects it, the digits typed replace it, and Enter applies it, kept between 1 and the Maximum
-  BPM; Esc puts the old one back, and ↑ ↓ and Page Up / Page Down move it by 1 and 5. So there is
-  no BPM entry (1.9) on the web (web 1, `#typing`).
+  strip (0.3.5), in every view with a bar, the rhythm editor's too, and in the preset editor
+  (4.3 and those under it), where − BPM + takes the place of the readout, the slider and the
+  tempo marking, under Play and larger, at 90 %. A click on it, or Tab, selects it, the digits typed replace it, and Enter
+  applies it, kept between 1 and the Maximum BPM; Esc puts the old one back, and ↑ ↓ and Page Up /
+  Page Down move it by 1 and 5. So there is no BPM entry (1.9) on the web (web 1, `#typing`).
 - **What the browser cannot do** is left out: vibration (1.8), the notification and the other
   system surfaces (7), and the preferences Vibration, Vibration strength, Stop on screen lock,
   Ignore audio focus, BPM in notification and Bluetooth pedals (5.2). Import and My sounds use

@@ -1,6 +1,6 @@
 // 0.3.5 BPM strip, web: <mt-bpm-strip bpm="74"></mt-bpm-strip>
-// The − BPM + of the web: in the bar of the Metronome and Pattern tabs (1, 2, 3) and in the bar of the
-// rhythm editor (2.1). The same strip as the mobile one (mobile/components/0.3.5-BPM.strip.js), its
+// The − BPM + of the web: in the bar of the Metronome and Pattern tabs (1, 2, 3), in the bar of the
+// rhythm editor (2.1), and under Play in the preset editor (4.3 and those under it). The same strip as the mobile one (mobile/components/0.3.5-BPM.strip.js), its
 // parts centred, but the number is a field the keys type into, so the web has no BPM entry (1.9):
 // - A click on the number, or Tab to it, selects it; the digits typed replace it, three at most;
 //   letters are not taken.

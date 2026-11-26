@@ -11,7 +11,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 4.3 web: the preset editor, in a window (0.9.2) over Presets in place of a screen: Save at the top right beside ×, which closes it as Back does on a phone, asking first if something changed (4.3.2). #taken as on mobile. Same view as mobile/4.3-Library-preset.editor.html; UI-SPEC §5. -->
+<!-- 4.3 web: the preset editor, in a window (0.9.2) over Presets in place of a screen: Save at the top right beside ×, which closes it as Back does on a phone, asking first if something changed (4.3.2). Its tempo is the − BPM + of the bars (web 0.3.5), the same element at 90 %, under Play, in place of the readout, the slider and the tempo marking: − and + move it by 1, and the number is a field the keys type into. #taken as on mobile. Same view as mobile/4.3-Library-preset.editor.html; UI-SPEC §5. -->
 <div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-top-nav active="library"></mt-top-nav>
 <main id='lbmain' style="flex: 1; min-height: 0; display: flex; justify-content: center; padding-top: 8px">
@@ -32,11 +32,13 @@ button{font-family:inherit;cursor:pointer}
 <mt-choice-row label="Mode" options="Metronome, Pattern" selected="Metronome" style="padding: 16px 16px 0; flex-shrink: 0"></mt-choice-row>
 <div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
 <mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
-<mt-bpm-readout bpm="96"></mt-bpm-readout>
-<mt-tempo-slider bpm="96"></mt-tempo-slider>
-<mt-tempo-marking bpm="96"></mt-tempo-marking>
 <mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
 <mt-transport-row style="margin-bottom: 16px"></mt-transport-row>
+<div id='edtmp' style="display: flex; justify-content: center; margin: 32px 0 24px; flex-shrink: 0">
+<div style="zoom: 0.9">
+<mt-bpm-strip bpm="96" style="width: 364px; height: 80px; margin-top: 0; border-radius: 40px; align-items: center"></mt-bpm-strip>
+</div>
+</div>
 </div>
 </mt-window>
 </div>

@@ -32,11 +32,13 @@ button{font-family:inherit;cursor:pointer}
 <mt-choice-row label="Mode" options="Metronome, Pattern" selected="Pattern" style="padding: 16px 16px 0; flex-shrink: 0"></mt-choice-row>
 <div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
 <mt-mini-grid beats-per-bar="4" clicks-per-beat="4" row-a="1 9" row-b="5 13" row-c="3 7 11 12 15"></mt-mini-grid>
-<mt-bpm-readout bpm="96"></mt-bpm-readout>
-<mt-tempo-slider bpm="96"></mt-tempo-slider>
-<mt-tempo-marking bpm="96"></mt-tempo-marking>
 <mt-stats-row beats-per-bar="4" clicks-per-beat="4"></mt-stats-row>
 <mt-transport-row style="margin-bottom: 16px"></mt-transport-row>
+<div id='edtmp' style="display: flex; justify-content: center; margin: 32px 0 24px; flex-shrink: 0">
+<div style="zoom: 0.9">
+<mt-bpm-strip bpm="96" style="width: 364px; height: 80px; margin-top: 0; border-radius: 40px; align-items: center"></mt-bpm-strip>
+</div>
+</div>
 </div>
 </mt-window>
 </div>

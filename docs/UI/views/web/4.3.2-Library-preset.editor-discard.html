@@ -32,11 +32,13 @@ button{font-family:inherit;cursor:pointer}
 <mt-choice-row label="Mode" options="Metronome, Pattern" selected="Metronome" style="padding: 16px 16px 0; flex-shrink: 0"></mt-choice-row>
 <div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
 <mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
-<mt-bpm-readout bpm="104"></mt-bpm-readout>
-<mt-tempo-slider bpm="104"></mt-tempo-slider>
-<mt-tempo-marking bpm="104"></mt-tempo-marking>
 <mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
 <mt-transport-row style="margin-bottom: 16px"></mt-transport-row>
+<div id='edtmp' style="display: flex; justify-content: center; margin: 32px 0 24px; flex-shrink: 0">
+<div style="zoom: 0.9">
+<mt-bpm-strip bpm="104" style="width: 364px; height: 80px; margin-top: 0; border-radius: 40px; align-items: center"></mt-bpm-strip>
+</div>
+</div>
 </div>
 </mt-window>
 <mt-dialog heading="Save your changes?" buttons="Cancel, Discard, Save" primary="Save" style="max-width: 400px">

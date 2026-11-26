@@ -7,11 +7,15 @@
 body{margin:0}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
+/* The rhythm editor of the preset: Play in the middle of the window, over the tempo. */
+#rgbtm #crow{margin:16px 0 0 !important;height:auto !important;align-items:center !important;justify-content:center;gap:56px}
+#rgbtm #olkmq,#rgbtm #crfxj,#rgbtm #zayxs{margin:0 !important}
+#rgbtm #ixucc{margin-top:21px !important;left:0 !important}
 </style>
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 4.3.1.1 web: the rhythm editor of the preset, in the same window, wider for the grid, with ← back to the editor. Same view as mobile/4.3.1.1-Library-preset.editor-pattern-rhythm.html; UI-SPEC §5. -->
+<!-- 4.3.1.1 web: the rhythm editor of the preset, in the same window, wider for the grid, with ← back to the editor; its tempo is the − BPM + of the bars under Play, as in 4.3. Same view as mobile/4.3.1.1-Library-preset.editor-pattern-rhythm.html; UI-SPEC §5. -->
 <div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-top-nav active="library"></mt-top-nav>
 <main id='lbmain' style="flex: 1; min-height: 0; display: flex; justify-content: center; padding-top: 8px">
@@ -35,7 +39,11 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <div id='rgbtm' style="flex-shrink: 0; display: flex; flex-direction: column">
 <mt-editor-transport beats-per-bar="4" clicks-per-beat="4"></mt-editor-transport>
-<mt-bpm-strip bpm="96" style="width: 100%"></mt-bpm-strip>
+<div id='edtmp' style="display: flex; justify-content: center; margin: 32px 0 24px; flex-shrink: 0">
+<div style="zoom: 0.9">
+<mt-bpm-strip bpm="96" style="width: 364px; height: 80px; margin-top: 0; border-radius: 40px; align-items: center"></mt-bpm-strip>
+</div>
+</div>
 </div>
 </mt-window>
 </div>
