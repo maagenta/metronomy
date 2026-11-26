@@ -17,7 +17,7 @@ button{font-family:inherit;cursor:pointer}
 #mnbar #zayxs > :nth-child(2){position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 /* The stats row in the bar: its three columns join the bar, Beats/bar and Clicks/beat right against
    the tempo, Tap tempo at the right end, set apart by a line. */
-#mnbar #ahugx{display:contents !important}
+#mnbar mt-stats-row > #ahugx{display:contents !important}
 #mnbar #olkmq,#mnbar #crfxj,#mnbar #oxetz{width:100px;text-align:center}
 #mnbar #olkmq{margin-left:0}
 #mnbar #crfxj{margin-right:16px;padding-right:0;border-right:1px solid #3a3936;width:116px;box-sizing:border-box}
@@ -26,7 +26,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 1 web: the Metronome tab in a wide window. The top nav (0.9.1) takes the place of the bottom bar. The stage, in the middle, is the beat lights alone, at 220 %. Every control is in a bar across the foot, 112 px tall: Save, Reset and Volume, then, after a divider, Tempo trainer and Timer; Play in the middle of the view; Beats/bar and Clicks/beat right against the tempo, after a divider: the rhythm editor's − 74 + (0.3.5) at 65 %, where − and + move it by 1, and an arrow beside it that opens the tempo slider and the tempo marking in a card over the bar (#slider); and, after a divider, Tap tempo in the right corner. The tab ∨ in the middle of the bar's top edge, right over Play, hides the bar (1.5). While playing, Pause takes the timer's place, beside the trainer. The bar's layout is set by the CSS in the head, on the parts of the shared components; the components and the mobile view do not change. The other web views of the Metronome and Pattern tabs still show the panel on the right. The keys of Key mapping (5.2.6) work as on a phone with a keyboard. Same view as mobile/1-Main.html, which says what it does; UI-SPEC §2.2. -->
+<!-- 1 web: the Metronome tab in a wide window. The top nav (0.9.1) takes the place of the bottom bar. The stage, in the middle, is the beat display alone, at 220 %. Every control is in a bar across the foot, 112 px tall: Save, Reset and Volume, then, after a divider, Tempo trainer and Timer; Play in the middle of the view; Beats/bar and Clicks/beat right against the tempo, after which a divider and the rhythm editor's − 74 + (0.3.5) at 65 %, where − and + move it by 1, with an arrow beside it that opens the tempo slider and the tempo marking in a card over the bar (#slider); and, after a divider, Tap tempo in the right corner. The tab ∨ in the middle of the bar's top edge, right over Play, hides the bar (1.5). The bar's layout is set by the CSS in the head, on the parts of the shared components; the components and the mobile view do not change. Every web view of the Metronome and Pattern tabs has this bar. The keys of Key mapping (5.2.6) work as on a phone with a keyboard. Same view as mobile/1-Main.html, which says what it does; UI-SPEC §2.2. -->
 <div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-top-nav active="metronome"></mt-top-nav>
 <main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 64px">
@@ -43,7 +43,7 @@ button{font-family:inherit;cursor:pointer}
 <mt-transport-row style="padding: 0; margin-top: 0; justify-content: flex-start"></mt-transport-row>
 <span style="flex: 1"></span>
 <mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
-<div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-left: 0">
+<div id='mntmp' style="display: flex; justify-content: flex-end; align-items: center; gap: 8px">
 <div style="zoom: 0.65">
 <mt-bpm-strip bpm="74" style="width: 364px; height: 80px; margin-top: 0; border-radius: 40px; align-items: center"></mt-bpm-strip>
 </div>

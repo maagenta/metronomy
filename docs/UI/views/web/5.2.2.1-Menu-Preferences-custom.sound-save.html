@@ -7,6 +7,21 @@
 body{margin:0}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
+/* The tempo in the bar: the BPM strip of the rhythm editor, smaller, its parts centred. */
+#mnbar #tmpbr{align-items:center !important;justify-content:center}
+#mnbar #tmpbr > div{margin-top:0 !important}
+/* The transport in the bar: the trainer and the timer in the left group, after Volume; Play taken
+   out of the flow and put in the middle of the bar, under the tab. While playing, Pause takes the
+   timer's place, beside the trainer. */
+#mnbar #zayxs{gap:8px}
+#mnbar #zayxs > :nth-child(2){position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+/* The stats row in the bar: its three columns join the bar, Beats/bar and Clicks/beat right against
+   the tempo, Tap tempo at the right end, set apart by a line. */
+#mnbar mt-stats-row > #ahugx{display:contents !important}
+#mnbar #olkmq,#mnbar #crfxj,#mnbar #oxetz{width:100px;text-align:center}
+#mnbar #olkmq{margin-left:0}
+#mnbar #crfxj{margin-right:16px;padding-right:0;border-right:1px solid #3a3936;width:116px;box-sizing:border-box}
+#mnbar #oxetz{order:1;margin-left:20px;padding-left:20px;border-left:1px solid #3a3936}
 </style>
 <script src="components/components.js"></script>
 </head>
@@ -14,20 +29,31 @@ button{font-family:inherit;cursor:pointer}
 <!-- 5.2.2.1 web: Save as set, in a dialog over the window. Same view as mobile/5.2.2.1-Menu-Preferences-custom.sound-save.html; UI-SPEC §9, §10, PREFERENCES. -->
 <div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-top-nav active="menu"></mt-top-nav>
-<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
-<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 64px">
+<div id='stage' style="width: 440px; zoom: 2.2; flex-shrink: 0; display: flex; flex-direction: column">
 <mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
-<mt-bpm-readout bpm="74"></mt-bpm-readout>
-<mt-tempo-slider bpm="74"></mt-tempo-slider>
-<mt-tempo-marking bpm="74"></mt-tempo-marking>
-</div>
-<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
-<mt-collapse-chevron></mt-collapse-chevron>
-<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
-<mt-transport-row></mt-transport-row>
-<mt-action-row></mt-action-row>
 </div>
 </main>
+<div id='mnbar' style="position: relative; flex-shrink: 0; height: 112px; box-sizing: border-box; display: flex; align-items: center; padding: 0 24px 0 32px; background: #2f2e2c; border-top: 1px solid #3a3936">
+<div id='mntab' title="Hide the controls" style="position: absolute; left: 50%; bottom: 100%; width: 72px; height: 28px; margin-bottom: 1px; transform: translateX(-50%); border-radius: 14px 14px 0 0; background: #2f2e2c; box-shadow: 0 -1px 0 #3a3936, 1px 0 0 #3a3936, -1px 0 0 #3a3936; display: flex; align-items: center; justify-content: center">
+<mt-collapse-chevron style="margin: 0"></mt-collapse-chevron>
+</div>
+<mt-action-row style="padding: 0; margin-top: 0; gap: 8px; justify-content: flex-start"></mt-action-row>
+<span aria-hidden="true" style="width: 1px; height: 48px; margin: 0 16px; background: #3a3936"></span>
+<mt-transport-row style="padding: 0; margin-top: 0; justify-content: flex-start"></mt-transport-row>
+<span style="flex: 1"></span>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<div id='mntmp' style="display: flex; justify-content: flex-end; align-items: center; gap: 8px">
+<div style="zoom: 0.65">
+<mt-bpm-strip bpm="74" style="width: 364px; height: 80px; margin-top: 0; border-radius: 40px; align-items: center"></mt-bpm-strip>
+</div>
+<button id='tmarw' aria-label="Show the tempo slider" aria-expanded="false" title="Tempo slider" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: #9a9a9a; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button>
+</div>
+<div id='tmpop' hidden role="dialog" aria-label="Tempo slider" style="position: absolute; right: 160px; bottom: calc(100% + 12px); width: 520px; box-sizing: border-box; padding: 4px 8px 14px; border-radius: 20px; background: #2f2e2c; border: 1px solid #3a3936; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4); z-index: 5">
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74" style="margin-top: 6px"></mt-tempo-marking>
+</div>
+</div>
 <mt-window heading="Custom sound" back action-text="Save as set" width="640" height="calc(100% - 96px)">
 <p id='csnte' style="margin: 4px 20px 16px; font-size: 14px; line-height: 1.4; color: #9a9a9a">Choose the sound, the pitch and the length of each role. It plays when the sound set is Custom; a change is heard at the next start, and ▶ plays it now. Save as set keeps it in My sets.</p>
 <div id='csrws' style="flex: 1; min-height: 0; overflow-y: auto"></div>

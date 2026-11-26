@@ -781,18 +781,18 @@ changes is where things sit and how they are reached:
 
 - **Navigation**: the top nav (0.9.1) in place of the bottom bar: the app's name, the three tabs,
   and Menu at the right. Live mode keeps its screen header and has no top nav, as on a phone.
-- **Metronome tab** (1): the beat lights alone, at 220 %, in the middle, and every control in a bar
-  across the foot: Save, Reset and Volume, then Tempo trainer and Timer; Play in the middle of the
-  view; Beats/bar and Clicks/beat against the tempo, the rhythm editor's − 74 + at 65 %, with an
-  arrow that opens the tempo slider in a card over the bar (`#slider`); and Tap tempo in the right
-  corner, each group set apart by a divider. A tab over Play hides the bar. For now only view 1 is
-  drawn this way.
-- **The other views of the Metronome and Pattern tabs** (1.x, 2, 3): the beat display and the tempo,
-  the *stage*, are the mobile column at 150 % on the left; the stats row, the transport and the
-  action row sit in a panel on the right, whose chevron hides it (1.5), leaving Play or Stop alone. The rhythm editor (2.1)
-  shows the grid across the view and its controls in a bar across the foot: Mixer and Reset at
-  the left, Beats/bar · Play · Clicks/beat in the middle, the tempo at the right, and ∧ on a tab
-  in the middle of the bar's top edge, right over Play.
+- **Metronome and Pattern tabs** (1, 2, 3): the beat display alone, the lights or the mini-grid
+  with the counters and the animation when they are on, at 220 % in the middle, and every control
+  in a bar across the foot: Save, Reset (Polyrhythm in Pattern) and Volume, then Tempo trainer and
+  Timer; Play in the middle of the view; Beats/bar and Clicks/beat against the tempo, the rhythm
+  editor's − 74 + at 65 %, with an arrow that opens the tempo slider in a card over the bar (1,
+  `#slider`); and Tap tempo in the right corner, each group set apart by a divider. While playing,
+  Stop takes Play's place, Pause the timer's, and the tempo % buttons those of Beats/bar and
+  Clicks/beat; Tap tempo goes, as on a phone. A tab over Play hides the bar, leaving Play or Stop
+  alone (1.5).
+- **Rhythm editor** (2.1): the grid across the view and its own bar across the foot: Mixer and
+  Reset at the left, Beats/bar · Play · Clicks/beat in the middle, the tempo at the right, and ∧ on
+  a tab in the middle of the bar's top edge, right over Play.
 - **Windows** (0.9.2): the Menu, with General and Preferences and every screen under them, the
   sheets (1.9, 2.2, 3.1–3.3, 4.5.6) and the editors of Library (4.3, 4.4) open in a window with ×
   over the view they come from. Esc and a click on the scrim close it. Dialogs stay dialogs.

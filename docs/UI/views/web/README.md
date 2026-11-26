@@ -26,8 +26,9 @@ Its outer box is the 1440 × 900 view, `#bmiyk`, with `position: relative`. In i
 
 - **The top nav** (`<mt-top-nav active="metronome">`, 0.9.1), in place of the bottom bar.
 - **The content**, made of the shared components, laid out for the width:
-  - Metronome and Pattern: `#stage`, the beat display and the tempo at `zoom: 1.5`, and
-    `#panel`, the controls, at 100 %.
+  - Metronome and Pattern: `#stage`, the beat display at `zoom: 2.2`, and `#mnbar`, the bar of
+    controls across the foot, laid out by the CSS in the page's head; the rhythm editor has its
+    own bar, `#rgctl`.
   - Library: `#lbcol`, a column 880 px wide.
   - Live mode: the screen header, `#lvstg` at `zoom: 1.4`, and the keys, 760 px wide.
 - **What opens over it**: a window (`<mt-window heading="…">`, 0.9.2) for the Menu, the sheets and
