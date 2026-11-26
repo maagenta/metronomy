@@ -15,6 +15,9 @@ changed.
 - `../1-Main.html` and the other `*.html` files in `UI/views/` — one page per screen or state,
   numbered by its row in views.md. A page lays out the screen and places the components on it,
   each set by its attributes.
+- `../index.html` — every view and its hash variants in a grid of three, by section, in the order
+  of the tree in views.md. `assets/build-index.py` builds it from that tree; run it again after
+  adding a view: `python3 docs/UI/views/assets/build-index.py`.
 - `../components/` — the pieces the pages share, one custom element per file, numbered by its row
   in views.md §0. `components.js` loads them all, and is the only script a page needs to draw itself. The
   values to replicate live in the inline `style="…"` attributes inside each component and in the

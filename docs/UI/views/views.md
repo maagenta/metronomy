@@ -242,9 +242,9 @@ Views
 │   │   │   ├── 5.2.7.2 channel ................. ✓ 5.2.7.2-Menu-Preferences-midi-channel.html
 │   │   │   └── 5.2.7.3 off ..................... ✓ 5.2.7.3-Menu-Preferences-midi-off.html
 │   │   ├── 5.2.8 single choice ................. ✓ 5.2.8-Menu-Preferences-choice.html (#panning … #tablet)
-│   ├── 5.2.9 slider ........................ ✓ 5.2.9-Menu-Preferences-slider.html (#cutoff, #never)
-│   ├── 5.2.10 number ....................... ✓ 5.2.10-Menu-Preferences-number.html (#error)
-│   ├── 5.2.11 flash warning ................ ✓ 5.2.11-Menu-Preferences-flash.warning.html
+│   │   ├── 5.2.9 slider ........................ ✓ 5.2.9-Menu-Preferences-slider.html (#cutoff, #never)
+│   │   ├── 5.2.10 number ....................... ✓ 5.2.10-Menu-Preferences-number.html (#error)
+│   │   ├── 5.2.11 flash warning ................ ✓ 5.2.11-Menu-Preferences-flash.warning.html
 │   │   ├── 5.2.12 search results ............... ✓ 5.2.12-Menu-Preferences-search.html (#none)
 │   │   └── 5.2.13 my sounds .................... ✓ 5.2.13-Menu-Preferences-my.sounds.html
 ├── 6  Onboarding ............................... ✓ 6-Onboarding-1.html to 6-Onboarding-4.html
