@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 4.1.3 Swipe to delete: a row dragged to the left shows red under it, with a bin and Delete. Let go past
+     half the width and the row slides away and is deleted at once; before that, it springs back. A snackbar
+     offers Undo (#deleted), which puts it back where it was. It works on the last row as on any other, as
+     drawn here (PR-6). A preset that a setlist uses springs back too, and the dialog says why (4.1.4).
+     Setlists swipe the same way (4.2.3), and are never blocked. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
+
+<mt-top-tabs tabs="Presets, Setlists" selected="Presets"></mt-top-tabs>
+<mt-search-field label="Search presets"></mt-search-field>
+<div id='lblst' style="position: absolute; left: 0; top: 132px; width: 390px">
+<mt-preset-row name="50 bpm, 4 beats per bar" bpm="50" beats-per-bar="4" mode="pattern"></mt-preset-row>
+<mt-preset-row name="50 bpm, 4 beats per bar" bpm="50" beats-per-bar="4" mode="metronome"></mt-preset-row>
+<mt-preset-row name="Funk groove" bpm="96" beats-per-bar="4" mode="pattern"></mt-preset-row>
+<div id='lbswp' style="position: relative; background: #a8423a; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: 0; top: 0; bottom: 0; width: 140px; display: flex; align-items: center; justify-content: center; gap: 8px; color: #fff; font-size: 15px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"></path></svg>Delete</div>
+<mt-preset-row name="Waltz practice" bpm="120" beats-per-bar="3" mode="metronome" style="position: relative; background: #282725; transform: translateX(-140px)"></mt-preset-row>
+</div>
+</div>
+
+<mt-bottom-bar active="library" style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"></mt-bottom-bar>
+</div>
+<script>
+// Mock only: #deleted, the row gone and the snackbar.
+if (location.hash === "#deleted") {
+  document.getElementById("lbswp").remove();
+  document.getElementById("bmiyk").insertAdjacentHTML("beforeend", `<mt-snackbar message="Waltz practice deleted" action="Undo"></mt-snackbar>`);
+}
+</script>
+</body>
+</html>

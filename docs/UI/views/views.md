@@ -83,7 +83,8 @@ Components (Shared Pieces)
 ├── 0.1  Navigation
 │   ├── 0.1.1 Bottom bar ........................ ✓ 0.1.1-Bottom.bar.js
 │   ├── 0.1.2 Top tabs .......................... ✓ 0.1.2-Top.tabs.js
-│   └── 0.1.3 Screen header ..................... ✓ 0.1.3-Screen.header.js
+│   ├── 0.1.3 Screen header ..................... ✓ 0.1.3-Screen.header.js
+│   └── 0.1.4 Selection bar ..................... ✓ 0.1.4-Selection.bar.js
 ├── 0.2  Beat display
 │   ├── 0.2.1 Counters row ...................... ✓ 0.2.1-Counters.row.js
 │   ├── 0.2.2 Beat lights ....................... ✓ 0.2.2-Beat.lights.js
@@ -114,13 +115,15 @@ Components (Shared Pieces)
 │   ├── 0.5.6 Link row .......................... ✓ 0.5.6-Link.row.js
 │   ├── 0.5.7 Preference row .................... ✓ 0.5.7-Preference.row.js
 │   ├── 0.5.8 Item row .......................... ✓ 0.5.8-Item.row.js
-│   └── 0.5.9 Row menu .......................... ✓ 0.5.9-Row.menu.js
-├── 0.6  Feedback, not drawn yet
+│   ├── 0.5.9 Row menu .......................... ✓ 0.5.9-Row.menu.js
+│   └── 0.5.10 Empty state ...................... ✓ 0.5.10-Empty.state.js
+├── 0.6  Feedback
 │   ├── 0.6.1 Long-press help ................... overlay
 │   ├── 0.6.2 Snackbar .......................... ✓ 0.6.2-Snackbar.js
-│   ├── 0.6.3 Inline error ...................... in its view
+│   ├── 0.6.3 Inline error ...................... in its view (drawn in 5.1.5)
 │   ├── 0.6.4 Screen flash ...................... overlay
-│   └── 0.6.5 Dialog ............................ ✓ 0.6.5-Dialog.js
+│   ├── 0.6.5 Dialog ............................ ✓ 0.6.5-Dialog.js
+│   └── 0.6.6 Progress bar ...................... ✓ 0.6.6-Progress.bar.js
 ├── 0.7  Sheets
 │   ├── 0.7.1 Bottom sheet ...................... ✓ 0.7.1-Bottom.sheet.js
 │   ├── 0.7.2 Length row ........................ ✓ 0.7.2-Length.row.js
@@ -176,9 +179,17 @@ Views
 │   └── 3.3  volume & mixer ..................... sheet
 ├── 4  Library
 │   ├── 4.1  Presets ............................ ✓ 4.1-Library-presets.html
-│   │   └── row menu · multi-select · swipe to delete · delete blocked · empty · no results
+│   │   ├── 4.1.1 row menu ...................... ✓ 4.1.1-Library-presets-menu.html
+│   │   ├── 4.1.2 multi-select .................. ✓ 4.1.2-Library-presets-select.html
+│   │   ├── 4.1.3 swipe to delete ............... ✓ 4.1.3-Library-presets-swipe.html (#deleted)
+│   │   ├── 4.1.4 delete blocked ................ ✓ 4.1.4-Library-presets-delete.blocked.html
+│   │   ├── 4.1.5 empty ......................... ✓ 4.1.5-Library-presets-empty.html
+│   │   └── 4.1.6 no results .................... ✓ 4.1.6-Library-presets-no.results.html
 │   ├── 4.2  Setlists ........................... ✓ 4.2-Library-setlists.html
-│   │   └── row menu · multi-select · swipe to delete · empty
+│   │   ├── 4.2.1 row menu ...................... ✓ 4.2.1-Library-setlists-menu.html
+│   │   ├── 4.2.2 multi-select .................. ✓ 4.2.2-Library-setlists-select.html
+│   │   ├── 4.2.3 swipe to delete ............... as 4.1.3
+│   │   └── 4.2.4 empty ......................... ✓ 4.2.4-Library-setlists-empty.html
 │   ├── 4.3  preset editor ...................... ✓ 4.3-Library-preset.editor.html
 │   │   ├── 4.3.1 pattern mode .................. ✓ 4.3.1-Library-preset.editor-pattern.html
 │   │   └── 4.3.2 unsaved changes ............... ✓ 4.3.2-Library-preset.editor-discard.html
@@ -193,8 +204,11 @@ Views
 │       └── jump pending · timer · ⋮ menu · empty setlist
 ├── 5  Menu
 │   ├── 5.1  General ............................ ✓ 5.1-Menu-general.html
-│   │   ├── Data: 5.1.1 export: choose items → share sheet
-│   │   │         5.1.2–5.1.5 import: importing → duplicate ids → result or error
+│   │   ├── 5.1.1 export ........................ ✓ 5.1.1-Menu-general-export.html (#setlists, #none)
+│   │   ├── 5.1.2 importing ..................... ✓ 5.1.2-Menu-general-importing.html
+│   │   ├── 5.1.3 duplicate ids ................. ✓ 5.1.3-Menu-general-duplicates.html
+│   │   ├── 5.1.4 import result ................. ✓ 5.1.4-Menu-general-result.html (#clean, #newer)
+│   │   ├── 5.1.5 import error .................. ✓ 5.1.5-Menu-general-error.html (#size, #reference, #limit)
 │   │   └── App:  5.3 help · 5.4 about
 │   ├── 5.2  Preferences ........................ ✓ 5.2-Menu-Preferences.html
 │   │   ├── 5.2.1 sound set ..................... ✓ 5.2.1-Menu-Preferences-sound.set.html (#menu, #deleted, #empty)
@@ -274,7 +288,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.0.11 | Countdown | Display | ✓ `0.0.11-Countdown.js` | 0.4.3 | `Text`, `AnimatedContent` | `TM-5` | What is left of the count-in, counting down to 1, in the accent colour and in the Pause button's place: 4, 3, 2, 1 in beats; 4.4, 4.3 … 1.1 in bars. The longer the text, the smaller the type. TalkBack reads it as a timer. Gone on the first beat of bar 1. Live mode shows the count-in in the counters row instead (0.2.1, 4.5.7). |
 | 0.0.12 | Number field | Control | ✓ `0.0.12-Number.field.js` | 0.7.2, 0.7.3; later 1.9, 5.2.5, 5.2.10 | `OutlinedTextField` | — | A field for a whole number or a time as 00:00. A tap opens the number keyboard. |
 | 0.0.13 | Segmented buttons | Control | ✓ `0.0.13-Segmented.buttons.js` | 0.7.2, 0.7.4 | `SingleChoiceSegmentedButtonRow` | — | Options of which one is always chosen, side by side, the chosen one filled. A tap chooses another. |
-| 0.0.14 | Checkbox | Control | ✓ `0.0.14-Checkbox.js` | 0.7.5 | `Checkbox` | `ST-7`–`ST-9` | Ticked or not; a tap flips it. Several can be ticked at once. |
+| 0.0.14 | Checkbox | Control | ✓ `0.0.14-Checkbox.js` | 0.5.3, 0.5.4, 0.7.5 | `Checkbox` | `ST-7`–`ST-9` | Ticked or not; a tap flips it. Several can be ticked at once. |
 | 0.0.15 | Slider | Control | ✓ `0.0.15-Slider.js` | 0.7.6, 0.7.7, 5.2.2 | `Slider` | `SN-3`–`SN-4`, `ST-8`, `ST-9` | A track with its thumb, filled up to the value, from `min` to `max`; it fills the width it is given. |
 | 0.0.16 | Dropdown | Control | ✓ `0.0.16-Dropdown.js` | 0.4.2 | `DropdownMenu` | `TP-6`, `TP-7` | The chosen value, drawn as the stats row's numbers; a tap opens its options as a 4 × 4 grid, built from those given; opening one grid closes the others. A grid that would cross a screen edge shrinks to fit and scrolls along each axis it lost. |
 | 0.0.18 | Colours | Icon | ✓ `0.0.18-Colours.js` | 0.8.5, 0.8.6 | `Icon` | `VI-4` | The seven named colours of Sound colours (red, orange, yellow, green, blue, purple, white) and a round swatch of one. The names are stored, not the values, so TalkBack can say them. |
@@ -285,8 +299,9 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
 | 0.1.1 | Bottom bar | ✓ `0.1.1-Bottom.bar.js` | every file | `MO-1`, `PR-5` | Metronome · Pattern · Library · Menu, the `active` tab in blue. Live mode replaces it with its own transport (0.4.7); on the other screens that open on top it is open (N3). |
-| 0.1.2 | Top tabs | ✓ `0.1.2-Top.tabs.js` | 4.1, 4.2, 5.1, 5.2; later 4.4.1, 5.1.1 | `PR-5` | The `tabs` across the top, the `selected` one underlined in blue. |
-| 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.3, 4.3.1, 4.3.2, 4.4, 4.4.1, 4.5, 4.5.7, 5.2.1, 5.2.2, 5.2.13; later the other screens that open on top (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. `action-text` makes it a text button in blue instead: Save in the editors, Add 3 in the chooser; `action-disabled` greys it out. |
+| 0.1.2 | Top tabs | ✓ `0.1.2-Top.tabs.js` | 4.1, 4.2, 5.1, 5.1.1, 5.2 | `PR-5` | The `tabs` across the top, the `selected` one underlined in blue. |
+| 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.3, 4.3.1, 4.3.2, 4.4, 4.4.1, 4.5, 4.5.7, 5.1.1, 5.2.1, 5.2.2, 5.2.13; later the other screens that open on top (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. `action-text` makes it a text button in blue instead: Save in the editors, Add 3 in the chooser; `action-disabled` greys it out. |
+| 0.1.4 | Selection bar | ✓ `0.1.4-Selection.bar.js` | 4.1.2, 4.2.2 | `PR-6` | In place of the top tabs while rows are selected: ×, "2 selected", Select all and Delete (greyed out at 0). A long-press on a row starts it. |
 
 ### 0.2 Beat display
 
@@ -325,27 +340,29 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
-| 0.5.1 | Search field | ✓ `0.5.1-Search.field.js` | 4.1, 4.2, 5.2; later 4.4.1 | `PR-6` | The rounded search field under the top tabs. |
+| 0.5.1 | Search field | ✓ `0.5.1-Search.field.js` | 4.1, 4.1.1–4.1.4, 4.1.6, 4.2, 4.2.1, 4.2.2, 5.2; later 4.4.1 | `PR-6` | The rounded search field under the top tabs. With `value`, what was typed, a blue edge and × to clear it (4.1.6). |
 | 0.5.2 | Group header | ✓ `0.5.2-Group.header.js` | 5.1, 5.2, 5.2.1; later 5.2.3–5.2.7 | `SE-2` | The blue Lobster (0.0.10) title over a group of rows. |
-| 0.5.3 | Preset row | ✓ `0.5.3-Preset.row.js` | 4.1, 4.4.1; later 4.5.6, 5.1.1 | `PR-5`, `PR-6` | Name, mode icon, "96 bpm, 4 beats per bar" and ⋮ (0.0.4). With `select`, a checkbox (0.0.14) before the name in place of ⋮, ticked rows a shade lighter: the preset chooser (4.4.1), and later multi-select (4.1.2). |
-| 0.5.4 | Setlist row | ✓ `0.5.4-Setlist.row.js` | 4.2; later 5.1.1 | `PR-3`, `PR-6` | Name and ⋮ (0.0.4); every second row a shade darker. |
+| 0.5.3 | Preset row | ✓ `0.5.3-Preset.row.js` | 4.1, 4.1.1–4.1.4, 4.4.1, 5.1.1; later 4.5.6 | `PR-5`, `PR-6` | Name, mode icon, "96 bpm, 4 beats per bar" and ⋮ (0.0.4). With `select`, a checkbox (0.0.14) before the name in place of ⋮, ticked rows a shade lighter: the preset chooser (4.4.1), and later multi-select (4.1.2). |
+| 0.5.4 | Setlist row | ✓ `0.5.4-Setlist.row.js` | 4.2, 4.2.1, 4.2.2, 5.1.1 | `PR-3`, `PR-6`, `DP-1` | Name and ⋮ (0.0.4); every second row a shade darker. With `select`, a checkbox (0.0.14) before the name in place of ⋮, a ticked row a shade lighter; `detail` adds a grey line under the name, "6 presets" (5.1.1). |
 | 0.5.5 | Add button | ✓ `0.5.5-Add.button.js` | 4.2, 5.2.13; later 4.1 (N6) | `PR-3` | The round + button over the list. |
 | 0.5.6 | Link row | ✓ `0.5.6-Link.row.js` | 4.4, 5.1 | `DP-1`, `DP-2`, `SE-5`, `PR-3` | An icon, a title, a subtitle and › (0.0.3): the row opens a screen. With `plain`, no ›: the row does something in place, as Create new preset in 4.4. |
 | 0.5.7 | Preference row | ✓ `0.5.7-Preference.row.js` | 3.1, 3.2, 4.5.6, 5.2; later 5.2.1–5.2.7 | `SE-1`, `TM-10` | A title, an optional subtitle, and a value, a switch (0.0.8) or › (0.0.3); or the title alone, over other controls in a sheet. With `icon="rest"`, an icon before the title, the quarter rest of music notation (the zigzag with a curl), as the pause between items has it in 4.5.6. |
 | 0.5.8 | Item row | ✓ `0.5.8-Item.row.js` | 4.4, 4.5.6 | `PR-4`, `PR-3` | A row of the setlist sheet in Live mode: the item's place, its name, cut with … when it does not fit, and its tempo. The current item has a blue ▶ before its place and a lighter row; `queued` rings the place of an item that a jump waits for (4.5.1). With `handle`, a row of the setlist editor (4.4): no ▶ column, and a ≡ at the right to drag it. |
-| 0.5.9 | Row menu | ✓ `0.5.9-Row.menu.js` | 5.2.1; later 4.1.1, 4.2.1 | `PR-6`, `SN-1` | The menu that a row's ⋮ (0.0.4) opens, under it at the right: one line per action. A tap on an action does it; a tap anywhere else closes it. Drawn first for My sets: Rename, Copy to Custom, Delete. |
+| 0.5.9 | Row menu | ✓ `0.5.9-Row.menu.js` | 4.1.1, 4.2.1, 5.2.1 | `PR-6`, `SN-1` | The menu that a row's ⋮ (0.0.4) opens, under it at the right: one line per action. A tap on an action does it; a tap anywhere else closes it. Drawn first for My sets: Rename, Copy to Custom, Delete. |
+| 0.5.10 | Empty state | ✓ `0.5.10-Empty.state.js` | 4.1.5, 4.1.6, 4.2.4 | `PR-5`, `PR-6` | A large grey icon in a circle (presets, setlists or search), a heading and a line that says what to do, centred under the tabs. One design for both lists and for a search that finds nothing. |
 
 ### 0.6 Feedback
 
-Not drawn yet, except 0.6.2 and 0.6.5: each becomes a component when it is.
+Not drawn yet, except 0.6.2, 0.6.5 and 0.6.6, and 0.6.3, drawn in its view: each becomes a component when it is.
 
 | ID | Component | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
 | 0.6.1 | Long-press help | Overlay | `0.6.1-Long.press.help.js` | `SE-3` · P2 | One tooltip for any control, icon or preference row. |
 | 0.6.2 | Snackbar | Snackbar | ✓ `0.6.2-Snackbar.js` | — | Drawn for 1.12 and 2.1.1: a light bar over the foot of the view, above the bottom bar, with a `message` and one `action` in blue. One template for: undo after a delete or a Reset; "Saved at 420 BPM, playing at 300. Raise Maximum BPM in Preferences."; the one-time hint to raise the audio buffer, linking to its row; "Page Down moved from Next item". |
-| 0.6.3 | Inline error | Inline | in its view | UI-SPEC §8 · P1 | A specific message, never a toast that says "Error": audio device failure on the main screen and in Live mode, import failure in 5.1.5. |
+| 0.6.3 | Inline error | Inline | in its view (5.1.5) | UI-SPEC §8 · P1 | A specific message, never a toast that says "Error": audio device failure on the main screen and in Live mode, import failure in 5.1.5.. Drawn in 5.1.5: under the row that started it, a dark red card with a red bar at the left, ⓘ, what failed in bold, why, and × to close it |
 | 0.6.4 | Screen flash | Overlay | `0.6.4-Screen.flash.js` | `VI-4` · P2 | The whole screen in the colour of the sound that clicked, fading before the next click. Also in Live mode. |
-| 0.6.5 | Dialog | Dialog | ✓ `0.6.5-Dialog.js` | 1.11, 4.3.2, 5.2.1.1, 5.2.2.1, 5.2.8–5.2.11; later 4.1.4, 5.1.3, 5.1.4 | A modal card over a scrim: a title, the text it holds and text buttons at the bottom right, the cancelling one first and the `primary` one in bold blue; `icon="warning"` puts a triangle over a centred title (5.2.11). Drawn first for 4.3.2.; `disabled` greys out a button that cannot be pressed yet, as Save while a name is taken (5.2.2.1) |
+| 0.6.5 | Dialog | Dialog | ✓ `0.6.5-Dialog.js` | 1.11, 4.1.4, 4.3.2, 5.1.2–5.1.4, 5.2.1.1, 5.2.2.1, 5.2.8–5.2.11 | A modal card over a scrim: a title, the text it holds and text buttons at the bottom right, the cancelling one first and the `primary` one in bold blue; `icon="warning"` puts a triangle over a centred title (5.2.11). Drawn first for 4.3.2.; `disabled` greys out a button that cannot be pressed yet, as Save while a name is taken (5.2.2.1) |
+| 0.6.6 | Progress bar | Progress | ✓ `0.6.6-Progress.bar.js` | 5.1.2 | UI-SPEC §10 · P2 | A thin blue bar over a grey track, filled to `value` (0–100); without a value, a short stretch slides along it. |
 
 ### 0.7 Sheets
 
@@ -355,7 +372,7 @@ Not drawn yet, except 0.6.2 and 0.6.5: each becomes a component when it is.
 | 0.7.2 | Length row | ✓ `0.7.2-Length.row.js` | 3.1, 3.2 | `TM-1`, `TM-2`, `TM-5`, `ST-1`, `ST-2` | How long, under the switch row it belongs to, and only while that switch is on (`off`): a number field (0.0.12), showing the `time` when the `unit` is Time, and the `units` to choose from (0.0.13). Turning the switch off keeps its values. |
 | 0.7.3 | Fields row | ✓ `0.7.3-Fields.row.js` | 3.1; later 5.2.5 | `ST-3` | Number fields (0.0.12) side by side, each with its name above it; with `inline`, one row per field, its name on the left and its field on the right. |
 | 0.7.4 | Choice row | ✓ `0.7.4-Choice.row.js` | 3.1 | `ST-4`, `ST-8`, `ST-9` | Options across the sheet (0.0.13), under the row that names them or beside its own `name`; only while its switch is on (`off`), if it has one. |
-| 0.7.5 | Check row | ✓ `0.7.5-Check.row.js` | 3.1 | `ST-7`–`ST-9` | A checkbox (0.0.14) with its name; ticked or not (`on`). On the right, the percentage it mutes, if it has one. Unticking hides the rows under it and keeps their values. |
+| 0.7.5 | Check row | ✓ `0.7.5-Check.row.js` | 3.1, 5.1.1 | `ST-7`–`ST-9` | A checkbox (0.0.14) with its name; ticked or not (`on`). On the right, the percentage it mutes, if it has one. Unticking hides the rows under it and keeps their values. |
 | 0.7.6 | Percent slider | ✓ `0.7.6-Percent.slider.js` | 3.1 | `ST-8`, `ST-9` | A slider (0.0.15) for the percentage that the check row above it shows. |
 | 0.7.7 | Fader row | ✓ `0.7.7-Fader.row.js` | 3.3 | `SN-3`–`SN-4` | A name on the left and a fader (0.0.15) filling the rest: Accent, Beat, Subdivision and Master in Metronome mode; A, B, C and Master in Pattern mode. Only the name changes. Tapping the name plays that sound. |
 | 0.7.8 | Dropdown row | ✓ `0.7.8-Dropdown.row.js` | 2.2 | `MO-4` | A name on the left and, on the right, a dropdown (0.0.16) with the chosen value. In 2.2 the mock restyles it: the name sits above the dropdown, centred, in a three-column row. |
@@ -365,7 +382,7 @@ Not drawn yet, except 0.6.2 and 0.6.5: each becomes a component when it is.
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
 | 0.8.1 | Text field | ✓ `0.8.1-Text.field.js` | 1.11, 4.3, 4.3.1, 4.3.2, 4.4, 5.2.1.1, 5.2.2.1, 5.2.10 | `PR-1`, `PR-3` | A one-line field with its label on the top edge; a `helper` line or an `error` (red) under it; `focused` draws the blue edge; `placeholder` for an empty one; `surface` the colour behind the label inside a dialog; `numeric` the number keyboard and `suffix` a word at the right (5.2.10). The name of a preset or a setlist. |
-| 0.8.2 | Radio list | ✓ `0.8.2-Radio.list.js` | 5.2.1, 5.2.8 | `EN-2`, `VI-6`, `BG-9`, `SN-6`, `SN-8`, `EX-3` | The options of a single-choice dialog, one row each with a round mark, the chosen one in blue; a tap chooses and closes. A small `note` under it; it scrolls past about seven rows (MIDI channel).. With `more`, the options it names end with ⋮ (0.0.4): the user's own sets in 5.2.1 |
+| 0.8.2 | Radio list | ✓ `0.8.2-Radio.list.js` | 5.1.3, 5.2.1, 5.2.8 | `EN-2`, `VI-6`, `BG-9`, `SN-6`, `SN-8`, `EX-3` | The options of a single-choice dialog, one row each with a round mark, the chosen one in blue; a tap chooses and closes. A small `note` under it; it scrolls past about seven rows (MIDI channel).. With `more`, the options it names end with ⋮ (0.0.4): the user's own sets in 5.2.1 |
 | 0.8.3 | Slider field | ✓ `0.8.3-Slider.field.js` | 5.2.9 | `TP-1`, `VI-3` | The value large in blue over a slider (0.0.15), with the lowest and highest value at its ends; `max-label` replaces the top, and the value, with a word (Never). A small `note` under it. |
 | 0.8.4 | Latency control | ✓ `0.8.4-Latency.control.js` | 5.2.3 | `EN-5` | The name of the active output, the offset large, and a slider (0.0.15) from −200 to +500 ms with a Play button (0.0.7) beside it, so the click sounds while it is adjusted. It edits that output's offset only. |
 | 0.8.5 | Colour row | ✓ `0.8.5-Colour.row.js` | 5.2.4, 5.2.4.1 | `VI-4`, `ME-5` | Accent, Beat or Subdivision, and the chosen colour at the right as its name and a swatch (0.0.18). A tap opens the palette. |
@@ -439,17 +456,17 @@ behaviour is in UI-SPEC §5.
 |---|---|---|---|---|---|
 | 4 | Library | Tab | — | `PR-5` · P1 | Top tabs Presets · Setlists over a search field and a list. |
 | 4.1 | Presets | Top tab | ✓ `4.1-Library-presets.html` | `PR-5` · P1 | Rows: name, mode icon, "96 bpm, 4 beats per bar", ⋮. A tap loads the preset; while playing, it starts at the end of the bar, with its count-in (ADR-0020). The tap also switches to its tab, Metronome or Pattern (N5). There is no create button: presets come from Save (N6). |
-| 4.1.1 | Row menu | Menu | `4.1.1-Library-presets-menu.html` | `PR-6` · P2 | Edit · Copy · Delete. |
-| 4.1.2 | Multi-select | State | `4.1.2-Library-presets-select.html` | `PR-6` · P2 | Selected rows marked, their count, and Delete. |
-| 4.1.3 | Swipe to delete | State | `4.1.3-Library-presets-swipe.html` | `PR-6` · P2 | The row sliding away and the undo snackbar (0.6.2). It works on the last row too. |
-| 4.1.4 | Delete blocked | Dialog | `4.1.4-Library-presets-delete.blocked.html` | `PR-3` · P1 | Names the setlists that use the preset (DOMAIN §7). |
-| 4.1.5 | Empty | State | `4.1.5-Library-presets-empty.html` | `PR-5` · P1 | A designed empty state, in the same style as 4.2.4. |
-| 4.1.6 | No results | State | prop | `PR-6` · P2 | A search that matches nothing. |
+| 4.1.1 | Row menu | Menu | ✓ `4.1.1-Library-presets-menu.html` | `PR-6` · P2 | Edit (4.3) · Copy, right under it, named "Funk groove (2)" · Delete, at once with Undo, or blocked (4.1.4). The row menu (0.5.9) under the ⋮. |
+| 4.1.2 | Multi-select | State | ✓ `4.1.2-Library-presets-select.html` | `PR-6` · P2 | A long-press starts it. The selection bar (0.1.4) in place of the tabs; a checkbox on every row, the ticked ones lighter; a tap ticks instead of loading. Delete deletes all with one Undo, or none if any is in a setlist (4.1.4). |
+| 4.1.3 | Swipe to delete | State | ✓ `4.1.3-Library-presets-swipe.html` | `PR-6` · P2 | The row dragged left over red, with a bin and Delete; past half the width it goes, before that it springs back. Then the undo snackbar (0.6.2, #deleted). Drawn on the last row, as it must work there too. |
+| 4.1.4 | Delete blocked | Dialog | ✓ `4.1.4-Library-presets-delete.blocked.html` | `PR-3` · P1 | "Funk groove is in 2 setlists", naming them, and OK; nothing is deleted (UI-SPEC §5). Whether it should rather offer to take the preset out of them is open (N14). |
+| 4.1.5 | Empty | State | ✓ `4.1.5-Library-presets-empty.html` | `PR-5` · P1 | No search; the empty state (0.5.10): "No presets yet" and how to save one from the Metronome tab. Changes if Presets gets a + (N6). |
+| 4.1.6 | No results | State | ✓ `4.1.6-Library-presets-no.results.html` | `PR-6` · P2 | The search keeps "samba" with ×, and the empty state (0.5.10) says nothing matches it and to clear the search. |
 | 4.2 | Setlists | Top tab | ✓ `4.2-Library-setlists.html` | `PR-3`, `PR-5` · P1 | Rows: name, ⋮; a + button. A tap opens Live mode (4.5). |
-| 4.2.1 | Row menu | Menu | `4.2.1-Library-setlists-menu.html` | `PR-6` · P2 | Edit · Copy · Delete. |
-| 4.2.2 | Multi-select | State | `4.2.2-Library-setlists-select.html` | `PR-6` · P2 | As 4.1.2. |
+| 4.2.1 | Row menu | Menu | ✓ `4.2.1-Library-setlists-menu.html` | `PR-6` · P2 | Edit (4.4) · Copy, with the same items and pause · Delete, never blocked; its presets stay. |
+| 4.2.2 | Multi-select | State | ✓ `4.2.2-Library-setlists-select.html` | `PR-6` · P2 | As 4.1.2; the + goes while selecting, and Delete is never blocked. |
 | 4.2.3 | Swipe to delete | State | as 4.1.3 | `PR-6` · P2 | As 4.1.3. Deleting a setlist is never blocked. |
-| 4.2.4 | Empty | State | `4.2.4-Library-setlists-empty.html` | `PR-3` · P1 | As 4.1.5. |
+| 4.2.4 | Empty | State | ✓ `4.2.4-Library-setlists-empty.html` | `PR-3` · P1 | As 4.1.5: "No setlists yet", what a setlist is, and "Tap + to make one"; the + stays. |
 | 4.3 | Preset editor | Screen | ✓ `4.3-Library-preset.editor.html` | `PR-1` · P1 | Name field; mode switch; beat lights; tempo controls; beats and clicks; tap tempo; Play; tempo trainer and timer (3.1, 3.2), since a preset saves them; Save. New and edit. Opened from 4.1.1, 4.4 and 4.5. |
 | 4.3.1 | Pattern mode | State | ✓ `4.3.1-Library-preset.editor-pattern.html` | `MO-3` · P1 | The grid in place of the lights. |
 | 4.3.2 | Unsaved changes | Dialog | ✓ `4.3.2-Library-preset.editor-discard.html` | not in the docs | Back with unsaved edits, in 4.3 and 4.4: Save, Discard or Cancel. |
@@ -477,11 +494,11 @@ Preferences; the other four are rows of General, under the Lobster group headers
 |---|---|---|---|---|---|
 | 5 | Menu | Tab | — | ADR-0014 · P1 | Top tabs General · Preferences. |
 | 5.1 | General | Top tab | ✓ `5.1-Menu-general.html` | `DP-1`, `DP-2`, `SE-5` · P2 | Group **Data**: Import, Export. Group **App**: Help, About. Each row has an icon, a subtitle and ›. |
-| 5.1.1 | Export | Screen | `5.1.1-Menu-general-export.html` | `DP-1` · P2 | Presets and setlists with checkboxes and Select all; a line saying a setlist brings its presets; Export, off until something is chosen, which opens the share sheet (7.2). |
-| 5.1.2 | Importing | State | `5.1.2-Menu-general-importing.html` | `DP-2` · P2 | "Importing…" with a progress bar, after the file picker (7.3) or after a `.metronomy` file is opened from another app. |
-| 5.1.3 | Duplicate ids | Dialog | `5.1.3-Menu-general-duplicates.html` | `DP-2` · P2 | Add copies, the default, or Merge, which overwrites by id (DATA-FORMAT §4.6). |
-| 5.1.4 | Import result | Dialog | `5.1.4-Menu-general-result.html` | `DP-2` · P2 | "Imported 12 presets. 2 values were out of range and were adjusted.", and what a newer file version made the app skip (DATA-FORMAT §4.4, §4.5). |
-| 5.1.5 | Import error | Inline | `5.1.5-Menu-general-error.html` | `DP-3` · P1 | A malformed file, one over 5 MB, or one with a broken reference: a specific message, and nothing imported. |
+| 5.1.1 | Export | Screen | ✓ `5.1.1-Menu-general-export.html` | `DP-1` · P2 | Over the tabs, with ← Back (N3). Top tabs Presets and Setlists, each row with a checkbox, and Select all for the tab shown; what is ticked is kept across tabs. A bar at the foot counts what is chosen and how many presets the file holds, as a setlist brings its own. Export, greyed out while nothing is ticked (#none), opens the share sheet (7.2). #setlists shows the other tab. |
+| 5.1.2 | Importing | Dialog | ✓ `5.1.2-Menu-general-importing.html` | `DP-2` · P2 | The file's name and a progress bar (0.6.6), with no buttons; it shows only if the import takes more than 300 ms. After the file picker (7.3), or after a `.metronomy` file is opened from another app, which opens the app on Menu > General: every import state is drawn over 5.1. |
+| 5.1.3 | Duplicate ids | Dialog | ✓ `5.1.3-Menu-general-duplicates.html` | `DP-2` · P2 | How many presets and setlists of the file are already in the library (same id); Add copies, the default, or Merge, which replaces them (DATA-FORMAT §4.6), with a line that says what each does. Cancel · Import. Whether copies keep the same name is open (N13). |
+| 5.1.4 | Import result | Dialog | ✓ `5.1.4-Menu-general-result.html` | `DP-2` · P2 | "Imported 12 presets and 2 setlists.", then "2 values were out of range and were adjusted." when there were any (DATA-FORMAT §4.5; #clean, none), or that a file from a newer version had parts skipped (§4.4, #newer). Close · Show in Library. |
+| 5.1.5 | Import error | Inline | ✓ `5.1.5-Menu-general-error.html` | `DP-3` · P1 | The inline error (0.6.3) under the Import row: the file's name, why, and "Nothing was imported." Not a Metronomy file or damaged; over 5 MB (#size); a broken reference (#reference); over the limits of presets or items (#limit). |
 | 5.2 | Preferences | Top tab | ✓ `5.2-Menu-Preferences.html` | `SE-1`, `SE-2` · P1 | Search; the groups Sound, Visuals, Playback, Controls and Layout; rows that show a value, a switch or ›. Rows that do not apply are hidden: tablet orientation on a phone, vibration without a motor, the sound rows in Vibration only. |
 | 5.2.1 | Sound set | Screen | ✓ `5.2.1-Menu-Preferences-sound.set.html` | `SN-1` · P0 | A single choice; a tap on a row plays it. Two groups (ADR-0032): Built in, and My sets, the ones saved from Custom sound, each with ⋮ (0.5.9): Rename, Copy to Custom, Delete with Undo (#menu, #deleted); the list ends with Custom. With no sets saved, My sets holds only Custom and says how to add one (#empty). |
 | 5.2.1.1 | Rename set | Dialog | ✓ `5.2.1.1-Menu-Preferences-sound.set-rename.html` | `SN-1` · P2 | The name, selected; Cancel · Rename. An empty name or one another set has greys out Rename and says why (#taken). |
@@ -562,7 +579,7 @@ Drawn with the editors (4.3 to 4.4.1): the dialog (0.6.5) and the text field (0.
 Drawn with My sets (5.2.1): the row menu (0.5.9), which 4.1.1 and 4.2.1 can use.
 
 Not drawn yet, and needed by most of the views above:
-tooltip (0.6.1), stepper, checkbox row, progress bar. Each becomes a component in §0 when it is drawn, or a subcomponent
+tooltip (0.6.1), stepper. Drawn with Import and Export (5.1.1 to 5.1.5): the progress bar (0.6.6) and the inline error (0.6.3, in its view); the checkbox row is the check row (0.7.5). Each becomes a component in §0 when it is drawn, or a subcomponent
 (§0.0) if only components draw it.
 
 ## 11. Where the mockups and the docs disagree
@@ -620,7 +637,8 @@ are new, from the mockups:
 | N10 | Where the stop-after countdown (`TM-3`) goes while playing, now that the playing mockups put Pause in place of the timer button. The count-in is settled: what is left of it replaces Pause (1.2.1, 1.2.2) | 1.1, 1.2 |
 | N11 | ~~Where Live mode shows the stop-after countdown~~ Resolved: it shows none, and the timer moves on to the next item (`TM-7`) | — |
 | N12 | How the grid is edited inside the preset editor (4.3.1): 4.3.1 shows the mini-grid and says a tap opens the rhythm editor (2.1) over it, which is not drawn for this screen | 4.3.1, 2.1 |
-| N13 | Whether Save in the preset editor (4.3) with a name that another preset already has is allowed, or the field shows an error (the text field has one, 0.8.1), and whether a setlist may be saved with no items | 4.3, 4.4 |
+| N13 | Whether Save in the preset editor (4.3) with a name that another preset already has is allowed, or the field shows an error (the text field has one, 0.8.1), and whether a setlist may be saved with no items. The same question for imported copies (Add copies, 5.1.3): whether a copy keeps the name of the preset it duplicates | 4.3, 4.4, 5.1.3 |
+| N14 | Whether deleting a preset that a setlist uses is blocked (UI-SPEC §5, drawn in 4.1.4) or warns and offers to take it out of those setlists and delete it (DOMAIN §7 says "warn") | 4.1.1–4.1.4 |
 
 ## 13. Suggested order
 

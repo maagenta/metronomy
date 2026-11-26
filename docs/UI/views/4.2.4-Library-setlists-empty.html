@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 4.2.4 Empty: no setlists yet. As 4.1.5: the search goes and the empty state (0.5.10) says what a setlist
+     is and how to make one. The + stays, and opens the setlist editor for a new setlist (4.4#empty). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
+
+<mt-top-tabs tabs="Presets, Setlists" selected="Setlists"></mt-top-tabs>
+<mt-add-button label="Add setlist"></mt-add-button>
+
+<mt-bottom-bar active="library" style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"></mt-bottom-bar>
+<mt-empty-state icon="setlists" heading="No setlists yet" text="A setlist plays your presets one after another, for a rehearsal or a gig. Tap + to make one." top="56"></mt-empty-state>
+</div>
+</body>
+</html>

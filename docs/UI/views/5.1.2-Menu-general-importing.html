@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.1.2 Importing: a dialog with the file's name and a progress bar, while the file is read, checked and
+     written (DATA-FORMAT §4.6: parsed on the IO thread, validated, then written in one transaction). It has no
+     buttons: it closes by itself, and then comes the duplicates question (5.1.3), the result (5.1.4) or the
+     error (5.1.5). Back does nothing while it shows. A small file takes well under a second, so the dialog
+     appears only after 300 ms, and the bar is drawn full of what is known: here, 60 % read.
+     The import starts from the Import row of Menu > General (5.1), after the file picker (7.3), or when a .metronomy file is opened from another app (mail, Drive, Bluetooth): then the app opens on Menu > General and the import runs there, so every import state is drawn over 5.1. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
+
+<mt-top-tabs tabs="General, Preferences" selected="General"></mt-top-tabs>
+<div id='ieopt' style="position: absolute; left: 0; top: 57px; width: 390px; padding-top: 0; box-sizing: border-box">
+<mt-group-header label="Data"></mt-group-header>
+<mt-link-row icon="import" label="Import" detail="Load presets and setlists from a file"></mt-link-row>
+<mt-link-row icon="export" label="Export" detail="Save presets and setlists to a file"></mt-link-row>
+<mt-group-header label="App"></mt-group-header>
+<mt-link-row icon="help" label="Help" detail="User guide and time signatures"></mt-link-row>
+<mt-link-row icon="about" label="About" detail="Version, privacy, licences and feedback"></mt-link-row>
+</div>
+
+<mt-bottom-bar active="menu" style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"></mt-bottom-bar>
+<mt-dialog heading="Importing">
+<div style="font-size: 15px; color: #cfcfcf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">band-setlists.metronomy</div>
+<mt-progress-bar label="Importing band-setlists.metronomy" value="60" style="margin: 16px 0 4px"></mt-progress-bar>
+</mt-dialog>
+</div>
+</body>
+</html>

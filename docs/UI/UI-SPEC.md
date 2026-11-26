@@ -469,7 +469,17 @@ Presets and setlists are the two tabs of Library (§2.2; screens 10 and 11). Sha
 - Create a preset inline while editing a setlist.
 - Scroll position survives app switching.
 - A designed empty state, consistent across both lists.
-- Deleting a preset that is referenced is blocked, naming what uses it (DOMAIN.md §7).
+- Deleting a preset that is referenced is blocked, naming what uses it (DOMAIN.md §7). Whether it
+  should instead warn and offer to take the preset out of those setlists is open
+  ([views.md](views/views.md) N14).
+- **Row menu**: Edit opens the editor; Copy adds the copy right under the original, named with
+  " (2)", " (3)"…; Delete deletes at once with Undo, as a swipe does (views 4.1.1, 4.2.1).
+- **Swipe**: past half the width the row is deleted; before that it springs back (4.1.3).
+- **Multi-select** starts with a long-press. A bar in place of the top tabs shows how many are
+  selected, Select all and Delete; a tap ticks a row instead of opening it. Delete removes them
+  all with one Undo, or none if any preset is in a setlist (4.1.2, 4.2.2).
+- **Empty**: the search goes, and the list says what is missing and how to add it; a search that
+  finds nothing says so and offers to clear it (4.1.5, 4.1.6, 4.2.4).
 
 ---
 
@@ -614,11 +624,24 @@ its control and its edge cases are defined there; names, types and defaults in
 - **Export**: from the Menu tab (§2.2). The user multi-selects presets and/or setlists and chooses
   export. The app produces one `.metronomy` file and hands it to the Android share sheet (`DP-1`).
   Exporting a setlist includes its presets (see
-  [DATA-FORMAT.md](../DATA-FORMAT.md)).
-- **Import**: from the Menu tab, or by opening a `.metronomy` file (`DP-2`). Shows an "Importing…"
-  message with a progress bar.
+  [DATA-FORMAT.md](../DATA-FORMAT.md)). The screen has two tabs, Presets and Setlists, each
+  with Select all; what is ticked is kept across tabs. A bar at the foot counts what is chosen and
+  how many presets the file will hold, so the user sees that a setlist brings its own. Export is
+  greyed out while nothing is ticked ([views.md](views/views.md) 5.1.1).
+- **Import**: from the Menu tab, or by opening a `.metronomy` file (`DP-2`), which opens the app on
+  Menu > General, where every import state shows. An "Importing" dialog with the file's name and a
+  progress bar appears if the import takes more than 300 ms, and has no buttons (5.1.2).
+- **Already in the library**: when some of the file's presets or setlists have an id the library
+  already holds, a dialog says how many and offers Add copies, the default, or Merge, which
+  replaces them ([DATA-FORMAT.md §4.6](../DATA-FORMAT.md#46-import-safety), 5.1.3). Cancel imports
+  nothing.
+- **Result**: a dialog says how many presets and setlists came in, how many values were adjusted
+  when any were ([DATA-FORMAT.md §4.5](../DATA-FORMAT.md#45-validation)), and that parts were skipped
+  when the file comes from a newer version (§4.4). Close, or Show in Library (5.1.4).
 - Malformed or oversized files are rejected without a crash, and no path from the file contents
-  is trusted (`DP-3`). Errors use the inline style from section 8.
+  is trusted (`DP-3`). Errors use the inline style from section 8: under the Import row, the
+  file's name, why — not a Metronomy file or damaged, over 5 MB, a broken reference, over the
+  limits — and "Nothing was imported." (5.1.5).
 - Audio export (`SN-7`, P3) is not designed yet.
 
 ---

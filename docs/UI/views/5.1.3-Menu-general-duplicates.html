@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.1.3 Duplicate ids: when some presets or setlists of the file are already in the library (the same id: they
+     came from this phone, or were imported before), the app asks before writing anything. Add copies, the
+     default, keeps the user's and adds the file's beside them, with new ids (DATA-FORMAT §4.6). Merge replaces
+     the user's with the file's. Only the ones with the same id are concerned; the rest of the file is added in
+     both cases. Import goes on to the result (5.1.4); Cancel, Back and a tap outside import nothing. Whether
+     copies keep the same name is open (N13).
+     The import starts from the Import row of Menu > General (5.1), after the file picker (7.3), or when a .metronomy file is opened from another app (mail, Drive, Bluetooth): then the app opens on Menu > General and the import runs there, so every import state is drawn over 5.1. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
+
+<mt-top-tabs tabs="General, Preferences" selected="General"></mt-top-tabs>
+<div id='ieopt' style="position: absolute; left: 0; top: 57px; width: 390px; padding-top: 0; box-sizing: border-box">
+<mt-group-header label="Data"></mt-group-header>
+<mt-link-row icon="import" label="Import" detail="Load presets and setlists from a file"></mt-link-row>
+<mt-link-row icon="export" label="Export" detail="Save presets and setlists to a file"></mt-link-row>
+<mt-group-header label="App"></mt-group-header>
+<mt-link-row icon="help" label="Help" detail="User guide and time signatures"></mt-link-row>
+<mt-link-row icon="about" label="About" detail="Version, privacy, licences and feedback"></mt-link-row>
+</div>
+
+<mt-bottom-bar active="menu" style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"></mt-bottom-bar>
+<mt-dialog heading="Already in your library" buttons="Cancel, Import" primary="Import">
+<div>3 presets and 1 setlist of this file are already in your library.</div>
+<mt-radio-list label="What to do with them" options="Add copies, Merge" selected="Add copies" style="margin: 12px -24px 0"></mt-radio-list>
+<div style="margin-top: 8px; font-size: 13px; line-height: 1.4; color: #9a9a9a">Add copies keeps yours and adds the file's beside them. Merge replaces yours with the file's.</div>
+</mt-dialog>
+</div>
+</body>
+</html>
