@@ -11,9 +11,17 @@ button{font-family:inherit;cursor:pointer}
 <script src="components/components.js"></script>
 </head>
 <body>
+<!-- 2.1 Rhythm editor: the grid maximized, playing. It opens from the Pattern tab (2) with the chevron ∨, as the
+     Metronome tab hides its controls (1.5), or with a tap on the mini-grid; ∧ goes back (N8). Across the top:
+     Reset (↺, 0.4.8) at the left, which returns the grid to the standard pattern with Undo (2.1.1), and
+     Mixer at the right (0.4.6), which opens the Volume & mixer sheet (3.3) over the editor. Polyrhythm is
+     not here: it stays in the Pattern tab's action row, one tap away. A tap on a cell turns that sound on or
+     off; a tap on A, B or C plays it, while stopped. The grid scrolls by itself to follow the playhead
+     (UI-SPEC §4.1). -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
 
 <div id='cntnt' style="position: absolute; left: 0; top: 0; width: 390px; height: 548.077px">
+<mt-editor-reset></mt-editor-reset>
 <mt-mixer-button></mt-mixer-button>
 <div id='pgrid' style="display: flex; flex-direction: column; justify-content: center; width: 390px; height: 548.077px">
 <mt-rhythm-grid beats-per-bar="7" clicks-per-beat="3" row-a="1 7 13 16 19" row-b="4 10" row-c="17 18" playhead="4"></mt-rhythm-grid>

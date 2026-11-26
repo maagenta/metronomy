@@ -277,7 +277,12 @@ the last item of a setlist does (`TM-7`); a timer in bars ends at the end of its
 
 ### 4.1 Rhythm editor (advanced)
 
-Opened by tapping the mini-grid on the Pattern view (`MO-3`, §2.2). Three rows — A accent, B beat,
+Opened from the Pattern view by tapping the mini-grid or with the chevron ∨, which hides the
+controls as it does in the Metronome view (`MO-3`, §2.2); ∧ goes back. From the preset editor in
+Pattern mode, a tap on its mini-grid opens it over that screen, full screen with ← and no bottom
+bar; the grid is saved with the preset's Save (views 2.1, 4.3.1.1). Across the top: **Reset** (↺)
+at the left and **Mixer** at the right, which opens the Volume & mixer sheet (4.2) over the editor.
+Polyrhythm is not repeated here: it stays in the Pattern view's action row. Three rows — A accent, B beat,
 C subdivision, each in its sound colour — and one column per subdivision slot, grouped by beat.
 The grid scrolls sideways when the bar does not fit, with the A/B/C labels pinned on the left.
 
@@ -296,8 +301,8 @@ The grid scrolls sideways when the bar does not fit, with the A/B/C labels pinne
 - Beats and clicks per beat are set here too. Cells whose position still exists keep their
   sounds — going from 2 to 4 clicks keeps both; going from 3 to 2 keeps only the first — and new
   cells play the subdivision sound, C ([ADR-0019](../adr/0019-flexible-beat-cells.md)).
-- Reset returns the grid to the standard pattern (DOMAIN.md §5.2), with no
-  confirmation and the same Undo snackbar as the action row's Reset (§2.2).
+- Reset, the ↺ at the top left, returns the grid to the standard pattern (DOMAIN.md §5.2), with no
+  confirmation and the same Undo snackbar as the action row's Reset (§2.2, view 2.1.1).
 - Its Play is the normal Play: it plays the pattern being edited, the playhead scrubs the bar, and
   an edit applies at the next click ([ADR-0023](../adr/0023-previews-only-while-stopped.md),
   [ADR-0017](../adr/0017-rhythm-changes-at-next-click.md)). Tapping a row name auditions its

@@ -31,6 +31,7 @@
     "0.4.5-Editor.transport.js",
     "0.4.6-Mixer.button.js",
     "0.4.7-Live.transport.js",
+    "0.4.8-Editor.reset.js",
     "0.5.1-Search.field.js",
     "0.5.2-Group.header.js",
     "0.5.3-Preset.row.js",

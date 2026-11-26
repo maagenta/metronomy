@@ -227,6 +227,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Save with a preset loaded | **Keeping its name replaces it at once, with Undo** in a snackbar, as Reset and Delete; another name makes a new preset. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Bottom bar on screens that open on top | **None.** The editors, Live mode, Export, Help, About and the Preferences screens have ← Back and the back gesture. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | A + button in Presets | **Yes, as in Setlists.** It opens the preset editor as New preset; Save on the main screen and Create new preset in the setlist editor make presets too. | [UI-SPEC.md §5](UI/UI-SPEC.md) |
+| The rhythm editor | **Opens with the chevron or a tap on the mini-grid**, and over the preset editor from its mini-grid. Reset at the top left, Mixer (Volume & mixer) at the top right; no Polyrhythm, which stays in the Pattern tab's action row. | [UI-SPEC.md §4.1](UI/UI-SPEC.md) |
 | Editing from Live mode | **None but the pause between items.** A tap on a row jumps to it; no long-press edit and no ⋮ menu. Presets and items are edited in Library; the pause is in both the Setlist sheet and the setlist editor. | [UI-SPEC.md §6](UI/UI-SPEC.md) |
 | Two presets, or two setlists, with the same name | **Not allowed.** A taken name cannot be saved; copies and imports get " (2)". A setlist may be empty. | [ADR-0034](adr/0034-preset-and-setlist-names-are-unique.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |

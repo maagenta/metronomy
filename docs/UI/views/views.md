@@ -106,7 +106,8 @@ Components (Shared Pieces)
 │   ├── 0.4.4 Action row ........................ ✓ 0.4.4-Action.row.js
 │   ├── 0.4.5 Editor transport .................. ✓ 0.4.5-Editor.transport.js
 │   ├── 0.4.6 Mixer button ...................... ✓ 0.4.6-Mixer.button.js
-│   └── 0.4.7 Live transport .................... ✓ 0.4.7-Live.transport.js
+│   ├── 0.4.7 Live transport .................... ✓ 0.4.7-Live.transport.js
+│   └── 0.4.8 Editor reset ...................... ✓ 0.4.8-Editor.reset.js
 ├── 0.5  Lists
 │   ├── 0.5.1 Search field ...................... ✓ 0.5.1-Search.field.js
 │   ├── 0.5.2 Group header ...................... ✓ 0.5.2-Group.header.js
@@ -200,6 +201,7 @@ Views
 │   │   └── 4.2.4 empty ......................... ✓ 4.2.4-Library-setlists-empty.html
 │   ├── 4.3  preset editor ...................... ✓ 4.3-Library-preset.editor.html (#taken)
 │   │   ├── 4.3.1 pattern mode .................. ✓ 4.3.1-Library-preset.editor-pattern.html
+│   │   │   └── 4.3.1.1 rhythm editor ........... ✓ 4.3.1.1-Library-preset.editor-pattern-rhythm.html
 │   │   ├── 4.3.2 unsaved changes ............... ✓ 4.3.2-Library-preset.editor-discard.html
 │   │   └── 4.3.3 new preset .................... ✓ 4.3.3-Library-preset.editor-new.html
 │   ├── 4.4  setlist editor ..................... ✓ 4.4-Library-setlist.editor.html (#empty: new, #taken)
@@ -347,8 +349,9 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.4.3 | Transport row | ✓ `0.4.3-Transport.row.js` | every Metronome file, 2, 2.3; later 4.3 | `ST-5`, `TM-1`, `TM-3`, `TM-5` | Tempo trainer · Play (0.0.7) · Timer; `playing`: Stop and Pause; with `paused`, ▶ (Resume) in Pause's place; with `count-in`, what is left of it (0.0.11) in place of Pause (1.2.2, 1.2.3). `timer-left`: what is left of Stop after under that button, in blue after a small hourglass, "1:30" or "12 bars"; a tap does nothing (1.2, 1.2.1). `collapsed`: Play or Stop alone, centred (1.5, 1.5.1). |
 | 0.4.4 | Action row | ✓ `0.4.4-Action.row.js` | 1–1.4.3, 1.7.1–1.8, 2, 2.3, 3.1, 3.2; later 4.3 | `PR-1`, `MO-5`, `MO-4`, `SN-4`, `SN-5`, `SN-8` | Save · Reset · Volume, icon buttons (0.0.6), with Polyrhythm before Volume in the Pattern tab (`polyrhythm`). In Vibration only, Volume is greyed out with a vibration icon (`vibration`, 1.8). |
 | 0.4.5 | Editor transport | ✓ `0.4.5-Editor.transport.js` | 2.1, 2.1.2 | `MO-3` | Beats/bar · Play (0.0.7) · Clicks/beat, under the maximized grid. |
-| 0.4.6 | Mixer button | ✓ `0.4.6-Mixer.button.js` | 2.1, 2.1.2 | not in the docs | The Mixer button at the top right of the maximized grid; what it opens is open (N8). |
+| 0.4.6 | Mixer button | ✓ `0.4.6-Mixer.button.js` | 2.1, 2.1.2 | not in the docs | The Mixer button at the top right of the rhythm editor; it opens the Volume & mixer sheet (3.3) over it (N8). |
 | 0.4.7 | Live transport | ✓ `0.4.7-Live.transport.js` | 4.5, 4.5.7; later 4.5.3 | `PR-4`, `TM-6` | Previous · Play/Pause · Stop · Stop setlist · Next, five equal 72 px keys across the foot of Live mode, in place of the bottom bar. Stop takes the current item back to its start; Stop setlist, a bar beside the square, takes the setlist back to its first item. Play/Pause in the accent colour, with Pause (0.0.17) while `playing`; dimmed and off during a `count-in`, as there is no pause then (UI-SPEC §3). The others grey with light icons. Previous and Next are greyed out on the `first` and the `last` item. A jump made while playing waits for the next bar, its key ringed in blue until then (`queued`, 4.5.1). |
+| 0.4.8 | Editor reset | ✓ `0.4.8-Editor.reset.js` | 2.1, 2.1.1, 2.1.2, 4.3.1.1 | `MO-5` | ↺ at the top left of the rhythm editor, across from Mixer (0.4.6): the grid back to the standard pattern at once, with Undo (2.1.1) (N8). |
 
 ### 0.5 Lists
 
@@ -448,8 +451,8 @@ polyrhythm button appears only here, in the action row between Reset and Volume
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
 | 2 | Pattern tab | Tab | ✓ `2-Patterns.html` | `MO-3` · P1 | The mini-grid in place of the lights: three rows in the sound colours, one column per slot, and a playhead. Action row: Save · Reset · Polyrhythm · Volume. The file shows the stopped state. |
-| 2.1 | Rhythm editor | State | ✓ `2.1-Patterns-maximized.html` | `MO-3` · P1 | The grid maximized: A/B/C labels (a tap plays the sound), beat numbers and separators, playhead; a Mixer button; Beats/bar · Play · Clicks/beat; a − BPM + strip. A tap on a cell turns that sound on or off. While playing, the grid scrolls by itself to follow the playhead (UI-SPEC §4.1); the static mockup cannot show it. The mockup reaches it with the chevron, as 1.5; UI-SPEC opens the editor as its own screen by tapping the mini-grid (N8). |
-| 2.1.1 | Reset grid | Snackbar | ✓ `2.1.1-Patterns-maximized-reset.html` | `MO-5` · P1 | Back to the standard pattern (DOMAIN §5.2). Where its button sits is open (N8); no confirmation, and the Undo snackbar as in 1.12. |
+| 2.1 | Rhythm editor | State | ✓ `2.1-Patterns-maximized.html` | `MO-3` · P1 | The grid maximized: A/B/C labels (a tap plays the sound), beat numbers and separators, playhead; a Mixer button; Beats/bar · Play · Clicks/beat; a − BPM + strip. A tap on a cell turns that sound on or off. While playing, the grid scrolls by itself to follow the playhead (UI-SPEC §4.1); the static mockup cannot show it. It opens with the chevron ∨, as 1.5, or a tap on the mini-grid; ∧ goes back. Reset (0.4.8) at the top left, Mixer at the top right; Polyrhythm stays in the Pattern tab (N8). |
+| 2.1.1 | Reset grid | Snackbar | ✓ `2.1.1-Patterns-maximized-reset.html` | `MO-5` · P1 | Back to the standard pattern (DOMAIN §5.2). Its button is ↺ at the top left of the editor (0.4.8, N8); no confirmation, and the Undo snackbar as in 1.12. |
 | 2.1.2 | Editor with counters | State | ✓ `2.1.2-Patterns-maximized-counters.html` | `TM-4`, `TM-8` · P2 | The counters row, Time · Bar · Beat, across the top beside Mixer. |
 | 2.2 | Polyrhythm generator | Sheet | ✓ `2.2-Patterns-polyrhythm.html` | `MO-4` · P1 | Three pickers in one centred row: Voice A (the pulse, beats per bar), Voice B and Voice C, each number in the colour of its row in the mini-grid; Voice C is optional, "-" by default, which makes it a two-voice polyrhythm; a caption such as "4 over 6", and below it the clicks per beat, lcm(A, B, C) ÷ A (2 here); only combinations that fit are offered; a line saying the grid will be replaced with no undo; Generate. Which voice takes which row: UI-SPEC §12.3. |
 | 2.3 | Pattern playing | State | ✓ `2.3-Patterns-playing.html` | `MO-3` · P1 | As 1.1, in the Pattern tab: Stop, Pause, the tempo % buttons, and the playhead on the mini-grid. |
@@ -488,7 +491,8 @@ behaviour is in UI-SPEC §5.
 | 4.2.3 | Swipe to delete | State | as 4.1.3 | `PR-6` · P2 | As 4.1.3. Deleting a setlist is never blocked. |
 | 4.2.4 | Empty | State | ✓ `4.2.4-Library-setlists-empty.html` | `PR-3` · P1 | As 4.1.5: "No setlists yet", what a setlist is, and "Tap + to make one"; the + stays. |
 | 4.3 | Preset editor | Screen | ✓ `4.3-Library-preset.editor.html` | `PR-1` · P1 | Name field; mode switch; beat lights; tempo controls; beats and clicks; tap tempo; Play; tempo trainer and timer (3.1, 3.2), since a preset saves them; Save. New and edit. Opened from 4.1.1, 4.4 and 4.5. A name another preset has, or an empty one, cannot be saved: the field says why and Save is greyed out (#taken, ADR-0034). |
-| 4.3.1 | Pattern mode | State | ✓ `4.3.1-Library-preset.editor-pattern.html` | `MO-3` · P1 | The grid in place of the lights. |
+| 4.3.1 | Pattern mode | State | ✓ `4.3.1-Library-preset.editor-pattern.html` | `MO-3` · P1 | The grid in place of the lights; a tap on it opens the rhythm editor (4.3.1.1). |
+| 4.3.1.1 | Rhythm editor | Screen | ✓ `4.3.1.1-Library-preset.editor-pattern-rhythm.html` | `MO-3` · P1 | 2.1 over the preset editor, full screen with no bottom bar: ← and the preset's name; Reset and Mixer across the top; ← brings back the grid as left, saved by the preset editor's Save (N12). |
 | 4.3.2 | Unsaved changes | Dialog | ✓ `4.3.2-Library-preset.editor-discard.html` | not in the docs | Back with unsaved edits, in 4.3 and 4.4: Save, Discard or Cancel. |
 | 4.3.3 | New preset | Screen | ✓ `4.3.3-Library-preset.editor-new.html` | `PR-1` · P1 | 4.3 headed New preset, from + in Presets (4.1) or Create new preset in the setlist editor (4.4): every control at its default and the name worked out from the tempo and the beats, "96 bpm, 4 beats per bar" (N6). |
 | 4.4 | Setlist editor | Screen | ✓ `4.4-Library-setlist.editor.html` | `PR-3`, `PR-6` · P1 | Name field; the pause between items, the row of 4.5.6, saved with the setlist (`TM-10`); a Select presets row (4.4.1); a Create new preset row (4.3); the chosen presets, reordered by dragging and removed by swiping, the last one included; Save. New (empty) and edit. It may be saved with no items; a name another setlist has cannot (#taken, ADR-0034). |
@@ -654,11 +658,11 @@ are new, from the mockups:
 | N5 | ~~What a tap on a preset does~~ Resolved: it loads the preset and switches to its tab, Metronome or Pattern; while playing, `startPreset` at the end of the bar (ADR-0020) | — |
 | N6 | ~~Whether Presets gets a + button~~ Resolved: yes, as Setlists; it opens the preset editor as New preset (4.3.3) (UI-SPEC §5) | — |
 | N7 | ~~Live mode: long-press on a setlist row, and ⋮ beside Setlist~~ Resolved: a row only jumps; no long-press edit and no ⋮. The pause between items is edited in the Setlist sheet and in the setlist editor (4.4) (UI-SPEC §6) | — |
-| N8 | Whether the maximized grid is the rhythm editor, reached by the chevron, by a tap on the mini-grid, or both; where Reset goes in it, and whether it repeats the Polyrhythm button of the action row; what Mixer opens | 2.1, 2.1.1, 2.2 |
+| N8 | ~~How the rhythm editor opens, where Reset goes, Polyrhythm, what Mixer opens~~ Resolved: the chevron ∨ or a tap on the mini-grid; Reset at the top left (0.4.8); no Polyrhythm, which stays in the Pattern tab; Mixer opens Volume & mixer (3.3) (UI-SPEC §4.1) | — |
 | N9 | Light theme: every view, or a few reference views | 8.4 |
 | N10 | ~~Where the stop-after countdown goes while playing~~ Resolved: under Pause, in blue after a small hourglass, "1:30" or "12 bars"; a tap does nothing (1.2, UI-SPEC §2.2) | — |
 | N11 | ~~Where Live mode shows the stop-after countdown~~ Resolved: it shows none, and the timer moves on to the next item (`TM-7`) | — |
-| N12 | How the grid is edited inside the preset editor (4.3.1): 4.3.1 shows the mini-grid and says a tap opens the rhythm editor (2.1) over it, which is not drawn for this screen | 4.3.1, 2.1 |
+| N12 | ~~How the grid is edited inside the preset editor~~ Resolved: a tap on its mini-grid opens the rhythm editor over it, full screen with ← (4.3.1.1) | — |
 | N13 | ~~Duplicate names, empty setlists, names of imported copies~~ Resolved: names unique per kind, without case; a taken one cannot be saved, made-up and imported ones get " (2)"; a setlist may be empty ([ADR-0034](../../adr/0034-preset-and-setlist-names-are-unique.md)) | — |
 | N14 | ~~Deleting a preset that a setlist uses: blocked or warn~~ Resolved: it asks, naming the setlists, then takes it out of them and deletes it, with Undo ([ADR-0033](../../adr/0033-deleting-a-preset-in-use-takes-it-out-of-its-setlists.md)) | — |
 
