@@ -2,7 +2,9 @@
 // The chosen value, drawn as the stats row draws its numbers. A tap on it opens the list of
 // options, laid out as a two-dimensional grid of four columns (4 x 4 for 1 to 16); a tap on an
 // option chooses it, shows it and closes the list. Opening one list closes the others. A list
-// that would cross an edge of the screen shrinks to fit, and scrolls along each axis it lost.
+// opens under its button; one that would cross the bottom of the screen opens above instead, over
+// the whole column its button sits in, when there is more room there, as in the web's bottom bar.
+// A list that would still cross an edge shrinks to fit, and scrolls along each axis it lost.
 //   label     what is being chosen, read by screen readers.
 //   options   the options, in order.
 //   selected  the chosen option (default the first).
@@ -23,15 +25,20 @@ mt.dropdown = ({ label, options, selected = options[0], style = "" }) => {
   return `<div style="position: relative; display: flex; justify-content: center"><button aria-haspopup="listbox" aria-expanded="false" aria-label="${label}" onclick="${toggle}" style="padding: 0; background: none; border: 0; color: #f2f2f2; font: inherit; font-size: 30px; margin-top: 10px; text-box: trim-end cap alphabetic; cursor: pointer${style ? "; " + style : ""}">${selected}</button><ul role="listbox" aria-label="${label}" style="display: none; position: absolute; top: 46px; left: 0; box-sizing: border-box; width: ${mt.dropdown.width}px; overflow: auto; grid-template-columns: repeat(4, 41px); gap: 0 4px; margin: 0; padding: 6px; list-style: none; background: #2f2e2c; border: 1px solid #5a5853; border-radius: 4px; z-index: 5">${items}</ul></div>`;
 };
 
-// Shrinks an open list to what the screen shows: the browser window, cut by every ancestor that
-// clips, such as the phone frame. The list keeps its own position wherever that still fits.
+// Fits an open list in what the screen shows: the browser window, cut by every ancestor that
+// clips, such as the phone frame. The list keeps its own position, under its button, wherever that
+// still fits; past the bottom it opens above, if there is more room there, and then shrinks to what
+// is left.
 mt.dropdown.width = 190;
 mt.dropdown.fit = list => {
   const margin = 8; // the gap kept from an edge the list would cross
   const smallest = 48; // never smaller than one option
-  // Back to the list's full size and own position, to measure it.
+  const gap = 12; // between a list opened above and the column of its button
+  // Back to the list's full size and own position, under its button, to measure it.
   list.style.removeProperty("transform");
   list.style.removeProperty("max-height");
+  list.style.removeProperty("bottom");
+  list.style.top = "46px";
   list.style.setProperty("left", "0");
   list.style.width = `${mt.dropdown.width}px`;
 
@@ -56,8 +63,19 @@ mt.dropdown.fit = list => {
   }
 
   // Measured after the width, as a horizontal scrollbar can add to the height.
-  const { top, bottom } = list.getBoundingClientRect();
-  if (bottom > screen.bottom) list.style.maxHeight = `${Math.max(smallest, screen.bottom - margin - top)}px`;
+  const { top, bottom, height } = list.getBoundingClientRect();
+  if (bottom <= screen.bottom) return;
+  // Past the bottom: above, if there is more room there. Above, the list clears the whole column its
+  // button sits in, the column's name included ("Beats/bar").
+  const below = screen.bottom - margin - top;
+  const button = list.parentElement.getBoundingClientRect();
+  const column = list.parentElement.parentElement.getBoundingClientRect();
+  const above = column.top - gap - (screen.top + margin);
+  if (above > below) {
+    list.style.top = "auto";
+    list.style.bottom = `${button.bottom - column.top + gap}px`;
+    if (height > above) list.style.maxHeight = `${Math.max(smallest, above)}px`;
+  } else list.style.maxHeight = `${Math.max(smallest, below)}px`;
 };
 
 // A list left open follows the window as it resizes.
