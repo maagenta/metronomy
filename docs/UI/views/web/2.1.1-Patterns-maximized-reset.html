@@ -7,28 +7,41 @@
 body{margin:0}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
+/* The bar of the rhythm editor (web 2.1): Beats/bar, Play and Clicks/beat the same distance apart,
+   Play in the middle of the view under the tab; the tempo's −, number and + centred in their pill. */
+#rgctl #crow{margin:0 !important;height:auto !important;align-items:center !important;justify-content:center;gap:56px}
+#rgctl #olkmq,#rgctl #crfxj,#rgctl #zayxs{margin:0 !important}
+#rgctl #ixucc{margin-top:21px !important;left:0 !important}
+#rgctl #tmpbr{align-items:center !important;justify-content:center}
+#rgctl #tmpbr > div{margin-top:0 !important}
 </style>
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 2.1.1 web: the grid after Reset, with Undo. Same view as mobile/2.1.1-Patterns-maximized-reset.html; UI-SPEC §2.2, §4.1. -->
+<!-- 2.1.1 web: the grid after Reset, with Undo in the snackbar, over the bar. Same view as mobile/2.1.1-Patterns-maximized-reset.html; UI-SPEC §2.2, §4.1. -->
 <div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-top-nav active="pattern"></mt-top-nav>
-<main id='wmain' style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 0 64px 24px">
-<div id='rgbar' style="position: relative; width: 1040px; height: 80px; flex-shrink: 0">
-<mt-editor-reset style="top: 16px; left: 0"></mt-editor-reset>
-<mt-mixer-button style="top: 16px; right: 0"></mt-mixer-button>
-</div>
-<div id='pgrid' style="width: 1040px; zoom: 1.15; flex-shrink: 0">
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 0 64px">
+<div id='pgrid' style="width: 1120px; zoom: 1.2; flex-shrink: 0">
 <mt-rhythm-grid beats-per-bar="7" clicks-per-beat="3" row-a="1" row-b="4 7 10 13 16 19" style="width: max-content; max-width: 100%; margin: 0 auto"></mt-rhythm-grid>
 </div>
-<div id='rgctl' style="width: 480px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 0; border-radius: 28px; background: #2f2e2c; overflow: hidden; display: flex; flex-direction: column">
-<mt-collapse-chevron maximized style="margin: 16px auto 0"></mt-collapse-chevron>
-<mt-editor-transport beats-per-bar="7" clicks-per-beat="3"></mt-editor-transport>
-<mt-bpm-strip bpm="74" style="width: 100%; margin-top: 12px"></mt-bpm-strip>
-</div>
 </main>
-<mt-snackbar message="Pattern reset" action="Undo" style="left: 50%; right: auto; width: 480px; margin-left: -240px; bottom: 32px"></mt-snackbar>
+<div id='rgctl' style="position: relative; flex-shrink: 0; height: 112px; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 40px; background: #2f2e2c; border-top: 1px solid #3a3936">
+<div id='rgtab' title="Back to the Pattern tab" style="position: absolute; left: 50%; bottom: 100%; width: 72px; height: 28px; margin-bottom: 1px; transform: translateX(-50%); border-radius: 14px 14px 0 0; background: #2f2e2c; box-shadow: 0 -1px 0 #3a3936, 1px 0 0 #3a3936, -1px 0 0 #3a3936; display: flex; align-items: center; justify-content: center">
+<mt-collapse-chevron maximized style="margin: 0; width: 56px; height: 28px"></mt-collapse-chevron>
+</div>
+<div id='rgtls' style="display: flex; align-items: center; gap: 8px">
+<mt-mixer-button style="position: relative; top: auto; right: auto"></mt-mixer-button>
+<mt-editor-reset style="position: relative; top: auto; left: auto"></mt-editor-reset>
+</div>
+<div style="width: 420px">
+<mt-editor-transport beats-per-bar="7" clicks-per-beat="3" style="margin: 0; height: auto; align-items: center"></mt-editor-transport>
+</div>
+<div style="display: flex; justify-content: flex-end">
+<mt-bpm-strip bpm="74" style="width: 364px; height: 80px; margin-top: 0; border-radius: 40px; align-items: center"></mt-bpm-strip>
+</div>
+</div>
+<mt-snackbar message="Pattern reset" action="Undo" style="left: 50%; right: auto; width: 480px; margin-left: -240px; bottom: 152px"></mt-snackbar>
 </div>
 </body>
 </html>

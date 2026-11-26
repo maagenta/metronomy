@@ -784,7 +784,9 @@ changes is where things sit and how they are reached:
 - **Metronome and Pattern tabs** (1, 2): the beat display and the tempo, the *stage*, are the mobile
   column at 150 % on the left; the stats row, the transport and the action row sit in a panel on
   the right, whose chevron hides it (1.5), leaving Play or Stop alone. The rhythm editor (2.1)
-  shows the grid across the view with its controls in a panel under it.
+  shows the grid across the view and its controls in a bar across the foot: Mixer and Reset at
+  the left, Beats/bar · Play · Clicks/beat in the middle, the tempo at the right, and ∧ on a tab
+  in the middle of the bar's top edge, right over Play.
 - **Windows** (0.9.2): the Menu, with General and Preferences and every screen under them, the
   sheets (1.9, 2.2, 3.1–3.3, 4.5.6) and the editors of Library (4.3, 4.4) open in a window with ×
   over the view they come from. Esc and a click on the scrim close it. Dialogs stay dialogs.
