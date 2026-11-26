@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="../shared/components/components.js"></script>
+</head>
+<body>
+<!-- 1.4 Counters and animation, stopped: the Bar and Beat counters above the lights, and the beat animation under them.
+     Beat animation is on here: it is a switch in Preferences > Visuals, off by default, and only the
+     Metronome tab shows it, never Pattern or Live mode. Above Animation cutoff it hides (VI-2, VI-3). -->
+<div id='bmiyk' style="width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-counters-row show="bar beat" bar="1" beat="1"></mt-counters-row>
+<mt-beat-lights beats-per-bar="4" muted="3" style="margin-bottom: 0"></mt-beat-lights>
+<mt-animation-track></mt-animation-track>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+<mt-collapse-chevron style="margin-top: 0px"></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+<mt-bottom-bar active="metronome"></mt-bottom-bar>
+</div>
+</body>
+</html>

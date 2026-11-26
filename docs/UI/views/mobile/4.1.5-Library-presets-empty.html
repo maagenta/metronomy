@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="../shared/components/components.js"></script>
+</head>
+<body>
+<!-- 4.1.5 Empty: no presets yet. The search goes, as there is nothing to search, and the space under the tabs
+     shows the empty state (0.5.10), in the same design as Setlists (4.2.4): what is missing and how to add
+     one. Presets come from + (4.3.3), from Save on the Metronome and Pattern tabs (1.11), and from Create new
+     preset in the setlist editor (4.4) (N6). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
+
+<mt-top-tabs tabs="Presets, Setlists" selected="Presets"></mt-top-tabs>
+
+<mt-add-button label="Add preset"></mt-add-button>
+<mt-bottom-bar active="library" style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"></mt-bottom-bar>
+<mt-empty-state icon="presets" heading="No presets yet" text="Press Save on the Metronome or Pattern tab, or tap + to make one. Your presets appear here." top="56"></mt-empty-state>
+</div>
+</body>
+</html>

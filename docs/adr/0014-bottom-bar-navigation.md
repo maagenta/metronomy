@@ -9,7 +9,7 @@
 
 The first layout put the mode switch in an icon row at the top of the main screen. Save and an overflow menu sat in an app bar. Presets and Setlists were bottom tabs, the menu was a side drawer, and a rotary wheel was the main tempo input. The reference app we are modelling ([ADR-0001](0001-pure-kotlin-audio-engine.md), [ADR-0011](0011-no-paid-tier.md)) has a top bar with its mode tabs.
 
-The design guide, [`UI/views/1-Main.html`](../UI/views/1-Main.html), drops the top bar. The save, reset and volume buttons sit in a row above a four-tab bar at the bottom. The main screen is used on a music stand, one-handed ([UI-SPEC.md §2.2](../UI/UI-SPEC.md)). Every control a player uses during play is therefore in the lower part of the screen, where a thumb reaches, and nothing needs to be reached at the top.
+The design guide, [`UI/views/mobile/1-Main.html`](../UI/views/mobile/1-Main.html), drops the top bar. The save, reset and volume buttons sit in a row above a four-tab bar at the bottom. The main screen is used on a music stand, one-handed ([UI-SPEC.md §2.2](../UI/UI-SPEC.md)). Every control a player uses during play is therefore in the lower part of the screen, where a thumb reaches, and nothing needs to be reached at the top.
 
 ## Decision
 

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="../shared/components/components.js"></script>
+</head>
+<body>
+<!-- 5.3 Help: opened by the Help row of Menu > General (5.1). A screen over the tabs with ← Back and no bottom bar (N3).
+     Time signatures first, as it is the most common question (ME-4): the app has no time signature
+     (DOMAIN §2), so a written one is turned into three numbers, by deciding what is counted as the beat.
+     The table is DOMAIN §2's worked examples, shortened; a row's second line says how it is felt. Under
+     it, the support question of ME-6: Beats/bar alone changes nothing that can be heard. Then a tip for
+     long-press help (SE-3, 1.13). User guide opens the full manual in the browser (↗); the app itself
+     makes no network request (NF-8). Show the introduction again replays Onboarding (6), and Back from
+     its last page comes here. The screen scrolls. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-screen-header heading="Help"></mt-screen-header>
+<div id='hpscr' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 24px">
+<mt-group-header label="Time signatures" style="padding-top: 4px"></mt-group-header>
+<p style="margin: 0 20px; font-size: 15px; line-height: 1.45; color: #cfcfcf">The app asks for three numbers instead of a time signature: the tempo, the beats in a bar, and the clicks in each beat. First decide what you count as the beat. 6/8 can be counted in 6 or in 2.</p>
+<table style="width: calc(100% - 28px); margin: 4px 14px 0; border-collapse: collapse">
+<tr><th style="padding: 8px 6px; font-size: 12px; font-weight: 500; color: #9a9a9a; text-align: left">Written</th><th style="padding: 8px 6px; font-size: 12px; font-weight: 500; color: #9a9a9a; text-align: right">BPM</th><th style="padding: 8px 6px; font-size: 12px; font-weight: 500; color: #9a9a9a; text-align: right">Beats/bar</th><th style="padding: 8px 6px; font-size: 12px; font-weight: 500; color: #9a9a9a; text-align: right">Clicks/beat</th></tr>
+<tr><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: left">4/4, ♩ = 80<div style="margin-top: 2px; font-size: 13px; color: #9a9a9a">in 4</div></td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">80</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">4</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">1</td></tr>
+<tr><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: left">4/4, ♩ = 80<div style="margin-top: 2px; font-size: 13px; color: #9a9a9a">in 4, quavers</div></td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">80</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">4</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">2</td></tr>
+<tr><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: left">3/4, ♩ = 120<div style="margin-top: 2px; font-size: 13px; color: #9a9a9a">in 3</div></td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">120</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">3</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">1</td></tr>
+<tr><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: left">6/8, ♪ = 80<div style="margin-top: 2px; font-size: 13px; color: #9a9a9a">in 6</div></td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">80</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">6</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">1</td></tr>
+<tr><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: left">6/8, ♩. = 80<div style="margin-top: 2px; font-size: 13px; color: #9a9a9a">in 2</div></td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">80</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">2</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">3</td></tr>
+<tr><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: left">12/8, ♩. = 60<div style="margin-top: 2px; font-size: 13px; color: #9a9a9a">in 4</div></td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">60</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">4</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">3</td></tr>
+<tr><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: left">2/2, ♩ = 100<div style="margin-top: 2px; font-size: 13px; color: #9a9a9a">in 2</div></td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">50</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">2</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">2</td></tr>
+<tr><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: left">7/8 as 2+2+3, ♪ = 160<div style="margin-top: 2px; font-size: 13px; color: #9a9a9a">accents on 1, 3, 5</div></td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">160</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">7</td><td style="padding: 9px 6px; border-top: 1px solid #3a3936; font-size: 15px; text-align: right; color: #6bb7d9">1</td></tr>
+</table>
+<p style="margin: 14px 20px 0; font-size: 14px; line-height: 1.45; color: #9a9a9a">Changing Beats/bar alone changes nothing you can hear. It only says where the accents repeat: tap a light to accent or mute a beat.</p>
+<mt-group-header label="Tips"></mt-group-header>
+<p style="margin: 0 20px; font-size: 15px; line-height: 1.45; color: #cfcfcf">Hold any button, light or row to see what it does. Holding never changes anything.</p>
+<mt-group-header label="More"></mt-group-header>
+<mt-link-row icon="guide" label="User guide" detail="The full manual, in your browser" external></mt-link-row>
+<mt-link-row icon="help" label="Show the introduction again" detail="The four pages you saw the first time"></mt-link-row>
+</div>
+</div>
+</body>
+</html>

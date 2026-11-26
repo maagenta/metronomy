@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="../shared/components/components.js"></script>
+</head>
+<body>
+<!-- 7.1 Notification: the ongoing notification of the foreground service, with its MediaSession (UI-SPEC §7,
+     BG-1, BG-2, ADR-0008), drawn in Android's notification shade. It is Android's media template: the app
+     gives the text and the actions, Android draws them, so the look varies by phone and version; what is
+     fixed is what it says and which buttons it has.
+     - Title: the tempo, "120 BPM", updated as it changes. Text: "4 beats per bar", and the mode, Metronome or
+       Pattern. The app has no time signature (DOMAIN §2), so it never writes "4/4" as UI-SPEC §7 sketches.
+     - Buttons: −5 · Pause · +5, then Stop. −5 and +5 change the tempo by 5, as the main screen's buttons do,
+       within 1 to Maximum BPM. Pause shows Play while paused (#paused), and the text says Paused.
+     - In Live mode (#live): the title is the item's name, the text "With the band · 2 / 5 · 74 BPM", and the
+       buttons are Previous · Pause · Next · Stop, as the live transport has them (BG-2 allows either).
+     - With BPM in notification off (#off): fixed text, "Metronome" and "Playing", that never updates, for phones
+       where frequent updates glitch; the buttons keep working (PREFERENCES, BPM in notification).
+     - On the lock screen (#lock) the same card, with the same buttons, so the tempo can be changed without
+       unlocking (UI-SPEC §7). A tap on the card opens the app where it was. Stop ends playback and the
+       notification goes. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(160deg, #1d2a33, #0e1114 60%); color: #f2f2f2; font-family: 'Roboto', 'Rubik', system-ui, sans-serif; overflow: hidden">
+<div id='ntsts' style="display: flex; justify-content: space-between; padding: 14px 24px 0; font-size: 14px; color: #e8e8e8"><span>12:30</span><span>▾ ◢ 87 %</span></div>
+<div id='ntclk' style="display: none; text-align: center; margin-top: 70px">
+<div style="font-size: 84px; font-weight: 300; line-height: 1">12:30</div>
+<div style="margin-top: 10px; font-size: 16px; color: #cfd6db">Tuesday, 25 November</div>
+</div>
+<div id='nttls' style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px 16px 8px">
+<div style="height: 60px; border-radius: 20px; background: #a8c7d9; color: #10222c; display: flex; align-items: center; padding: 0 16px; font-size: 14px">Wi-Fi</div>
+<div style="height: 60px; border-radius: 20px; background: #2c3439; display: flex; align-items: center; padding: 0 16px; font-size: 14px">Bluetooth</div>
+<div style="height: 60px; border-radius: 20px; background: #2c3439; display: flex; align-items: center; padding: 0 16px; font-size: 14px">Do not disturb</div>
+<div style="height: 60px; border-radius: 20px; background: #2c3439; display: flex; align-items: center; padding: 0 16px; font-size: 14px">Flashlight</div>
+</div>
+<section id='ntcrd' aria-label="Metronomy notification" style="margin: 12px 12px 0; padding: 16px 16px 14px; border-radius: 24px; background: #23292d">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #b9c2c8">
+<span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: #ff5722; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path></svg></span>
+<span>Metronomy</span><span>·</span><span>now</span>
+</div>
+<div id='nttit' style="margin-top: 12px; font-size: 22px; font-weight: 500">120 BPM</div>
+<div id='nttxt' style="margin-top: 2px; font-size: 15px; color: #b9c2c8">4 beats per bar · Metronome</div>
+<div id='ntact' style="display: flex; align-items: center; gap: 8px; margin-top: 14px"></div>
+</section>
+</div>
+<script>
+// Mock only: the actions, and the hashes. Each round key is 48 dp; Stop is a text button at the right.
+(() => {
+  const hash = location.hash;
+  const icon = {
+    minus: `<span style="font-size: 17px; font-weight: 500">−5</span>`,
+    plus: `<span style="font-size: 17px; font-weight: 500">+5</span>`,
+    pause: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>`,
+    play: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg>`,
+    previous: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="2.5" height="14"></rect><path d="M19 5L9 12l10 7z"></path></svg>`,
+    next: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="16.5" y="5" width="2.5" height="14"></rect><path d="M5 5l10 7-10 7z"></path></svg>`,
+  };
+  const key = (name, label, main) => `<button aria-label="${label}" style="width: 48px; height: 48px; border-radius: 50%; border: 0; display: flex; align-items: center; justify-content: center; background: ${main ? "#a8c7d9" : "#333b40"}; color: ${main ? "#10222c" : "#f2f2f2"}">${icon[name]}</button>`;
+  const live = hash === "#live";
+  const paused = hash === "#paused";
+  const keys = live
+    ? [key("previous", "Previous item"), key("pause", "Pause", true), key("next", "Next item")]
+    : [key("minus", "Tempo down 5"), key(paused ? "play" : "pause", paused ? "Play" : "Pause", true), key("plus", "Tempo up 5")];
+  document.getElementById("ntact").innerHTML = keys.join("") +
+    `<span style="flex: 1"></span><button style="height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid #5b666d; background: none; color: #f2f2f2; font-size: 15px">Stop</button>`;
+  const title = document.getElementById("nttit");
+  const text = document.getElementById("nttxt");
+  if (live) { title.textContent = "Slow blues"; text.textContent = "With the band · 2 / 5 · 74 BPM"; }
+  if (paused) text.textContent = "Paused · 4 beats per bar · Metronome";
+  if (hash === "#off") { title.textContent = "Metronome"; text.textContent = "Playing"; }
+  if (hash === "#lock") {
+    document.getElementById("nttls").style.display = "none";
+    document.getElementById("ntclk").style.display = "block";
+    document.getElementById("ntcrd").style.marginTop = "300px";
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="../shared/components/components.js"></script>
+</head>
+<body>
+<!-- 1.12 Reset: the tap on Reset in the action row has just reset the pattern at once, with no
+     confirmation. In the Metronome tab that is the standard pattern: accent on beat 1, the rest normal, so
+     the muted beat 3 of the other views sounds again. Tempo, volume, trainer and timer are not touched. The
+     snackbar (0.6.2) offers Undo, which brings the previous pattern back, and goes away by itself. Holding
+     Reset for 1.5 s resets the tempo too, to 120 BPM (1.12.1, 1.12.2). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
+<mt-beat-lights beats-per-bar="4"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+<mt-bottom-bar active="metronome"></mt-bottom-bar>
+<mt-snackbar message="Pattern reset" action="Undo"></mt-snackbar>
+</div>
+</body>
+</html>

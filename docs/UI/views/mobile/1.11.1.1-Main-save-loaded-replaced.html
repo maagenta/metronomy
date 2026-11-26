@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="../shared/components/components.js"></script>
+</head>
+<body>
+<!-- 1.11.1.1 Preset replaced (PR-1, N4): Save in 1.11.1 with the loaded preset's name replaces it at once, with no
+     dialog, as Reset and Delete do: the dialog closes and the snackbar says "Waltz practice replaced", with
+     Undo (0.6.2), which puts the old version back. The preset keeps its id and its place in Library and in its
+     setlists, which play the new version from now on (DOMAIN §7). With another name, Save makes a new
+     preset and the snackbar says "Saved", as in 1.11. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
+<mt-beat-lights beats-per-bar="3"></mt-beat-lights>
+<mt-bpm-readout bpm="126"></mt-bpm-readout>
+<mt-tempo-slider bpm="126"></mt-tempo-slider>
+<mt-tempo-marking bpm="126"></mt-tempo-marking>
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="3" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+<mt-bottom-bar active="metronome"></mt-bottom-bar>
+<mt-snackbar message="Waltz practice replaced" action="Undo"></mt-snackbar>
+</div>
+</body>
+</html>

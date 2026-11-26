@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="../shared/components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.4.1 Palette: the dialog that a row of Sound colours opens, here for Accent. The seven named colours as a grid
+     of swatches with their names; the chosen one is ringed in white with a tick. A tap on a colour chooses it
+     and closes the dialog, so it has no buttons; Back or a tap outside closes it with nothing changed. Names
+     are stored, not colour values, so TalkBack can say them. Drawn over 5.2.4. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-screen-header heading="Sound colours"></mt-screen-header>
+<p style="margin: 4px 20px 12px; font-size: 14px; line-height: 1.4; color: #9a9a9a">The colour of each sound on the beat lights, the grid and the screen flash.</p>
+<mt-colour-row label="Accent" colour="orange"></mt-colour-row>
+<mt-colour-row label="Beat" colour="yellow"></mt-colour-row>
+<mt-colour-row label="Subdivision" colour="green"></mt-colour-row>
+<mt-dialog heading="Accent colour" buttons="">
+<mt-palette selected="orange"></mt-palette>
+</mt-dialog>
+</div>
+</body>
+</html>

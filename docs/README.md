@@ -16,7 +16,7 @@ Open source, every feature free, no ads, no billing, no tracking.
 | [PREFERENCES.md](PREFERENCES.md) | What every preference does, where it appears and why it has its default | Building the Preferences screen, or anything a preference changes |
 | [UI-SPEC.md](UI/UI-SPEC.md) | Screen inventory, layouts, transport state machine, interaction rules | Building a screen |
 | [TESTING.md](TESTING.md) | How timing accuracy is proven, plus a regression suite seeded from known past bugs | Writing tests, before a release |
-| [UI/views](UI/views/assets/README.md) | The design mockups of the screens: the guide for its layout (a reference, not code) | Building the main screen |
+| [UI/views](UI/views/shared/assets/README.md) | The design mockups of the screens: the guide for its layout (a reference, not code) | Building the main screen |
 | [adr/](adr/) | The decisions, and why | When you want to change one |
 
 ## Reading order for someone new

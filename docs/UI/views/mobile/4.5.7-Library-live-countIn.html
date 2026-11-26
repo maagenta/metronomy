@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="../shared/components/components.js"></script>
+</head>
+<body>
+<!-- Live mode, counting in: item 1 has just moved on by its Stop after, and item 2 counts in its
+     2 bars. What is left of the count-in is where Beat's value was, in yellow; Bar, Song and Setlist
+     stand still until it ends, and Pause is off meanwhile. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-screen-header heading="With the band" action="setlist"></mt-screen-header>
+<mt-now-playing position="2" count="5" name="Slow blues" bpm="74" beats-per-bar="4"></mt-now-playing>
+<mt-beat-lights beats-per-bar="4" muted="3" playing bpm="74"></mt-beat-lights>
+<div id='sptop' style="flex: 1"></div>
+<mt-counters-row id="bars" show="bar beat" bar="1" beat="1" count-in="2.4" value-size="90px" style="margin-top: 0"></mt-counters-row>
+<div id='spbot' style="flex: 1"></div>
+<mt-counters-row id="times" show="time setlist" time-label="Song" elapsed="0" setlist-elapsed="144" value-size="40px" style="margin-top: 0"></mt-counters-row>
+<mt-live-transport playing count-in></mt-live-transport>
+</div>
+<!-- Mock only: plays from the count-in on, and the transport works (../shared/assets/live.mode.js). -->
+<script src="../shared/assets/live.mode.js" data-play></script>
+</body>
+</html>

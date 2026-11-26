@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="../shared/components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.6 Key mapping: opened by the Key mapping row of Preferences. The nine actions, each with its keys as chips with
+     x (a tap removes one) and + Add key, which waits for a key press (5.2.6.1). An action may have several keys or
+     none. A key belongs to one action at most: giving one that is in use moves it and says so, as the snackbar
+     of #moved shows. Reset, at the top right, restores the default mapping (the EX-1 keys). The list scrolls.
+     Back, Home, Power, the app switcher and the media keys cannot be assigned. Keys act only while Bluetooth
+     pedals is on. Defaults as DATA-FORMAT §3.1. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-screen-header heading="Key mapping" action-text="Reset"></mt-screen-header>
+<div id='kmlst' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 24px">
+<mt-input-row action="Play / stop" inputs="Space, Enter, D-pad centre" button="Add key"></mt-input-row>
+<mt-input-row action="Previous item" detail="Live mode" inputs="Left, Up, Page Up" button="Add key"></mt-input-row>
+<mt-input-row action="Next item" detail="Live mode" inputs="Right, Down, Page Down" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo −5" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo −1" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo +1" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo +5" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tap tempo" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Mute" inputs="" button="Add key"></mt-input-row>
+</div>
+<div id='kmsnk'></div>
+</div>
+<script>
+if (location.hash === "#moved") {
+  const rows = document.querySelectorAll("mt-input-row");
+  rows[1].setAttribute("inputs", "Left, Up, Page Up, Page Down");
+  rows[2].setAttribute("inputs", "Right, Down");
+  document.getElementById("kmsnk").innerHTML = '<mt-snackbar message="Page Down moved from Next item" action="Undo" style="bottom: 16px"></mt-snackbar>';
+}
+</script>
+</body>
+</html>
