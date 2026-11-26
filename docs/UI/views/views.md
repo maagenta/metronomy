@@ -150,9 +150,12 @@ Components (Shared Pieces)
 Views
 ├── 1  Metronome tab ............................ ✓ 1-Main.html
 │   ├── 1.1  transport states ................... ✓ 1.1-Main-playing.html
+│   │   └── 1.1.1 paused ........................ ✓ 1.1.1-Main-paused.html
 │   ├── 1.2–1.3  practice and mute states
-│   │   ├── 1.2.1 count-in in bars .............. ✓ 1.2.1-Main-countIn.bars.html
-│   │   └── 1.2.2 count-in in beats ............. ✓ 1.2.2-Main-countIn.beats.html
+│   │   ├── 1.2   timer armed ................... ✓ 1.2-Main-timer.html
+│   │   ├── 1.2.1 timer armed, paused ........... ✓ 1.2.1-Main-timer-paused.html
+│   │   ├── 1.2.2 count-in in bars .............. ✓ 1.2.2-Main-countIn.bars.html
+│   │   └── 1.2.3 count-in in beats ............. ✓ 1.2.3-Main-countIn.beats.html
 │   ├── 1.4  counters and animation ............. ✓ 1.4-Main-counters.html
 │   │   ├── 1.4.1 playing ....................... ✓ 1.4.1-Main-counters-playing.html
 │   │   ├── 1.4.2 with elapsed time ............. ✓ 1.4.2-Main-counters-elapsed.time.html
@@ -288,7 +291,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.0.4 | More button | Button | ✓ `0.0.4-More.button.js` | 0.5.3, 0.5.4, 0.8.2 | `IconButton`, `DropdownMenu` | `PR-6` | ⋮ at the end of a Library row. A tap opens the row's menu: edit, copy, delete, in place of inline icons (UI-SPEC §5). |
 | 0.0.5 | Step button | Button | ✓ `0.0.5-Step.button.js` | 0.3.1 | `OutlinedButton` | `TP-4` | −1, +1, −5 or +5 beside the BPM readout: a tap moves the tempo by that step. Readable at arm's length on a music stand, and a fast double tap must not double-apply (UI-SPEC §2.2). |
 | 0.0.6 | Icon button | Button | ✓ `0.0.6-Icon.button.js` | 0.1.3, 0.4.3, 0.4.4, 5.2.13 | `IconButton` | `NF-6` | A grey icon in a 48 dp touch target, with a TalkBack label; light grey in the screen header. What a tap does is each button's own: Back, Setlist, tempo trainer, timer, Pause, Save, Reset, Polyrhythm, Volume (UI-SPEC §2.2). |
-| 0.0.7 | Play button | Button | ✓ `0.0.7-Play.button.js` | 0.4.3, 0.4.5 | `FilledIconButton` | `NF-2` | The largest control, in the accent colour (UI-SPEC §2.2). Play while stopped, Stop while playing; what it shows while paused is open (N1). Playback starts at once on press. |
+| 0.0.7 | Play button | Button | ✓ `0.0.7-Play.button.js` | 0.4.3, 0.4.5 | `FilledIconButton` | `NF-2` | The largest control, in the accent colour (UI-SPEC §2.2). Play while stopped, Stop while playing and while paused: Resume is the button on the right (0.4.3). Playback starts at once on press. |
 | 0.0.8 | Switch | Control | ✓ `0.0.8-Switch.js` | 0.5.7 | `Switch` | — | On or off; a tap flips it. In Preferences the change applies at once, while playing too (PREFERENCES.md). |
 | 0.0.9 | Rubik font | Font | ✓ `0.0.9-Rubik.font.js` | every file | `Typography` | — | The app's typeface, upright and italic, weights 300 to 900: every text but the tempo marking, the group headers and the sheet titles. |
 | 0.0.10 | Lobster font | Font | ✓ `0.0.10-Lobster.font.js` | 0.3.3, 0.5.2, 0.7.1 | `Typography` | — | The display typeface of the tempo marking, the group headers and the sheet titles. |
@@ -329,7 +332,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.3.1 | BPM readout | ✓ `0.3.1-BPM.readout.js` | every Metronome file, 2, 2.3; later 4.3, 6 | `TP-5`, `TP-4` | The tempo, large, with the previous and next tempo in grey, and ±1 / ±5 (0.0.5) on either side. |
 | 0.3.2 | Tempo slider | ✓ `0.3.2-Tempo.slider.js` | as 0.3.1 | `TP-3` | The track and its thumb at `bpm`. |
 | 0.3.3 | Tempo marking | ✓ `0.3.3-Tempo.marking.js` | as 0.3.1 | `TP-11` | The Italian name of the tempo, right-aligned, in Lobster (0.0.10). |
-| 0.3.4 | Tempo % buttons | ✓ `0.3.4-Tempo.percent.buttons.js` | 1.1, 1.2.1, 1.2.2, 1.4.1–1.4.3, 1.7.1–1.7.2.1, 2.3 | `TP-9` | Five buttons in place of the stats row while playing, the active `percent` filled. |
+| 0.3.4 | Tempo % buttons | ✓ `0.3.4-Tempo.percent.buttons.js` | 1.1, 1.2.2, 1.2.3, 1.4.1–1.4.3, 1.7.1–1.7.2.1, 2.3 | `TP-9` | Five buttons in place of the stats row while playing, the active `percent` filled. |
 | 0.3.5 | BPM strip | ✓ `0.3.5-BPM.strip.js` | 2.1, 2.1.2 | `MO-3` | The − BPM + strip of the rhythm editor. |
 
 ### 0.4 Controls
@@ -338,7 +341,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 |---|---|---|---|---|---|
 | 0.4.1 | Collapse chevron | ✓ `0.4.1-Collapse.chevron.js` | every Metronome and Pattern file | not in the docs | The chevron that hides the stats, transport and action rows; pointing up in the `collapsed` view (1.5, 1.5.1); the small one of the `maximized` grid (2.1, 2.1.2). |
 | 0.4.2 | Stats row | ✓ `0.4.2-Stats.row.js` | 1, 1.4, 1.8, 2, 3.1, 3.2; later 4.3 | `TP-6`, `TP-7` | Beats/bar and Clicks/beat as dropdowns (0.0.16), each listing 1 to 16, with the chosen value shown; Tap tempo, while stopped. |
-| 0.4.3 | Transport row | ✓ `0.4.3-Transport.row.js` | every Metronome file, 2, 2.3; later 4.3 | `ST-5`, `TM-1`, `TM-3`, `TM-5` | Tempo trainer · Play (0.0.7) · Timer; `playing`: Stop and Pause; with `count-in`, what is left of it (0.0.11) in place of Pause (1.2.1, 1.2.2). `collapsed`: Play or Stop alone, centred (1.5, 1.5.1). |
+| 0.4.3 | Transport row | ✓ `0.4.3-Transport.row.js` | every Metronome file, 2, 2.3; later 4.3 | `ST-5`, `TM-1`, `TM-3`, `TM-5` | Tempo trainer · Play (0.0.7) · Timer; `playing`: Stop and Pause; with `paused`, ▶ (Resume) in Pause's place; with `count-in`, what is left of it (0.0.11) in place of Pause (1.2.2, 1.2.3). `timer-left`: what is left of Stop after under that button, in blue after a small hourglass, "1:30" or "12 bars"; a tap does nothing (1.2, 1.2.1). `collapsed`: Play or Stop alone, centred (1.5, 1.5.1). |
 | 0.4.4 | Action row | ✓ `0.4.4-Action.row.js` | 1–1.4.3, 1.7.1–1.8, 2, 2.3, 3.1, 3.2; later 4.3 | `PR-1`, `MO-5`, `MO-4`, `SN-4`, `SN-5`, `SN-8` | Save · Reset · Volume, icon buttons (0.0.6), with Polyrhythm before Volume in the Pattern tab (`polyrhythm`). In Vibration only, Volume is greyed out with a vibration icon (`vibration`, 1.8). |
 | 0.4.5 | Editor transport | ✓ `0.4.5-Editor.transport.js` | 2.1, 2.1.2 | `MO-3` | Beats/bar · Play (0.0.7) · Clicks/beat, under the maximized grid. |
 | 0.4.6 | Mixer button | ✓ `0.4.6-Mixer.button.js` | 2.1, 2.1.2 | not in the docs | The Mixer button at the top right of the maximized grid; what it opens is open (N8). |
@@ -406,10 +409,12 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
 | 1 | Metronome tab | Tab | ✓ `1-Main.html` | `MO-2` · P0 | Beat lights; BPM readout with its neighbours; ±1 / ±5; slider; tempo marking; collapse chevron; Beats/bar, Clicks/beat, Tap tempo; tempo trainer · Play · timer; Save · Reset · Volume. The file shows the stopped state (▶). |
-| 1.1 | Transport states | State | ✓ `1.1-Main-playing.html`; the others prop | UI-SPEC §3, `TM-5`, `TM-6` · P0 | Stopped (▶); count-in, with what is left of it in place of Pause (1.2.1, 1.2.2); playing, with the current beat lit; paused, after Pause or lost audio focus. Where Pause and Resume sit is open (N1). The file shows playing: Stop in place of Play, Pause in place of the timer (N10), the tempo % buttons in place of the stats row. |
-| 1.2 | Practice states | State | prop | `ST-5`, `TM-3` · P1 | Tempo trainer on, by either of its switches: an active state nobody can miss. Timer armed: remaining bars or time on the timer button. Elapsed time is not here but in 1.4. |
-| 1.2.1 | Count-in in bars | State | ✓ `1.2.1-Main-countIn.bars.html` | `TM-5` · P1 | Playing, with Stop in place of Play: bar and beat left, counting down to 1 in place of Pause (4.4, 4.3 … 1.1 in 4/4); on the first beat of bar 1 the Pause button comes back. The first beat of each bar is accented. The file counts 4 bars at 74 BPM, then shows Pause. |
-| 1.2.2 | Count-in in beats | State | ✓ `1.2.2-Main-countIn.beats.html` | `TM-5` · P1 | As 1.2.1, with only the beats left (4, 3, 2, 1) and no accent. The file counts 4 beats at 74 BPM, then shows Pause. |
+| 1.1 | Transport states | State | ✓ `1.1-Main-playing.html`; the others prop | UI-SPEC §3, `TM-5`, `TM-6` · P0 | Stopped (▶); count-in, with what is left of it in place of Pause (1.2.2, 1.2.3); playing, with the current beat lit; paused, after Pause or lost audio focus. The file shows playing: Stop in place of Play, Pause in place of the timer, the tempo % buttons in place of the stats row. Paused: 1.1.1. Stop after armed: 1.2. |
+| 1.1.1 | Paused | State | ✓ `1.1.1-Main-paused.html` | `TM-6` · P0 | After Pause or lost audio focus: ▶ (Resume) in Pause's place, Stop still in the centre, the lights standing on their beat; the counters and the elapsed time stand still (N1). |
+| 1.2 | Practice states | State | ✓ `1.2-Main-timer.html` (timer armed); the trainer on is a prop | `ST-5`, `TM-3` · P1 | Tempo trainer on, by either of its switches: an active state nobody can miss. Timer armed: remaining bars or time under Pause while playing, drawn in 1.2. Elapsed time is not here but in 1.4. |
+| 1.2.1 | Timer armed, paused | State | ✓ `1.2.1-Main-timer-paused.html` | `TM-3`, `TM-6` · P1 | 1.2 paused, as 1.1.1: "⧗ 1:30" under ▶, standing still until Resume (N10). |
+| 1.2.2 | Count-in in bars | State | ✓ `1.2.2-Main-countIn.bars.html` | `TM-5` · P1 | Playing, with Stop in place of Play: bar and beat left, counting down to 1 in place of Pause (4.4, 4.3 … 1.1 in 4/4); on the first beat of bar 1 the Pause button comes back. The first beat of each bar is accented. The file counts 4 bars at 74 BPM, then shows Pause. |
+| 1.2.3 | Count-in in beats | State | ✓ `1.2.3-Main-countIn.beats.html` | `TM-5` · P1 | As 1.2.2, with only the beats left (4, 3, 2, 1) and no accent. The file counts 4 beats at 74 BPM, then shows Pause. |
 | 1.3 | Muted | State | prop | `SN-5`, `VI-5` · P0 | The Volume button shows the mute; the lights keep running. |
 | 1.4 | Counters and animation | State | ✓ `1.4-Main-counters.html` | `TM-8`, `TM-4`, `VI-2` · P0 | Time (the elapsed time, 00:00), Bar and Beat above the lights, left to right; the animation track below them, one crossing per beat. Each of the three can be on alone. The file shows Bar and Beat, stopped. Stopped: 00:00, 1 and 1, or the final values with Keep after stop (`TM-9`). |
 | 1.4.1 | Counters playing | State | ✓ `1.4.1-Main-counters-playing.html` | `TM-8` · P2 | Bar and Beat while playing, as 1.1. |
@@ -616,8 +621,8 @@ To settle one way or the other before building:
 10. **Beat lights.** Accented and normal lights differ only in colour, orange and yellow, by the
     beat's state (beat 1 accented by default). UI-SPEC §2.2 and `NF-6`
     also want a difference in shape: filled, outlined or hollow.
-11. **Pause.** The playing mockups put it where the timer button was. UI-SPEC §3 and `TM-6` want
-    it whenever playing, and UI-SPEC §2.2 has the timer button show the countdown then (N10).
+11. **Pause.** Settled: it takes the timer button's place while playing, ▶ there while paused, and
+    the stop-after countdown sits under it (UI-SPEC §2.2, N1, N10).
 12. **Volume button** is labelled "Sound" in the markup.
 13. **Stale links.** Fixed: they now point to `views/1-Main.html`.
 14. **Elapsed time** is now a preference (`TM-4`). `5.2-Menu-Preferences.html` has its Elapsed
@@ -636,7 +641,7 @@ are new, from the mockups:
 
 | # | Question | Blocks |
 |---|---|---|
-| N1 | Where Pause, Resume and Stop sit while playing and while paused. Live mode settles it for itself: a Play/Pause key, a Stop key for the item and a Stop setlist key (4.5) | 1.1 |
+| N1 | ~~Where Pause, Resume and Stop sit while playing and while paused~~ Resolved: Stop in the centre; Pause on the right, in the timer's place, and ▶ (Resume) there while paused (1.1.1, UI-SPEC §2.2) | — |
 | N2 | ~~Where Help and About go in the Menu~~ Resolved: rows of the General tab | — |
 | N3 | Whether the bottom bar stays on screens that open on top, and how they go back. The editors 4.3 to 4.4.1 are drawn without it, with the screen header (0.1.3) and ← Back, as My sounds (5.2.13) is; confirm, or put the bar back | 4.3, 4.4, 4.4.1, 5.1.1, 5.2.1–5.2.7 |
 | N4 | Whether Save can update the preset that was loaded, or always makes a new one | 1.11 |
@@ -645,7 +650,7 @@ are new, from the mockups:
 | N7 | ~~Live mode: long-press on a setlist row, and ⋮ beside Setlist~~ Resolved: a row only jumps; no long-press edit and no ⋮. The pause between items is edited in the Setlist sheet and in the setlist editor (4.4) (UI-SPEC §6) | — |
 | N8 | Whether the maximized grid is the rhythm editor, reached by the chevron, by a tap on the mini-grid, or both; where Reset goes in it, and whether it repeats the Polyrhythm button of the action row; what Mixer opens | 2.1, 2.1.1, 2.2 |
 | N9 | Light theme: every view, or a few reference views | 8.4 |
-| N10 | Where the stop-after countdown (`TM-3`) goes while playing, now that the playing mockups put Pause in place of the timer button. The count-in is settled: what is left of it replaces Pause (1.2.1, 1.2.2) | 1.1, 1.2 |
+| N10 | ~~Where the stop-after countdown goes while playing~~ Resolved: under Pause, in blue after a small hourglass, "1:30" or "12 bars"; a tap does nothing (1.2, UI-SPEC §2.2) | — |
 | N11 | ~~Where Live mode shows the stop-after countdown~~ Resolved: it shows none, and the timer moves on to the next item (`TM-7`) | — |
 | N12 | How the grid is edited inside the preset editor (4.3.1): 4.3.1 shows the mini-grid and says a tap opens the rhythm editor (2.1) over it, which is not drawn for this screen | 4.3.1, 2.1 |
 | N13 | ~~Duplicate names, empty setlists, names of imported copies~~ Resolved: names unique per kind, without case; a taken one cannot be saved, made-up and imported ones get " (2)"; a setlist may be empty ([ADR-0034](../../adr/0034-preset-and-setlist-names-are-unique.md)) | — |

@@ -1,5 +1,5 @@
 // 0.0.11 Countdown: ${mt.countdown({ value: "4.4" })}
-// What is left of the count-in, in the Pause button's place (0.4.3, 1.2.1, 1.2.2).
+// What is left of the count-in, in the Pause button's place (0.4.3, 1.2.2, 1.2.3).
 // The longer the text, the smaller the type, so it never takes more than the 48 px
 // of the button.
 //   value  beats left, as 3, or bars and beats left, as "4.4".

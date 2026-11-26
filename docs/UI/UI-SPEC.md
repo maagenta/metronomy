@@ -139,9 +139,14 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   click does not ramp. It follows the system animation scale (§8, Motion).
 - **Transport row.** The tempo trainer is on the left, beside Play, and shows an unmistakable active
   state (`ST-5`). Play is in the centre: the largest control, in the accent colour, in the bottom
-  third. The timer is on the right (`TM-1`). It shows the stop-after countdown while armed, as
-  remaining bars or remaining time (`TM-3`). Elapsed time is never shown here; it is in the
-  counters row (`TM-4`). Tapping it opens the timer sheet (4.2).
+  third. The timer is on the right (`TM-1`); tapping it opens the timer sheet (4.2). While playing,
+  Stop takes Play's place and Pause the timer's (`TM-6`); paused, ▶ (Resume) takes Pause's place,
+  so the same button pauses and resumes, and Stop stays in the centre. While Stop after is armed,
+  what is left of it shows under Pause, or ▶, in blue after a small hourglass: "1:30", or
+  "12 bars" (`TM-3`). It counts down while playing and stands still while paused and during the
+  count-in; a tap on it does nothing, so the timer is changed after a stop. With no timer,
+  nothing is under Pause (views 1.1, 1.1.1, 1.2, 1.2.1). Elapsed time is never shown here; it is in
+  the counters row (`TM-4`).
 - **Action row**, left to right. Pattern adds Polyrhythm before Volume
   ([ADR-0015](../adr/0015-polyrhythm-button-in-action-row.md)):
   - **Save** (`PR-1`) stores the current music and practice settings as a preset.

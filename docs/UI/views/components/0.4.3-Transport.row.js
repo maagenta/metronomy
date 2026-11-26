@@ -2,8 +2,13 @@
 // Tempo trainer · Play · Timer (UI-SPEC §2.2): grey icon buttons (0.0.6) beside
 // the Play button (0.0.7).
 //   playing    Stop in place of Play, and Pause in place of the timer.
+//   paused     with playing: ▶, Resume, in Pause's place; Stop stays in the centre (N1).
 //   count-in   with playing: what is left of the count-in (0.0.11) in place of
 //              Pause, e.g. count-in="3" or count-in="4.4".
+//   timer-left with playing: what is left of Stop after, under Pause (or ▶, or the
+//              count-in), in blue after a small hourglass: "1:30", or "12 bars". A tap on
+//              it does nothing; to change the timer, stop first (N10). Without it, nothing
+//              is under Pause (1.2, 1.2.1).
 //   collapsed  the collapsed view (1.5): only Play or Stop, centred in the space left.
 //   accent     colour of the Play / Stop button (default #ff5722).
 //   style      added to the row's own style.
@@ -24,8 +29,16 @@ mt-transport-row{display:contents !important}
     timer: `<svg width="36" height="40" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h22L18 20z"></path><path d="M7 36h22L18 20z"></path><path d="M11.8 29h12.4L29 36H7z" fill="currentColor" stroke="none"></path></svg>`,
   };
 
+  // ▶ in grey, as large as Pause, for Resume.
+  icons.resume = `<span style="display: flex; transform: scale(1.15)">${mt.playIcon}</span>`;
+  // What is left of Stop after, under the button, so the row keeps its height and the
+  // buttons do not move.
+  const glass = `<svg width="13" height="14" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h22L18 20z"></path><path d="M7 36h22L18 20z"></path><path d="M11.8 29h12.4L29 36H7z" fill="currentColor" stroke="none"></path></svg>`;
+  const withLeft = (button, left) => left == null ? button
+    : `<div style="position: relative">${button}<div role="timer" aria-label="Stop after, ${left} left" style="position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 2px; display: flex; align-items: center; gap: 4px; font-size: 15px; color: #6bb7d9; white-space: nowrap; font-variant-numeric: tabular-nums"><span style="display: flex">${glass}</span>${left}</div></div>`;
+
   customElements.define("mt-transport-row", class extends HTMLElement {
-    static observedAttributes = ["playing", "count-in", "collapsed", "accent", "style"];
+    static observedAttributes = ["playing", "paused", "count-in", "timer-left", "collapsed", "accent", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
@@ -41,7 +54,9 @@ ${mt.playButton({ playing, accent, style: "position: absolute; top: 50%; left: 5
       this.innerHTML = `<div id='zayxs' style="display: flex; align-items: center; justify-content: space-between; padding: 0 44px; margin-top: 15px; flex-shrink: 0${more}">
 ${mt.iconButton({ label: "Tempo trainer off", icon: icons.trainer })}
 ${mt.playButton({ playing, accent })}
-${playing ? (this.hasAttribute("count-in") ? mt.countdown({ value: this.getAttribute("count-in") }) : mt.iconButton({ label: "Pause", icon: mt.pauseIcon })) : mt.iconButton({ label: "Timer off", icon: icons.timer })}
+${playing ? withLeft(this.hasAttribute("count-in") ? mt.countdown({ value: this.getAttribute("count-in") })
+  : this.hasAttribute("paused") ? mt.iconButton({ label: "Resume", icon: icons.resume })
+  : mt.iconButton({ label: "Pause", icon: mt.pauseIcon }), this.getAttribute("timer-left")) : mt.iconButton({ label: "Timer off", icon: icons.timer })}
 </div>`;
     }
   });
