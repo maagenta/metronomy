@@ -114,8 +114,9 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 - **Advanced view.** The mini-grid replaces the beat lights: three rows in the three sound colours,
   one column per slot, and a playhead on the current column. Tapping it opens the rhythm editor
   (4.1). The polyrhythm button appears here and only here, in the action row (below; 4.2).
-- **Animation** (`VI-2`, `VI-3`). The guide has no animation area yet (§12). The cutoff still
-  applies: the animation hides above `hide_animation_above_bpm`, and it must stay smooth at
+- **Animation** (`VI-2`, `VI-3`). With the Beat animation preference on (off by default), a line
+  under the beat lights with a ball that crosses it once per beat (views 1.4, 1.4.1). The Metronome
+  tab only. It hides above `hide_animation_above_bpm`, and it must stay smooth at
   `beatsPerBar == 1`, a case that is easy to regress.
 - **BPM readout** (`TP-5`). The current tempo, large, with the previous and next tempo in grey
   above and below it. Long-press to open the BPM entry sheet (4.2) and type an exact BPM. Reject non-numeric input and clamp
@@ -161,7 +162,11 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
     the standard pattern: accent on beat 1, the rest normal. In advanced mode, it is the same standard
     pattern: both modes share one pattern type (DOMAIN.md §5.2). Tempo, volume,
     tempo trainer and timer are not touched. It asks for no confirmation: it applies at once, and a
-    snackbar offers Undo, which brings the previous pattern back. Its scope is open (§12).
+    snackbar offers Undo, which brings the previous pattern back (1.12). **Holding** Reset shows its
+    help card, as any control (`SE-3`), and a ring around the button that fills: let go early and
+    nothing changes; hold on until it is full, 1.5 s in all (0.5 s to recognise the long-press, 1 s of
+    ring), and the tempo resets too, to 120 BPM, with one Undo for both and a short buzz (1.12.1,
+    1.12.2).
   - **Polyrhythm** (`MO-4`), in the Pattern tab only, opens the polyrhythm generator (4.2).
   - **Volume** opens the Volume & mixer sheet (4.2). It is one volume for both modes (`SN-4`), holds
     the only mute control (`SN-5`), and holds Restore mixer, which returns the faders to 100 %. In Vibration only (`SN-8`) it stays, greyed out as
@@ -715,14 +720,14 @@ Open questions this spec does not decide yet:
    [ADR-0015](../adr/0015-polyrhythm-button-in-action-row.md)). The mock (2.2) gives Voice A row A,
    Voice B row B and Voice C row C, in the order of the pickers, and labels each number in its
    row's colour. To confirm (DOMAIN.md §5.3).
-4. **Beat animation.** The guide has no pendulum or animation area. `VI-2` is kept. Decide where
-   the animation goes, or whether it is dropped.
+4. ~~**Beat animation.**~~ Resolved: a line under the beat lights with a ball, behind a preference
+   that is off by default, in the Metronome tab only (§2.2, PREFERENCES *Beat animation*).
 5. ~~**Tempo % buttons.**~~ Resolved: they take the place of the stats row while playing, with no
    swipe, and a tap animates the tempo slider (§2.2).
 6. **Wheel.** The guide has no wheel, so `TP-2` is retired and tempo is set by the ±1 / ±5 buttons
    and the slider. `TP-5` now uses long-press on the BPM readout only. Confirm.
-7. **Reset scope.** Reset (§2.2) resets only the active mode's pattern. Decide whether it should
-   also reset tempo or meter. Confirmation is settled: none, and an Undo snackbar follows (§2.2).
+7. ~~**Reset scope.**~~ Resolved: a tap resets the pattern; holding it until its ring is full, 1.5 s,
+   resets the tempo too, to 120 BPM; Undo either way (§2.2).
 8. **Mute and flash.** The main screen has no one-tap mute (it is in the Volume sheet only) and no
    flash shortcut. `SN-5` is changed to match. Confirm, or add a shortcut back.
 9. **Tablet and landscape.** The guide covers phone portrait only. §2.3 and §2.4 must be redone to

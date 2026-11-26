@@ -82,6 +82,7 @@ swing, a shuffle, an off-beat accent. That is what advanced mode is for (§5.2).
     val bpm: Double get() = microBpm / 1_000_000.0
     companion object {
         val MIN = Tempo(1_000_000)         // 1 BPM
+        val DEFAULT = Tempo(120_000_000)   // 120 BPM: the first launch, New preset, and holding Reset
         val DEFAULT_MAX = Tempo(300_000_000)
         val ABSOLUTE_MAX = Tempo(900_000_000)
     }

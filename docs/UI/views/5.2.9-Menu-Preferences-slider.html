@@ -16,7 +16,8 @@ button{font-family:inherit;cursor:pointer}
      tap outside leave the old one). The file draws Maximum BPM, 300 to 900 (TP-1); lowering it below the
      current tempo brings the tempo down to it. Open it with #cutoff for Animation cutoff, 30 up to the
      current maximum, here at 180, or with #never for the same at its top, where it reads Never and
-     nothing is hidden (VI-3). -->
+     nothing is hidden (VI-3). Animation cutoff is greyed out while Beat animation is off, the default, so
+     #cutoff and #never draw Beat animation on. -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
 
 <mt-top-tabs tabs="General, Preferences" selected="Preferences"></mt-top-tabs>
@@ -32,7 +33,8 @@ button{font-family:inherit;cursor:pointer}
 <mt-preference-row label="Vibration" detail="Off" value="Off"></mt-preference-row>
 <mt-preference-row label="Vibration strength" value="Strong"></mt-preference-row>
 <mt-group-header label="Visuals"></mt-group-header>
-<mt-preference-row label="Animation cutoff" detail="Hide animation above 300 BPM" value="300"></mt-preference-row>
+<mt-preference-row label="Beat animation" detail="A ball crosses a line under the lights on every beat" switch="off"></mt-preference-row>
+<mt-preference-row label="Animation cutoff" detail="Hide animation above 300 BPM" value="300" style="opacity: 0.4"></mt-preference-row>
 <mt-preference-row label="Sound colours" detail="Accent orange · Beat yellow · Subdivision green" link></mt-preference-row>
 <mt-preference-row label="Screen flash" switch="off"></mt-preference-row>
 <mt-preference-row label="Flash on accent" switch="on"></mt-preference-row>
@@ -77,6 +79,9 @@ if (cutoff !== undefined) {
   const field = document.querySelector("mt-slider-field");
   for (const [k, v] of Object.entries({ label: "Animation cutoff", value: cutoff, min: 30, max: 300, "max-label": "Never", note: "The animation is hidden above this tempo. The beat lights keep lighting. Up to your Maximum BPM, 300." })) field.setAttribute(k, v);
   const target = document.querySelector('mt-preference-row[label="Animation cutoff"]');
+  // Animation cutoff can be set only while Beat animation is on.
+  document.querySelector('mt-preference-row[label="Beat animation"]').setAttribute("switch", "on");
+  target.removeAttribute("style");
   document.getElementById("prscr").scrollTop = target.firstElementChild.offsetTop - 170;
 }
 </script>

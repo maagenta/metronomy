@@ -13,9 +13,9 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <!-- 1.12 Reset: the tap on Reset in the action row has just reset the pattern at once, with no
      confirmation. In the Metronome tab that is the standard pattern: accent on beat 1, the rest normal, so
-     the muted beat 3 of the other views sounds again (the lights still alternate two colours: §11, item 10). Tempo, volume, trainer and timer are not touched. The
-     snackbar (0.6.2) offers Undo, which brings the previous pattern back, and goes away by itself. What
-     else Reset should cover is open (UI-SPEC §12.7). -->
+     the muted beat 3 of the other views sounds again. Tempo, volume, trainer and timer are not touched. The
+     snackbar (0.6.2) offers Undo, which brings the previous pattern back, and goes away by itself. Holding
+     Reset for 1.5 s resets the tempo too, to 120 BPM (1.12.1, 1.12.2). -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
 <mt-beat-lights beats-per-bar="4"></mt-beat-lights>

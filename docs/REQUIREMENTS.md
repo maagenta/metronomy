@@ -65,14 +65,14 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | MO-3 | Advanced rhythms | Grid editor for user-programmed patterns within the bar (e.g. swing). Opened by tapping the advanced grid on the Pattern view, which takes the place of the beat lights. Three rows — the accent, beat and subdivision sounds — and one cell per subdivision slot; a cell plays any of the three sounds, several at once, or none. | P1 |
 | MO-4 | Polyrhythm generator | The user picks two or three voices — 3 over 4, or 3 and 5 over 4 — and the app writes them into the advanced grid, each voice on its own sound, where they play and can be edited like any grid pattern. | P1 |
 
-| MO-5 | Reset | The Reset button in the main screen's action row returns the active mode's pattern to its default (UI-SPEC §2.2). Tempo, volume, tempo trainer and timer are not touched. No confirmation: a snackbar offers Undo. | P1 |
+| MO-5 | Reset | The Reset button in the main screen's action row returns the active mode's pattern to its default (UI-SPEC §2.2). Holding it until its ring is full (1.5 s) resets the tempo too, to 120 BPM. Volume, tempo trainer and timer are not touched. No confirmation: a snackbar offers Undo. | P1 |
 
 ## 5. Visual feedback
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
 | VI-1 | Beat lights | One light per beat in the bar, lit in sequence; doubles as the accent/mute control (see ME-5). In advanced mode the grid takes their place (MO-3). | P0 |
-| VI-2 | Beat animation | Smooth pendulum/pulse animation synced to audio, including the 1-beat-per-bar case. Placement on the main screen is open (UI-SPEC §12). | P0 |
+| VI-2 | Beat animation | Smooth animation synced to audio, including the 1-beat-per-bar case: a ball that crosses a line under the beat lights once per beat. A preference, off by default; only the Metronome tab shows it (PREFERENCES *Beat animation*). | P0 |
 | VI-3 | Animation cutoff | Preference to hide the animation above a user-set BPM threshold (slider; default 300). | P2 |
 | VI-4 | Full-screen flash | Preference to flash the background of the whole screen with the clicks, under the controls, which stay visible. The user picks which of the three sounds flash — accent, beat, subdivision — and a colour for each, the same colours as the beat lights and the grid rows. It must work in live mode too. | P2 |
 | VI-5 | Silent operation | Sound can be muted entirely and the app used on visual cues alone. | P0 |
@@ -173,7 +173,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 |---|---|---|---|
 | SE-1 | Preference inventory | Every preference in [PREFERENCES.md](PREFERENCES.md), which is the inventory: what each one does, where it appears and how it behaves. Names, types and defaults are in DATA-FORMAT.md §3. | P1 |
 | SE-2 | Grouping | Grouped into Sound, Visuals, Playback, Controls, Layout — not one flat list. | P2 |
-| SE-3 | Long-press help | Press and hold any control or icon to get a description of what it does. | P2 |
+| SE-3 | Long-press help | Press and hold any control or icon to get a description of what it does. Holding never does the control's action, except Reset: held on until its ring fills, it resets the tempo too (`MO-5`). | P2 |
 | SE-4 | Onboarding | First-run flow introducing modes and the main controls. | P2 |
 | SE-5 | Help page | Help/manual screen with a feedback contact route. No video tutorials. | P2 |
 
@@ -228,6 +228,8 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Bottom bar on screens that open on top | **None.** The editors, Live mode, Export, Help, About and the Preferences screens have ← Back and the back gesture. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | A + button in Presets | **Yes, as in Setlists.** It opens the preset editor as New preset; Save on the main screen and Create new preset in the setlist editor make presets too. | [UI-SPEC.md §5](UI/UI-SPEC.md) |
 | The rhythm editor | **Opens with the chevron or a tap on the mini-grid**, and over the preset editor from its mini-grid. Reset at the top left, Mixer (Volume & mixer) at the top right; no Polyrhythm, which stays in the Pattern tab's action row. | [UI-SPEC.md §4.1](UI/UI-SPEC.md) |
+| Beat animation | **A line under the lights, with a ball that crosses it once per beat.** A switch in Preferences > Visuals, off by default; Metronome tab only. | [PREFERENCES.md](PREFERENCES.md#beat-animation) |
+| Reset | **A tap resets the pattern; holding it 1.5 s, until its ring fills, resets the tempo too**, to 120 BPM, the default tempo. Undo either way. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Editing from Live mode | **None but the pause between items.** A tap on a row jumps to it; no long-press edit and no ⋮ menu. Presets and items are edited in Library; the pause is in both the Setlist sheet and the setlist editor. | [UI-SPEC.md §6](UI/UI-SPEC.md) |
 | Two presets, or two setlists, with the same name | **Not allowed.** A taken name cannot be saved; copies and imports get " (2)". A setlist may be empty. | [ADR-0034](adr/0034-preset-and-setlist-names-are-unique.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 1.12.1 Reset held (MO-5, SE-3): holding Reset in the action row shows its help card (0.6.1), as any
+     control does, and with it a ring around the button that starts to fill. The card says what a tap does and
+     what holding on does. Let go before the ring is full and nothing changes: only the help was shown. Keep
+     holding until it is full and the pattern and the tempo reset together (1.12.2). Timing: the long-press is
+     recognised at 0.5 s, when the card and the empty ring appear together; the ring fills in 1 s, so the
+     whole hold takes 1.5 s, long enough not to lose the tempo by mistake. The file draws the ring a third
+     full. A tap on Reset, shorter than 0.5 s, resets the pattern only (1.12). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+<mt-bottom-bar active="metronome"></mt-bottom-bar>
+</div>
+<script>
+// The card over Reset, its arrow pointing at it, and the ring centred on the icon. Mock only.
+document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(() => {
+  const screen = document.getElementById("bmiyk");
+  const box = screen.getBoundingClientRect();
+  const button = screen.querySelector('[aria-label="Reset"]');
+  // The icon's circle is centred in its viewBox, so the ring centres on the icon's box.
+  const r = button.querySelector("svg").getBoundingClientRect();
+  const cx = r.left + r.width / 2 - box.left, cy = r.top + r.height / 2 - box.top;
+  const size = 60;
+  screen.insertAdjacentHTML("beforeend", `<div aria-hidden="true" style="position: absolute; left: ${cx - size / 2}px; top: ${cy - size / 2}px; width: ${size}px; height: ${size}px; border-radius: 50%; background: conic-gradient(#6bb7d9 0 33%, #3a3936 33% 100%); -webkit-mask: radial-gradient(circle, transparent 26px, #000 27px); mask: radial-gradient(circle, transparent 26px, #000 27px); pointer-events: none"></div>`);
+  screen.insertAdjacentHTML("beforeend", `<mt-help-tip heading="Reset" text="A tap sets the pattern back to its default: accent on beat 1, the rest normal. Keep holding until the ring is full to set the tempo back to 120 BPM too. Undo brings back what was there." top="${Math.round(button.getBoundingClientRect().top - box.top - 178)}" arrow="${Math.round(cx)}"></mt-help-tip>`);
+}));
+</script>
+</body>
+</html>

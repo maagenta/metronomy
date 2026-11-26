@@ -238,12 +238,25 @@ can vary its strength.
 
 ## 3. Visuals
 
+### Beat animation
+
+**Keys** `beat_animation` · **Requirement** `VI-2` · **Control** a switch, off by default.
+
+- On, a line under the beat lights, with a ball that crosses it once per beat, in time with the
+  click, so the next beat can be seen coming, not only heard (views 1.4, 1.4.1).
+- Only the Metronome tab shows it. The Pattern tab has the mini-grid's playhead, and Live mode
+  has none, to keep its large type.
+- Animation cutoff applies only while it is on; off, that row is greyed out.
+- **Why this default:** the lights already show the beat, and the main screen stays clean; a user
+  who wants the ball turns it on.
+
 ### Animation cutoff
 
 **Keys** `hide_animation_above_bpm` · **Requirement** `VI-3` · **Control** a slider in steps of
 10, from its lowest value up to the current maximum BPM; at the top it reads "Never".
 
-- Above this tempo the pendulum animation is hidden. The beat lights keep lighting and stay
+- Applies only while Beat animation is on; off, the row is greyed out.
+- Above this tempo the beat animation is hidden. The beat lights keep lighting and stay
   tappable, because they are also the accent control (`ME-5`). Screen flash has its own switch
   and is not affected.
 - Compared with the tempo **after the percentage** (`tempoAfterPercent`), after the tempo % buttons

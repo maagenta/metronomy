@@ -116,6 +116,7 @@ sound.
 | [`vibration_mode`](PREFERENCES.md#vibration) | enum | `OFF` · `WITH_SOUND` · `ONLY` | `OFF` |
 | [`vibration_strength`](PREFERENCES.md#vibration) | enum | `LIGHT` · `MEDIUM` · `STRONG` | `STRONG` |
 | **Visuals** | | | |
+| [`beat_animation`](PREFERENCES.md#beat-animation) | bool | | false |
 | [`hide_animation_above_bpm`](PREFERENCES.md#animation-cutoff) | int | 30 – 900 | 300 |
 | [`accent_color`](PREFERENCES.md#sound-colours) | enum | `RED` · `ORANGE` · `YELLOW` · `GREEN` · `BLUE` · `PURPLE` · `WHITE` | `ORANGE` |
 | [`beat_color`](PREFERENCES.md#sound-colours) | enum | as `accent_color` | `YELLOW` |

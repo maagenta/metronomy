@@ -174,6 +174,8 @@ Views
 │   │   └── 1.11.1 with a preset loaded ......... ✓ 1.11.1-Main-save-loaded.html
 │   │       └── 1.11.1.1 replaced, with Undo .... ✓ 1.11.1.1-Main-save-loaded-replaced.html
 │   ├── 1.12 reset .............................. ✓ 1.12-Main-reset.html
+│   │   ├── 1.12.1 held ......................... ✓ 1.12.1-Main-reset-hold.html
+│   │   └── 1.12.2 pattern and tempo reset ...... ✓ 1.12.2-Main-reset-tempo.html
 │   ├── 1.13 long-press help .................... ✓ 1.13-Main-long.press.help.html (#light)
 │   └── 1.14 screen flash ....................... ✓ 1.14-Main-screen.flash.html (#beat, #subdivision)
 ├── 2  Pattern tab .............................. ✓ 2-Patterns.html
@@ -325,7 +327,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 |---|---|---|---|---|---|
 | 0.2.1 | Counters row | ✓ `0.2.1-Counters.row.js` | 1.4–1.5.1, 1.7.2.1, 2.1.2, 4.5, 4.5.7, 4.5.8 | `TM-8`, `TM-4`, `TM-7`, `TM-5`, `TM-10` | Time · Bar · Beat, whichever are in `show`, in equal columns; one alone is centred. `time-row` gives Time a row of its own, as in 1.5.1; `value-size` sets the size of the values. In Live mode, `time-label` names Time Song, and `setlist` puts the setlist time beside it, its value in grey (4.5); `count-in` puts what is left of the count-in in place of Beat's value, in yellow, under the label Count-in, the type smaller as it grows longer (4.5.7); `next-in` puts what is left of the pause between items there instead, always as mm:ss, in blue and in a smaller type, under the label Next in (4.5.8). |
 | 0.2.2 | Beat lights | ✓ `0.2.2-Beat.lights.js` | every Metronome file, 4.5, 4.5.7; later 4.3, 6 | `VI-1`, `ME-5`, `ME-1` | One light per beat, 1 to 16: one row up to 7, a single light centred, compact from 8 and on two rows from 9 (UI-SPEC §2.2). `muted` beats in grey with the mute icon. `playing` lights the current beat at `bpm`. `current` draws a still frame: that beat as the one being played, with no animation (1.14). Each light is coloured by its beat's state, from `accents` (default beat 1) and `muted`: accent orange, normal yellow, muted grey. |
-| 0.2.3 | Animation track | ✓ `0.2.3-Animation.track.js` | 1.4–1.4.2, 1.5, 1.5.1, 1.7.2.1; later 4.3, 6 | `VI-2`, `VI-3` | The line under the lights; `playing` adds the ball, one crossing per beat. |
+| 0.2.3 | Animation track | ✓ `0.2.3-Animation.track.js` | 1.4–1.4.2, 1.5, 1.5.1, 1.7.2.1 | `VI-2`, `VI-3` | The line under the lights; `playing` adds the ball, one crossing per beat. Shown only with Beat animation on, off by default, in the Metronome tab. |
 | 0.2.4 | Mini-grid | ✓ `0.2.4-Mini.grid.js` | 2, 2.3, 4.5 (a pattern item, from its mock script); later 4.3.1, 4.5.3 | `MO-3` | The pattern in place of the lights: rows A/B/C (`row-a`, `row-b`, `row-c`) in the sound colours, one column per slot, and the `playhead`. |
 | 0.2.5 | Rhythm grid | ✓ `0.2.5-Rhythm.grid.js` | 2.1, 2.1.2 | `MO-3` | The grid maximized: the A/B/C labels, beat numbers and separators, 39 px cells, and the `playhead`. |
 | 0.2.6 | Now playing | ✓ `0.2.6-Now.playing.js` | 4.5, 4.5.7; later 4.5.3 | `PR-4` | Live mode's current item, over the beat display: its place in the setlist (`position` / `count`), its `name`, large, and "74 bpm, 4 beats per bar", worded as the preset row words it (0.5.3). The longer the name, the smaller the type, from 32 down to 22 px, then it is cut with …; the line keeps its height, so the lights never move from item to item. |
@@ -438,7 +440,9 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 | 1.11 | Save preset | Dialog | ✓ `1.11-Main-save.html` | `PR-1` · P1 | A name field, filled in with a generated name such as "74 bpm, 4 beats per bar", as Library-presets shows, with " (2)" when that name is taken. A name another preset has cannot be saved: the field says why and Save is greyed out (#taken, ADR-0034). With a preset loaded, the name starts as its name, and keeping it replaces it, with Undo: 1.11.1, 1.11.1.1 (N4). |
 | 1.11.1 | Save, a preset loaded | Dialog | ✓ `1.11.1-Main-save-loaded.html` | `PR-1` · P1 | Waltz practice loaded and its tempo raised: the name starts as "Waltz practice". Keeping it replaces the preset at once, with Undo (1.11.1.1); another name makes a new one and leaves it as it was (N4). |
 | 1.11.1.1 | Replaced | Snackbar | ✓ `1.11.1.1-Main-save-loaded-replaced.html` | `PR-1` · P1 | No dialog: the preset is replaced at once, keeping its id and its place in its setlists, and the snackbar (0.6.2) says "Waltz practice replaced" with Undo, which puts the old version back (N4). |
-| 1.12 | Reset | Snackbar | ✓ `1.12-Main-reset.html` | `MO-5` · P1 | No confirmation: the pattern resets at once and the snackbar (0.6.2) offers Undo. What else Reset covers is open (UI-SPEC §12.7). |
+| 1.12 | Reset | Snackbar | ✓ `1.12-Main-reset.html` | `MO-5` · P1 | No confirmation: the pattern resets at once and the snackbar (0.6.2) offers Undo. Held 1.5 s, the tempo too (1.12.1, 1.12.2). |
+| 1.12.1 | Reset held | Overlay | ✓ `1.12.1-Main-reset-hold.html` | `MO-5`, `SE-3` · P1 | The help card (0.6.1) over Reset and a ring around it, filling: at 0.5 s both appear, and 1 s later the ring is full. Let go early and nothing changes. The ring is drawn in the view. |
+| 1.12.2 | Pattern and tempo reset | Snackbar | ✓ `1.12.2-Main-reset-tempo.html` | `MO-5` · P1 | The ring full: standard pattern, 120 BPM, a short buzz, and "Pattern and tempo reset" with Undo for both. |
 | 1.13 | Long-press help | Overlay | ✓ `1.13-Main-long.press.help.html` | `SE-3` · P2 | Tap tempo held: the help card (0.6.1) above it, and no tap counted. #light: a beat light held, the card under it. The same card on every screen. |
 | 1.14 | Screen flash | Overlay | ✓ `1.14-Main-screen.flash.html` | `VI-4` · P2 | A still frame while playing, at the moment beat 1 sounds: an accent, so the background is the accent's colour, orange, under the controls (0.6.4). The colour is the beat's state, wherever the beat is. #beat: beat 2, a normal beat, yellow. #subdivision: the second click of beat 2, with Flash on subdivision on: green, while the light of beat 2 stays lit. |
 
@@ -494,7 +498,7 @@ behaviour is in UI-SPEC §5.
 | 4.3.1 | Pattern mode | State | ✓ `4.3.1-Library-preset.editor-pattern.html` | `MO-3` · P1 | The grid in place of the lights; a tap on it opens the rhythm editor (4.3.1.1). |
 | 4.3.1.1 | Rhythm editor | Screen | ✓ `4.3.1.1-Library-preset.editor-pattern-rhythm.html` | `MO-3` · P1 | 2.1 over the preset editor, full screen with no bottom bar: ← and the preset's name; Reset and Mixer across the top; ← brings back the grid as left, saved by the preset editor's Save (N12). |
 | 4.3.2 | Unsaved changes | Dialog | ✓ `4.3.2-Library-preset.editor-discard.html` | not in the docs | Back with unsaved edits, in 4.3 and 4.4: Save, Discard or Cancel. |
-| 4.3.3 | New preset | Screen | ✓ `4.3.3-Library-preset.editor-new.html` | `PR-1` · P1 | 4.3 headed New preset, from + in Presets (4.1) or Create new preset in the setlist editor (4.4): every control at its default and the name worked out from the tempo and the beats, "96 bpm, 4 beats per bar" (N6). |
+| 4.3.3 | New preset | Screen | ✓ `4.3.3-Library-preset.editor-new.html` | `PR-1` · P1 | 4.3 headed New preset, from + in Presets (4.1) or Create new preset in the setlist editor (4.4): every control at its default and the name worked out from the tempo and the beats, "120 bpm, 4 beats per bar" (N6). |
 | 4.4 | Setlist editor | Screen | ✓ `4.4-Library-setlist.editor.html` | `PR-3`, `PR-6` · P1 | Name field; the pause between items, the row of 4.5.6, saved with the setlist (`TM-10`); a Select presets row (4.4.1); a Create new preset row (4.3); the chosen presets, reordered by dragging and removed by swiping, the last one included; Save. New (empty) and edit. It may be saved with no items; a name another setlist has cannot (#taken, ADR-0034). |
 | 4.4.1 | Preset chooser | Screen | ✓ `4.4.1-Library-setlist.editor-chooser.html` | `PR-3`, `PR-6` · P1 | Search, preset rows with checkboxes, Add. |
 | 4.5 | Live mode | Screen | ✓ `4.5-Library-live.html` | `PR-4`, `TM-4`, `TM-7`, `TM-8` · P1 | Full screen, with no bottom bar. The screen header (0.1.3): ←, the setlist name, and Setlist, which opens 4.5.6. The current item (0.2.6): its place, 2 / 5, its name, and its tempo and beats per bar. The beat lights, or the mini-grid for a pattern item (4.5.3); Bar and Beat, large; the Song and Setlist times; the live transport (0.4.7): Previous · Play/Pause · Stop · Stop setlist · Next. Bar, Beat and both times are always shown, whatever their preferences. Stop returns Bar, Beat and Song to 1 and 00:00, and the Setlist time keeps adding up; Stop setlist returns to the first item, with all four at 1 and 00:00 (`TM-7`). The file shows item 2 of 5 stopped. Mock only (`assets/live.mode.js`): the transport works through a sample setlist, with its count-ins, its Stop afters that move on to the next item, and its pattern item. |
@@ -623,8 +627,8 @@ To settle one way or the other before building:
    reached by the chevron, with the bottom bar still there and a Mixer button the spec does not
    have.
 6. **Collapsed controls** (`1.5-Main-buttons.hidden.html`) are in neither UI-SPEC nor REQUIREMENTS.
-7. **Beat animation.** UI-SPEC §12.4 says the guide has no place for it. Two mockups now put it
-   under the lights; `1-Main.html` still has none.
+7. **Beat animation.** Settled: under the lights, behind the Beat animation preference, off by
+   default, so `1-Main.html` has none and 1.4 to 1.5.1 and 1.7.2.1 draw it on (UI-SPEC §2.2).
 8. **Create buttons.** Settled: both lists have a + button, Presets opening New preset (4.3.3),
    instead of a "Create new…" row (UI-SPEC §5, N6).
 9. **Preferences search** is new.
