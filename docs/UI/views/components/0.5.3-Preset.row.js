@@ -5,6 +5,8 @@
 //   bpm            its tempo.
 //   beats-per-bar  its beats per bar.
 //   mode           metronome | pattern: the icon before the tempo (default metronome).
+//   select         on | off: a checkbox (0.0.14) before the name in place of ⋮, for choosing rows
+//                  (the preset chooser, 4.4.1). The row's own tap ticks it.
 //   style          added to the row's own style.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
@@ -22,7 +24,7 @@ mt-preset-row{display:contents !important}
   };
 
   customElements.define("mt-preset-row", class extends HTMLElement {
-    static observedAttributes = ["name", "bpm", "beats-per-bar", "mode", "style"];
+    static observedAttributes = ["name", "bpm", "beats-per-bar", "mode", "select", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
@@ -31,12 +33,14 @@ mt-preset-row{display:contents !important}
       const detail = `${this.getAttribute("bpm") ?? 74} bpm, ${beats} ${beats === 1 ? "beat" : "beats"} per bar`;
       const icon = icons[this.getAttribute("mode")] ?? icons.metronome;
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
-      this.innerHTML = `<div id='lrow${index}' style="display: flex; align-items: center; padding: 10px 8px 10px 20px${more}">
-<div style="flex: 1; min-width: 0">
+      const select = this.getAttribute("select");
+      const box = select ? `<span role="checkbox" aria-checked="${select === "on"}" aria-label="Select ${this.getAttribute("name") ?? ""}" style="display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; margin: 0 8px 0 -12px; flex-shrink: 0">${mt.checkbox({ on: select === "on" })}</span>` : "";
+      this.innerHTML = `<div id='lrow${index}' style="display: flex; align-items: center; padding: 10px ${select ? "20px" : "8px"} 10px 20px${select === "on" ? "; background: #33322f" : ""}${more}">
+${box}<div style="flex: 1; min-width: 0">
 <div style="font-size: 20px; color: #f2f2f2">${this.getAttribute("name") ?? ""}</div>
 <div style="display: flex; align-items: center; gap: 14px; margin-top: 6px; font-size: 16px; color: #bdbdbd"><span style="display: flex; color: #bdbdbd">${icon}</span>${detail}</div>
 </div>
-${mt.moreButton}
+${select ? "" : mt.moreButton}
 </div>`;
     }
   });

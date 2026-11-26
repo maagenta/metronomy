@@ -4,6 +4,9 @@
 //   heading  the title, on one line, cut with … when it does not fit.
 //   action   setlist: Live mode's Setlist button, which opens the setlist sheet (4.5.6).
 //            Without it, the right of the header stays empty.
+//   action-text      a text button in blue instead, with that word: Save in the editors (4.3, 4.4),
+//                    Add 3 in the preset chooser (4.4.1).
+//   action-disabled  with action-text: the button greyed out, as when there is nothing to save.
 //   style    added to the header's own style.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
@@ -23,17 +26,19 @@ mt-screen-header{display:contents !important}
   };
 
   customElements.define("mt-screen-header", class extends HTMLElement {
-    static observedAttributes = ["heading", "action", "style"];
+    static observedAttributes = ["heading", "action", "action-text", "action-disabled", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
       const heading = this.getAttribute("heading") ?? "";
       const action = actions[this.getAttribute("action")];
+      const text = this.getAttribute("action-text");
+      const off = this.hasAttribute("action-disabled");
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
       this.innerHTML = `<header id='schdr' style="display: flex; align-items: center; gap: 4px; height: 56px; padding: 4px 4px 0; flex-shrink: 0${more}">
 ${mt.iconButton({ label: "Back", icon: back, style: "flex-shrink: 0; color: #f2f2f2" })}
 <h1 id='schdg' style="flex: 1; min-width: 0; margin: 0; font-size: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">${heading}</h1>
-${action ? mt.iconButton({ label: action.label, icon: action.icon, style: "flex-shrink: 0; color: #f2f2f2" }) : ""}
+${text ? `<button ${off ? 'disabled ' : ''}style="flex-shrink: 0; min-width: 48px; height: 48px; margin-right: 8px; padding: 0 12px; background: none; border: 0; font-size: 17px; font-weight: 500; color: ${off ? "#5f5d59" : "#6bb7d9"}">${text}</button>` : action ? mt.iconButton({ label: action.label, icon: action.icon, style: "flex-shrink: 0; color: #f2f2f2" }) : ""}
 </header>`;
     }
   });

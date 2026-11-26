@@ -13,6 +13,8 @@
   length, from 5 ms to uncut, in place of the one length of item 1.
   [ADR-0030](0030-pitch-keeps-length-signalsmith-stretch.md): changing the pitch keeps the length
   (item 2); the pitch runs from C1 to C7, and every role starts at C4, uncut (item 1).
+  [ADR-0032](0032-custom-sound-saved-as-sets.md): Custom can be saved as one of My sets, and
+  deleting a sound also sends the roles of My sets that used it to their default (item 8).
 - **Builds on:** [ADR-0026](0026-sound-sets-ogg-vorbis.md) (Ogg Vorbis, `decodeOgg`, decoded once
   at load), [ADR-0018](0018-sound-changes-at-next-start.md) (the sound changes at the next start),
   [ADR-0013](0013-open-source-and-licensing.md) (asset provenance) and
@@ -77,7 +79,8 @@ is. Most percussion has no clear note at all.
 
 8. **Deleting** removes the file and the row at once, with Undo in a snackbar. A role that used
    the sound goes back to its default sound, in the same write that removes the sound from the
-   list.
+   list. *Amended by [ADR-0032](0032-custom-sound-saved-as-sets.md):* so does every role of My
+   sets that used it.
 
 9. **The sound is still global** (REQUIREMENTS, *Sound: per preset or global*). A `.metronomy` file
    carries no sound, so My sounds never travel in one; Android backup carries them, with the

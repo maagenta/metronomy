@@ -20,7 +20,7 @@ the types of the app live in the Kotlin `:core:model` module. The types of §5 t
 | **Accent state** | Per-beat emphasis in standard mode: `ACCENT`, `NORMAL` or `MUTED`. | Volume |
 | **Tick** | The integer time unit of the musical grid. 720 720 ticks per beat. See §4. | A click. Most ticks are silent |
 | **Frame** | One sample instant of the audio stream, 48 000 a second on most devices. Sound is written into frames, and the count of frames that have sounded is the only clock (ENGINE.md §1, §7). | A display frame, one redraw of the screen |
-| **Sound** | One of the three sounds a click can play: accent, beat or subdivision. The app has no others; in the advanced grid they are rows A, B and C. | A sound set, which supplies all three |
+| **Sound** | One of the three sounds a click can play: accent, beat or subdivision. The app has no others; in the advanced grid they are rows A, B and C. | A sound set, which supplies all three: built in, or one of My sets, saved from Custom ([ADR-0032](adr/0032-custom-sound-saved-as-sets.md)) |
 | **Sample** | One recorded sound that Custom plays for a sound: built in, or one of My sounds, treated as C4 ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). The screens call it a sound ("My sounds"). | A Sound: the accent, beat or subdivision it plays as |
 | **Cell** | One click slot of a beat. It plays any of the three sounds, several at once, or none. | A tick |
 | **Voice** | One line of a polyrhythm: clicks spread evenly over the bar. | An engine voice, one sound being played (ENGINE.md §5) |

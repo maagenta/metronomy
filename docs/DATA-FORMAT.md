@@ -14,6 +14,7 @@ Covers the on-device database, the user preference store, and the `.metronomy` i
 | Sound sets: three Ogg Vorbis files each | assets, decoded into memory at load | not user data; rendered by our own script (ENGINE.md §5, ADR-0026) |
 | Custom sound's built-in sounds: one Ogg Vorbis file each, in two groups (Metronome, Drum kit) | assets, decoded into memory at load when chosen | not user data; each with its `ASSETS.md` row (ADR-0027) |
 | My sounds: the user's own Ogg Vorbis files | app-private files, `filesDir/sounds/<uuid>.ogg`, listed in DataStore (`my_sounds`, §3.2) | user data, added by the user; carried by backup (§5), never by `.metronomy` files |
+| My sets: Custom sound saved under a name | DataStore (`my_sets`, §3.3) | user data, a few values each; carried by backup (§5), never by `.metronomy` files (ADR-0032) |
 
 The *current state* is deliberately not a Room row. Settings must never be lost on rotation or after loading a preset. One typed, continuously-persisted state object with a single writer removes that class.
 
@@ -82,15 +83,15 @@ The storage contract: the only place where preference names, types, allowed valu
 are defined. What each one does, where it appears and why it has its default:
 [PREFERENCES.md](PREFERENCES.md).
 
-On read, a number out of range is clamped, and an unknown enum value or sound set id falls back
-to the default, so a value written by another app version never breaks the app. A Custom sound id
+On read, a number out of range is clamped, and an unknown enum value or sound set id — including
+a `set.` id that names none of My sets — falls back to the default, so a value written by another app version never breaks the app. A Custom sound id
 that is unknown, or names one of My sounds whose file is missing, falls back to its role's default
 sound.
 
 | Key | Type | Allowed values | Default |
 |---|---|---|---|
 | **Sound** | | | |
-| [`sound_set`](PREFERENCES.md#sound-set) | string | a built-in sound set id (`SN-1`), or `custom` | `woodblock` |
+| [`sound_set`](PREFERENCES.md#sound-set) | string | a built-in sound set id (`SN-1`), `custom`, or one of My sets, `set.` and its UUID (§3.3) | `woodblock` |
 | [`custom_accent_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.clave_ff` |
 | [`custom_beat_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.wittner` |
 | [`custom_subdivision_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.hi_hat_closed` |
@@ -101,6 +102,7 @@ sound.
 | [`custom_beat_length_ms`](PREFERENCES.md#custom-sound) | int | as `custom_accent_length_ms` | `0` |
 | [`custom_subdivision_length_ms`](PREFERENCES.md#custom-sound) | int | as `custom_accent_length_ms` | `0` |
 | [`my_sounds`](PREFERENCES.md#my-sounds) | list | the user's sounds, each `id`, `name`, `length_ms` (§3.2) | empty |
+| [`my_sets`](PREFERENCES.md#sound-set) | list | the user's saved sets, each `id`, `name` and three roles (§3.3) | empty |
 | [`pan`](PREFERENCES.md#panning) | enum | `CENTER` · `LEFT` · `RIGHT` | `CENTER` |
 | [`latency_offset_speaker_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
 | [`latency_offset_wired_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
@@ -203,10 +205,35 @@ default is **one write**.
 5. **No crash on malformed input, ever** — fuzz-tested with the `.metronomy` fuzzer (TESTING.md
    §2.4).
 
-**Deleting a sound** removes its entry, and sends to the default every `custom_*_sound` that named
-it, in one DataStore write. The file stays while the snackbar offers Undo, which writes the entry
-and those roles back; then it is deleted. A file with no entry, left by a crash in between, is
+**Deleting a sound** removes its entry, and sends to the default every `custom_*_sound` and every
+role of `my_sets` (§3.3) that named it, in one DataStore write. The file stays while the snackbar
+offers Undo, which writes the entry and those roles back; then it is deleted. A file with no entry, left by a crash in between, is
 deleted at the next start.
+
+### 3.3 My sets
+
+What Save as set in [PREFERENCES *Custom sound*](PREFERENCES.md#custom-sound) adds, and what
+[*Sound set*](PREFERENCES.md#sound-set) lists after the built-in sets
+([ADR-0032](adr/0032-custom-sound-saved-as-sets.md)).
+
+**`my_sets`** lists the user's sets in the order they were saved. Each has:
+
+| Field | Type | Allowed values |
+|---|---|---|
+| `id` | string | a UUID, fresh for each set; `sound_set` names it as `set.<id>` |
+| `name` | string | as shown: trimmed, not empty, unique in the list without regard to case |
+| `accent`, `beat`, `subdivision` | object | `sound` (a sound id, §3.2), `hz` and `length_ms`, with the ranges of `custom_*_sound`, `custom_*_hz` and `custom_*_length_ms` (§3) |
+
+On read, values out of range are clamped, as for Custom; a `sound` that is unknown or names one of
+My sounds whose file is missing plays as its role's default; a set with no name, or a name already
+taken, is renamed "Set" and the first free number.
+
+- **Save as set** appends a set with a copy of the nine `custom_*` values and writes `sound_set` to
+  its id, in one write.
+- **Delete** removes the entry, and writes `sound_set` to the default when it named that set, in
+  one write. Undo writes both back.
+- **Copy to Custom** writes the set's values to the nine `custom_*` keys and `sound_set` to
+  `custom`, in one write. Undo writes back what they held.
 
 ## 4. The `.metronomy` export file
 
@@ -364,6 +391,6 @@ opens the app directly, plus an **Import** item in the Menu tab as the fallback.
 ## 5. Backup
 
 `android:allowBackup="true"` with a Data Extraction Rules file covering the Room database,
-DataStore and the `sounds/` folder of My sounds (§3.2), excluding caches. A restore that brings
+DataStore (with My sets, §3.3) and the `sounds/` folder of My sounds (§3.2), excluding caches. A restore that brings
 the preferences but not a sound's file plays that role's default sound (§3). Cloud sync (`DP-5`) is a later, separate concern and must not be
 a prerequisite for a user keeping their setlists across a phone upgrade.

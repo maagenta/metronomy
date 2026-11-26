@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.3 Audio latency: opened by the Latency offset row of Preferences. The name of the active output, the offset
+     large, and a slider from -200 to +500 ms with a Play button beside it, which starts the click again here
+     (opening Preferences stopped it, ADR-0023) so the user moves the slider until sound and visuals line up.
+     It edits that output's offset only (EN-5): speaker, wired or USB, and Bluetooth each have their own. A
+     positive value shows each beat later. The offset moves what is seen; it never changes timing accuracy.
+     Open with #bluetooth for a Bluetooth output, playing, at +180 ms. The audio buffer is its own row of
+     Preferences (views.md §11, item 4). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-screen-header heading="Audio latency"></mt-screen-header>
+<mt-latency-control output="Phone speaker" value="0"></mt-latency-control>
+<div style="padding: 28px 20px 0; font-size: 15px; line-height: 1.5; color: #bdbdbd">
+<p style="margin: 0 0 12px">Press Play and move the slider until the beat lights and the sound line up.</p>
+<p style="margin: 0; font-size: 14px; color: #9a9a9a">Bluetooth speakers and headphones are the usual cause: they play the sound a little late, so the lights seem early. Each kind of output keeps its own value, and the app uses it whenever that output is connected.</p>
+</div>
+</div>
+<script>
+if (location.hash === "#bluetooth") {
+  const control = document.querySelector("mt-latency-control");
+  control.setAttribute("output", "Bluetooth headphones");
+  control.setAttribute("value", "180");
+  control.setAttribute("playing", "");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 4.4 Setlist editor, With the band being edited (from ⋮ → Edit in 4.2). A new setlist opens the same
+     screen, headed New setlist, with no items: open the file with #empty to see it. It opens over the tabs,
+     so it has no bottom bar. Select presets opens the chooser (4.4.1); Create new preset opens the preset
+     editor (4.3) and, on Save, adds the new preset to the end of this list. The items are reordered by
+     dragging the ≡ and removed by swiping, the last one too, with Undo in a snackbar (UI-SPEC §5). The
+     pause between items is not here: it is edited in the Setlist sheet of Live mode (4.5.6, TM-10). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-screen-header heading="Edit setlist" action-text="Save"></mt-screen-header>
+<mt-text-field label="Name" value="With the band"></mt-text-field>
+<div id='stacn' style="flex-shrink: 0; margin-top: 8px">
+<mt-link-row icon="select" label="Select presets" detail="Choose from your library"></mt-link-row>
+<mt-link-row icon="add" label="Create new preset" detail="Make one here and add it to the list" plain></mt-link-row>
+</div>
+<mt-group-header label="Items" style="padding-top: 8px"></mt-group-header>
+<div id='stlst' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
+<mt-item-row position="1" name="Waltz practice" bpm="120" handle></mt-item-row>
+<mt-item-row position="2" name="Slow blues" bpm="74" handle></mt-item-row>
+<mt-item-row position="3" name="Funk groove" bpm="96" handle></mt-item-row>
+<mt-item-row position="4" name="50 bpm, 4 beats per bar" bpm="50" handle></mt-item-row>
+<mt-item-row position="5" name="Encore" bpm="140" handle></mt-item-row>
+</div>
+</div>
+<script>
+// Mock only: #empty shows a setlist with no items, the state of a new one: the list gives way to a
+// line that says what to do. Save stays greyed out while the name is empty.
+if (location.hash === "#empty") {
+  document.querySelector("mt-screen-header").setAttribute("heading", "New setlist");
+  document.querySelector("mt-text-field").setAttribute("value", "");
+  document.querySelector("mt-text-field").setAttribute("placeholder", "Name your setlist");
+  document.querySelector("mt-screen-header").setAttribute("action-disabled", "");
+  document.getElementById("stlst").innerHTML = '<div style="padding: 40px 32px; text-align: center; color: #9a9a9a"><div style="font-size: 18px; color: #f2f2f2">No presets yet</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.4">Choose some from your library, or create one here.</div></div>';
+}
+</script>
+</body>
+</html>

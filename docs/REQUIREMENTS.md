@@ -113,15 +113,15 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| SN-1 | Preset sound sets | A library of sound sets (wood block, beep, cowbell, hi-hats, kick+snare, djembe…). Each has exactly the three sounds the app uses — accent, beat, subdivision — told apart by pitch or timbre, not only by volume. | P0 |
-| SN-2 | Custom sounds | User-built setups: per role (accent / beat / subdivision), a recorded sound — built in, or one of the user's own (`SN-9`) — its pitch, from C1 to C7 (33–2 093 Hz) with the nearest note shown and a notch at C4, which keeps the sound's length, and its length, from 5 ms to uncut, which plays the whole sound and shows how long it lasts. Every sound is treated as C4: at C4 it plays as recorded. By default every role is at C4 and uncut ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md), [ADR-0029](adr/0029-custom-sound-length-per-role-to-uncut.md), [ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)). | P1 |
+| SN-1 | Preset sound sets | A library of sound sets (wood block, beep, cowbell, hi-hats, kick+snare, djembe…). Each has exactly the three sounds the app uses — accent, beat, subdivision — told apart by pitch or timbre, not only by volume. The list also holds the user's own sets, saved from Custom sound (`SN-2`), under **My sets**, with rename, copy to Custom and delete ([ADR-0032](adr/0032-custom-sound-saved-as-sets.md)). | P0 |
+| SN-2 | Custom sounds | User-built setups: per role (accent / beat / subdivision), a recorded sound — built in, or one of the user's own (`SN-9`) — its pitch, from C1 to C7 (33–2 093 Hz) with the nearest note shown and a notch at C4, which keeps the sound's length, and its length, from 5 ms to uncut, which plays the whole sound and shows how long it lasts. Every sound is treated as C4: at C4 it plays as recorded. By default every role is at C4 and uncut. **Save as set** keeps the three roles under a name, as one of My sets (`SN-1`, [ADR-0032](adr/0032-custom-sound-saved-as-sets.md)) ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md), [ADR-0029](adr/0029-custom-sound-length-per-role-to-uncut.md), [ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)). | P1 |
 | SN-3 | Mixer | Per-click-type volume faders (accent / beat / subdivision), each 0 to 150 %; tap a name to audition it while stopped ([ADR-0023](adr/0023-previews-only-while-stopped.md)). A **Restore mixer** button in the Volume & mixer sheet returns the faders to 100 %; master volume and mute are not touched. | P2 |
 | SN-4 | Master volume | In-app volume independent of system volume, allowing **>100%** boost. One volume is shared by standard and advanced mode. | P1 |
 | SN-5 | Mute toggle | Sound off/on from the Volume & mixer sheet, which the Volume button opens in both modes. The main screen has no separate mute button (UI-SPEC §2.2). | P0 |
 | SN-6 | Stereo panning | Preference to pan output left / centre / right (practising with one ear free). Must not break sound previews in editors. | P2 |
 | SN-7 | Audio export | Export a beat pattern as an audio file. | P3 |
 | SN-8 | Haptic / wearable pulse | Support a vibration-only mode and wearable pulse hardware (hide sound screens in that mode). | P3 |
-| SN-9 | My sounds | The user adds their own Ogg Vorbis files (up to 2 s, 1 MB) from the file picker, deletes them, and chooses them in Custom sound (`SN-2`). A refused file says why and adds nothing; deleting a sound in use sends its role back to the default sound ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). | P2 |
+| SN-9 | My sounds | The user adds their own Ogg Vorbis files (up to 2 s, 1 MB) from the file picker, deletes them, and chooses them in Custom sound (`SN-2`). A refused file says why and adds nothing; deleting a sound in use sends its role back to the default sound, in Custom and in My sets ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). | P2 |
 
 ## 9. Presets and setlists
 
@@ -221,7 +221,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | minSdk | **26**, so the low-latency path and notification channels are unconditional. | [ADR-0012](adr/0012-minsdk-26.md) |
 | iOS later | Engine is C++ behind an `AudioSink` seam and the file format is platform-neutral, so the door stays open without paying for it now. | [ADR-0005](adr/0005-engine-module-has-no-android.md), [ADR-0010](adr/0010-json-metronomy-format.md) |
 | Songs and saved tempo-trainer exercises | **Out of scope.** Setlists hold presets only; there is no song mode, no song sections and no saved exercises. | — |
-| Sound: per preset or global | **Global.** Sound set, custom sound, mixer, volume and pan apply to the whole app; a preset keeps the music and the practice settings. | [PREFERENCES.md](PREFERENCES.md) |
+| Sound: per preset or global | **Global.** Sound set, custom sound, My sets, mixer, volume and pan apply to the whole app; a preset keeps the music and the practice settings. | [PREFERENCES.md](PREFERENCES.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |
 | Hiding the tempo slider (`TP-12`) | **Dropped.** The slider is always shown, so `TP-12` is a gap. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Where the tempo % buttons go | **In place of the stats row while playing**, with no swipe. A tap animates the tempo slider to the new tempo. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |

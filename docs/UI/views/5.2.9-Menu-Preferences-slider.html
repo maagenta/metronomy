@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.9 Slider: Maximum BPM and Animation cutoff, both in steps of 10. A tap on the row opens it; the value
+     is written large above the slider and changes as it is dragged, and Save keeps it (Cancel, Back or a
+     tap outside leave the old one). The file draws Maximum BPM, 300 to 900 (TP-1); lowering it below the
+     current tempo brings the tempo down to it. Open it with #cutoff for Animation cutoff, 30 up to the
+     current maximum, here at 180, or with #never for the same at its top, where it reads Never and
+     nothing is hidden (VI-3). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
+
+<mt-top-tabs tabs="General, Preferences" selected="Preferences"></mt-top-tabs>
+<mt-search-field label="Search preferences"></mt-search-field>
+<div id='prscr' style="position: absolute; left: 0; top: 129px; width: 390px; bottom: 84px; overflow-y: auto; scrollbar-width: none; padding-bottom: 16px; box-sizing: border-box">
+<mt-group-header label="Sound"></mt-group-header>
+<mt-preference-row label="Sound set" detail="Woodblock" value="Woodblock"></mt-preference-row>
+<mt-preference-row label="Custom sound" detail="Sound, pitch and length per role" link></mt-preference-row>
+<mt-preference-row label="My sounds" detail="Add or delete your own sounds" link></mt-preference-row>
+<mt-preference-row label="Panning" detail="Center" value="Center"></mt-preference-row>
+<mt-preference-row label="Latency offset" detail="Speaker · 0 ms" link></mt-preference-row>
+<mt-preference-row label="Audio buffer" detail="Applies at next start" value="Balanced"></mt-preference-row>
+<mt-preference-row label="Vibration" detail="Off" value="Off"></mt-preference-row>
+<mt-preference-row label="Vibration strength" value="Strong"></mt-preference-row>
+<mt-group-header label="Visuals"></mt-group-header>
+<mt-preference-row label="Animation cutoff" detail="Hide animation above 300 BPM" value="300"></mt-preference-row>
+<mt-preference-row label="Sound colours" detail="Accent red · Beat yellow · Subdivision blue" link></mt-preference-row>
+<mt-preference-row label="Screen flash" switch="off"></mt-preference-row>
+<mt-preference-row label="Flash on accent" switch="on"></mt-preference-row>
+<mt-preference-row label="Flash on beat" switch="on"></mt-preference-row>
+<mt-preference-row label="Flash on subdivision" switch="off"></mt-preference-row>
+<mt-preference-row label="Beat counter" switch="off"></mt-preference-row>
+<mt-preference-row label="Bar counter" switch="off"></mt-preference-row>
+<mt-preference-row label="Reset bar counter" detail="Bars before the counter restarts" value="Never"></mt-preference-row>
+<mt-preference-row label="Elapsed time" detail="Time played, beside the counters" switch="off"></mt-preference-row>
+<mt-preference-row label="Keep after stop" detail="Time, bar and beat keep their values" switch="off"></mt-preference-row>
+<mt-preference-row label="Theme" value="System"></mt-preference-row>
+<mt-group-header label="Playback"></mt-group-header>
+<mt-preference-row label="Maximum BPM" value="300"></mt-preference-row>
+<mt-preference-row label="Start on tap tempo" switch="on"></mt-preference-row>
+<mt-preference-row label="Tempo percentages" detail="50 · 75 · 85 · 95 %" link></mt-preference-row>
+<mt-preference-row label="Stop on screen lock" switch="on"></mt-preference-row>
+<mt-preference-row label="Keep screen awake" switch="off"></mt-preference-row>
+<mt-preference-row label="Ignore audio focus" detail="Keep playing over other apps" switch="off"></mt-preference-row>
+<mt-preference-row label="BPM in notification" switch="on"></mt-preference-row>
+<mt-preference-row label="Media buttons" switch="on"></mt-preference-row>
+<mt-group-header label="Controls"></mt-group-header>
+<mt-preference-row label="Bluetooth pedals" switch="off"></mt-preference-row>
+<mt-preference-row label="Key mapping" detail="Previous · Next · Play/Stop" link></mt-preference-row>
+<mt-preference-row label="MIDI control" switch="off"></mt-preference-row>
+<mt-preference-row label="MIDI channel" detail="All channels" value="All"></mt-preference-row>
+<mt-preference-row label="MIDI mapping" detail="Not set" link></mt-preference-row>
+<mt-group-header label="Layout"></mt-group-header>
+<mt-preference-row label="Tablet orientation" value="Automatic"></mt-preference-row>
+</div>
+
+<mt-bottom-bar active="menu" style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"></mt-bottom-bar>
+<mt-dialog heading="Maximum BPM" buttons="Cancel, Save" primary="Save">
+<mt-slider-field label="Maximum BPM" value="300" min="300" max="900" unit="BPM" note="The top of the tempo slider, the ±1 and ±5 buttons, tap tempo and the speed trainer. At 900 the slider covers three times as many BPM, so it is less precise."></mt-slider-field>
+</mt-dialog>
+</div>
+<script>
+// Mock only: the list behind the scrim, scrolled to the row that opened the dialog.
+(() => { const list = document.getElementById("prscr"); const row = document.querySelector('mt-preference-row[label="Maximum BPM"]'); list.scrollTop = row.firstElementChild.offsetTop - 170; })();
+const cutoff = { cutoff: 180, never: 300 }[location.hash.slice(1)];
+if (cutoff !== undefined) {
+  document.querySelector("mt-dialog").setAttribute("heading", "Animation cutoff");
+  const field = document.querySelector("mt-slider-field");
+  for (const [k, v] of Object.entries({ label: "Animation cutoff", value: cutoff, min: 30, max: 300, "max-label": "Never", note: "The animation is hidden above this tempo. The beat lights keep lighting. Up to your Maximum BPM, 300." })) field.setAttribute(k, v);
+  const target = document.querySelector('mt-preference-row[label="Animation cutoff"]');
+  document.getElementById("prscr").scrollTop = target.firstElementChild.offsetTop - 170;
+}
+</script>
+</body>
+</html>

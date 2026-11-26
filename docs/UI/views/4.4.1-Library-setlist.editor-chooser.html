@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 4.4.1 Preset chooser, opened by Select presets in 4.4. It lists every preset with a checkbox; a tap on a
+     row ticks it. The search narrows the list as in 4.1 (PR-6) and keeps what is ticked. Add, at the top
+     right, adds the ticked presets to the end of the setlist and goes back to 4.4; it carries their count,
+     and is greyed out while none is ticked. Presets already in the setlist are not offered again. Back
+     leaves with nothing added. No bottom bar. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
+<mt-screen-header heading="Select presets" action-text="Add 2"></mt-screen-header>
+<mt-search-field label="Search presets"></mt-search-field>
+<div id='lblst' style="position: absolute; left: 0; top: 132px; width: 390px; bottom: 0; overflow-y: auto; scrollbar-width: none">
+<mt-preset-row name="Bossa nova" bpm="132" beats-per-bar="4" mode="pattern" select="on"></mt-preset-row>
+<mt-preset-row name="Shuffle 12/8" bpm="88" beats-per-bar="4" mode="pattern" select="off"></mt-preset-row>
+<mt-preset-row name="Ballad" bpm="62" beats-per-bar="4" mode="metronome" select="on"></mt-preset-row>
+<mt-preset-row name="March" bpm="112" beats-per-bar="2" mode="metronome" select="off"></mt-preset-row>
+<mt-preset-row name="Reggae one drop" bpm="76" beats-per-bar="4" mode="pattern" select="off"></mt-preset-row>
+<mt-preset-row name="Scales warm-up" bpm="60" beats-per-bar="4" mode="metronome" select="off"></mt-preset-row>
+<mt-preset-row name="Tango" bpm="66" beats-per-bar="4" mode="pattern" select="off"></mt-preset-row>
+</div>
+</div>
+</body>
+</html>

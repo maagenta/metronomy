@@ -46,18 +46,30 @@ neither ([DOMAIN.md §6](DOMAIN.md)).
 
 ### Sound set
 
-**Keys** `sound_set` · **Requirement** `SN-1` · **Control** single-choice list in Sound settings
-(UI-SPEC.md §4.4). The Sounds entry in the Menu tab opens the same screen (UI-SPEC.md §2.2).
+**Keys** `sound_set` · `my_sets` · **Requirement** `SN-1` · **Control** single-choice list in Sound
+settings, in two groups (UI-SPEC.md §4.4, views 5.2.1). The Sounds entry in the Menu tab opens the same screen (UI-SPEC.md §2.2).
 
 - Chooses the timbre of the three sounds every click is made of — accent, beat and subdivision —
   in every mode and for every preset. Each set has exactly those three, told apart by pitch or
   timbre and not only by volume, because in advanced mode any of them can sound anywhere.
 - The built-in sets ship as Ogg Vorbis files rendered by a script in the repository and decoded
   at load ([ENGINE.md §5](ENGINE.md), [ADR-0026](adr/0026-sound-sets-ogg-vorbis.md)).
-- The list ends with **Custom**, which plays the custom sound below instead of a built-in set.
+- The list has two groups: **Built in**, the sets that ship with the app, and **My sets**, the
+  ones the user saved from Custom sound, in the order they were saved
+  ([ADR-0032](adr/0032-custom-sound-saved-as-sets.md)). It ends with **Custom**, which plays the
+  custom sound below as it is now, saved or not.
+- **My sets.** Each is a copy of Custom's three roles — sound, pitch and length — with a name,
+  made by Save as set in Custom sound. A tap selects it and plays it, like a built-in set. Its ⋮
+  menu has *Rename*; *Copy to Custom*, which writes its three roles into Custom sound, selects
+  Custom and opens Custom sound, with Undo in a snackbar; and *Delete*, at once, with Undo in a
+  snackbar. Deleting the set in use selects the default set. To change a set: copy it to Custom,
+  edit, and save it again.
+- A set's name is required and unique among My sets, compared without case; an empty or taken
+  name greys out Save or Rename and says why.
 - Changing it while playing applies the next time playback starts; a running metronome keeps its sound
   ([ENGINE.md §8](ENGINE.md), [ADR-0018](adr/0018-sound-changes-at-next-start.md)).
-- An unknown id in storage — a set removed in a later version — falls back to the default.
+- An unknown id in storage — a set removed in a later version, or one of My sets that is gone —
+  falls back to the default.
 - **Why this default:** a short, dry sound that is easy to hear against most instruments.
 
 ### Custom sound
@@ -96,9 +108,12 @@ each role, the sound it plays, with a ▶ beside it, and under it a pitch slider
   and length as on screen. Nothing sounds while a slider is dragged
   ([ADR-0023](adr/0023-previews-only-while-stopped.md)).
 - Choosing a sound or moving any slider selects Custom, so what is heard is what is being edited.
+- **Save as set**, in the header, saves the three roles as they are on screen as one of My sets
+  (*Sound set* above), with a name, and selects that set. Custom itself is kept, to go on editing
+  ([ADR-0032](adr/0032-custom-sound-saved-as-sets.md), views 5.2.2.1).
 - The values are kept while another set is in use; choosing Custom again brings them back.
 - A sound that is missing — deleted from My sounds, or not brought back by a restore — plays as
-  its role's default sound.
+  its role's default sound, in Custom and in My sets alike.
 - **Why these defaults:** three different timbres from the Metronome group — Clave ff, Wittner and
   Hi-Hat Closed — so the roles can be told apart before the pitch or the mixer is touched. Every
   pitch is C4 and every length uncut, so each sound plays exactly as recorded and whole, with
@@ -120,11 +135,11 @@ under Custom sound (views 5.2.13).
   decodes to more than 2 seconds is refused, with a message that says which, and nothing is added.
   A stereo file is mixed down to one channel. The name is the file's name without its extension,
   with " (2)", " (3)"… when it is already taken.
-- **Delete** removes the sound at once, with Undo in a snackbar. A role of Custom sound that used
-  it goes back to its default sound.
+- **Delete** removes the sound at once, with Undo in a snackbar. A role of Custom sound or of one
+  of My sets that used it goes back to its default sound.
 - With no sounds, the screen says so and points to +.
-- My sounds are not exported in `.metronomy` files, as the sound is not part of a preset; Android
-  backup carries them (§1).
+- My sounds and My sets are not exported in `.metronomy` files, as the sound is not part of a
+  preset; Android backup carries them (§1).
 
 ### Panning
 

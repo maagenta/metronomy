@@ -37,6 +37,9 @@
     "0.5.6-Link.row.js",
     "0.5.7-Preference.row.js",
     "0.5.8-Item.row.js",
+    "0.5.9-Row.menu.js",
+    "0.6.2-Snackbar.js",
+    "0.6.5-Dialog.js",
     "0.7.1-Bottom.sheet.js",
     "0.7.2-Length.row.js",
     "0.7.3-Fields.row.js",
@@ -45,6 +48,13 @@
     "0.7.6-Percent.slider.js",
     "0.7.7-Fader.row.js",
     "0.7.8-Dropdown.row.js",
+    "0.8.1-Text.field.js",
+    "0.8.2-Radio.list.js",
+    "0.8.3-Slider.field.js",
+    "0.8.4-Latency.control.js",
+    "0.8.5-Colour.row.js",
+    "0.8.6-Palette.js",
+    "0.8.7-Input.row.js",
   ];
   const base = document.currentScript.src;
   for (const file of files) {

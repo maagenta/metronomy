@@ -403,8 +403,11 @@ Global: the same sound for every preset ([PREFERENCES.md §2](../PREFERENCES.md#
 Opening it stops playback, so the previews below never sound over the metronome; tickwave plays
 them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
 
-- **Preset sounds**: a single-choice list of sound sets (`SN-1`), ending with **Custom**.
-  Tapping a row auditions it: its accent, beat and subdivision in a row, 250 ms apart
+- **Preset sounds**: a single-choice list of sound sets (`SN-1`), in two groups: **Built in**,
+  and **My sets**, the ones saved from Custom sound, each with ⋮ (Rename, Copy to Custom,
+  Delete with Undo); the list ends with **Custom**
+  ([ADR-0032](../adr/0032-custom-sound-saved-as-sets.md), [views.md](views/views.md) 5.2.1,
+  5.2.1.1). Tapping a row auditions it: its accent, beat and subdivision in a row, 250 ms apart
   (`previewSet`, ADR-0023).
 - **Panning**: left, centre or right (`SN-6`). Previews must still work here.
 - **Custom sounds** (`SN-2`): for each role — accent, beat, subdivision — the sound it plays, its
@@ -421,6 +424,8 @@ them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
   lasts, `96 ms (uncut)`; the end moves when the sound changes, not the pitch. A tap on the field opens a
   sheet with every sound in three groups — My sounds, Metronome, Drum kit; a tap on a sound
   chooses it and plays it, and the sheet stays open until a tap outside it. The screen scrolls.
+  **Save as set**, in the header, asks for a name and keeps the three roles as one of My sets,
+  then selects it (5.2.2.1).
   Nothing sounds while a slider is dragged
   ([ADR-0023](../adr/0023-previews-only-while-stopped.md), [views.md](views/views.md) 5.2.2).
 - **My sounds** (`SN-9`): a screen of its own (screen 23). It explains that each sound is treated

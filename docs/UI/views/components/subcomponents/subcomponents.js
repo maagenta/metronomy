@@ -31,6 +31,7 @@
     "0.0.15-Slider.js",
     "0.0.16-Dropdown.js",
     "0.0.17-Pause.icon.js",
+    "0.0.18-Colours.js",
   ];
   const base = document.currentScript.src;
   for (const file of files) {

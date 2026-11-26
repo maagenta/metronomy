@@ -13,8 +13,8 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
-<mt-screen-header heading="Custom sound"></mt-screen-header>
-<p id='csnte' style="margin: 4px 20px 16px; font-size: 14px; line-height: 1.4; color: #9a9a9a">Choose the sound, the pitch and the length of each role. It plays when the sound set is Custom; a change is heard at the next start, and ▶ plays it now.</p>
+<mt-screen-header heading="Custom sound" action-text="Save as set"></mt-screen-header>
+<p id='csnte' style="margin: 4px 20px 16px; font-size: 14px; line-height: 1.4; color: #9a9a9a">Choose the sound, the pitch and the length of each role. It plays when the sound set is Custom; a change is heard at the next start, and ▶ plays it now. Save as set keeps it in My sets.</p>
 <div id='csrws' style="flex: 1; min-height: 0; overflow-y: auto"></div>
 
 </div>
@@ -32,6 +32,9 @@ button{font-family:inherit;cursor:pointer}
 // moves the end; the length itself is kept. The pitch never moves it.
 // Each ▶ plays its sound with what is on screen (ADR-0023: only while stopped, and opening this
 // screen stops playback). Nothing sounds while a slider is dragged. Any change selects Custom.
+// Save as set, in the header, opens 5.2.2.1: it keeps the three roles as they are on screen as one
+// of My sets, which Sound set (5.2.1) lists (ADR-0032). Custom itself stays as it is, to go on
+// editing; the new set is selected, and a snackbar says so (#saved).
 // The screen scrolls. It opens with the defaults: every role at C4 and uncut. #edited shows it
 // after two changes: the accent an octave up, the beat cut at 60 ms. #accent, #beat or
 // #subdivision opens that role's sheet.
@@ -235,6 +238,7 @@ button{font-family:inherit;cursor:pointer}
     if (field) open(field.dataset.role);
   });
   addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  if (location.hash === "#saved") screen.insertAdjacentHTML("beforeend", `<mt-snackbar message="Saved in My sets as Set 1" style="bottom: 16px"></mt-snackbar>`);
   const start = location.hash.slice(1);
   if (roles.some(r => r.key === start)) open(start);
 })();

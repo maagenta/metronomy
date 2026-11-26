@@ -309,6 +309,9 @@ cases available — someone has already proven each one is reachable.
 - [ ] Every list has its empty state
 - [ ] Adding a sound that is not Ogg Vorbis, is broken, over 1 MB or over 2 s says which and adds nothing
 - [ ] Deleting one of My sounds that a role uses: that role plays its default sound at the next start
+- [ ] Deleting one of My sounds that a saved set uses: that role of the set plays its default sound, and Undo brings it back
+- [ ] Deleting the set in use selects the default set; Undo selects it again
+- [ ] Save as set, then a change in Custom: the saved set still sounds as it was saved
 
 ### Platform
 - [ ] Editors close with the back gesture on current Android

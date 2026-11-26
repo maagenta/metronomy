@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.1 Sound set: opened by the Sound set row of Preferences (and by Menu > Sounds, UI-SPEC §2.2). A single
+     choice that is a screen, not a dialog, because a tap on a row plays that set (accent, beat and subdivision
+     in a row, 250 ms apart, `previewSet`, ADR-0023) and the user goes on to try the next one: so it stays
+     open, and ← Back leaves. The chosen set has the blue mark. A new set applies the next time Play is
+     pressed (ADR-0018). Opening Preferences stopped playback (ADR-0023).
+     Two groups (ADR-0032). Built in: the sets that ship with the app; their names are indicative, the list
+     is not fixed yet. My sets: the sets the user saved from Custom sound (5.2.2.1), in the order they were
+     saved, each with ⋮; then Custom, which plays what Custom sound holds now, saved or not.
+     ⋮ opens the row menu (0.5.9): Rename (5.2.1.1); Copy to Custom, which puts the set's three sounds into
+     Custom sound, selects Custom and opens Custom sound to edit them, with Undo in a snackbar; Delete, at
+     once, with Undo in a snackbar. Deleting the set in use selects the default set (Woodblock).
+     #menu shows the menu of Rehearsal; #deleted, Rehearsal just deleted; #empty, no sets saved yet. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-screen-header heading="Sound set"></mt-screen-header>
+<p style="margin: 4px 20px 0; font-size: 14px; line-height: 1.4; color: #9a9a9a">A tap plays the set: accent, beat and subdivision. A new set applies the next time you press Play.</p>
+<div id='ssnds' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
+<mt-group-header label="Built in"></mt-group-header>
+<mt-radio-list id='ssbin' label="Built-in sets" options="Woodblock, Click, Clave, Cowbell, Hi-hat, Rimshot" selected="" style="margin: 0; max-height: none"></mt-radio-list>
+<mt-group-header label="My sets"></mt-group-header>
+<mt-radio-list id='ssmin' label="My sets" options="Rehearsal, Quiet practice, Custom" more="Rehearsal, Quiet practice" selected="Rehearsal" style="margin: 0; max-height: none"></mt-radio-list>
+<p id='ssnte' style="margin: 8px 20px 24px; font-size: 13px; line-height: 1.4; color: #9a9a9a">Custom plays what Custom sound holds now. Save it there as a set to keep it.</p>
+</div>
+</div>
+<script>
+// Mock only: the hashes. The menu opens under the ⋮ of Rehearsal.
+(() => {
+  const hash = location.hash;
+  const builtIn = document.getElementById("ssbin");
+  const mine = document.getElementById("ssmin");
+  const screen = document.getElementById("bmiyk");
+  if (hash === "#empty" || hash === "#deleted") {
+    builtIn.setAttribute("selected", "Woodblock");
+    mine.setAttribute("selected", "");
+  }
+  if (hash === "#empty") {
+    mine.setAttribute("options", "Custom");
+    mine.setAttribute("more", "");
+    document.getElementById("ssnte").textContent = "Custom plays what Custom sound holds now. Save it there as a set, and it appears here.";
+  }
+  if (hash === "#deleted") {
+    mine.setAttribute("options", "Quiet practice, Custom");
+    mine.setAttribute("more", "Quiet practice");
+    screen.insertAdjacentHTML("beforeend", `<mt-snackbar message="Rehearsal deleted" action="Undo" style="bottom: 16px"></mt-snackbar>`);
+  }
+  if (hash === "#menu") {
+    const more = mine.querySelector('[aria-label="More options for Rehearsal"]');
+    const top = more.getBoundingClientRect().bottom - screen.getBoundingClientRect().top - 4;
+    screen.insertAdjacentHTML("beforeend", `<mt-row-menu items="Rename, Copy to Custom, Delete" top="${Math.round(top)}"></mt-row-menu>`);
+  }
+})();
+</script>
+</body>
+</html>
