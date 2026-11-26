@@ -9,7 +9,6 @@
 //              count-in), in blue after a small hourglass: "1:30", or "12 bars". A tap on
 //              it does nothing; to change the timer, stop first (N10). Without it, nothing
 //              is under Pause (1.2, 1.2.1).
-//   collapsed  the collapsed view (1.5): only Play or Stop, centred in the space left.
 //   accent     colour of the Play / Stop button (default #ff5722).
 //   style      added to the row's own style.
 
@@ -38,19 +37,13 @@ mt-transport-row{display:contents !important}
     : `<div style="position: relative">${button}<div role="timer" aria-label="Stop after, ${left} left" style="position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 2px; display: flex; align-items: center; gap: 4px; font-size: 15px; color: #6bb7d9; white-space: nowrap; font-variant-numeric: tabular-nums"><span style="display: flex">${glass}</span>${left}</div></div>`;
 
   customElements.define("mt-transport-row", class extends HTMLElement {
-    static observedAttributes = ["playing", "paused", "count-in", "timer-left", "collapsed", "accent", "style"];
+    static observedAttributes = ["playing", "paused", "count-in", "timer-left", "accent", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
       const playing = this.hasAttribute("playing");
       const accent = this.getAttribute("accent") ?? '#ff5722';
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
-      if (this.hasAttribute("collapsed")) {
-        this.innerHTML = `<div id='zayxs' style="flex: 1; position: relative${more}">
-${mt.playButton({ playing, accent, style: "position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%)" })}
-</div>`;
-        return;
-      }
       this.innerHTML = `<div id='zayxs' style="display: flex; align-items: center; justify-content: space-between; padding: 0 44px; margin-top: 15px; flex-shrink: 0${more}">
 ${mt.iconButton({ label: "Tempo trainer off", icon: icons.trainer })}
 ${mt.playButton({ playing, accent })}

@@ -78,7 +78,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | VI-5 | Silent operation | Sound can be muted entirely and the app used on visual cues alone. | P0 |
 | VI-6 | Dark theme | The app is dark only, with its own palette: no light theme, no Theme preference and no dynamic colour ([ADR-0035](adr/0035-dark-theme-only.md)). | P1 |
 | VI-7 | Large-font support | Layout survives "large"/"huge" system font sizes. | P2 |
-| VI-8 | Hide controls | The chevron under the tempo marking hides the stats row, the tempo trainer, the timer and the action row, leaving Play or Stop alone in the centre and the lights, counters and tempo larger; the chevron brings them back (UI-SPEC §2.2). | P2 |
+| VI-8 | Hide controls | The chevron under the tempo marking hides the tempo trainer, the timer, the action row and the tempo's readout, slider and marking, leaving the rhythm editor's controls: Beats/bar · Play or Stop · Clicks/beat and the tempo as − BPM +, with the lights and counters larger; the chevron brings them back (UI-SPEC §2.2). On the web the whole bar hides, Play and Stop with it. | P2 |
 
 ## 6. Tempo trainer
 

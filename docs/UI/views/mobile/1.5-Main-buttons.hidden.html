@@ -11,22 +11,29 @@ button{font-family:inherit;cursor:pointer}
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 1.5 Controls hidden with the chevron: the lights, the beat animation and the tempo grow into the space.
+<!-- 1.5 Controls hidden with the chevron ∨ (VI-8): the controls take the shape of the rhythm editor's (2.1). The
+     counters, the lights and the beat animation grow into the space above; under them, the small ∧ that brings
+     the controls back, Beats/bar · Play (or Stop) · Clicks/beat, and the tempo as − 74 + across the screen, as
+     the BPM strip of 2.1 (0.3.5). The tempo trainer, the timer, the action row, the readout with its −1 / +1 /
+     −5 / +5, the slider and the tempo marking are hidden. Beats/bar and Clicks/beat open their lists here too,
+     1 to 16, as in the stats row (UI-SPEC §2.2).
      Beat animation is on here: it is a switch in Preferences > Visuals, off by default, and only the
      Metronome tab shows it, never Pattern or Live mode. Above Animation cutoff it hides (VI-2, VI-3). -->
-<div id='bmiyk' style="width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
-<div id='ctrlg' style="flex: 1; min-height: 0; display: flex; flex-direction: column">
-<div id='sptop' style="flex: 1"></div>
-<mt-counters-row show="bar beat" bar="1" beat="1" value-size="90px" style="width: 326px; margin: 30px auto 0"></mt-counters-row>
-<mt-beat-lights beats-per-bar="4" muted="3" style="padding: 0; width: 326px; margin: 30px auto 0"></mt-beat-lights>
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
+
+<div id='cntnt' style="position: absolute; left: 0; top: 0; width: 390px; height: 548.077px; display: flex; flex-direction: column; justify-content: center">
+<mt-counters-row show="bar beat" bar="1" beat="1" value-size="90px" style="width: 326px; margin: 0 auto"></mt-counters-row>
+<mt-beat-lights beats-per-bar="4" muted="3" playing bpm="74" style="padding: 0; width: 326px; margin: 30px auto 0"></mt-beat-lights>
 <mt-animation-track playing bpm="74" style="width: 326px; margin: 40px auto 0"></mt-animation-track>
-<mt-bpm-readout bpm="74"></mt-bpm-readout>
-<mt-tempo-slider bpm="74" style="width: 354px; margin: 18px auto 0"></mt-tempo-slider>
-<mt-tempo-marking bpm="74"></mt-tempo-marking>
-<mt-transport-row playing collapsed></mt-transport-row>
 </div>
-<mt-collapse-chevron collapsed></mt-collapse-chevron>
-<mt-bottom-bar active="metronome" style="margin-top: 0"></mt-bottom-bar>
+
+<div id='pbtm' style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; display: flex; flex-direction: column">
+<mt-collapse-chevron maximized></mt-collapse-chevron>
+<mt-editor-transport beats-per-bar="4" clicks-per-beat="1" playing></mt-editor-transport>
+<mt-bpm-strip bpm="74"></mt-bpm-strip>
+</div>
+
+<mt-bottom-bar active="metronome" style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"></mt-bottom-bar>
 </div>
 </body>
 </html>

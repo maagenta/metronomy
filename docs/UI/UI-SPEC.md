@@ -83,10 +83,11 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
     Export, under Data, and Help and About, under App (view 5.1). **Preferences** is the whole list
     of preferences (§9), the sound rows included (view 5.2). Opening Preferences stops playback
     ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
-- **Hiding the controls** (`VI-8`). The chevron ∨ under the tempo marking hides the stats row,
-  the tempo trainer, the timer and the action row: Play, or Stop, stays alone in the centre, and the
-  lights, the counters and the tempo grow into the space, to be read from further away (view 1.5).
-  ∧ brings the controls back. In the Pattern tab the same chevron opens the rhythm editor (§4.1).
+- **Hiding the controls** (`VI-8`). The chevron ∨ under the tempo marking hides the tempo trainer,
+  the timer, the action row and the tempo's readout, slider and marking; what stays takes the shape
+  of the rhythm editor's controls (§4.1): Beats/bar · Play (or Stop) · Clicks/beat, and the tempo
+  as − BPM + across the screen. The lights and the counters grow into the space above, to be read
+  from further away (view 1.5). ∧ brings the controls back. In the Pattern tab the same chevron opens the rhythm editor (§4.1).
 - **Screens that open on top** (the editors, Live mode, Export, Help, About, the Preferences
   screens) have no bottom bar: a screen header with ← Back, and the back gesture, take the user back
   where they were (views 4.3, 5.1.1, 5.2.1). Nothing on them jumps to another tab by mistake.

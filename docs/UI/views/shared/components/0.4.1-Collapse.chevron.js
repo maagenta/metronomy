@@ -4,8 +4,10 @@
 //   (none)     open: a checkbox and the chevron pointing down. Ticking it rotates
 //              the chevron; it is meant to hide the three rows, but their own
 //              inline display wins over that rule, as it did before the components.
-//   collapsed  the collapsed view (1.5): the chevron alone, pointing up.
-//   maximized  the rhythm editor (2.1): the small chevron above its controls.
+//   collapsed  the chevron alone, pointing up: on the web, the tab left at the foot when the bar
+//              is hidden (web 1.5).
+//   maximized  the small chevron above the controls of the rhythm editor (2.1), and above the
+//              collapsed controls of the Metronome tab (1.5), which take the same shape.
 //   style      added to the chevron row's own style (the label's, when maximized).
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
