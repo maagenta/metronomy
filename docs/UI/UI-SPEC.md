@@ -657,8 +657,20 @@ its control and its edge cases are defined there; names, types and defaults in
 - **Help & about**: the app version, a link to the user guide, a link to the privacy
   policy (`NF-8`), and a feedback contact route (`SE-5`). Links open in the
   browser; the app itself makes no network requests (`NF-8`).
+- **Help** opens on time signatures, the most common question (`ME-4`): the three numbers the
+  app asks for, a table of written metres and how to set them (DOMAIN.md §2), and that Beats/bar
+  alone changes nothing audible (`ME-6`). Then a tip for long-press help, the user guide (in the
+  browser) and a row that replays the onboarding ([views.md](views/views.md) 5.3).
+- **About**: the icon, name and version; Send feedback, which opens the email app; the privacy
+  policy and the source code, in the browser; and the open-source licences (5.4).
 - **Onboarding** (`SE-4`): a first-run flow that introduces the two modes, the polyrhythm
-  generator and the main controls.
+  generator and the main controls. Four pages, each a still picture made of the app's own parts,
+  a title and two or three sentences: the Metronome tab, the Pattern tab, polyrhythms, and
+  practice with Save and Library. Skip on every page but the last, Done on the last; both end it
+  for good (`onboarding_completed`). Help replays it (6).
+- **Long-press help** (`SE-3`): holding any control, icon, light or preference row shows a card
+  with its name and what it does, pointing at it; holding never does the control's own action
+  (1.13).
 
 ---
 

@@ -84,7 +84,8 @@ Components (Shared Pieces)
 │   ├── 0.1.1 Bottom bar ........................ ✓ 0.1.1-Bottom.bar.js
 │   ├── 0.1.2 Top tabs .......................... ✓ 0.1.2-Top.tabs.js
 │   ├── 0.1.3 Screen header ..................... ✓ 0.1.3-Screen.header.js
-│   └── 0.1.4 Selection bar ..................... ✓ 0.1.4-Selection.bar.js
+│   ├── 0.1.4 Selection bar ..................... ✓ 0.1.4-Selection.bar.js
+│   └── 0.1.5 Pager ............................. ✓ 0.1.5-Pager.js
 ├── 0.2  Beat display
 │   ├── 0.2.1 Counters row ...................... ✓ 0.2.1-Counters.row.js
 │   ├── 0.2.2 Beat lights ....................... ✓ 0.2.2-Beat.lights.js
@@ -118,10 +119,10 @@ Components (Shared Pieces)
 │   ├── 0.5.9 Row menu .......................... ✓ 0.5.9-Row.menu.js
 │   └── 0.5.10 Empty state ...................... ✓ 0.5.10-Empty.state.js
 ├── 0.6  Feedback
-│   ├── 0.6.1 Long-press help ................... overlay
+│   ├── 0.6.1 Long-press help ................... ✓ 0.6.1-Help.tip.js
 │   ├── 0.6.2 Snackbar .......................... ✓ 0.6.2-Snackbar.js
 │   ├── 0.6.3 Inline error ...................... in its view (drawn in 5.1.5)
-│   ├── 0.6.4 Screen flash ...................... overlay
+│   ├── 0.6.4 Screen flash ...................... ✓ 0.6.4-Screen.flash.js
 │   ├── 0.6.5 Dialog ............................ ✓ 0.6.5-Dialog.js
 │   └── 0.6.6 Progress bar ...................... ✓ 0.6.6-Progress.bar.js
 ├── 0.7  Sheets
@@ -166,12 +167,14 @@ Views
 │   ├── 1.8  vibration only ..................... ✓ 1.8-Main-vibration.only.html
 │   ├── 1.9  BPM entry .......................... ✓ 1.9-Main-bpm.entry.html
 │   ├── 1.11 save preset ........................ ✓ 1.11-Main-save.html
-│   └── 1.12 reset .............................. ✓ 1.12-Main-reset.html
+│   ├── 1.12 reset .............................. ✓ 1.12-Main-reset.html
+│   ├── 1.13 long-press help .................... ✓ 1.13-Main-long.press.help.html (#light)
+│   └── 1.14 screen flash ....................... ✓ 1.14-Main-screen.flash.html (#beat)
 ├── 2  Pattern tab .............................. ✓ 2-Patterns.html
 │   ├── 2.1  rhythm editor (grid maximized) ..... ✓ 2.1-Patterns-maximized.html
 │   │   ├── 2.1.1 reset grid .................... ✓ 2.1.1-Patterns-maximized-reset.html
 │   │   └── 2.1.2 with counters ................. ✓ 2.1.2-Patterns-maximized-counters.html
-│   ├── 2.2  polyrhythm generator ............... sheet
+│   ├── 2.2  polyrhythm generator ............... ✓ 2.2-Patterns-polyrhythm.html
 │   └── 2.3  playing ............................ ✓ 2.3-Patterns-playing.html
 ├── 3  Sheets
 │   ├── 3.1  tempo trainer ...................... ✓ 3.1-Main-tempo.trainer.html
@@ -202,7 +205,7 @@ Views
 │       │   └── 4.5.6.1 maximized ............... ✓ 4.5.6.1-Library-live-setlist-maximized.html
 │       ├── 4.5.7 count-in ...................... ✓ 4.5.7-Library-live-countIn.html
 │       ├── 4.5.8 pause between items ........... ✓ 4.5.8-Library-live-waiting.html
-│       └── jump pending · timer · ⋮ menu · empty setlist
+│       └── jump pending, timer reached: in the 4.5 mock · ⋮ menu: open (N7)
 ├── 5  Menu
 │   ├── 5.1  General ............................ ✓ 5.1-Menu-general.html
 │   │   ├── 5.1.1 export ........................ ✓ 5.1.1-Menu-general-export.html (#setlists, #none)
@@ -210,7 +213,8 @@ Views
 │   │   ├── 5.1.3 duplicate ids ................. ✓ 5.1.3-Menu-general-duplicates.html
 │   │   ├── 5.1.4 import result ................. ✓ 5.1.4-Menu-general-result.html (#clean, #newer)
 │   │   ├── 5.1.5 import error .................. ✓ 5.1.5-Menu-general-error.html (#size, #reference, #limit)
-│   │   └── App:  5.3 help · 5.4 about
+│   │   ├── 5.3 help ............................ ✓ 5.3-Menu-general-help.html
+│   │   └── 5.4 about ........................... ✓ 5.4-Menu-general-about.html
 │   ├── 5.2  Preferences ........................ ✓ 5.2-Menu-Preferences.html
 │   │   ├── 5.2.1 sound set ..................... ✓ 5.2.1-Menu-Preferences-sound.set.html (#menu, #deleted, #empty)
 │   │   │   └── 5.2.1.1 rename set .............. ✓ 5.2.1.1-Menu-Preferences-sound.set-rename.html (#taken)
@@ -228,9 +232,9 @@ Views
 │   ├── 5.2.9 slider ........................ ✓ 5.2.9-Menu-Preferences-slider.html (#cutoff, #never)
 │   ├── 5.2.10 number ....................... ✓ 5.2.10-Menu-Preferences-number.html (#error)
 │   ├── 5.2.11 flash warning ................ ✓ 5.2.11-Menu-Preferences-flash.warning.html
-│   │   ├── 5.2.12 search results
+│   │   ├── 5.2.12 search results ............... ✓ 5.2.12-Menu-Preferences-search.html (#none)
 │   │   └── 5.2.13 my sounds .................... ✓ 5.2.13-Menu-Preferences-my.sounds.html
-├── 6  Onboarding
+├── 6  Onboarding ............................... ✓ 6-Onboarding-1.html to 6-Onboarding-4.html
 ├── 7  System
 │   ├── 7.1  notification ....................... ✓ 7.1-System-notification.html (#paused, #live, #off, #lock)
 │   └── share sheet · file picker · MIDI picker · permission · icon
@@ -305,13 +309,14 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.1.2 | Top tabs | ✓ `0.1.2-Top.tabs.js` | 4.1, 4.2, 5.1, 5.1.1, 5.2 | `PR-5` | The `tabs` across the top, the `selected` one underlined in blue. |
 | 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.3, 4.3.1, 4.3.2, 4.4, 4.4.1, 4.5, 4.5.7, 5.1.1, 5.2.1, 5.2.2, 5.2.13; later the other screens that open on top (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. `action-text` makes it a text button in blue instead: Save in the editors, Add 3 in the chooser; `action-disabled` greys it out. |
 | 0.1.4 | Selection bar | ✓ `0.1.4-Selection.bar.js` | 4.1.2, 4.2.2 | `PR-6` | In place of the top tabs while rows are selected: ×, "2 selected", Select all and Delete (greyed out at 0). A long-press on a row starts it. |
+| 0.1.5 | Pager | ✓ `0.1.5-Pager.js` | 6 | `SE-4` | The frame of an Onboarding page: Skip at the top right, and at the foot a dot per page, the current one a blue bar, with Next, or Done on the last page, where Skip goes. |
 
 ### 0.2 Beat display
 
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
 | 0.2.1 | Counters row | ✓ `0.2.1-Counters.row.js` | 1.4–1.5.1, 1.7.2.1, 2.1.2, 4.5, 4.5.7, 4.5.8 | `TM-8`, `TM-4`, `TM-7`, `TM-5`, `TM-10` | Time · Bar · Beat, whichever are in `show`, in equal columns; one alone is centred. `time-row` gives Time a row of its own, as in 1.5.1; `value-size` sets the size of the values. In Live mode, `time-label` names Time Song, and `setlist` puts the setlist time beside it, its value in grey (4.5); `count-in` puts what is left of the count-in in place of Beat's value, in yellow, under the label Count-in, the type smaller as it grows longer (4.5.7); `next-in` puts what is left of the pause between items there instead, always as mm:ss, in blue and in a smaller type, under the label Next in (4.5.8). |
-| 0.2.2 | Beat lights | ✓ `0.2.2-Beat.lights.js` | every Metronome file, 4.5, 4.5.7; later 4.3, 6 | `VI-1`, `ME-5`, `ME-1` | One light per beat, 1 to 16: one row up to 7, a single light centred, compact from 8 and on two rows from 9 (UI-SPEC §2.2). `muted` beats in grey with the mute icon. `playing` lights the current beat at `bpm`. |
+| 0.2.2 | Beat lights | ✓ `0.2.2-Beat.lights.js` | every Metronome file, 4.5, 4.5.7; later 4.3, 6 | `VI-1`, `ME-5`, `ME-1` | One light per beat, 1 to 16: one row up to 7, a single light centred, compact from 8 and on two rows from 9 (UI-SPEC §2.2). `muted` beats in grey with the mute icon. `playing` lights the current beat at `bpm`. `current` draws a still frame: that beat as the one being played, with no animation (1.14). |
 | 0.2.3 | Animation track | ✓ `0.2.3-Animation.track.js` | 1.4–1.4.2, 1.5, 1.5.1, 1.7.2.1; later 4.3, 6 | `VI-2`, `VI-3` | The line under the lights; `playing` adds the ball, one crossing per beat. |
 | 0.2.4 | Mini-grid | ✓ `0.2.4-Mini.grid.js` | 2, 2.3, 4.5 (a pattern item, from its mock script); later 4.3.1, 4.5.3 | `MO-3` | The pattern in place of the lights: rows A/B/C (`row-a`, `row-b`, `row-c`) in the sound colours, one column per slot, and the `playhead`. |
 | 0.2.5 | Rhythm grid | ✓ `0.2.5-Rhythm.grid.js` | 2.1, 2.1.2 | `MO-3` | The grid maximized: the A/B/C labels, beat numbers and separators, 39 px cells, and the `playhead`. |
@@ -348,7 +353,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.5.3 | Preset row | ✓ `0.5.3-Preset.row.js` | 4.1, 4.1.1–4.1.4, 4.4.1, 5.1.1; later 4.5.6 | `PR-5`, `PR-6` | Name, mode icon, "96 bpm, 4 beats per bar" and ⋮ (0.0.4). With `select`, a checkbox (0.0.14) before the name in place of ⋮, ticked rows a shade lighter: the preset chooser (4.4.1), and later multi-select (4.1.2). |
 | 0.5.4 | Setlist row | ✓ `0.5.4-Setlist.row.js` | 4.2, 4.2.1, 4.2.2, 5.1.1 | `PR-3`, `PR-6`, `DP-1` | Name and ⋮ (0.0.4); every second row a shade darker. With `select`, a checkbox (0.0.14) before the name in place of ⋮, a ticked row a shade lighter; `detail` adds a grey line under the name, "6 presets" (5.1.1). |
 | 0.5.5 | Add button | ✓ `0.5.5-Add.button.js` | 4.2, 5.2.13; later 4.1 (N6) | `PR-3` | The round + button over the list. |
-| 0.5.6 | Link row | ✓ `0.5.6-Link.row.js` | 4.4, 5.1 | `DP-1`, `DP-2`, `SE-5`, `PR-3` | An icon, a title, a subtitle and › (0.0.3): the row opens a screen. With `plain`, no ›: the row does something in place, as Create new preset in 4.4. |
+| 0.5.6 | Link row | ✓ `0.5.6-Link.row.js` | 4.4, 5.1, 5.3, 5.4 | `DP-1`, `DP-2`, `SE-5`, `PR-3` | An icon, a title, a subtitle and › (0.0.3): the row opens a screen. With `plain`, no ›: the row does something in place, as Create new preset in 4.4.. More icons for Help and About: guide, feedback, privacy, licences, code; with `external`, ↗ in place of ›, for a row that opens the browser or another app. |
 | 0.5.7 | Preference row | ✓ `0.5.7-Preference.row.js` | 3.1, 3.2, 4.5.6, 5.2; later 5.2.1–5.2.7 | `SE-1`, `TM-10` | A title, an optional subtitle, and a value, a switch (0.0.8) or › (0.0.3); or the title alone, over other controls in a sheet. With `icon="rest"`, an icon before the title, the quarter rest of music notation (the zigzag with a curl), as the pause between items has it in 4.5.6. |
 | 0.5.8 | Item row | ✓ `0.5.8-Item.row.js` | 4.4, 4.5.6 | `PR-4`, `PR-3` | A row of the setlist sheet in Live mode: the item's place, its name, cut with … when it does not fit, and its tempo. The current item has a blue ▶ before its place and a lighter row; `queued` rings the place of an item that a jump waits for (4.5.1). With `handle`, a row of the setlist editor (4.4): no ▶ column, and a ≡ at the right to drag it. |
 | 0.5.9 | Row menu | ✓ `0.5.9-Row.menu.js` | 4.1.1, 4.2.1, 5.2.1 | `PR-6`, `SN-1` | The menu that a row's ⋮ (0.0.4) opens, under it at the right: one line per action. A tap on an action does it; a tap anywhere else closes it. Drawn first for My sets: Rename, Copy to Custom, Delete. |
@@ -356,14 +361,14 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 
 ### 0.6 Feedback
 
-Not drawn yet, except 0.6.2, 0.6.5 and 0.6.6, and 0.6.3, drawn in its view: each becomes a component when it is.
+All drawn: 0.6.3 in its view (5.1.5), the others as components.
 
 | ID | Component | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
-| 0.6.1 | Long-press help | Overlay | `0.6.1-Long.press.help.js` | `SE-3` · P2 | One tooltip for any control, icon or preference row. |
+| 0.6.1 | Long-press help | Overlay | ✓ `0.6.1-Help.tip.js` | `SE-3` · P2 | A light card with the control's name in bold and what it does, and an arrow pointing at the control, above it or `below` it. The same card for any control, icon, light or preference row; holding never does the control's own action (1.13). |
 | 0.6.2 | Snackbar | Snackbar | ✓ `0.6.2-Snackbar.js` | — | Drawn for 1.12 and 2.1.1: a light bar over the foot of the view, above the bottom bar, with a `message` and one `action` in blue. One template for: undo after a delete or a Reset; "Saved at 420 BPM, playing at 300. Raise Maximum BPM in Preferences."; the one-time hint to raise the audio buffer, linking to its row; "Page Down moved from Next item". |
 | 0.6.3 | Inline error | Inline | in its view (5.1.5) | UI-SPEC §8 · P1 | A specific message, never a toast that says "Error": audio device failure on the main screen and in Live mode, import failure in 5.1.5.. Drawn in 5.1.5: under the row that started it, a dark red card with a red bar at the left, ⓘ, what failed in bold, why, and × to close it |
-| 0.6.4 | Screen flash | Overlay | `0.6.4-Screen.flash.js` | `VI-4` · P2 | The whole screen in the colour of the sound that clicked, fading before the next click. Also in Live mode. |
+| 0.6.4 | Screen flash | Overlay | ✓ `0.6.4-Screen.flash.js` | `VI-4` · P2 | The screen's background in the colour of the sound that clicked (0.0.18), at its brightest; the lights, numbers, buttons and bottom bar stay on top, uncovered. It fades within half the gap to the next flash or 150 ms. Also in Live mode (1.14). With `follow`, it runs in time with the beat lights and takes each beat's colour from its light, that is from the beat's state, accented or normal, wherever it is; a muted beat does not flash. |
 | 0.6.5 | Dialog | Dialog | ✓ `0.6.5-Dialog.js` | 1.11, 4.1.4, 4.3.2, 5.1.2–5.1.4, 5.2.1.1, 5.2.2.1, 5.2.8–5.2.11 | A modal card over a scrim: a title, the text it holds and text buttons at the bottom right, the cancelling one first and the `primary` one in bold blue; `icon="warning"` puts a triangle over a centred title (5.2.11). Drawn first for 4.3.2.; `disabled` greys out a button that cannot be pressed yet, as Save while a name is taken (5.2.2.1) |
 | 0.6.6 | Progress bar | Progress | ✓ `0.6.6-Progress.bar.js` | 5.1.2 | UI-SPEC §10 · P2 | A thin blue bar over a grey track, filled to `value` (0–100); without a value, a short stretch slides along it. |
 
@@ -421,6 +426,8 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 | 1.9 | BPM entry | Sheet | ✓ `1.9-Main-bpm.entry.html` | `TP-5` · P1 | Opened by a long-press on the readout. A number field; letters rejected, values outside 1 to Maximum BPM clamped. |
 | 1.11 | Save preset | Dialog | ✓ `1.11-Main-save.html` | `PR-1` · P1 | A name field, filled in with a generated name such as "74 bpm, 4 beats per bar", as Library-presets shows. Whether it can update the preset that was loaded is open (N4). |
 | 1.12 | Reset | Snackbar | ✓ `1.12-Main-reset.html` | `MO-5` · P1 | No confirmation: the pattern resets at once and the snackbar (0.6.2) offers Undo. What else Reset covers is open (UI-SPEC §12.7). |
+| 1.13 | Long-press help | Overlay | ✓ `1.13-Main-long.press.help.html` | `SE-3` · P2 | Tap tempo held: the help card (0.6.1) above it, and no tap counted. #light: a beat light held, the card under it. The same card on every screen. |
+| 1.14 | Screen flash | Overlay | ✓ `1.14-Main-screen.flash.html` | `VI-4` · P2 | A still frame while playing, at the moment beat 2 sounds: an accent, so the background is the accent's colour, orange, under the controls (0.6.4). The colour is the beat's state, wherever the beat is. #beat: beat 1, a normal beat, yellow. |
 
 ## 2. Pattern tab
 
@@ -519,16 +526,16 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.2.9 | Slider | Dialog | ✓ `5.2.9-Menu-Preferences-slider.html` | `TP-1`, `VI-3` · P0 | Maximum BPM, 300–900; Animation cutoff, whose top reads "Never". Both move in steps of 10. |
 | 5.2.10 | Number | Dialog | ✓ `5.2.10-Menu-Preferences-number.html` | `TM-8` · P2 | The bar counter reset, 0 to 999 bars; a line says that 0 means never. An empty or invalid entry is rejected and the old value kept. |
 | 5.2.11 | Flash warning | Dialog | ✓ `5.2.11-Menu-Preferences-flash.warning.html` | `VI-4` · P2 | The photosensitivity warning, every time the flash is turned on. Cancel leaves it off. |
-| 5.2.12 | Search results | State | prop | not in the docs | Matching rows under their group, and a no-match state. |
+| 5.2.12 | Search results | State | ✓ `5.2.12-Menu-Preferences-search.html` | not in the docs · P2 | "flash" typed: the rows whose title or subtitle hold it, under their group header, the rest gone; × clears. Nothing inside a sub-screen is searched. #none: the empty state (0.5.10), with words to try. |
 | 5.2.13 | My sounds | Screen | ✓ `5.2.13-Menu-Preferences-my.sounds.html` | `SN-9` · P2 | A line saying the app treats each sound as C4 (261.6 Hz), and the limits: Ogg Vorbis, up to 2 seconds. The user's sounds, each with its name, its length, a ▶ that plays it as recorded and a delete button; + (0.5.5) opens the file picker (7.3). States in the mock: `#empty`, with no sounds, and `#error`, a refused file with its reason inline. Deleting offers Undo in a snackbar (0.6.2, not drawn) ([ADR-0027](../../adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). |
-| 5.3 | Help | Screen | `5.3-Menu-general-help.html` | `SE-5`, `ME-4` · P2 | User guide; how a written time signature maps to BPM, beats and clicks (DOMAIN §2). Links open the browser. |
-| 5.4 | About | Screen | `5.4-Menu-general-about.html` | `SE-5` · P2 | Version; privacy policy; a feedback contact; open-source licences (not in the docs). |
+| 5.3 | Help | Screen | ✓ `5.3-Menu-general-help.html` | `SE-5`, `ME-4` · P2 | Time signatures first: why the app asks three numbers, a table of written metres with their BPM, Beats/bar and Clicks/beat (DOMAIN §2), and that Beats/bar alone changes nothing audible (ME-6). A tip for long-press help. User guide (↗, the browser) and Show the introduction again (6). |
+| 5.4 | About | Screen | ✓ `5.4-Menu-general-about.html` | `SE-5` · P2 | Icon, name and version; free, open source, no ads, accounts or network. Send feedback (email, the address not chosen yet), Privacy policy, Source code (Apache-2.0), all ↗; Open-source licences, Android's standard list, not drawn. |
 
 ## 6. First run
 
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
-| 6 | Onboarding | Screen flow | `6-Onboarding-1.html` to `6-Onboarding-4.html` | `SE-4` · P2 | Shown while `onboarding_completed` is false; Skip on every page, Done on the last. It must cover the two modes, the polyrhythm generator and the main controls. For example: the Metronome tab, with lights that cycle accent → normal → muted; the Pattern tab and its grid; the polyrhythm generator; tempo trainer, timer, volume, Save and Library. |
+| 6 | Onboarding | Screen flow | ✓ `6-Onboarding-1.html` to `6-Onboarding-4.html` | `SE-4` · P2 | Shown while `onboarding_completed` is false; Skip on every page, Done on the last. It must cover the two modes, the polyrhythm generator and the main controls. For example: the Metronome tab, with lights that cycle accent → normal → muted; the Pattern tab and its grid; the polyrhythm generator; tempo trainer, timer, volume, Save and Library.. Drawn: 1 Your metronome (lights, readout, slider), 2 Patterns (a shuffle in the grid), 3 Polyrhythms (3 against 2), 4 Practise and keep (the transport and action rows); each a picture made of the app's own parts in a card, a title in Lobster and two or three sentences, in the pager (0.1.5). Replayed from Help (5.3). |
 
 ## 7. System surfaces
 

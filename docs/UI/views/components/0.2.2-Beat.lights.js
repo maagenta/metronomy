@@ -7,6 +7,8 @@
 //   playing        the current beat grows and gets a white ring, one beat after
 //                  another at bpm; with one beat per bar it pulses.
 //   bpm            the tempo of that animation (default 74).
+//   current        a still frame: that beat, by number, drawn as the one being played, grown with its
+//                  white ring, with no animation (1.14).
 //   style          added to the row's own style.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
@@ -38,7 +40,7 @@ mt-beat-lights{display:contents !important}
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-beat-lights">${css}</style>`);
 
   customElements.define("mt-beat-lights", class extends HTMLElement {
-    static observedAttributes = ["beats-per-bar", "muted", "playing", "bpm", "style"];
+    static observedAttributes = ["beats-per-bar", "muted", "playing", "bpm", "current", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
@@ -46,6 +48,7 @@ mt-beat-lights{display:contents !important}
       const n = Math.max(1, Math.min(16, Math.floor(Number(this.getAttribute("beats-per-bar") ?? 4))));
       const muted = (this.getAttribute("muted") ?? "").split(/[\s,]+/).filter(Boolean).map(Number);
       const playing = this.hasAttribute("playing");
+      const current = Number(this.getAttribute("current") ?? 0);
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
       // Each beat lights up in turn, once per beat at the current bpm (see @keyframes beat-hl-N).
       const beatSecN = 60 / Math.max(1, bpm);
@@ -59,6 +62,8 @@ mt-beat-lights{display:contents !important}
         const delay = (i * beatSecN).toFixed(3);
         const look = playing
           ? `background: ${bg}; --ring: ${ring}; box-shadow: 0 0 0 3px var(--ring); animation: beat-hl-${n} ${cycleSec}s linear ${delay}s infinite`
+          : current === i + 1
+          ? `background: ${bg}; transform: scale(${n >= 8 ? 1.15 : 1.2}); box-shadow: 0 0 0 3px ${ring}, 0 0 0 ${n >= 8 ? 5 : 6}px #f2f2f2`
           : `background: ${bg}; box-shadow: 0 0 0 3px ${ring}`;
         lights += `
 <div id='mdzia' style="width: 34px; height: 34px; border-radius: 50%; ${look}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Muted" style="display: ${m ? 'flex' : 'none'}"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg></div>`;

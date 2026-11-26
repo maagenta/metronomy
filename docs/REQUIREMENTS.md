@@ -74,7 +74,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | VI-1 | Beat lights | One light per beat in the bar, lit in sequence; doubles as the accent/mute control (see ME-5). In advanced mode the grid takes their place (MO-3). | P0 |
 | VI-2 | Beat animation | Smooth pendulum/pulse animation synced to audio, including the 1-beat-per-bar case. Placement on the main screen is open (UI-SPEC §12). | P0 |
 | VI-3 | Animation cutoff | Preference to hide the animation above a user-set BPM threshold (slider; default 300). | P2 |
-| VI-4 | Full-screen flash | Preference to flash the whole screen with the clicks. The user picks which of the three sounds flash — accent, beat, subdivision — and a colour for each, the same colours as the beat lights and the grid rows. It must work in live mode too. | P2 |
+| VI-4 | Full-screen flash | Preference to flash the background of the whole screen with the clicks, under the controls, which stay visible. The user picks which of the three sounds flash — accent, beat, subdivision — and a colour for each, the same colours as the beat lights and the grid rows. It must work in live mode too. | P2 |
 | VI-5 | Silent operation | Sound can be muted entirely and the app used on visual cues alone. | P0 |
 | VI-6 | Light & dark themes | Material 3 theming, dynamic colour, follows system setting. | P1 |
 | VI-7 | Large-font support | Layout survives "large"/"huge" system font sizes. | P2 |

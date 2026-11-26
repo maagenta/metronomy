@@ -273,10 +273,14 @@ switches, each opening a palette.
 **Requirement** `VI-4` · **Control** a switch for the flash, and one switch per sound — accent,
 beat, subdivision — choosing which of them flash. There is no flash shortcut on the main screen (UI-SPEC.md §2.2).
 
-- When on, the whole screen flashes with every click of a chosen sound, in that sound's colour
+- When on, the screen's background flashes with every click of a chosen sound, in that sound's colour
   (Sound colours). A muted beat or an empty cell never flashes, and neither does a bar or beat
   that Mute bars/beats silences (`ST-7` to `ST-9`). The same holds in live mode.
-- In standard mode this mirrors the beat lights, plus the subdivisions if they are chosen. In
+- Only the background changes: the lights, numbers, buttons and bars stay on top as they are,
+  so the flash never hides a control (views 1.14).
+- In standard mode this mirrors the beat lights, plus the subdivisions if they are chosen. The
+  colour is the beat's state, not its place: an accented beat flashes in the accent colour wherever
+  it is in the bar, a normal beat in the beat colour. In
   advanced mode it follows the cells: a cell holding several chosen sounds flashes once, in the
   colour of the first in the order accent, beat, subdivision.
 - Each flash fades within half the gap to the next flash or 150 ms, whichever is shorter, so
