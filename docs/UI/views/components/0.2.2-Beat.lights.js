@@ -3,6 +3,9 @@
 //   beats-per-bar  1 to 16 (default 4). Up to 7 share one row; one light is centred.
 //                  From 8 the row is compact: 8 columns across the full width,
 //                  and 9 to 16 wrap to a second row 24 px below.
+//   accents        the accented beats, by number (default "1": a new pattern accents beat 1, ME-5).
+//                  A light's colour is its beat's state, wherever it is: accented in the accent
+//                  colour, orange; normal in the beat colour, yellow; muted grey (Sound colours).
 //   muted          the muted beats, by number: "3", or "2 4".
 //   playing        the current beat grows and gets a white ring, one beat after
 //                  another at bpm; with one beat per bar it pulses.
@@ -40,13 +43,14 @@ mt-beat-lights{display:contents !important}
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-beat-lights">${css}</style>`);
 
   customElements.define("mt-beat-lights", class extends HTMLElement {
-    static observedAttributes = ["beats-per-bar", "muted", "playing", "bpm", "current", "style"];
+    static observedAttributes = ["beats-per-bar", "accents", "muted", "playing", "bpm", "current", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
       const bpm = Number(this.getAttribute("bpm") ?? 74);
       const n = Math.max(1, Math.min(16, Math.floor(Number(this.getAttribute("beats-per-bar") ?? 4))));
       const muted = (this.getAttribute("muted") ?? "").split(/[\s,]+/).filter(Boolean).map(Number);
+      const accents = (this.getAttribute("accents") ?? "1").split(/[\s,]+/).filter(Boolean).map(Number);
       const playing = this.hasAttribute("playing");
       const current = Number(this.getAttribute("current") ?? 0);
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
@@ -55,10 +59,10 @@ mt-beat-lights{display:contents !important}
       const cycleSec = (n * beatSecN).toFixed(3);
       let lights = "";
       for (let i = 0; i < n; i++) {
-        const y = i % 2 === 0;
+        const a = accents.includes(i + 1);
         const m = muted.includes(i + 1);
-        const bg = m ? '#7d7d7d' : (y ? '#e3cf1a' : '#f07a12');
-        const ring = m ? '#4d4d4d' : (y ? '#7a6a08' : '#8a3a06');
+        const bg = m ? '#7d7d7d' : (a ? '#f07a12' : '#e3cf1a');
+        const ring = m ? '#4d4d4d' : (a ? '#8a3a06' : '#7a6a08');
         const delay = (i * beatSecN).toFixed(3);
         const look = playing
           ? `background: ${bg}; --ring: ${ring}; box-shadow: 0 0 0 3px var(--ring); animation: beat-hl-${n} ${cycleSec}s linear ${delay}s infinite`

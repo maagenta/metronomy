@@ -1,4 +1,4 @@
-// 0.8.5 Colour row: <mt-colour-row label="Accent" colour="red"></mt-colour-row>
+// 0.8.5 Colour row: <mt-colour-row label="Accent" colour="orange"></mt-colour-row>
 // A row of Sound colours (5.2.4): what the colour is for, and at the right the chosen colour as a
 // swatch (0.0.18) with its name. A tap opens the palette (5.2.4.1).
 //   label   which sound: Accent, Beat or Subdivision.
@@ -19,7 +19,7 @@ mt-colour-row{display:contents !important}
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
-      const colour = this.getAttribute("colour") ?? "red";
+      const colour = this.getAttribute("colour") ?? "orange";
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
       this.innerHTML = `<button style="display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 20px; box-sizing: border-box; background: none; border: 0; text-align: left; color: inherit${more}">
 <span style="flex: 1; min-width: 0; font-size: 18px; color: #f2f2f2">${this.getAttribute("label") ?? ""}</span>

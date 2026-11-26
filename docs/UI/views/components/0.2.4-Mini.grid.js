@@ -27,7 +27,7 @@ mt-mini-grid{display:contents !important}
       const clicksPerBeat = Math.max(1, Math.min(8, Math.floor(Number(this.getAttribute("clicks-per-beat") ?? 1))));
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
       const gridCols = n * clicksPerBeat;
-      const rowColors = ['#f07a12', '#e3cf1a', '#6bb7d9'];
+      const rowColors = ['#f07a12', '#e3cf1a', '#4cc38a'];
       const slots = name => (this.getAttribute(name) ?? "").split(/[\s,]+/).filter(Boolean).map(s => Number(s) - 1);
       const active = [slots("row-a"), slots("row-b"), slots("row-c")];
       let cells = "";

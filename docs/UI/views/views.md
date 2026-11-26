@@ -169,7 +169,7 @@ Views
 │   ├── 1.11 save preset ........................ ✓ 1.11-Main-save.html
 │   ├── 1.12 reset .............................. ✓ 1.12-Main-reset.html
 │   ├── 1.13 long-press help .................... ✓ 1.13-Main-long.press.help.html (#light)
-│   └── 1.14 screen flash ....................... ✓ 1.14-Main-screen.flash.html (#beat)
+│   └── 1.14 screen flash ....................... ✓ 1.14-Main-screen.flash.html (#beat, #subdivision)
 ├── 2  Pattern tab .............................. ✓ 2-Patterns.html
 │   ├── 2.1  rhythm editor (grid maximized) ..... ✓ 2.1-Patterns-maximized.html
 │   │   ├── 2.1.1 reset grid .................... ✓ 2.1.1-Patterns-maximized-reset.html
@@ -316,7 +316,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
 | 0.2.1 | Counters row | ✓ `0.2.1-Counters.row.js` | 1.4–1.5.1, 1.7.2.1, 2.1.2, 4.5, 4.5.7, 4.5.8 | `TM-8`, `TM-4`, `TM-7`, `TM-5`, `TM-10` | Time · Bar · Beat, whichever are in `show`, in equal columns; one alone is centred. `time-row` gives Time a row of its own, as in 1.5.1; `value-size` sets the size of the values. In Live mode, `time-label` names Time Song, and `setlist` puts the setlist time beside it, its value in grey (4.5); `count-in` puts what is left of the count-in in place of Beat's value, in yellow, under the label Count-in, the type smaller as it grows longer (4.5.7); `next-in` puts what is left of the pause between items there instead, always as mm:ss, in blue and in a smaller type, under the label Next in (4.5.8). |
-| 0.2.2 | Beat lights | ✓ `0.2.2-Beat.lights.js` | every Metronome file, 4.5, 4.5.7; later 4.3, 6 | `VI-1`, `ME-5`, `ME-1` | One light per beat, 1 to 16: one row up to 7, a single light centred, compact from 8 and on two rows from 9 (UI-SPEC §2.2). `muted` beats in grey with the mute icon. `playing` lights the current beat at `bpm`. `current` draws a still frame: that beat as the one being played, with no animation (1.14). |
+| 0.2.2 | Beat lights | ✓ `0.2.2-Beat.lights.js` | every Metronome file, 4.5, 4.5.7; later 4.3, 6 | `VI-1`, `ME-5`, `ME-1` | One light per beat, 1 to 16: one row up to 7, a single light centred, compact from 8 and on two rows from 9 (UI-SPEC §2.2). `muted` beats in grey with the mute icon. `playing` lights the current beat at `bpm`. `current` draws a still frame: that beat as the one being played, with no animation (1.14). Each light is coloured by its beat's state, from `accents` (default beat 1) and `muted`: accent orange, normal yellow, muted grey. |
 | 0.2.3 | Animation track | ✓ `0.2.3-Animation.track.js` | 1.4–1.4.2, 1.5, 1.5.1, 1.7.2.1; later 4.3, 6 | `VI-2`, `VI-3` | The line under the lights; `playing` adds the ball, one crossing per beat. |
 | 0.2.4 | Mini-grid | ✓ `0.2.4-Mini.grid.js` | 2, 2.3, 4.5 (a pattern item, from its mock script); later 4.3.1, 4.5.3 | `MO-3` | The pattern in place of the lights: rows A/B/C (`row-a`, `row-b`, `row-c`) in the sound colours, one column per slot, and the `playhead`. |
 | 0.2.5 | Rhythm grid | ✓ `0.2.5-Rhythm.grid.js` | 2.1, 2.1.2 | `MO-3` | The grid maximized: the A/B/C labels, beat numbers and separators, 39 px cells, and the `playhead`. |
@@ -368,7 +368,7 @@ All drawn: 0.6.3 in its view (5.1.5), the others as components.
 | 0.6.1 | Long-press help | Overlay | ✓ `0.6.1-Help.tip.js` | `SE-3` · P2 | A light card with the control's name in bold and what it does, and an arrow pointing at the control, above it or `below` it. The same card for any control, icon, light or preference row; holding never does the control's own action (1.13). |
 | 0.6.2 | Snackbar | Snackbar | ✓ `0.6.2-Snackbar.js` | — | Drawn for 1.12 and 2.1.1: a light bar over the foot of the view, above the bottom bar, with a `message` and one `action` in blue. One template for: undo after a delete or a Reset; "Saved at 420 BPM, playing at 300. Raise Maximum BPM in Preferences."; the one-time hint to raise the audio buffer, linking to its row; "Page Down moved from Next item". |
 | 0.6.3 | Inline error | Inline | in its view (5.1.5) | UI-SPEC §8 · P1 | A specific message, never a toast that says "Error": audio device failure on the main screen and in Live mode, import failure in 5.1.5.. Drawn in 5.1.5: under the row that started it, a dark red card with a red bar at the left, ⓘ, what failed in bold, why, and × to close it |
-| 0.6.4 | Screen flash | Overlay | ✓ `0.6.4-Screen.flash.js` | `VI-4` · P2 | The screen's background in the colour of the sound that clicked (0.0.18), at its brightest; the lights, numbers, buttons and bottom bar stay on top, uncovered. It fades within half the gap to the next flash or 150 ms. Also in Live mode (1.14). With `follow`, it runs in time with the beat lights and takes each beat's colour from its light, that is from the beat's state, accented or normal, wherever it is; a muted beat does not flash. |
+| 0.6.4 | Screen flash | Overlay | ✓ `0.6.4-Screen.flash.js` | `VI-4` · P2 | The screen's background in the colour of the sound that clicked (0.0.18), at its brightest; the lights, numbers, buttons and bottom bar stay on top, uncovered. It fades within half the gap to the next flash or 150 ms. Also in Live mode (1.14). With `follow`, it runs in time with the beat lights and takes each beat's colour from its light, that is from the beat's state, accented or normal, wherever it is; a muted beat does not flash. `subdivision`: a subdivision click, in the subdivision colour. |
 | 0.6.5 | Dialog | Dialog | ✓ `0.6.5-Dialog.js` | 1.11, 4.1.4, 4.3.2, 5.1.2–5.1.4, 5.2.1.1, 5.2.2.1, 5.2.8–5.2.11 | A modal card over a scrim: a title, the text it holds and text buttons at the bottom right, the cancelling one first and the `primary` one in bold blue; `icon="warning"` puts a triangle over a centred title (5.2.11). Drawn first for 4.3.2.; `disabled` greys out a button that cannot be pressed yet, as Save while a name is taken (5.2.2.1) |
 | 0.6.6 | Progress bar | Progress | ✓ `0.6.6-Progress.bar.js` | 5.1.2 | UI-SPEC §10 · P2 | A thin blue bar over a grey track, filled to `value` (0–100); without a value, a short stretch slides along it. |
 
@@ -427,7 +427,7 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 | 1.11 | Save preset | Dialog | ✓ `1.11-Main-save.html` | `PR-1` · P1 | A name field, filled in with a generated name such as "74 bpm, 4 beats per bar", as Library-presets shows. Whether it can update the preset that was loaded is open (N4). |
 | 1.12 | Reset | Snackbar | ✓ `1.12-Main-reset.html` | `MO-5` · P1 | No confirmation: the pattern resets at once and the snackbar (0.6.2) offers Undo. What else Reset covers is open (UI-SPEC §12.7). |
 | 1.13 | Long-press help | Overlay | ✓ `1.13-Main-long.press.help.html` | `SE-3` · P2 | Tap tempo held: the help card (0.6.1) above it, and no tap counted. #light: a beat light held, the card under it. The same card on every screen. |
-| 1.14 | Screen flash | Overlay | ✓ `1.14-Main-screen.flash.html` | `VI-4` · P2 | A still frame while playing, at the moment beat 2 sounds: an accent, so the background is the accent's colour, orange, under the controls (0.6.4). The colour is the beat's state, wherever the beat is. #beat: beat 1, a normal beat, yellow. |
+| 1.14 | Screen flash | Overlay | ✓ `1.14-Main-screen.flash.html` | `VI-4` · P2 | A still frame while playing, at the moment beat 1 sounds: an accent, so the background is the accent's colour, orange, under the controls (0.6.4). The colour is the beat's state, wherever the beat is. #beat: beat 2, a normal beat, yellow. #subdivision: the second click of beat 2, with Flash on subdivision on: green, while the light of beat 2 stays lit. |
 
 ## 2. Pattern tab
 
@@ -613,7 +613,8 @@ To settle one way or the other before building:
 8. **Create buttons.** UI-SPEC §5 puts a "Create new…" row at the top of each list. Setlists has a
    + button instead, and Presets has neither.
 9. **Preferences search** is new.
-10. **Beat lights.** Accented and normal lights differ only in colour. UI-SPEC §2.2 and `NF-6`
+10. **Beat lights.** Accented and normal lights differ only in colour, orange and yellow, by the
+    beat's state (beat 1 accented by default). UI-SPEC §2.2 and `NF-6`
     also want a difference in shape: filled, outlined or hollow.
 11. **Pause.** The playing mockups put it where the timer button was. UI-SPEC §3 and `TM-6` want
     it whenever playing, and UI-SPEC §2.2 has the timer button show the countdown then (N10).

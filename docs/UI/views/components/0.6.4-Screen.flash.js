@@ -1,4 +1,4 @@
-// 0.6.4 Screen flash: <mt-screen-flash colour="red"></mt-screen-flash>
+// 0.6.4 Screen flash: <mt-screen-flash colour="orange"></mt-screen-flash>
 // The screen's background in the colour of the sound that clicked, at the moment of the click (VI-4,
 // PREFERENCES Screen flash). Only the background changes: the lights, the numbers, the buttons and the
 // bottom bar stay on top of it exactly as they are, so nothing is hidden and every tap works. It fades
@@ -7,7 +7,7 @@
 // stacking context of its own (isolation), so the colour sits above the box's background and under
 // everything in it.
 //   colour  red | orange | yellow | green | blue | purple | white (0.0.18): the sound's colour in
-//           Sound colours (default red, the accent's).
+//           Sound colours (default orange, the accent's).
 //   amount  how much of the colour, 0 to 1, at the start of the flash (default 0.6).
 //   follow  the flash runs in time with the beat lights (0.2.2) of the same view, and takes from each
 //           light its colour: the colour of that beat's state, accented or normal, wherever the beat is
@@ -15,6 +15,9 @@
 //           half a beat or 150 ms. When the lights are a still frame (their `current`), the flash is
 //           still too, in the colour of that light, at its brightest (1.14). Without it, one still flash
 //           in `colour`.
+//   subdivision with follow and still lights: a subdivision click is sounding, between two beats, so the
+//           flash is in the subdivision colour, green, whatever the light of the current beat shows
+//           (the lights show beats only, not their clicks).
 //   style   added to the layer's own style.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
@@ -27,11 +30,11 @@ mt-screen-flash{display:contents !important}
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-screen-flash">${css}</style>`);
 
   customElements.define("mt-screen-flash", class extends HTMLElement {
-    static observedAttributes = ["colour", "amount", "follow", "style"];
+    static observedAttributes = ["colour", "amount", "follow", "subdivision", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
-      const colour = (mt.colours[this.getAttribute("colour")] ?? mt.colours.red).hex;
+      const colour = (mt.colours[this.getAttribute("colour")] ?? mt.colours.orange).hex;
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
       // Under the content: a negative layer inside the outer box's own stacking context.
       if (this.parentElement) this.parentElement.style.isolation = "isolate";
@@ -43,7 +46,7 @@ mt-screen-flash{display:contents !important}
       const layer = (bg, extra) => `<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; background: ${bg}; ${extra}${more}"></div>`;
       const still = lights?.getAttribute("current");
       if (still) {
-        const c = beats[Number(still) - 1];
+        const c = this.hasAttribute("subdivision") ? mt.colours.green.hex : beats[Number(still) - 1];
         this.innerHTML = c ? layer(c, `opacity: ${amount}`) : "";
         return;
       }

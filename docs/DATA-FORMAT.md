@@ -112,9 +112,9 @@ sound.
 | [`vibration_strength`](PREFERENCES.md#vibration) | enum | `LIGHT` · `MEDIUM` · `STRONG` | `STRONG` |
 | **Visuals** | | | |
 | [`hide_animation_above_bpm`](PREFERENCES.md#animation-cutoff) | int | 30 – 900 | 300 |
-| [`accent_color`](PREFERENCES.md#sound-colours) | enum | `RED` · `ORANGE` · `YELLOW` · `GREEN` · `BLUE` · `PURPLE` · `WHITE` | `RED` |
+| [`accent_color`](PREFERENCES.md#sound-colours) | enum | `RED` · `ORANGE` · `YELLOW` · `GREEN` · `BLUE` · `PURPLE` · `WHITE` | `ORANGE` |
 | [`beat_color`](PREFERENCES.md#sound-colours) | enum | as `accent_color` | `YELLOW` |
-| [`subdivision_color`](PREFERENCES.md#sound-colours) | enum | as `accent_color` | `BLUE` |
+| [`subdivision_color`](PREFERENCES.md#sound-colours) | enum | as `accent_color` | `GREEN` |
 | [`flash_screen`](PREFERENCES.md#screen-flash) | bool | | false |
 | [`flash_on_accent`](PREFERENCES.md#screen-flash) | bool | | true |
 | [`flash_on_beat`](PREFERENCES.md#screen-flash) | bool | | true |

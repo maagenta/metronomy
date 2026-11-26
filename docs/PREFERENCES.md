@@ -264,8 +264,11 @@ switches, each opening a palette.
   Names are stored, not raw colour values, so TalkBack can announce them and each colour can be
   tuned for the light and dark themes. Two sounds may share a colour; the beat lights still
   differ in shape (`NF-6`).
-- **Why these defaults:** red and yellow tell accent and beat apart at a glance, and blue sets the
-  subdivision apart from both.
+- **Why these defaults:** orange and yellow are the colours the screens are drawn in, so an accented
+  beat looks the same in the lights, in row A of the grid and in the flash; green sets the
+  subdivision apart from both, and from the blue of the app's buttons and links, which a blue
+  subdivision would be confused with. Orange and yellow are close, so the lights also differ in shape
+  (`NF-6`).
 
 ### Screen flash
 
