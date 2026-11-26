@@ -15,8 +15,9 @@ button{font-family:inherit;cursor:pointer}
      tab, with the grid kept). The name is worked out from the tempo and the beats, as Library shows
      ("74 bpm, 4 beats per bar"), selected so that typing replaces it. Save writes a new preset with the
      tempo, metre, clicks, accents, mode, tempo trainer and timer, and the dialog closes; a snackbar says
-     "Saved" (0.6.2). Whether Save can instead update the preset that was loaded is open (N4); until it is
-     settled, this dialog always makes a new one. Cancel, Back and a tap outside close it with nothing saved.
+     "Saved" (0.6.2). This is Save with no preset loaded; with one loaded, the name starts as its name and
+     keeping it replaces it, with Undo (1.11.1, 1.11.1.1). Cancel, Back and a tap outside close it with
+     nothing saved.
      Names are unique among presets, without regard to case (ADR-0034): when the name worked out is taken, it
      gets " (2)", " (3)"…; a name typed that another preset has, or an empty one, cannot be saved: the field
      says why and Save is greyed out (#taken). -->

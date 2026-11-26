@@ -170,6 +170,8 @@ Views
 │   ├── 1.8  vibration only ..................... ✓ 1.8-Main-vibration.only.html
 │   ├── 1.9  BPM entry .......................... ✓ 1.9-Main-bpm.entry.html
 │   ├── 1.11 save preset ........................ ✓ 1.11-Main-save.html (#taken)
+│   │   └── 1.11.1 with a preset loaded ......... ✓ 1.11.1-Main-save-loaded.html
+│   │       └── 1.11.1.1 replaced, with Undo .... ✓ 1.11.1.1-Main-save-loaded-replaced.html
 │   ├── 1.12 reset .............................. ✓ 1.12-Main-reset.html
 │   ├── 1.13 long-press help .................... ✓ 1.13-Main-long.press.help.html (#light)
 │   └── 1.14 screen flash ....................... ✓ 1.14-Main-screen.flash.html (#beat, #subdivision)
@@ -198,7 +200,8 @@ Views
 │   │   └── 4.2.4 empty ......................... ✓ 4.2.4-Library-setlists-empty.html
 │   ├── 4.3  preset editor ...................... ✓ 4.3-Library-preset.editor.html (#taken)
 │   │   ├── 4.3.1 pattern mode .................. ✓ 4.3.1-Library-preset.editor-pattern.html
-│   │   └── 4.3.2 unsaved changes ............... ✓ 4.3.2-Library-preset.editor-discard.html
+│   │   ├── 4.3.2 unsaved changes ............... ✓ 4.3.2-Library-preset.editor-discard.html
+│   │   └── 4.3.3 new preset .................... ✓ 4.3.3-Library-preset.editor-new.html
 │   ├── 4.4  setlist editor ..................... ✓ 4.4-Library-setlist.editor.html (#empty: new, #taken)
 │   │   └── 4.4.1 preset chooser ................ ✓ 4.4.1-Library-setlist.editor-chooser.html
 │   └── 4.5  live mode .......................... ✓ 4.5-Library-live.html
@@ -308,9 +311,9 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
-| 0.1.1 | Bottom bar | ✓ `0.1.1-Bottom.bar.js` | every file | `MO-1`, `PR-5` | Metronome · Pattern · Library · Menu, the `active` tab in blue. Live mode replaces it with its own transport (0.4.7); on the other screens that open on top it is open (N3). |
+| 0.1.1 | Bottom bar | ✓ `0.1.1-Bottom.bar.js` | every file | `MO-1`, `PR-5` | Metronome · Pattern · Library · Menu, the `active` tab in blue. Live mode replaces it with its own transport (0.4.7); the other screens that open on top have none (N3). |
 | 0.1.2 | Top tabs | ✓ `0.1.2-Top.tabs.js` | 4.1, 4.2, 5.1, 5.1.1, 5.2 | `PR-5` | The `tabs` across the top, the `selected` one underlined in blue. |
-| 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.3, 4.3.1, 4.3.2, 4.4, 4.4.1, 4.5, 4.5.7, 5.1.1, 5.2.1, 5.2.2, 5.2.13; later the other screens that open on top (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. `action-text` makes it a text button in blue instead: Save in the editors, Add 3 in the chooser; `action-disabled` greys it out. |
+| 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.3, 4.3.1, 4.3.2, 4.4, 4.4.1, 4.5, 4.5.7, 5.1.1, 5.2.1, 5.2.2, 5.2.13; later the other screens that open on top, which have no bottom bar (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. `action-text` makes it a text button in blue instead: Save in the editors, Add 3 in the chooser; `action-disabled` greys it out. |
 | 0.1.4 | Selection bar | ✓ `0.1.4-Selection.bar.js` | 4.1.2, 4.2.2 | `PR-6` | In place of the top tabs while rows are selected: ×, "2 selected", Select all and Delete (greyed out at 0). A long-press on a row starts it. |
 | 0.1.5 | Pager | ✓ `0.1.5-Pager.js` | 6 | `SE-4` | The frame of an Onboarding page: Skip at the top right, and at the foot a dot per page, the current one a blue bar, with Next, or Done on the last page, where Skip goes. |
 
@@ -355,7 +358,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.5.2 | Group header | ✓ `0.5.2-Group.header.js` | 5.1, 5.2, 5.2.1; later 5.2.3–5.2.7 | `SE-2` | The blue Lobster (0.0.10) title over a group of rows. |
 | 0.5.3 | Preset row | ✓ `0.5.3-Preset.row.js` | 4.1, 4.1.1–4.1.4, 4.4.1, 5.1.1; later 4.5.6 | `PR-5`, `PR-6` | Name, mode icon, "96 bpm, 4 beats per bar" and ⋮ (0.0.4). With `select`, a checkbox (0.0.14) before the name in place of ⋮, ticked rows a shade lighter: the preset chooser (4.4.1), and later multi-select (4.1.2). |
 | 0.5.4 | Setlist row | ✓ `0.5.4-Setlist.row.js` | 4.2, 4.2.1, 4.2.2, 5.1.1 | `PR-3`, `PR-6`, `DP-1` | Name and ⋮ (0.0.4); every second row a shade darker. With `select`, a checkbox (0.0.14) before the name in place of ⋮, a ticked row a shade lighter; `detail` adds a grey line under the name, "6 presets" (5.1.1). |
-| 0.5.5 | Add button | ✓ `0.5.5-Add.button.js` | 4.2, 5.2.13; later 4.1 (N6) | `PR-3` | The round + button over the list. |
+| 0.5.5 | Add button | ✓ `0.5.5-Add.button.js` | 4.1, 4.1.1, 4.1.3–4.1.6, 4.2, 5.2.13 | `PR-3` | The round + button over the list. |
 | 0.5.6 | Link row | ✓ `0.5.6-Link.row.js` | 4.4, 5.1, 5.3, 5.4 | `DP-1`, `DP-2`, `SE-5`, `PR-3` | An icon, a title, a subtitle and › (0.0.3): the row opens a screen. With `plain`, no ›: the row does something in place, as Create new preset in 4.4.. More icons for Help and About: guide, feedback, privacy, licences, code; with `external`, ↗ in place of ›, for a row that opens the browser or another app. |
 | 0.5.7 | Preference row | ✓ `0.5.7-Preference.row.js` | 3.1, 3.2, 4.4, 4.5.6, 5.2; later 5.2.1–5.2.7 | `SE-1`, `TM-10` | A title, an optional subtitle, and a value, a switch (0.0.8) or › (0.0.3); or the title alone, over other controls in a sheet. With `icon="rest"`, an icon before the title, the quarter rest of music notation (the zigzag with a curl), as the pause between items has it in 4.5.6. |
 | 0.5.8 | Item row | ✓ `0.5.8-Item.row.js` | 4.4, 4.5.6 | `PR-4`, `PR-3` | A row of the setlist sheet in Live mode: the item's place, its name, cut with … when it does not fit, and its tempo. The current item has a blue ▶ before its place and a lighter row; `queued` rings the place of an item that a jump waits for (4.5.1). With `handle`, a row of the setlist editor (4.4): no ▶ column, and a ≡ at the right to drag it. |
@@ -429,7 +432,9 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 | 1.7.2.1 | 16 beats with counters | State | ✓ `1.7.2.1-Main-beats.per.bar-16-counters.html` | `ME-1`, `TM-4`, `TM-8`, `VI-2` · P2 | 1.7.2 with Time · Bar · Beat above the two rows of lights and the animation track below them, as 1.4.2; vertical spacing tightened so the page still fits. Playing. |
 | 1.8 | Vibration only | State | ✓ `1.8-Main-vibration.only.html` | `SN-8` · P3 | The Volume button stays in the action row, greyed out as disabled, with a vibration icon in place of the speaker: it shows the mode and does nothing on a tap. |
 | 1.9 | BPM entry | Sheet | ✓ `1.9-Main-bpm.entry.html` | `TP-5` · P1 | Opened by a long-press on the readout. A number field; letters rejected, values outside 1 to Maximum BPM clamped. |
-| 1.11 | Save preset | Dialog | ✓ `1.11-Main-save.html` | `PR-1` · P1 | A name field, filled in with a generated name such as "74 bpm, 4 beats per bar", as Library-presets shows, with " (2)" when that name is taken. A name another preset has cannot be saved: the field says why and Save is greyed out (#taken, ADR-0034). Whether it can update the preset that was loaded is open (N4). |
+| 1.11 | Save preset | Dialog | ✓ `1.11-Main-save.html` | `PR-1` · P1 | A name field, filled in with a generated name such as "74 bpm, 4 beats per bar", as Library-presets shows, with " (2)" when that name is taken. A name another preset has cannot be saved: the field says why and Save is greyed out (#taken, ADR-0034). With a preset loaded, the name starts as its name, and keeping it replaces it, with Undo: 1.11.1, 1.11.1.1 (N4). |
+| 1.11.1 | Save, a preset loaded | Dialog | ✓ `1.11.1-Main-save-loaded.html` | `PR-1` · P1 | Waltz practice loaded and its tempo raised: the name starts as "Waltz practice". Keeping it replaces the preset at once, with Undo (1.11.1.1); another name makes a new one and leaves it as it was (N4). |
+| 1.11.1.1 | Replaced | Snackbar | ✓ `1.11.1.1-Main-save-loaded-replaced.html` | `PR-1` · P1 | No dialog: the preset is replaced at once, keeping its id and its place in its setlists, and the snackbar (0.6.2) says "Waltz practice replaced" with Undo, which puts the old version back (N4). |
 | 1.12 | Reset | Snackbar | ✓ `1.12-Main-reset.html` | `MO-5` · P1 | No confirmation: the pattern resets at once and the snackbar (0.6.2) offers Undo. What else Reset covers is open (UI-SPEC §12.7). |
 | 1.13 | Long-press help | Overlay | ✓ `1.13-Main-long.press.help.html` | `SE-3` · P2 | Tap tempo held: the help card (0.6.1) above it, and no tap counted. #light: a beat light held, the card under it. The same card on every screen. |
 | 1.14 | Screen flash | Overlay | ✓ `1.14-Main-screen.flash.html` | `VI-4` · P2 | A still frame while playing, at the moment beat 1 sounds: an accent, so the background is the accent's colour, orange, under the controls (0.6.4). The colour is the beat's state, wherever the beat is. #beat: beat 2, a normal beat, yellow. #subdivision: the second click of beat 2, with Flash on subdivision on: green, while the light of beat 2 stays lit. |
@@ -470,12 +475,12 @@ behaviour is in UI-SPEC §5.
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
 | 4 | Library | Tab | — | `PR-5` · P1 | Top tabs Presets · Setlists over a search field and a list. |
-| 4.1 | Presets | Top tab | ✓ `4.1-Library-presets.html` | `PR-5` · P1 | Rows: name, mode icon, "96 bpm, 4 beats per bar", ⋮. A tap loads the preset; while playing, it starts at the end of the bar, with its count-in (ADR-0020). The tap also switches to its tab, Metronome or Pattern (N5). There is no create button: presets come from Save (N6). |
+| 4.1 | Presets | Top tab | ✓ `4.1-Library-presets.html` | `PR-5` · P1 | Rows: name, mode icon, "96 bpm, 4 beats per bar", ⋮. A tap loads the preset; while playing, it starts at the end of the bar, with its count-in (ADR-0020). The tap also switches to its tab, Metronome or Pattern (N5). The + opens New preset (4.3.3); presets also come from Save (1.11) and from Create new preset in the setlist editor (4.4) (N6). |
 | 4.1.1 | Row menu | Menu | ✓ `4.1.1-Library-presets-menu.html` | `PR-6` · P2 | Edit (4.3) · Copy, right under it, named "Funk groove (2)" · Delete, at once with Undo, or after a dialog when setlists use it (4.1.4). The row menu (0.5.9) under the ⋮. |
 | 4.1.2 | Multi-select | State | ✓ `4.1.2-Library-presets-select.html` | `PR-6` · P2 | A long-press starts it. The selection bar (0.1.4) in place of the tabs; a checkbox on every row, the ticked ones lighter; a tap ticks instead of loading. Delete deletes all with one Undo; if some are in setlists, one dialog asks first (4.1.4#several). |
 | 4.1.3 | Swipe to delete | State | ✓ `4.1.3-Library-presets-swipe.html` | `PR-6` · P2 | The row dragged left over red, with a bin and Delete; past half the width it goes, before that it springs back. Then the undo snackbar (0.6.2, #deleted). Drawn on the last row, as it must work there too. |
 | 4.1.4 | Delete a preset in use | Dialog | ✓ `4.1.4-Library-presets-delete.in.use.html` | `PR-3` · P1 | "Funk groove is in 2 setlists": deleting it also takes it out of them, naming them. Cancel · Delete. Delete removes it from the setlists too, and the snackbar offers Undo, which puts each item back where it was (#deleted). A selection asks once, listing each preset with its setlists (#several). DOMAIN §7, ADR-0033. |
-| 4.1.5 | Empty | State | ✓ `4.1.5-Library-presets-empty.html` | `PR-5` · P1 | No search; the empty state (0.5.10): "No presets yet" and how to save one from the Metronome tab. Changes if Presets gets a + (N6). |
+| 4.1.5 | Empty | State | ✓ `4.1.5-Library-presets-empty.html` | `PR-5` · P1 | No search; the empty state (0.5.10): "No presets yet" and how to make one: Save on the Metronome or Pattern tab, or + (N6). |
 | 4.1.6 | No results | State | ✓ `4.1.6-Library-presets-no.results.html` | `PR-6` · P2 | The search keeps "samba" with ×, and the empty state (0.5.10) says nothing matches it and to clear the search. |
 | 4.2 | Setlists | Top tab | ✓ `4.2-Library-setlists.html` | `PR-3`, `PR-5` · P1 | Rows: name, ⋮; a + button. A tap opens Live mode (4.5). |
 | 4.2.1 | Row menu | Menu | ✓ `4.2.1-Library-setlists-menu.html` | `PR-6` · P2 | Edit (4.4) · Copy, with the same items and pause · Delete, never blocked; its presets stay. |
@@ -485,6 +490,7 @@ behaviour is in UI-SPEC §5.
 | 4.3 | Preset editor | Screen | ✓ `4.3-Library-preset.editor.html` | `PR-1` · P1 | Name field; mode switch; beat lights; tempo controls; beats and clicks; tap tempo; Play; tempo trainer and timer (3.1, 3.2), since a preset saves them; Save. New and edit. Opened from 4.1.1, 4.4 and 4.5. A name another preset has, or an empty one, cannot be saved: the field says why and Save is greyed out (#taken, ADR-0034). |
 | 4.3.1 | Pattern mode | State | ✓ `4.3.1-Library-preset.editor-pattern.html` | `MO-3` · P1 | The grid in place of the lights. |
 | 4.3.2 | Unsaved changes | Dialog | ✓ `4.3.2-Library-preset.editor-discard.html` | not in the docs | Back with unsaved edits, in 4.3 and 4.4: Save, Discard or Cancel. |
+| 4.3.3 | New preset | Screen | ✓ `4.3.3-Library-preset.editor-new.html` | `PR-1` · P1 | 4.3 headed New preset, from + in Presets (4.1) or Create new preset in the setlist editor (4.4): every control at its default and the name worked out from the tempo and the beats, "96 bpm, 4 beats per bar" (N6). |
 | 4.4 | Setlist editor | Screen | ✓ `4.4-Library-setlist.editor.html` | `PR-3`, `PR-6` · P1 | Name field; the pause between items, the row of 4.5.6, saved with the setlist (`TM-10`); a Select presets row (4.4.1); a Create new preset row (4.3); the chosen presets, reordered by dragging and removed by swiping, the last one included; Save. New (empty) and edit. It may be saved with no items; a name another setlist has cannot (#taken, ADR-0034). |
 | 4.4.1 | Preset chooser | Screen | ✓ `4.4.1-Library-setlist.editor-chooser.html` | `PR-3`, `PR-6` · P1 | Search, preset rows with checkboxes, Add. |
 | 4.5 | Live mode | Screen | ✓ `4.5-Library-live.html` | `PR-4`, `TM-4`, `TM-7`, `TM-8` · P1 | Full screen, with no bottom bar. The screen header (0.1.3): ←, the setlist name, and Setlist, which opens 4.5.6. The current item (0.2.6): its place, 2 / 5, its name, and its tempo and beats per bar. The beat lights, or the mini-grid for a pattern item (4.5.3); Bar and Beat, large; the Song and Setlist times; the live transport (0.4.7): Previous · Play/Pause · Stop · Stop setlist · Next. Bar, Beat and both times are always shown, whatever their preferences. Stop returns Bar, Beat and Song to 1 and 00:00, and the Setlist time keeps adding up; Stop setlist returns to the first item, with all four at 1 and 00:00 (`TM-7`). The file shows item 2 of 5 stopped. Mock only (`assets/live.mode.js`): the transport works through a sample setlist, with its count-ins, its Stop afters that move on to the next item, and its pattern item. |
@@ -509,7 +515,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 |---|---|---|---|---|---|
 | 5 | Menu | Tab | — | ADR-0014 · P1 | Top tabs General · Preferences. |
 | 5.1 | General | Top tab | ✓ `5.1-Menu-general.html` | `DP-1`, `DP-2`, `SE-5` · P2 | Group **Data**: Import, Export. Group **App**: Help, About. Each row has an icon, a subtitle and ›. |
-| 5.1.1 | Export | Screen | ✓ `5.1.1-Menu-general-export.html` | `DP-1` · P2 | Over the tabs, with ← Back (N3). Top tabs Presets and Setlists, each row with a checkbox, and Select all for the tab shown; what is ticked is kept across tabs. A bar at the foot counts what is chosen and how many presets the file holds, as a setlist brings its own. Export, greyed out while nothing is ticked (#none), opens the share sheet (7.2). #setlists shows the other tab. |
+| 5.1.1 | Export | Screen | ✓ `5.1.1-Menu-general-export.html` | `DP-1` · P2 | Over the tabs, with ← Back and no bottom bar (N3). Top tabs Presets and Setlists, each row with a checkbox, and Select all for the tab shown; what is ticked is kept across tabs. A bar at the foot counts what is chosen and how many presets the file holds, as a setlist brings its own. Export, greyed out while nothing is ticked (#none), opens the share sheet (7.2). #setlists shows the other tab. |
 | 5.1.2 | Importing | Dialog | ✓ `5.1.2-Menu-general-importing.html` | `DP-2` · P2 | The file's name and a progress bar (0.6.6), with no buttons; it shows only if the import takes more than 300 ms. After the file picker (7.3), or after a `.metronomy` file is opened from another app, which opens the app on Menu > General: every import state is drawn over 5.1. |
 | 5.1.3 | Duplicate ids | Dialog | ✓ `5.1.3-Menu-general-duplicates.html` | `DP-2` · P2 | How many presets and setlists of the file are already in the library (same id); Add copies, the default, or Merge, which replaces them (DATA-FORMAT §4.6), with a line that says what each does. Cancel · Import. A copy, or any imported name already taken, gets " (2)" (ADR-0034). |
 | 5.1.4 | Import result | Dialog | ✓ `5.1.4-Menu-general-result.html` | `DP-2` · P2 | "Imported 12 presets and 2 setlists.", then "2 values were out of range and were adjusted." when there were any (DATA-FORMAT §4.5; #clean, none), or that a file from a newer version had parts skipped (§4.4, #newer); and how many names were taken and got " (2)" (ADR-0034). Close · Show in Library. |
@@ -615,8 +621,8 @@ To settle one way or the other before building:
 6. **Collapsed controls** (`1.5-Main-buttons.hidden.html`) are in neither UI-SPEC nor REQUIREMENTS.
 7. **Beat animation.** UI-SPEC §12.4 says the guide has no place for it. Two mockups now put it
    under the lights; `1-Main.html` still has none.
-8. **Create buttons.** UI-SPEC §5 puts a "Create new…" row at the top of each list. Setlists has a
-   + button instead, and Presets has neither.
+8. **Create buttons.** Settled: both lists have a + button, Presets opening New preset (4.3.3),
+   instead of a "Create new…" row (UI-SPEC §5, N6).
 9. **Preferences search** is new.
 10. **Beat lights.** Accented and normal lights differ only in colour, orange and yellow, by the
     beat's state (beat 1 accented by default). UI-SPEC §2.2 and `NF-6`
@@ -643,10 +649,10 @@ are new, from the mockups:
 |---|---|---|
 | N1 | ~~Where Pause, Resume and Stop sit while playing and while paused~~ Resolved: Stop in the centre; Pause on the right, in the timer's place, and ▶ (Resume) there while paused (1.1.1, UI-SPEC §2.2) | — |
 | N2 | ~~Where Help and About go in the Menu~~ Resolved: rows of the General tab | — |
-| N3 | Whether the bottom bar stays on screens that open on top, and how they go back. The editors 4.3 to 4.4.1 are drawn without it, with the screen header (0.1.3) and ← Back, as My sounds (5.2.13) is; confirm, or put the bar back | 4.3, 4.4, 4.4.1, 5.1.1, 5.2.1–5.2.7 |
-| N4 | Whether Save can update the preset that was loaded, or always makes a new one | 1.11 |
+| N3 | ~~Whether the bottom bar stays on screens that open on top~~ Resolved: none; a screen header with ← Back and the back gesture (UI-SPEC §2.2) | — |
+| N4 | ~~Whether Save can update the preset that was loaded~~ Resolved: keeping its name replaces it at once, with Undo in a snackbar; another name makes a new one (1.11.1, 1.11.1.1, UI-SPEC §2.2) | — |
 | N5 | ~~What a tap on a preset does~~ Resolved: it loads the preset and switches to its tab, Metronome or Pattern; while playing, `startPreset` at the end of the bar (ADR-0020) | — |
-| N6 | Whether Presets gets a + button that opens the preset editor. 4.3 draws its New preset state, so it only needs an entry point; the setlist editor has Create new preset (4.4) | 4.1, 4.3 |
+| N6 | ~~Whether Presets gets a + button~~ Resolved: yes, as Setlists; it opens the preset editor as New preset (4.3.3) (UI-SPEC §5) | — |
 | N7 | ~~Live mode: long-press on a setlist row, and ⋮ beside Setlist~~ Resolved: a row only jumps; no long-press edit and no ⋮. The pause between items is edited in the Setlist sheet and in the setlist editor (4.4) (UI-SPEC §6) | — |
 | N8 | Whether the maximized grid is the rhythm editor, reached by the chevron, by a tap on the mini-grid, or both; where Reset goes in it, and whether it repeats the Polyrhythm button of the action row; what Mixer opens | 2.1, 2.1.1, 2.2 |
 | N9 | Light theme: every view, or a few reference views | 8.4 |

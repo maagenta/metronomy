@@ -81,6 +81,9 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   - **Library**: presets and setlists, as two tabs at the top of the screen (screens 10 and 11, §5).
   - **Menu**: Preferences, Sounds, Import, Export, Help and About, the former drawer. Opening
     Preferences or Sounds stops playback ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
+- **Screens that open on top** (the editors, Live mode, Export, Help, About, the Preferences
+  screens) have no bottom bar: a screen header with ← Back, and the back gesture, take the user back
+  where they were (views 4.3, 5.1.1, 5.2.1). Nothing on them jumps to another tab by mistake.
 - **Switching between Metronome and Pattern stops playback**, both ways
   ([ADR-0023](../adr/0023-previews-only-while-stopped.md)). The mode never changes while the main
   screen plays.
@@ -149,7 +152,11 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   the counters row (`TM-4`).
 - **Action row**, left to right. Pattern adds Polyrhythm before Volume
   ([ADR-0015](../adr/0015-polyrhythm-button-in-action-row.md)):
-  - **Save** (`PR-1`) stores the current music and practice settings as a preset.
+  - **Save** (`PR-1`) stores the current music and practice settings as a preset. With no preset
+    loaded, the name is worked out from the tempo and the beats (1.11). With one loaded, the name
+    starts as its name: keeping it replaces that preset at once, and a snackbar offers Undo, which
+    puts the old version back; typing another makes a new preset (1.11.1, 1.11.1.1). The preset keeps its id, so it stays in its setlists. A preset counts as
+    loaded until another is loaded, Reset is pressed or it is deleted.
   - **Reset** (`MO-5`) returns the active mode's pattern to its default. In standard mode, that is
     the standard pattern: accent on beat 1, the rest normal. In advanced mode, it is the same standard
     pattern: both modes share one pattern type (DOMAIN.md §5.2). Tempo, volume,
@@ -467,7 +474,10 @@ buffer delays the start, never the spacing of the clicks.
 
 Presets and setlists are the two tabs of Library (§2.2; screens 10 and 11). Shared behaviour:
 
-- A "Create new…" row sits at the top of each list.
+- **Creating.** Each list has a + button at the bottom right, over the list: in Presets it opens the
+  preset editor as New preset (4.3.3), in Setlists the setlist editor (4.4). Presets are also made
+  with Save on the Metronome and Pattern tabs (1.11) and with Create new preset in the setlist
+  editor (4.4). The + goes while selecting.
 - Swipe to delete, including the **last** item, with undo via snackbar.
 - Overflow menu per row: edit, copy, delete — not inline icons.
 - Multi-select for bulk delete.

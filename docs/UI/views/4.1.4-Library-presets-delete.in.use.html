@@ -29,6 +29,7 @@ button{font-family:inherit;cursor:pointer}
 <mt-preset-row name="Waltz practice" bpm="120" beats-per-bar="3" mode="metronome"></mt-preset-row>
 </div>
 
+<mt-add-button label="Add preset"></mt-add-button>
 <mt-bottom-bar active="library" style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"></mt-bottom-bar>
 <mt-dialog id='dudlg' heading="Funk groove is in 2 setlists" icon="warning" buttons="Cancel, Delete" primary="Delete">
 <div id='dutxt'>Deleting it also takes it out of <b style="color: #f2f2f2; font-weight: 500">With the band</b> and <b style="color: #f2f2f2; font-weight: 500">Song for Concert 1</b>.</div>
@@ -46,6 +47,7 @@ button{font-family:inherit;cursor:pointer}
   }
   if (hash === "#several") {
     document.querySelector("mt-top-tabs").outerHTML = `<mt-selection-bar count="2"></mt-selection-bar>`;
+    document.querySelector("mt-add-button").remove();   // the + goes while selecting (4.1.2)
     document.querySelectorAll("mt-preset-row").forEach(r => r.setAttribute("select", ["Funk groove", "Waltz practice"].includes(r.getAttribute("name")) ? "on" : "off"));
     const dialog = document.getElementById("dudlg");
     dialog.setAttribute("heading", "2 presets are in setlists");

@@ -127,7 +127,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| PR-1 | Save preset | Save button in the main screen's action row stores the current music and practice settings (tempo, metre, subdivision, accents, mode, count-in, tempo trainer/timer settings) under a name. Sound, volume, mixer and pan are global and not saved in a preset. | P1 |
+| PR-1 | Save preset | Save button in the main screen's action row stores the current music and practice settings (tempo, metre, subdivision, accents, mode, count-in, tempo trainer/timer settings) under a name. With a preset loaded, keeping its name replaces it, with Undo; another name makes a new one. Sound, volume, mixer and pan are global and not saved in a preset. | P1 |
 | PR-3 | Setlists | Ordered collections of presets, played one after another. | P1 |
 | PR-4 | Live mode | Tap a setlist name to open gig view: large controls, back/forward stepping through items, current row highlighted, items tappable to jump, and nothing more: Live mode edits no preset and no item, only the pause between items (`TM-10`); the setlist is edited in Library. | P1 |
 | PR-5 | Navigation | A Library tab in the bottom bar. On phones, Presets and Setlists are two tabs at the top of Library; on large screens, a permanent setlist panel. | P1 |
@@ -224,6 +224,9 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Sound: per preset or global | **Global.** Sound set, custom sound, My sets, mixer, volume and pan apply to the whole app; a preset keeps the music and the practice settings. | [PREFERENCES.md](PREFERENCES.md) |
 | Deleting a preset that a setlist uses | **Asks, names the setlists, then takes it out of them** and deletes it, with Undo. Not blocked. | [ADR-0033](adr/0033-deleting-a-preset-in-use-takes-it-out-of-its-setlists.md) |
 | Pause and the stop-after countdown on the main screen | **Pause in the timer button's place, and ▶ there while paused; Stop in the centre. What is left of the timer under it**, after a small hourglass, "1:30" or "12 bars"; a tap on it does nothing. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
+| Save with a preset loaded | **Keeping its name replaces it at once, with Undo** in a snackbar, as Reset and Delete; another name makes a new preset. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
+| Bottom bar on screens that open on top | **None.** The editors, Live mode, Export, Help, About and the Preferences screens have ← Back and the back gesture. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
+| A + button in Presets | **Yes, as in Setlists.** It opens the preset editor as New preset; Save on the main screen and Create new preset in the setlist editor make presets too. | [UI-SPEC.md §5](UI/UI-SPEC.md) |
 | Editing from Live mode | **None but the pause between items.** A tap on a row jumps to it; no long-press edit and no ⋮ menu. Presets and items are edited in Library; the pause is in both the Setlist sheet and the setlist editor. | [UI-SPEC.md §6](UI/UI-SPEC.md) |
 | Two presets, or two setlists, with the same name | **Not allowed.** A taken name cannot be saved; copies and imports get " (2)". A setlist may be empty. | [ADR-0034](adr/0034-preset-and-setlist-names-are-unique.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |
