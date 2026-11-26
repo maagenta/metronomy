@@ -130,7 +130,6 @@ sound.
 | [`bar_counter_reset_bars`](PREFERENCES.md#bar-and-beat-counters) | int | 0 – 999; 0 = never | 0 |
 | [`show_elapsed_time`](PREFERENCES.md#elapsed-time) | bool | | false |
 | [`keep_counters_after_stop`](PREFERENCES.md#keep-after-stop) | bool | | false |
-| [`theme`](PREFERENCES.md#theme) | enum | `SYSTEM` · `LIGHT` · `DARK` | `SYSTEM` |
 | **Playback** | | | |
 | [`max_bpm`](PREFERENCES.md#maximum-bpm) | int | 300 – 900 | 300 |
 | [`start_on_tap_tempo`](PREFERENCES.md#start-on-tap-tempo) | bool | | true |

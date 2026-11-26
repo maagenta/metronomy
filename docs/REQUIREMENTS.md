@@ -76,7 +76,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | VI-3 | Animation cutoff | Preference to hide the animation above a user-set BPM threshold (slider; default 300). | P2 |
 | VI-4 | Full-screen flash | Preference to flash the background of the whole screen with the clicks, under the controls, which stay visible. The user picks which of the three sounds flash — accent, beat, subdivision — and a colour for each, the same colours as the beat lights and the grid rows. It must work in live mode too. | P2 |
 | VI-5 | Silent operation | Sound can be muted entirely and the app used on visual cues alone. | P0 |
-| VI-6 | Light & dark themes | Material 3 theming, dynamic colour, follows system setting. | P1 |
+| VI-6 | Dark theme | The app is dark only, with its own palette: no light theme, no Theme preference and no dynamic colour ([ADR-0035](adr/0035-dark-theme-only.md)). | P1 |
 | VI-7 | Large-font support | Layout survives "large"/"huge" system font sizes. | P2 |
 | VI-8 | Hide controls | The chevron under the tempo marking hides the stats row, the tempo trainer, the timer and the action row, leaving Play or Stop alone in the centre and the lights, counters and tempo larger; the chevron brings them back (UI-SPEC §2.2). | P2 |
 
@@ -233,6 +233,8 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Beat animation | **A line under the lights, with a ball that crosses it once per beat.** A switch in Preferences > Visuals, off by default; Metronome tab only. | [PREFERENCES.md](PREFERENCES.md#beat-animation) |
 | Reset | **A tap resets the pattern; holding it 1.5 s, until its ring fills, resets the tempo too**, to 120 BPM, the default tempo. Undo either way. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Shape of the Menu tab | **Two top tabs**: General (Import, Export, Help, About) and Preferences, the sound rows included; no Sounds entry and no Sound settings screen. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
+| Light theme | **None, now or later.** Dark only, with the app's own colours; no Theme preference. | [ADR-0035](adr/0035-dark-theme-only.md) |
+| Licence | **Apache-2.0**, confirmed. | [ADR-0013](adr/0013-open-source-and-licensing.md) |
 | Editing from Live mode | **None but the pause between items.** A tap on a row jumps to it; no long-press edit and no ⋮ menu. Presets and items are edited in Library; the pause is in both the Setlist sheet and the setlist editor. | [UI-SPEC.md §6](UI/UI-SPEC.md) |
 | Two presets, or two setlists, with the same name | **Not allowed.** A taken name cannot be saved; copies and imports get " (2)". A setlist may be empty. | [ADR-0034](adr/0034-preset-and-setlist-names-are-unique.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |
@@ -255,5 +257,5 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 ## Open questions
 
 1. **Tablet and landscape layouts** — v1 or deferred? Specified in UI-SPEC.md §2.3–2.4 either way.
-2. **Licence** — Apache-2.0 is the working default ([ADR-0013](adr/0013-open-source-and-licensing.md)).
-   Free to change until the first outside contribution; costly afterwards.
+2. ~~**Licence**~~ — Resolved: Apache-2.0, confirmed on 2026-11-26
+   ([ADR-0013](adr/0013-open-source-and-licensing.md)).

@@ -27,7 +27,7 @@ New files follow the names already in this folder:
 - `-` separates levels and `.` separates words within a level: `1.5-Main-buttons.hidden.html` is
   the *buttons hidden* state of `1`, the Metronome tab.
 - The first level is the area: `Main` (Metronome tab), `Patterns` (Pattern tab), `Library`,
-  `Menu`, `Onboarding`, `System`. A layout or a theme goes last: `-landscape`, `-light`.
+  `Menu`, `Onboarding`, `System`. A layout goes last: `-landscape`.
 - Every file is prefixed with its row ID in the map, so it sorts with the tree and can be found
   from it: `1.4-Main-counters.html` is row 1.4. Files with no row, such as the fonts in `assets/`,
   `components/components.js` and `components/subcomponents/subcomponents.js`, have no prefix.
@@ -40,7 +40,7 @@ New files follow the names already in this folder:
   attribute, as `bpm`, `bar` and `beat` already are. A state that moves or adds blocks gets its
   own file.
 
-Every mockup so far uses a 390 × 844 artboard in the dark theme.
+Every mockup uses a 390 × 844 artboard in the dark theme, the only one (ADR-0035).
 
 ## Map
 
@@ -251,7 +251,7 @@ Views
 ├── 7  System
 │   ├── 7.1  notification ....................... ✓ 7.1-System-notification.html (#paused, #live, #off, #lock)
 │   └── share sheet · file picker · MIDI picker · permission · icon
-└── 8  Layouts: phone landscape · tablet · split screen · light theme · large font · long text
+└── 8  Layouts: phone landscape · tablet · split screen · large font · long text
 ```
 
 ---
@@ -405,7 +405,7 @@ All drawn: 0.6.3 in its view (5.1.5), the others as components.
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
 | 0.8.1 | Text field | ✓ `0.8.1-Text.field.js` | 1.11, 4.3, 4.3.1, 4.3.2, 4.4, 5.2.1.1, 5.2.2.1, 5.2.10 | `PR-1`, `PR-3` | A one-line field with its label on the top edge; a `helper` line or an `error` (red) under it; `focused` draws the blue edge; `placeholder` for an empty one; `surface` the colour behind the label inside a dialog; `numeric` the number keyboard and `suffix` a word at the right (5.2.10). The name of a preset or a setlist. |
-| 0.8.2 | Radio list | ✓ `0.8.2-Radio.list.js` | 5.1.3, 5.2.1, 5.2.8 | `EN-2`, `VI-6`, `BG-9`, `SN-6`, `SN-8`, `EX-3` | The options of a single-choice dialog, one row each with a round mark, the chosen one in blue; a tap chooses and closes. A small `note` under it; it scrolls past about seven rows (MIDI channel).. With `more`, the options it names end with ⋮ (0.0.4): the user's own sets in 5.2.1 |
+| 0.8.2 | Radio list | ✓ `0.8.2-Radio.list.js` | 5.1.3, 5.2.1, 5.2.8 | `EN-2`, `BG-9`, `SN-6`, `SN-8`, `EX-3` | The options of a single-choice dialog, one row each with a round mark, the chosen one in blue; a tap chooses and closes. A small `note` under it; it scrolls past about seven rows (MIDI channel).. With `more`, the options it names end with ⋮ (0.0.4): the user's own sets in 5.2.1 |
 | 0.8.3 | Slider field | ✓ `0.8.3-Slider.field.js` | 5.2.9 | `TP-1`, `VI-3` | The value large in blue over a slider (0.0.15), with the lowest and highest value at its ends; `max-label` replaces the top, and the value, with a word (Never). A small `note` under it. |
 | 0.8.4 | Latency control | ✓ `0.8.4-Latency.control.js` | 5.2.3 | `EN-5` | The name of the active output, the offset large, and a slider (0.0.15) from −200 to +500 ms with a Play button (0.0.7) beside it, so the click sounds while it is adjusted. It edits that output's offset only. |
 | 0.8.5 | Colour row | ✓ `0.8.5-Colour.row.js` | 5.2.4, 5.2.4.1 | `VI-4`, `ME-5` | Accent, Beat or Subdivision, and the chosen colour at the right as its name and a swatch (0.0.18). A tap opens the palette. |
@@ -547,7 +547,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.2.7.1 | Learn | State | ✓ `5.2.7.1-Menu-Preferences-midi-learn.html` | `EX-3` · P3 | Waiting for the next Note On or CC. |
 | 5.2.7.2 | Channel | Dialog | ✓ `5.2.7.2-Menu-Preferences-midi-channel.html` | `EX-3` · P3 | All, or one of 1 to 16, in the single-choice dialog of 5.2.8. |
 | 5.2.7.3 | MIDI off | State | ✓ `5.2.7.3-Menu-Preferences-midi-off.html` | `EX-3` · P3 | Use MIDI off, the default: a line says what it is for, and the rest is greyed out, keeping its values. |
-| 5.2.8 | Single choice | Dialog | ✓ `5.2.8-Menu-Preferences-choice.html` | `EN-2`, `VI-6`, `BG-9`, `SN-6`, `SN-8`, `EX-3` · P1 | One template for Panning, Audio buffer, Vibration, Vibration strength, Theme and Tablet orientation, and the MIDI channel (5.2.7.2). Audio buffer adds one line: a larger buffer delays the start, never the spacing. |
+| 5.2.8 | Single choice | Dialog | ✓ `5.2.8-Menu-Preferences-choice.html` | `EN-2`, `BG-9`, `SN-6`, `SN-8`, `EX-3` · P1 | One template for Panning, Audio buffer, Vibration, Vibration strength and Tablet orientation, and the MIDI channel (5.2.7.2). Audio buffer adds one line: a larger buffer delays the start, never the spacing. |
 | 5.2.9 | Slider | Dialog | ✓ `5.2.9-Menu-Preferences-slider.html` | `TP-1`, `VI-3` · P0 | Maximum BPM, 300–900; Animation cutoff, whose top reads "Never". Both move in steps of 10. |
 | 5.2.10 | Number | Dialog | ✓ `5.2.10-Menu-Preferences-number.html` | `TM-8` · P2 | The bar counter reset, 0 to 999 bars; a line says that 0 means never. An empty or invalid entry is rejected and the old value kept. |
 | 5.2.11 | Flash warning | Dialog | ✓ `5.2.11-Menu-Preferences-flash.warning.html` | `VI-4` · P2 | The photosensitivity warning, every time the flash is turned on. Cancel leaves it off. |
@@ -575,14 +575,14 @@ Android draws these. Only the notification has content of ours to design.
 | 7.5 | Notification permission | System | — | `BG-1` · P0 | Android 13 and later, asked at the right moment ([ADR-0008](../../adr/0008-foreground-service-playback.md)), most likely the first Play. |
 | 7.6 | Icon and splash | Asset | — | `DI-6` · P0 | Our own launcher icon, which Android 12 and later also shows on the splash screen. |
 
-## 8. Layouts and themes
+## 8. Layouts
 
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
 | 8.1 | Phone landscape | Layout | `8.1-Main-landscape.html`, `8.1-Patterns-landscape.html`, `8.1-Library-live-landscape.html` | `BG-9` · P1 | Two columns: visuals and transport on the left, tempo and stats on the right, the lights at the top (UI-SPEC §2.3, provisional). |
 | 8.2 | Tablet | Layout | `8.2-Tablet-landscape.html`, `8.2-Tablet-portrait.html` | `BG-9`, `PR-5` · P1 | Setlists · metronome · presets in landscape; no presets panel in portrait. To be redone around the bottom bar (UI-SPEC §12.9). |
 | 8.3 | Split screen | Layout | — | `BG-8` · P3 | A half-height window. 1.5 is close to what fits. |
-| 8.4 | Light theme | Theme | `8.4-<file>-light.html` | `VI-6` · P1 | Every mockup so far is dark. Dynamic colour applies on Android 12 and later (PREFERENCES §3, Theme). Which views get a light version is open (N9). |
+| 8.4 | ~~Light theme~~ | — | — | `VI-6` | Dropped: the app is dark only, now and later; no Theme preference and no dynamic colour (ADR-0035, N9). |
 | 8.5 | Largest font, 200 % display | Accessibility | — | `VI-7` · P2 | The main screen first: the readout, ±1 / ±5 and the stats row must not clip. |
 | 8.6 | Long translations | Localisation | — | `NF-7` · P2 | German and Russian labels on the stats row, the sheets and the preference rows. |
 
@@ -654,7 +654,7 @@ To settle one way or the other before building:
 
 ## 12. Open points
 
-UI-SPEC §12 items 2, 3, 4, 7, 9 and 10 are still open (item 1 is resolved). These
+UI-SPEC §12 item 9, tablet and landscape, is still open; the others are resolved. These
 are new, from the mockups:
 
 | # | Question | Blocks |
@@ -667,7 +667,7 @@ are new, from the mockups:
 | N6 | ~~Whether Presets gets a + button~~ Resolved: yes, as Setlists; it opens the preset editor as New preset (4.3.3) (UI-SPEC §5) | — |
 | N7 | ~~Live mode: long-press on a setlist row, and ⋮ beside Setlist~~ Resolved: a row only jumps; no long-press edit and no ⋮. The pause between items is edited in the Setlist sheet and in the setlist editor (4.4) (UI-SPEC §6) | — |
 | N8 | ~~How the rhythm editor opens, where Reset goes, Polyrhythm, what Mixer opens~~ Resolved: the chevron ∨ or a tap on the mini-grid; Reset at the top left (0.4.8); no Polyrhythm, which stays in the Pattern tab; Mixer opens Volume & mixer (3.3) (UI-SPEC §4.1) | — |
-| N9 | Light theme: every view, or a few reference views | 8.4 |
+| N9 | ~~Light theme: every view, or a few reference views~~ Resolved: no light theme at all ([ADR-0035](../../adr/0035-dark-theme-only.md)) | — |
 | N10 | ~~Where the stop-after countdown goes while playing~~ Resolved: under Pause, in blue after a small hourglass, "1:30" or "12 bars"; a tap does nothing (1.2, UI-SPEC §2.2) | — |
 | N11 | ~~Where Live mode shows the stop-after countdown~~ Resolved: it shows none, and the timer moves on to the next item (`TM-7`) | — |
 | N12 | ~~How the grid is edited inside the preset editor~~ Resolved: a tap on its mini-grid opens the rhythm editor over it, full screen with ← (4.3.1.1) | — |

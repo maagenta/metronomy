@@ -253,7 +253,7 @@ engine's ([ADR-0020](../adr/0020-live-mode-switches-presets-in-one-run.md)).
   the one that is coming, so ⏮ goes to the item that has just ended and ⏭ skips the one that is
   waiting.
 - **Display.** What is left of the pause takes the place of Beat's value, as the
-  count-in does, under the label Next in, always as mm:ss (00:05, 03:00), in a smaller type so that it fits the column; its colour is open. Bar, Beat and the song time are those
+  count-in does, under the label Next in, always as mm:ss (00:05, 03:00), in a smaller type so that it fits the column, in blue, set apart from the count-in's yellow (view 4.5.8). Bar, Beat and the song time are those
   of the item that follows, 1 and 00:00. The setlist time stands still.
 - **Pause** freezes the count. **Play** after that does not resume it: it starts the marked item
   at once, with its count-in. This is the one place where Play after a pause does not continue
@@ -622,10 +622,10 @@ app switching, process death and returning from a sheet must all be lossless. Mo
 state bugs are "a second copy of the truth went stale".
 
 ### Theming
-Material 3, dynamic colour on Android 12+, light / dark / system (`VI-6`). The three sound
-colours — accent, beat, subdivision — are the user's choice
-([PREFERENCES.md](../PREFERENCES.md#sound-colours)), each tuned for light and dark themes;
-colour is never the only signal.
+Material 3, dark only, with the app's own palette and no dynamic colour (`VI-6`,
+[ADR-0035](../adr/0035-dark-theme-only.md)). The three sound colours — accent, beat,
+subdivision — are the user's choice ([PREFERENCES.md](../PREFERENCES.md#sound-colours)), tuned
+for the dark theme; colour is never the only signal.
 
 ### Accessibility
 - Minimum touch target 48 dp — including beat lights from 8 beats per bar, which is why the

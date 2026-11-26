@@ -275,7 +275,7 @@ switches, each opening a palette.
   normal beats), rows A, B and C of the advanced grid, and the screen flash.
 - The palette is a fixed set of named colours ([DATA-FORMAT.md §3](DATA-FORMAT.md#3-preferences-datastore-proto)).
   Names are stored, not raw colour values, so TalkBack can announce them and each colour can be
-  tuned for the light and dark themes. Two sounds may share a colour; the beat lights still
+  tuned for the dark theme, the only one ([ADR-0035](adr/0035-dark-theme-only.md)). Two sounds may share a colour; the beat lights still
   differ in shape (`NF-6`).
 - **Why these defaults:** orange and yellow are the colours the screens are drawn in, so an accented
   beat looks the same in the lights, in row A of the grid and in the flash; green sets the
@@ -390,14 +390,6 @@ group of Preferences, after Elapsed time.
 - Has no visible effect while the counters and the elapsed time are all off.
 - **Why this default:** off, because a stopped metronome showing zeros is the simplest reading:
   nothing on screen belongs to a session that has ended.
-
-### Theme
-
-**Keys** `theme` · **Requirement** `VI-6` · **Control** three-way choice: System, Light, Dark.
-
-- System follows Android's dark-theme setting and changes with it.
-- Dynamic colour is used on Android 12 and later with every option; there is no separate switch.
-- **Why this default:** the user has already chosen light or dark for the phone.
 
 ---
 

@@ -1,6 +1,6 @@
 // 0.0.18 Colours: ${mt.swatch({ colour: "red" })}
 // The seven named colours of Sound colours (PREFERENCES, DATA-FORMAT §3), and a round swatch of one.
-// mt.colours has the name shown and the colour, light and dark themes tuned alike in the mock.
+// mt.colours has the name shown and the colour, tuned for the dark theme, the only one (ADR-0035).
 //   colour  red | orange | yellow | green | blue | purple | white.
 //   size    the swatch's diameter in px (default 28).
 //   style   added to the swatch's own style.

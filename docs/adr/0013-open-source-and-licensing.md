@@ -1,6 +1,6 @@
 # ADR-0013 — Open source, licensing, and asset provenance
 
-- **Status:** Accepted, except the specific licence (see §Decision)
+- **Status:** Accepted; the licence, Apache-2.0, confirmed on 2026-11-26
 - **Date:** 2026-10-13
 - **Amended:** 2026-11-13 — the built-in sound sets ship as Ogg Vorbis, not WAV, decoded at load
   with stb_vorbis ([ADR-0026](0026-sound-sets-ogg-vorbis.md)). They are still rendered by our own
@@ -23,7 +23,7 @@ legitimately be copied?**
 
 ### 1. Licence
 
-**Apache-2.0** for the whole repository, as the working default.
+**Apache-2.0** for the whole repository, confirmed on 2026-11-26 (it was the working default until then).
 
 It is permissive, carries an explicit patent grant that MIT lacks, and is what the Android
 ecosystem is already licensed under (AndroidX, the Kotlin standard library), so there is no

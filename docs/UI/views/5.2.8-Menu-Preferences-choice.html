@@ -11,12 +11,12 @@ button{font-family:inherit;cursor:pointer}
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 5.2.8 Single choice: the one template of Panning, Audio buffer, Vibration, Vibration strength, Theme and
+<!-- 5.2.8 Single choice: the one template of Panning, Audio buffer, Vibration, Vibration strength and
      Tablet orientation; the MIDI channel uses it too, from the MIDI screen (5.2.7.2). A tap on a row of Preferences opens it over the screen, with the row's
      name as its title and its options as a radio list: a tap on an option chooses it and closes the
      dialog, so it has no buttons, and Back or a tap outside closes it with nothing changed. The file
      draws Audio buffer, which adds one line (a larger buffer delays the start, never the spacing of the
-     clicks) and applies at the next start. Open it with #panning, #vibration, #strength, #theme or #tablet to see the others. Minimum is offered only where the app can count dropouts. -->
+     clicks) and applies at the next start. Open it with #panning, #vibration, #strength or #tablet to see the others. Minimum is offered only where the app can count dropouts. -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
 
 <mt-top-tabs tabs="General, Preferences" selected="Preferences"></mt-top-tabs>
@@ -44,7 +44,6 @@ button{font-family:inherit;cursor:pointer}
 <mt-preference-row label="Reset bar counter" detail="Bars before the counter restarts" value="Never"></mt-preference-row>
 <mt-preference-row label="Elapsed time" detail="Time played, beside the counters" switch="off"></mt-preference-row>
 <mt-preference-row label="Keep after stop" detail="Time, bar and beat keep their values" switch="off"></mt-preference-row>
-<mt-preference-row label="Theme" value="System"></mt-preference-row>
 <mt-group-header label="Playback"></mt-group-header>
 <mt-preference-row label="Maximum BPM" value="300"></mt-preference-row>
 <mt-preference-row label="Start on tap tempo" switch="on"></mt-preference-row>
@@ -75,7 +74,6 @@ const others = {
   panning: ["Panning", "Panning", "Left, Center, Right", "Center", "Panning", ""],
   vibration: ["Vibration", "Vibration", "Off, With sound, Vibration only", "Off", "Vibration", ""],
   strength: ["Vibration strength", "Vibration strength", "Light, Medium, Strong", "Strong", "Vibration strength", ""],
-  theme: ["Theme", "Theme", "System, Light, Dark", "System", "Theme", ""],
   tablet: ["Tablet orientation", "Tablet orientation", "Automatic, Portrait, Landscape", "Automatic", "Tablet orientation", ""],
 }[location.hash.slice(1)];
 if (others) {
