@@ -131,7 +131,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 | PR-1 | Save preset | Save button in the main screen's action row stores the current music and practice settings (tempo, metre, subdivision, accents, mode, count-in, tempo trainer/timer settings) under a name. With a preset loaded, keeping its name replaces it, with Undo; another name makes a new one. Sound, volume, mixer and pan are global and not saved in a preset. | P1 |
 | PR-3 | Setlists | Ordered collections of presets, played one after another. | P1 |
 | PR-4 | Live mode | Tap a setlist name to open gig view: large controls, back/forward stepping through items, current row highlighted, items tappable to jump, and nothing more: Live mode edits no preset and no item, only the pause between items (`TM-10`); the setlist is edited in Library. | P1 |
-| PR-5 | Navigation | A Library tab in the bottom bar. On phones, Presets and Setlists are two tabs at the top of Library; on large screens, a permanent setlist panel. | P1 |
+| PR-5 | Navigation | A Library tab in the bottom bar. Presets and Setlists are two tabs at the top of Library, on large screens too: no permanent setlist panel ([ADR-0036](adr/0036-portrait-only-centred-column-on-large-screens.md)). | P1 |
 | PR-6 | List management | Swipe to delete items from setlists (incl. the last item); copy presets and setlists; bulk delete; edit/delete/copy actions in an overflow context menu; search when adding items; create a preset inline while editing a setlist. | P2 |
 | PR-8 | Scroll position | List scroll position survives app switching. | P3 |
 
@@ -147,7 +147,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 | BG-6 | Survives being killed | Sound must stop if the app is killed by OEM battery optimisation; service stays foregrounded when stopped via notification or pedal so it isn't reaped. | P1 |
 | BG-7 | Media button control | Respond to headphone/Bluetooth play-stop buttons; preference to disable. | P2 |
 | BG-8 | Split-screen | Works in multi-window. | P3 |
-| BG-9 | Orientation | Free rotation on all devices; dedicated phone landscape layout; tablet preference for forced portrait/landscape. State (incl. BPM multiplier) must survive rotation and lock/unlock. | P1 |
+| BG-9 | Orientation | Phones portrait only. Large screens (smallest width ≥ 600 dp) turn freely and show the portrait layout in a centred column; no landscape or tablet layout of its own and no orientation preference ([ADR-0036](adr/0036-portrait-only-centred-column-on-large-screens.md)). State (incl. BPM multiplier) must survive rotation, resizing and lock/unlock. | P1 |
 
 ## 11. External control
 
@@ -234,6 +234,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Reset | **A tap resets the pattern; holding it 1.5 s, until its ring fills, resets the tempo too**, to 120 BPM, the default tempo. Undo either way. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Shape of the Menu tab | **Two top tabs**: General (Import, Export, Help, About) and Preferences, the sound rows included; no Sounds entry and no Sound settings screen. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Light theme | **None, now or later.** Dark only, with the app's own colours; no Theme preference. | [ADR-0035](adr/0035-dark-theme-only.md) |
+| Landscape and tablet layouts | **None in this version.** Phones are portrait only; large screens turn, as Android 16 requires, and show the portrait layout in a centred column; no Tablet orientation preference. | [ADR-0036](adr/0036-portrait-only-centred-column-on-large-screens.md) |
 | Licence | **Apache-2.0**, confirmed. | [ADR-0013](adr/0013-open-source-and-licensing.md) |
 | Editing from Live mode | **None but the pause between items.** A tap on a row jumps to it; no long-press edit and no ⋮ menu. Presets and items are edited in Library; the pause is in both the Setlist sheet and the setlist editor. | [UI-SPEC.md §6](UI/UI-SPEC.md) |
 | Two presets, or two setlists, with the same name | **Not allowed.** A taken name cannot be saved; copies and imports get " (2)". A setlist may be empty. | [ADR-0034](adr/0034-preset-and-setlist-names-are-unique.md) |
@@ -256,6 +257,8 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 
 ## Open questions
 
-1. **Tablet and landscape layouts** — v1 or deferred? Specified in UI-SPEC.md §2.3–2.4 either way.
+1. ~~**Tablet and landscape layouts**~~ — Resolved: none in this version; phones portrait only,
+   large screens the portrait layout in a centred column, on 2026-11-26
+   ([ADR-0036](adr/0036-portrait-only-centred-column-on-large-screens.md)).
 2. ~~**Licence**~~ — Resolved: Apache-2.0, confirmed on 2026-11-26
    ([ADR-0013](adr/0013-open-source-and-licensing.md)).

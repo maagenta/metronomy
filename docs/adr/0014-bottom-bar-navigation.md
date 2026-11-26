@@ -29,7 +29,7 @@ The design guide, [`UI/views/1-Main.html`](../UI/views/1-Main.html), drops the t
 - Mute takes two taps (Volume, then the switch), and the flash has no main-screen shortcut. These are trade-offs of this layout. UI-SPEC.md §12 (items 6 and 8) keeps them open to revisit.
 - Dropping the wheel removes the drag gesture for fast tempo changes. The ±1 / ±5 buttons and the slider take its role. UI-SPEC.md §12 (item 6) asks for confirmation.
 - Metronome and Pattern share one state, so switching tabs changes one field. The selected Library tab is part of that screen's `UiState` ([ADR-0007](0007-compose-single-source-of-truth.md)).
-- The tablet and landscape layouts were designed around the top bar and must be redone for this one (UI-SPEC.md §12, item 9).
+- The tablet and landscape layouts were designed around the top bar and must be redone for this one (UI-SPEC.md §12, item 9). *Settled 2026-11-26:* there are none; the portrait layout, bottom bar included, sits in a centred column on wide windows ([ADR-0036](0036-portrait-only-centred-column-on-large-screens.md)).
 - Not decided here: where the beat animation goes, the tempo % buttons, the scope of Reset, and how beats and clicks are changed (UI-SPEC.md §12).
 
 ## Alternatives considered

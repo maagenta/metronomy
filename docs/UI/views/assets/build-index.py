@@ -15,9 +15,9 @@ HERE = Path(__file__).resolve().parent
 VIEWS = HERE.parent
 TREE = (VIEWS / "views.md").read_text(encoding="utf-8")
 
-# Hashes a line abbreviates ("#panning … #tablet"): the full list, from the view's own comment.
+# Hashes a line abbreviates ("#panning … #strength"): the full list, from the view's own comment.
 SPELLED_OUT = {
-    "5.2.8-Menu-Preferences-choice.html": ["#panning", "#vibration", "#strength", "#tablet"],
+    "5.2.8-Menu-Preferences-choice.html": ["#panning", "#vibration", "#strength"],
 }
 
 SECTIONS = {

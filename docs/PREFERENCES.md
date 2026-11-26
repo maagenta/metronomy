@@ -592,15 +592,11 @@ keeps its values.
 
 ## 6. Layout
 
-### Tablet orientation
-
-**Keys** `tablet_orientation` · **Requirement** `BG-9` · **Control** three-way choice: Automatic,
-Portrait, Landscape. Shown only on tablets (smallest width ≥ 600 dp).
-
-- Portrait or Landscape locks the whole app to that orientation; Automatic follows the device.
-- Phones always rotate freely and ignore the stored value.
-- **Why this default:** free rotation is what Android does everywhere else; locking is for a
-  tablet on a music stand.
+No preferences, and no Layout group in the Preferences screen. The orientation is not a setting:
+phones are portrait only, and large screens turn freely, as Android 16 requires, with the portrait
+layout in a centred column (`BG-9`,
+[ADR-0036](adr/0036-portrait-only-centred-column-on-large-screens.md)). The *Tablet orientation*
+preference and its key `tablet_orientation` are gone; a stored value is ignored.
 
 ---
 

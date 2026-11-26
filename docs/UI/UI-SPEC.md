@@ -186,14 +186,17 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 
 ### 2.3 Phone landscape
 
-Not in the guide, so this is provisional (§12). Two columns: visuals and transport on the left,
-tempo controls and stats on the right. Beat lights stay at the **top** of the screen, not beside the
-controls.
+None. Phones are portrait only and do not turn
+([ADR-0036](../adr/0036-portrait-only-centred-column-on-large-screens.md), `BG-9`).
 
-### 2.4 Tablet
+### 2.4 Tablets and wide windows
 
-Not in the guide, so this is provisional (§12). Three panes: setlists left · metronome centre ·
-presets right. Preference forces portrait or landscape (`BG-9`). No presets panel in portrait.
+No layout of their own. From a smallest width of 600 dp the app turns freely, as Android 16
+requires, and on any window wider than the column, split screen included, it is the portrait
+layout in a **centred column, at most 480 dp wide**, with the background colour on each side.
+Every screen, the bottom bar, the sheets and the dialogs stay inside the column. Library keeps its
+two tabs; there is no setlist panel (`PR-5`). 480 dp is a starting value, to be checked on the test
+tablet ([ADR-0036](../adr/0036-portrait-only-centred-column-on-large-screens.md)).
 
 ---
 
@@ -671,8 +674,8 @@ its control and its edge cases are defined there; names, types and defaults in
 - The counters are rows of the Visuals group: Beat counter, Bar counter, Reset bar counter, then
   Elapsed time and Keep after stop. Reset bar counter shows its value — "Never" for 0 — and opens
   a number dialog.
-- A row that does not apply to the device is hidden, not disabled — tablet orientation on a
-  phone, vibration on a device without a vibration motor.
+- A row that does not apply to the device is hidden, not disabled — vibration on a device without
+  a vibration motor.
 - Long-press on any row explains it (`SE-3`).
 
 ---
@@ -747,7 +750,8 @@ Open questions this spec does not decide yet:
    resets the tempo too, to 120 BPM; Undo either way (§2.2).
 8. ~~**Mute and flash.**~~ Resolved: no shortcut on the main screen. Mute is in the Volume sheet,
    one tap away, and the flash switch in Preferences (`SN-5`, `VI-4`).
-9. **Tablet and landscape.** The guide covers phone portrait only. §2.3 and §2.4 must be redone to
-   fit the bottom bar.
+9. ~~**Tablet and landscape.**~~ Resolved: phones are portrait only; large screens and wide
+   windows show the portrait layout in a centred column; no landscape or tablet layout (§2.3,
+   §2.4, [ADR-0036](../adr/0036-portrait-only-centred-column-on-large-screens.md)).
 10. ~~**Setlist time in live mode.**~~ Resolved: beside the song time, in the counters row of the
     beat display, its value in grey (§6, view 4.5).

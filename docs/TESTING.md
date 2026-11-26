@@ -250,7 +250,7 @@ it is measurable by eye.
 |---|---|---|
 | Reference | one current Pixel | baseline, low latency path |
 | Must pass | one mid-range Samsung, one budget device ≤ 4 GB RAM | the glitch cases |
-| Must pass | one tablet | layouts (`BG-9`) |
+| Must pass | one tablet | the centred column in both orientations, and its 480 dp width (`BG-9`) |
 | Smoke | emulator, API 26 and current | min and max SDK |
 
 Budget devices are not optional. Audio bugs are often device-specific (a first beat muffled on one budget phone).

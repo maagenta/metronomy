@@ -40,7 +40,8 @@ Concretely:
 - The Presets and Setlists tabs of Library are one screen too. The selected tab is part of its
   `UiState`, saved through its `SavedStateHandle`, so rotation and process death keep it.
 - Adaptive layouts (phone portrait/landscape, tablet three-pane — `BG-9`) are a function of
-  window size class, not three parallel XML trees.
+  window size class, not three parallel XML trees. *Amended 2026-11-26:* one layout only, portrait,
+  in a centred column on wide windows ([ADR-0036](0036-portrait-only-centred-column-on-large-screens.md)).
 - Theming, dynamic colour and dark mode (`VI-6`) come from one `MaterialTheme`.
 - Compose screenshot tests give cheap visual regression coverage (TESTING.md §8).
 - Cost: the beat animation must be written with care to stay off the recomposition path.

@@ -27,7 +27,7 @@ New files follow the names already in this folder:
 - `-` separates levels and `.` separates words within a level: `1.5-Main-buttons.hidden.html` is
   the *buttons hidden* state of `1`, the Metronome tab.
 - The first level is the area: `Main` (Metronome tab), `Patterns` (Pattern tab), `Library`,
-  `Menu`, `Onboarding`, `System`. A layout goes last: `-landscape`.
+  `Menu`, `Onboarding`, `System`. A layout goes last, after the view it changes.
 - Every file is prefixed with its row ID in the map, so it sorts with the tree and can be found
   from it: `1.4-Main-counters.html` is row 1.4. Files with no row, such as the fonts in `assets/`,
   `components/components.js` and `components/subcomponents/subcomponents.js`, have no prefix.
@@ -40,7 +40,9 @@ New files follow the names already in this folder:
   attribute, as `bpm`, `bar` and `beat` already are. A state that moves or adds blocks gets its
   own file.
 
-Every mockup uses a 390 × 844 artboard in the dark theme, the only one (ADR-0035).
+Every mockup uses a 390 × 844 portrait artboard in the dark theme, the only one (ADR-0035).
+Phones are portrait only, and a wide window shows the same layout in a centred column, so
+there are no landscape or tablet versions (ADR-0036).
 
 ## Map
 
@@ -241,7 +243,7 @@ Views
 │   │   │   ├── 5.2.7.1 learn ................... ✓ 5.2.7.1-Menu-Preferences-midi-learn.html
 │   │   │   ├── 5.2.7.2 channel ................. ✓ 5.2.7.2-Menu-Preferences-midi-channel.html
 │   │   │   └── 5.2.7.3 off ..................... ✓ 5.2.7.3-Menu-Preferences-midi-off.html
-│   │   ├── 5.2.8 single choice ................. ✓ 5.2.8-Menu-Preferences-choice.html (#panning … #tablet)
+│   │   ├── 5.2.8 single choice ................. ✓ 5.2.8-Menu-Preferences-choice.html (#panning … #strength)
 │   │   ├── 5.2.9 slider ........................ ✓ 5.2.9-Menu-Preferences-slider.html (#cutoff, #never)
 │   │   ├── 5.2.10 number ....................... ✓ 5.2.10-Menu-Preferences-number.html (#error)
 │   │   ├── 5.2.11 flash warning ................ ✓ 5.2.11-Menu-Preferences-flash.warning.html
@@ -251,7 +253,7 @@ Views
 ├── 7  System
 │   ├── 7.1  notification ....................... ✓ 7.1-System-notification.html (#paused, #live, #off, #lock)
 │   └── share sheet · file picker · MIDI picker · permission · icon
-└── 8  Layouts: phone landscape · tablet · split screen · large font · long text
+└── 8  Layouts: wide window · split screen · large font · long text
 ```
 
 ---
@@ -405,7 +407,7 @@ All drawn: 0.6.3 in its view (5.1.5), the others as components.
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
 | 0.8.1 | Text field | ✓ `0.8.1-Text.field.js` | 1.11, 4.3, 4.3.1, 4.3.2, 4.4, 5.2.1.1, 5.2.2.1, 5.2.10 | `PR-1`, `PR-3` | A one-line field with its label on the top edge; a `helper` line or an `error` (red) under it; `focused` draws the blue edge; `placeholder` for an empty one; `surface` the colour behind the label inside a dialog; `numeric` the number keyboard and `suffix` a word at the right (5.2.10). The name of a preset or a setlist. |
-| 0.8.2 | Radio list | ✓ `0.8.2-Radio.list.js` | 5.1.3, 5.2.1, 5.2.8 | `EN-2`, `BG-9`, `SN-6`, `SN-8`, `EX-3` | The options of a single-choice dialog, one row each with a round mark, the chosen one in blue; a tap chooses and closes. A small `note` under it; it scrolls past about seven rows (MIDI channel).. With `more`, the options it names end with ⋮ (0.0.4): the user's own sets in 5.2.1 |
+| 0.8.2 | Radio list | ✓ `0.8.2-Radio.list.js` | 5.1.3, 5.2.1, 5.2.8 | `EN-2`, `SN-6`, `SN-8`, `EX-3` | The options of a single-choice dialog, one row each with a round mark, the chosen one in blue; a tap chooses and closes. A small `note` under it; it scrolls past about seven rows (MIDI channel).. With `more`, the options it names end with ⋮ (0.0.4): the user's own sets in 5.2.1 |
 | 0.8.3 | Slider field | ✓ `0.8.3-Slider.field.js` | 5.2.9 | `TP-1`, `VI-3` | The value large in blue over a slider (0.0.15), with the lowest and highest value at its ends; `max-label` replaces the top, and the value, with a word (Never). A small `note` under it. |
 | 0.8.4 | Latency control | ✓ `0.8.4-Latency.control.js` | 5.2.3 | `EN-5` | The name of the active output, the offset large, and a slider (0.0.15) from −200 to +500 ms with a Play button (0.0.7) beside it, so the click sounds while it is adjusted. It edits that output's offset only. |
 | 0.8.5 | Colour row | ✓ `0.8.5-Colour.row.js` | 5.2.4, 5.2.4.1 | `VI-4`, `ME-5` | Accent, Beat or Subdivision, and the chosen colour at the right as its name and a swatch (0.0.18). A tap opens the palette. |
@@ -532,7 +534,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.1.3 | Duplicate ids | Dialog | ✓ `5.1.3-Menu-general-duplicates.html` | `DP-2` · P2 | How many presets and setlists of the file are already in the library (same id); Add copies, the default, or Merge, which replaces them (DATA-FORMAT §4.6), with a line that says what each does. Cancel · Import. A copy, or any imported name already taken, gets " (2)" (ADR-0034). |
 | 5.1.4 | Import result | Dialog | ✓ `5.1.4-Menu-general-result.html` | `DP-2` · P2 | "Imported 12 presets and 2 setlists.", then "2 values were out of range and were adjusted." when there were any (DATA-FORMAT §4.5; #clean, none), or that a file from a newer version had parts skipped (§4.4, #newer); and how many names were taken and got " (2)" (ADR-0034). Close · Show in Library. |
 | 5.1.5 | Import error | Inline | ✓ `5.1.5-Menu-general-error.html` | `DP-3` · P1 | The inline error (0.6.3) under the Import row: the file's name, why, and "Nothing was imported." Not a Metronomy file or damaged; over 5 MB (#size); a broken reference (#reference); over the limits of presets or items (#limit). |
-| 5.2 | Preferences | Top tab | ✓ `5.2-Menu-Preferences.html` | `SE-1`, `SE-2` · P1 | Search; the groups Sound, Visuals, Playback, Controls and Layout; rows that show a value, a switch or ›. Rows that do not apply are hidden: tablet orientation on a phone, vibration without a motor, the sound rows in Vibration only. |
+| 5.2 | Preferences | Top tab | ✓ `5.2-Menu-Preferences.html` | `SE-1`, `SE-2` · P1 | Search; the groups Sound, Visuals, Playback and Controls; rows that show a value, a switch or ›. Rows that do not apply are hidden: vibration without a motor, the sound rows in Vibration only. |
 | 5.2.1 | Sound set | Screen | ✓ `5.2.1-Menu-Preferences-sound.set.html` | `SN-1` · P0 | A single choice; a tap on a row plays it. Two groups (ADR-0032): Built in, and My sets, the ones saved from Custom sound, each with ⋮ (0.5.9): Rename, Copy to Custom, Delete with Undo (#menu, #deleted); the list ends with Custom. With no sets saved, My sets holds only Custom and says how to add one (#empty). |
 | 5.2.1.1 | Rename set | Dialog | ✓ `5.2.1.1-Menu-Preferences-sound.set-rename.html` | `SN-1` · P2 | The name, selected; Cancel · Rename. An empty name or one another set has greys out Rename and says why (#taken). |
 | 5.2.2 | Custom sound | Screen | ✓ `5.2.2-Menu-Preferences-custom.sound.html` | `SN-2` · P1 | For each sound (accent, beat, subdivision): a field with the sound it plays and its group, a round ▶ beside it in the sound's colour that plays it with its pitch and length ([ADR-0023](../../adr/0023-previews-only-while-stopped.md)), and under it a pitch slider from C1 to C7 (33–2 093 Hz), every octave the same width and C4 in the middle, whose value and range show the nearest note, `262 Hz (C4)`, with a notch at C4, a mark across the track labelled under it, that catches the knob let go less than 3 dp from it, so the sound plays as recorded; and a length slider from 5 ms to uncut, whose end shows how long the whole sound lasts, `96 ms (uncut)`, and moves with the sound, not the pitch: the pitch keeps the length ([ADR-0029](../../adr/0029-custom-sound-length-per-role-to-uncut.md), [ADR-0030](../../adr/0030-pitch-keeps-length-signalsmith-stretch.md)). By default every role is at C4 and uncut. In the mock the pitch sliders can be dragged to try the notch, and `#edited` shows the accent an octave up and the beat cut at 60 ms. The screen scrolls. A tap on a field opens a sheet (0.7.1) with every sound in three groups, My sounds, Metronome and Drum kit, the chosen one in blue with ✓; a tap on a sound chooses and plays it, and My sounds ends with a row to 5.2.13. Every sound is treated as C4 ([ADR-0027](../../adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). Nothing sounds while a slider is dragged. Any change selects Custom. In the mock, `#accent`, `#beat` or `#subdivision` opens that sheet. Save as set in the header opens 5.2.2.1; the snackbar after it (#saved). |
@@ -547,7 +549,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.2.7.1 | Learn | State | ✓ `5.2.7.1-Menu-Preferences-midi-learn.html` | `EX-3` · P3 | Waiting for the next Note On or CC. |
 | 5.2.7.2 | Channel | Dialog | ✓ `5.2.7.2-Menu-Preferences-midi-channel.html` | `EX-3` · P3 | All, or one of 1 to 16, in the single-choice dialog of 5.2.8. |
 | 5.2.7.3 | MIDI off | State | ✓ `5.2.7.3-Menu-Preferences-midi-off.html` | `EX-3` · P3 | Use MIDI off, the default: a line says what it is for, and the rest is greyed out, keeping its values. |
-| 5.2.8 | Single choice | Dialog | ✓ `5.2.8-Menu-Preferences-choice.html` | `EN-2`, `BG-9`, `SN-6`, `SN-8`, `EX-3` · P1 | One template for Panning, Audio buffer, Vibration, Vibration strength and Tablet orientation, and the MIDI channel (5.2.7.2). Audio buffer adds one line: a larger buffer delays the start, never the spacing. |
+| 5.2.8 | Single choice | Dialog | ✓ `5.2.8-Menu-Preferences-choice.html` | `EN-2`, `SN-6`, `SN-8`, `EX-3` · P1 | One template for Panning, Audio buffer, Vibration and Vibration strength, and the MIDI channel (5.2.7.2). Audio buffer adds one line: a larger buffer delays the start, never the spacing. |
 | 5.2.9 | Slider | Dialog | ✓ `5.2.9-Menu-Preferences-slider.html` | `TP-1`, `VI-3` · P0 | Maximum BPM, 300–900; Animation cutoff, whose top reads "Never". Both move in steps of 10. |
 | 5.2.10 | Number | Dialog | ✓ `5.2.10-Menu-Preferences-number.html` | `TM-8` · P2 | The bar counter reset, 0 to 999 bars; a line says that 0 means never. An empty or invalid entry is rejected and the old value kept. |
 | 5.2.11 | Flash warning | Dialog | ✓ `5.2.11-Menu-Preferences-flash.warning.html` | `VI-4` · P2 | The photosensitivity warning, every time the flash is turned on. Cancel leaves it off. |
@@ -579,14 +581,14 @@ Android draws these. Only the notification has content of ours to design.
 
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
-| 8.1 | Phone landscape | Layout | `8.1-Main-landscape.html`, `8.1-Patterns-landscape.html`, `8.1-Library-live-landscape.html` | `BG-9` · P1 | Two columns: visuals and transport on the left, tempo and stats on the right, the lights at the top (UI-SPEC §2.3, provisional). |
-| 8.2 | Tablet | Layout | `8.2-Tablet-landscape.html`, `8.2-Tablet-portrait.html` | `BG-9`, `PR-5` · P1 | Setlists · metronome · presets in landscape; no presets panel in portrait. To be redone around the bottom bar (UI-SPEC §12.9). |
+| 8.1 | ~~Phone landscape~~ | — | — | `BG-9` | Dropped: phones are portrait only (ADR-0036, UI-SPEC §2.3). |
+| 8.2 | Wide window | Layout | — | `BG-9`, `PR-5` · P1 | No view of its own: a tablet or a wide window shows the portrait layout in a centred column, at most 480 dp wide, bottom bar, sheets and dialogs included, with the background colour on each side; no setlist panel (ADR-0036, UI-SPEC §2.4). Checked on the test tablet, not drawn. |
 | 8.3 | Split screen | Layout | — | `BG-8` · P3 | A half-height window. 1.5 is close to what fits. |
 | 8.4 | ~~Light theme~~ | — | — | `VI-6` | Dropped: the app is dark only, now and later; no Theme preference and no dynamic colour (ADR-0035, N9). |
 | 8.5 | Largest font, 200 % display | Accessibility | — | `VI-7` · P2 | The main screen first: the readout, ±1 / ±5 and the stats row must not clip. |
 | 8.6 | Long translations | Localisation | — | `NF-7` · P2 | German and Russian labels on the stats row, the sheets and the preference rows. |
 
-Whether tablet and landscape ship in v1 is still open (REQUIREMENTS, Open questions).
+No landscape or tablet layout ships in this version ([ADR-0036](../../adr/0036-portrait-only-centred-column-on-large-screens.md)).
 
 ## 9. Edge states
 
@@ -654,8 +656,8 @@ To settle one way or the other before building:
 
 ## 12. Open points
 
-UI-SPEC §12 item 9, tablet and landscape, is still open; the others are resolved. These
-are new, from the mockups:
+UI-SPEC §12 is all resolved; item 9, tablet and landscape, by ADR-0036. These are new, from the
+mockups:
 
 | # | Question | Blocks |
 |---|---|---|

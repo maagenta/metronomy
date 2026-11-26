@@ -145,8 +145,6 @@ sound.
 | [`midi_control`](PREFERENCES.md#midi-control) | bool | | false |
 | [`midi_channel`](PREFERENCES.md#midi-control) | int | 0 – 16; 0 = every channel | 0 |
 | [`midi_mapping`](PREFERENCES.md#midi-control) | map | action → MIDI inputs (§3.1) | empty |
-| **Layout** | | | |
-| [`tablet_orientation`](PREFERENCES.md#tablet-orientation) | enum | `AUTO` · `PORTRAIT` · `LANDSCAPE` | `AUTO` |
 | **Internal** — never shown in Preferences | | | |
 | [`onboarding_completed`](PREFERENCES.md#7-internal-keys) | bool | | false |
 | [`buffer_hint_shown`](PREFERENCES.md#7-internal-keys) | bool | | false |
