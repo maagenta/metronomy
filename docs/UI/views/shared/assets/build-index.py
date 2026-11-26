@@ -25,11 +25,11 @@ PLATFORMS = {
 
 # Hashes a line abbreviates ("#panning … #strength"): the full list, from the view's own comment,
 # by platform and file. The web has no vibration, so its 5.2.8 has #panning alone; its 1 has the
-# tempo slider open, which the mobile view has no need of.
+# tempo slider open and the tempo being typed, which the mobile view has no need of.
 SPELLED_OUT = {
     ("mobile", "5.2.8-Menu-Preferences-choice.html"): ["#panning", "#vibration", "#strength"],
     ("web", "5.2.8-Menu-Preferences-choice.html"): ["#panning"],
-    ("web", "1-Main.html"): ["#slider"],
+    ("web", "1-Main.html"): ["#slider", "#typing"],
 }
 
 SECTIONS = {

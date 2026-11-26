@@ -23,7 +23,6 @@
     "0.3.2-Tempo.slider.js",
     "0.3.3-Tempo.marking.js",
     "0.3.4-Tempo.percent.buttons.js",
-    "0.3.5-BPM.strip.js",
     "0.4.1-Collapse.chevron.js",
     "0.4.2-Stats.row.js",
     "0.4.3-Transport.row.js",

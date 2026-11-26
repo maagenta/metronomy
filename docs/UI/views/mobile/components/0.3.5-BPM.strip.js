@@ -1,10 +1,11 @@
 // 0.3.5 BPM strip: <mt-bpm-strip bpm="74"></mt-bpm-strip>
-// The − BPM + strip across the bottom of the rhythm editor (views.md 2.1).
+// The − BPM + strip across the bottom of the rhythm editor (views.md 2.1). Mobile only: the web has its
+// own (web/components/0.3.5-BPM.strip.js), whose number is a field the keys type into.
 //   bpm    the tempo (default 74).
 //   style  added to the strip's own style.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
-window.mt || document.write(`<script src="${new URL("subcomponents/subcomponents.js", document.currentScript.src).href}"><\/script>`);
+window.mt || document.write(`<script src="${new URL("../../shared/components/subcomponents/subcomponents.js", document.currentScript.src).href}"><\/script>`);
 
 (() => {
   const css = `

@@ -11,6 +11,7 @@
   const files = [
     "../../shared/components/components.js",
     "0.1.1-Bottom.bar.js",
+    "0.3.5-BPM.strip.js",
     "0.7.1-Bottom.sheet.js",
   ];
   const base = document.currentScript.src;

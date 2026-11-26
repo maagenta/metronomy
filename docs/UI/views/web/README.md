@@ -1,8 +1,9 @@
 # Web views
 
 The views of the web app in a wide browser window, used with a mouse and the keyboard: every view
-of [`../mobile/`](../mobile/) but the three a browser has no use for, 1.8 vibration only, 4.1.3
-swipe to delete and 7.1 the Android notification. How they differ from the mobile views, in
+of [`../mobile/`](../mobile/) but four: three a browser has no use for, 1.8 vibration only, 4.1.3
+swipe to delete and 7.1 the Android notification, and 1.9 BPM entry, as the web types the tempo
+in its field in the bar. How they differ from the mobile views, in
 short, is in [views.md](../views.md) §15; each file's comment says it for its view.
 
 - **Artboard**: 1440 × 900, dark theme. A starting value, to be settled with the web app's ADR.
@@ -41,8 +42,10 @@ positioned on mobile and in the flow on the web. The components themselves do no
 
 ## Components of the web only
 
-In [`components/`](components/), numbered in views.md §0.9 and §0.0:
+In [`components/`](components/), numbered in views.md §0.3, §0.9 and §0.0:
 
+- `0.3.5-BPM.strip.js`: the − 74 + of the bars, whose number is a field the keys type into. The
+  mobile one, which is not, is in `../mobile/components/`.
 - `0.9.1-Top.nav.js`: the top nav.
 - `0.9.2-Window.js`: the window, with its title, ← back, an action and ×.
 - `subcomponents/0.0.19-Close.button.js`: the × of the window.

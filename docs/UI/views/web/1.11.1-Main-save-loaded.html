@@ -7,9 +7,6 @@
 body{margin:0}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
-/* The tempo in the bar: the BPM strip of the rhythm editor, smaller, its parts centred. */
-#mnbar #tmpbr{align-items:center !important;justify-content:center}
-#mnbar #tmpbr > div{margin-top:0 !important}
 /* The transport in the bar: the trainer and the timer in the left group, after Volume; Play taken
    out of the flow and put in the middle of the bar, under the tab. While playing, Pause takes the
    timer's place, beside the trainer. */
@@ -58,5 +55,9 @@ button{font-family:inherit;cursor:pointer}
 <mt-text-field id='svfld' label="Name" value="Waltz practice" helper="Keep the name to replace Waltz practice, or type another for a new preset." focused surface="#2f2e2c" style="margin: 8px 0 0"></mt-text-field>
 </mt-dialog>
 </div>
+<script>
+document.querySelector("#mnbar mt-bpm-strip")?.addEventListener("change", e =>
+  document.querySelectorAll("#tmpop mt-tempo-slider, #tmpop mt-tempo-marking").forEach(el => el.setAttribute("bpm", e.detail.bpm)));
+</script>
 </body>
 </html>

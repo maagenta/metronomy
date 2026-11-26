@@ -7,9 +7,6 @@
 body{margin:0}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
-/* The tempo in the bar: the BPM strip of the rhythm editor, smaller, its parts centred. */
-#mnbar #tmpbr{align-items:center !important;justify-content:center}
-#mnbar #tmpbr > div{margin-top:0 !important}
 /* The transport in the bar: the trainer and the timer in the left group, after Volume; Play taken
    out of the flow and put in the middle of the bar, under the tab. While playing, Pause takes the
    timer's place, beside the trainer. */
@@ -26,7 +23,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 1 web: the Metronome tab in a wide window. The top nav (0.9.1) takes the place of the bottom bar. The stage, in the middle, is the beat display alone, at 220 %. Every control is in a bar across the foot, 112 px tall: Save, Reset and Volume, then, after a divider, Tempo trainer and Timer; Play in the middle of the view; Beats/bar and Clicks/beat right against the tempo, after which a divider and the rhythm editor's − 74 + (0.3.5) at 65 %, where − and + move it by 1, with an arrow beside it that opens the tempo slider and the tempo marking in a card over the bar (#slider); and, after a divider, Tap tempo in the right corner. The tab ∨ in the middle of the bar's top edge, right over Play, hides the bar (1.5). The bar's layout is set by the CSS in the head, on the parts of the shared components; the components and the mobile view do not change. Every web view of the Metronome and Pattern tabs has this bar. The keys of Key mapping (5.2.6) work as on a phone with a keyboard. Same view as mobile/1-Main.html, which says what it does; UI-SPEC §2.2. -->
+<!-- 1 web: the Metronome tab in a wide window. The top nav (0.9.1) takes the place of the bottom bar. The stage, in the middle, is the beat display alone, at 220 %. Every control is in a bar across the foot, 112 px tall: Save, Reset and Volume, then, after a divider, Tempo trainer and Timer; Play in the middle of the view; Beats/bar and Clicks/beat right against the tempo, after which a divider and the rhythm editor's − 74 + (0.3.5) at 65 %, where − and + move it by 1 and the number is a field the keys type into (#typing), with an arrow beside it that opens the tempo slider and the tempo marking in a card over the bar (#slider); and, after a divider, Tap tempo in the right corner. The tab ∨ in the middle of the bar's top edge, right over Play, hides the bar (1.5). The bar's layout is set by the CSS in the head, on the parts of the shared components; the components and the mobile view do not change. Every web view of the Metronome and Pattern tabs has this bar. The keys of Key mapping (5.2.6) work as on a phone with a keyboard. Same view as mobile/1-Main.html, which says what it does; UI-SPEC §2.2. -->
 <div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-top-nav active="metronome"></mt-top-nav>
 <main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 64px">
@@ -66,6 +63,15 @@ if (location.hash === "#slider") {
   arrow.style.color = "#6bb7d9";
   arrow.querySelector("path").setAttribute("d", "M6 9l6 6 6-6");
 }
+</script>
+<script>
+// The tempo in the bar is a field the keys type into: the web's BPM strip (0.3.5). Mock only:
+// #typing shows it with 12 typed.
+if (location.hash === "#typing") document.querySelector("#mnbar mt-bpm-strip").setAttribute("typing", "12");
+</script>
+<script>
+document.querySelector("#mnbar mt-bpm-strip")?.addEventListener("change", e =>
+  document.querySelectorAll("#tmpop mt-tempo-slider, #tmpop mt-tempo-marking").forEach(el => el.setAttribute("bpm", e.detail.bpm)));
 </script>
 </body>
 </html>

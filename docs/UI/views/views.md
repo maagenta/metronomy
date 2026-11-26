@@ -48,9 +48,11 @@ Components and subcomponents go where they are used:
   bottom sheet (0.7.1), which the web replaces with its top nav (0.9.1) and its window (0.9.2).
 - In `web/components/` (and `web/components/subcomponents/`) when only the web views draw them:
   the top nav, the window and the close button (0.0.19).
+- In both, a file each with the same row and name, when the web draws it differently: the BPM
+  strip (0.3.5), whose number is a field the keys type into on the web.
 
 A component the web comes to draw differently gets a file of its own in `web/components/`, with
-the same row and name, and the mobile one moves to `mobile/components/`. A shared one that a
+the same row and name, and the mobile one moves to `mobile/components/`, as the BPM strip did. A shared one that a
 platform stops using moves to the other platform's folder.
 
 Each platform's folder has its own `components/components.js`, the only script its views load:
@@ -141,7 +143,7 @@ Components (Shared Pieces)
 │   ├── 0.3.2 Tempo slider ...................... ✓ 0.3.2-Tempo.slider.js
 │   ├── 0.3.3 Tempo marking ..................... ✓ 0.3.3-Tempo.marking.js
 │   ├── 0.3.4 Tempo % buttons ................... ✓ 0.3.4-Tempo.percent.buttons.js
-│   └── 0.3.5 BPM strip ......................... ✓ 0.3.5-BPM.strip.js
+│   └── 0.3.5 BPM strip ......................... ✓ 0.3.5-BPM.strip.js (mobile and web)
 ├── 0.4  Controls
 │   ├── 0.4.1 Collapse chevron .................. ✓ 0.4.1-Collapse.chevron.js
 │   ├── 0.4.2 Stats row ......................... ✓ 0.4.2-Stats.row.js
@@ -216,7 +218,7 @@ Views
 │   │   └── 1.7.2 16 beats per bar .............. ✓ ✓ 1.7.2-Main-beats.per.bar-16.html
 │   │       └── 1.7.2.1 with counters ........... ✓ ✓ 1.7.2.1-Main-beats.per.bar-16-counters.html
 │   ├── 1.8  vibration only ..................... ✓ — 1.8-Main-vibration.only.html
-│   ├── 1.9  BPM entry .......................... ✓ ✓ 1.9-Main-bpm.entry.html
+│   ├── 1.9  BPM entry .......................... ✓ — 1.9-Main-bpm.entry.html
 │   ├── 1.11 save preset ........................ ✓ ✓ 1.11-Main-save.html (#taken)
 │   │   └── 1.11.1 with a preset loaded ......... ✓ ✓ 1.11.1-Main-save-loaded.html
 │   │       └── 1.11.1.1 replaced, with Undo .... ✓ ✓ 1.11.1.1-Main-save-loaded-replaced.html
@@ -309,8 +311,9 @@ reused wherever the tables below say, so it looks and behaves the same in every 
 reference file is named after its row, and the values to replicate are in its inline styles. How
 the reference files are built and loaded is in [the mockups' README](shared/assets/README.md).
 The file is in [`shared/components/`](shared/components/), but for the bottom bar (0.1.1) and the
-bottom sheet (0.7.1), in [`mobile/components/`](mobile/components/), and the web's own (§0.9), in
-[`web/components/`](web/components/) (*Platforms and folders*).
+bottom sheet (0.7.1), in [`mobile/components/`](mobile/components/); the web's own (§0.9), in
+[`web/components/`](web/components/); and the BPM strip (0.3.5), which has one in each
+(*Platforms and folders*).
 
 What more than one component draws inside itself, such as the Play button or ⋮, is a
 subcomponent (§0.0). The words in backticks in the tables, such as `playing` or `collapsed`, are a
@@ -394,7 +397,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.3.2 | Tempo slider | ✓ `0.3.2-Tempo.slider.js` | as 0.3.1 | `TP-3` | The track and its thumb at `bpm`. |
 | 0.3.3 | Tempo marking | ✓ `0.3.3-Tempo.marking.js` | as 0.3.1 | `TP-11` | The Italian name of the tempo, right-aligned, in Lobster (0.0.10). |
 | 0.3.4 | Tempo % buttons | ✓ `0.3.4-Tempo.percent.buttons.js` | 1.1, 1.2.2, 1.2.3, 1.4.1–1.4.3, 1.7.1–1.7.2.1, 2.3 | `TP-9` | Five buttons in place of the stats row while playing, the active `percent` filled. |
-| 0.3.5 | BPM strip | ✓ `0.3.5-BPM.strip.js` | 2.1, 2.1.2 | `MO-3` | The − BPM + strip of the rhythm editor. |
+| 0.3.5 | BPM strip | ✓ `0.3.5-BPM.strip.js` (mobile and web) | 2.1, 2.1.2; on the web also the bar of 1, 2, 3 | `MO-3` | The − BPM + strip of the rhythm editor. The web's has its parts centred, − and + as buttons, and its number is a field: a click or Tab selects it, the digits typed replace it, three at most, and Enter applies it, kept between 1 and `max`; Esc puts the old one back; ↑ ↓ and Page Up / Page Down move it by 1 and 5. Each new tempo is its `bpm` and a `change` event; `typing` draws it being typed. |
 
 ### 0.4 Controls
 
@@ -471,7 +474,7 @@ of the bottom bar and of the bottom sheet, which only the mobile views draw (§1
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
 | 0.9.1 | Top nav | ✓ `0.9.1-Top.nav.js` | every web file but Live mode (4.5) | `MO-1`, `PR-5` | The bar across the top of the web view: the app's name at the left, Metronome · Pattern · Library in the middle, the `active` one in blue and underlined, and Menu at the right, which opens the Menu window; `active="menu"` while it is open. The keys 1, 2 and 3 open the tabs. |
-| 0.9.2 | Window | ✓ `0.9.2-Window.js` | web 1.9, 2.2, 3.1–3.3, 4.3–4.4.1, 4.5.6, 4.5.6.1, 5.1–5.4 | UI-SPEC §4.2, §9, §10 | What opens over a web view in place of a sheet or a screen: a card in the middle over a scrim, the `heading` at the top left, ← before it with `back`, an `action-text` button and the close button (0.0.19) at the top right. Esc and a click on the scrim close it. Its content is a column, as the mobile screen it replaces, and scrolls under the title. `width` and `height` set its size: the Menu keeps 640 × 804 for every screen under it. Dialogs (0.6.5) open over it. |
+| 0.9.2 | Window | ✓ `0.9.2-Window.js` | web 2.2, 3.1–3.3, 4.3–4.4.1, 4.5.6, 4.5.6.1, 5.1–5.4 | UI-SPEC §4.2, §9, §10 | What opens over a web view in place of a sheet or a screen: a card in the middle over a scrim, the `heading` at the top left, ← before it with `back`, an `action-text` button and the close button (0.0.19) at the top right. Esc and a click on the scrim close it. Its content is a column, as the mobile screen it replaces, and scrolls under the title. `width` and `height` set its size: the Menu keeps 640 × 804 for every screen under it. Dialogs (0.6.5) open over it. |
 
 ## 1. Metronome tab
 
@@ -794,7 +797,7 @@ changes is where things sit and how they are reached:
   Reset at the left, Beats/bar · Play · Clicks/beat in the middle, the tempo at the right, and ∧ on
   a tab in the middle of the bar's top edge, right over Play.
 - **Windows** (0.9.2): the Menu, with General and Preferences and every screen under them, the
-  sheets (1.9, 2.2, 3.1–3.3, 4.5.6) and the editors of Library (4.3, 4.4) open in a window with ×
+  sheets (2.2, 3.1–3.3, 4.5.6) and the editors of Library (4.3, 4.4) open in a window with ×
   over the view they come from. Esc and a click on the scrim close it. Dialogs stay dialogs.
 - **Library** (4.1, 4.2): a column 880 px wide in the middle. Multi-select starts with Ctrl-click
   (⌘-click on a Mac) or Shift-click, in place of the long-press; a right-click on a row opens its
@@ -802,7 +805,12 @@ changes is where things sit and how they are reached:
 - **Live mode** (4.5): the whole view, the stage at 140 % and the five keys across the foot.
 - **Click, not tap**: the texts say click. The long-press help (1.13) is shown on hover, after
   half a second; holding a button down shows it too, and Reset held down still resets the tempo
-  (1.12.1). A click on the tempo opens the BPM entry (1.9).
+  (1.12.1).
+- **The tempo is typed in place**: the number of the tempo in the bar is a field, the web's BPM
+  strip (0.3.5), in every view with a bar, the rhythm editor's too. A click on it, or Tab,
+  selects it, the digits typed replace it, and Enter applies it, kept between 1 and the Maximum
+  BPM; Esc puts the old one back, and ↑ ↓ and Page Up / Page Down move it by 1 and 5. So there is
+  no BPM entry (1.9) on the web (web 1, `#typing`).
 - **What the browser cannot do** is left out: vibration (1.8), the notification and the other
   system surfaces (7), and the preferences Vibration, Vibration strength, Stop on screen lock,
   Ignore audio focus, BPM in notification and Bluetooth pedals (5.2). Import and My sounds use

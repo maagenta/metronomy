@@ -12,6 +12,7 @@
   const files = [
     "../../shared/components/components.js",
     "subcomponents/subcomponents.js",
+    "0.3.5-BPM.strip.js",
     "0.9.1-Top.nav.js",
     "0.9.2-Window.js",
   ];

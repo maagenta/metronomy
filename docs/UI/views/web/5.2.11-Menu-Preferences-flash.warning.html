@@ -7,9 +7,6 @@
 body{margin:0}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
-/* The tempo in the bar: the BPM strip of the rhythm editor, smaller, its parts centred. */
-#mnbar #tmpbr{align-items:center !important;justify-content:center}
-#mnbar #tmpbr > div{margin-top:0 !important}
 /* The transport in the bar: the trainer and the timer in the left group, after Volume; Play taken
    out of the flow and put in the middle of the bar, under the tab. While playing, Pause takes the
    timer's place, beside the trainer. */
@@ -97,6 +94,10 @@ button{font-family:inherit;cursor:pointer}
 <script>
 // Mock only: the list behind the scrim, scrolled to the row that opened the dialog.
 (() => { const list = document.getElementById("prscr"); const row = document.querySelector('mt-preference-row[label="Screen flash"]'); list.scrollTop = row.firstElementChild.offsetTop - 170; })();
+</script>
+<script>
+document.querySelector("#mnbar mt-bpm-strip")?.addEventListener("change", e =>
+  document.querySelectorAll("#tmpop mt-tempo-slider, #tmpop mt-tempo-marking").forEach(el => el.setAttribute("bpm", e.detail.bpm)));
 </script>
 </body>
 </html>
