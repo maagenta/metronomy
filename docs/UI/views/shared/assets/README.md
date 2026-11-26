@@ -21,12 +21,16 @@ changed.
   the order of the tree in views.md. `build-index.py` builds it from that tree and its mobile and
   web marks; run it again after adding a view:
   `python3 docs/UI/views/shared/assets/build-index.py`.
-- `../components/` — the pieces the pages share, one custom element per file, numbered by its row
-  in views.md §0. `components.js` loads them all, and is the only script a page needs to draw
-  itself. The values to replicate live in the inline `style="…"` attributes inside each component
-  and in the CSS at the top of its file.
+- `../components/` — the pieces the pages of both platforms share, one custom element per file,
+  numbered by its row in views.md §0. Its `components.js` loads them all. The values to replicate
+  live in the inline `style="…"` attributes inside each component and in the CSS at the top of
+  its file.
 - `../components/subcomponents/` — the pieces that more than one component draws inside itself,
   one per file, numbered by its row in views.md §0.0. `subcomponents.js` loads them all.
+- `../../mobile/components/` and `../../web/components/` — the components only one platform
+  draws (views.md, Platforms and folders), and each platform's `components.js`, the only script
+  its pages need: it loads the shared components, then its own. The web's own subcomponents are
+  in `../../web/components/subcomponents/`.
 - `assets/*.ttf`, `assets/*.otf` — the font files. Subcomponents 0.0.9 and 0.0.10 declare them;
   a page only names Rubik, with `font-family: 'Rubik'` on its outer box.
 - `assets/live.mode.js` — mock only: makes the Live mode pages (views.md 4.5 and its states)
@@ -37,23 +41,25 @@ changed.
 
 ## Viewing
 
-Open any page straight from disk, e.g. `mobile/1-Main.html`. Everything loads with plain `<script src>`
-tags, so no server is needed.
+Open any page straight from disk, e.g. `mobile/1-Main.html` or `web/1-Main.html`. Everything loads
+with plain `<script src>` tags, so no server is needed.
 
 ## Components
 
-A page loads every component with one script in its `<head>`, then places the tags and sets each
-one with the attributes that the comment at the top of its file lists:
+A page loads every component with one script in its `<head>`, its platform's loader, then places
+the tags and sets each one with the attributes that the comment at the top of its file lists:
 
 ```html
-<script src="../shared/components/components.js"></script>
+<script src="components/components.js"></script>
 …
 <mt-beat-lights beats-per-bar="4" muted="3" playing bpm="74"></mt-beat-lights>
 ```
 
-- `components.js` adds one `<script src>` per file with `document.write()`, right after itself,
-  so every component is defined before the browser reads the body. That works from disk
-  (`file://`), where `fetch()` and ES modules would need a server.
+- Each `components.js` adds one `<script src>` per file with `document.write()`, right after
+  itself, so every component is defined before the browser reads the body. A platform's loader
+  writes the shared loader first, which writes its own files in its place, so the shared
+  components come first. That works from disk (`file://`), where `fetch()` and ES modules would
+  need a server.
 - A component adds its CSS to the `<head>` once, as `<style data-component="mt-…">`, and draws its
   markup inside its tag, with no shadow DOM, when the tag is placed and again when an attribute
   changes.
@@ -64,9 +70,12 @@ one with the attributes that the comment at the top of its file lists:
   `0.2.2-Beat.lights.js` defines `<mt-beat-lights>`.
 - A component that holds content, as Bottom sheet does, is drawn once the page has been read: the
   browser calls it at the opening tag, before it has read what the tag holds. It then moves that
-  content into place.
-- A new component is a file in `shared/components/`, named after its row in views.md §0, and a
-  line in `components.js`, in the order of the map. Its file starts by importing the subcomponents.
+  content into place. The web's Window (0.9.2) does not move it: the tag is the card itself, and
+  its title goes in first, before what it holds.
+- A new component is a file in `shared/components/`, or in `mobile/components/` or
+  `web/components/` when only that platform draws it, named after its row in views.md §0, and a
+  line in the `components.js` of its folder, in the order of the map. Its file starts by importing
+  the subcomponents, by their path from its own folder.
 
 ## Subcomponents
 
@@ -96,5 +105,7 @@ ${mt.stepButton({ label: "-1" })}
   in `render()`, never at the top of its file. They are all in place before the body is drawn.
 - A subcomponent's name on `mt` is the words of its file's name in camelCase:
   `0.0.5-Step.button.js` defines `mt.stepButton`.
-- A new subcomponent is a file in `shared/components/subcomponents/`, named after its row in
-  views.md §0.0, and a line in `subcomponents.js`.
+- A new subcomponent is a file in `shared/components/subcomponents/`, or in
+  `web/components/subcomponents/` when only the web draws it, named after its row in views.md
+  §0.0, and a line in the `subcomponents.js` of its folder. The web's `subcomponents.js` adds to
+  `mt` and never makes it again: the shared one has made it by then.

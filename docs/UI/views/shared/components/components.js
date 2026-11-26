@@ -1,14 +1,14 @@
-// Loads every component. It is the only script a view needs, in its <head>:
-//   <script src="../shared/components/components.js"></script>
+// Loads every shared component: the ones both the mobile and the web views draw. A view does not
+// load this file itself but its platform's loader, which loads this one first and then its own
+// components: mobile/components/components.js or web/components/components.js.
 // document.write() adds one <script src> per file right after this one, so every
 // component is defined before the browser reads the body. That works when the
 // page is opened straight from disk (file://): no fetch() and no ES modules.
 // Each component imports the subcomponents itself (subcomponents/subcomponents.js,
 // views.md §0.0), so this list has only the components.
-// A new component gets its line here, in the order of the map in views.md.
+// A new shared component gets its line here, in the order of the map in views.md.
 (() => {
   const files = [
-    "0.1.1-Bottom.bar.js",
     "0.1.2-Top.tabs.js",
     "0.1.3-Screen.header.js",
     "0.1.4-Selection.bar.js",
@@ -48,7 +48,6 @@
     "0.6.4-Screen.flash.js",
     "0.6.5-Dialog.js",
     "0.6.6-Progress.bar.js",
-    "0.7.1-Bottom.sheet.js",
     "0.7.2-Length.row.js",
     "0.7.3-Fields.row.js",
     "0.7.4-Choice.row.js",

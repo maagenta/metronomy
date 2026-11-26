@@ -15,11 +15,11 @@ view does is defined in [UI-SPEC.md](../UI-SPEC.md), what each preference does i
   *State* (the same view in another condition), *System* (drawn by Android, not mocked).
 - **File**: ✓ marks a file that exists, a view, a component or a subcomponent; any other name is a
   proposal. In the tables a view's file is its mobile one; its web one has the same name.
-- **Platform marks**: in the tree of views, two marks before the file, **mobile first and web
-  second**: ✓ drawn, · not drawn yet, — not on that platform. `✓ · 1-Main.html` is drawn for
-  mobile and not yet for the web.
   *prop* means a state of the parent's file, reached by changing an attribute of one of its
   components instead of drawing a new file.
+- **Platform marks**: in the tree of views, two marks before the file, **mobile first and web
+  second**: ✓ drawn, · not drawn yet, — not on that platform. `✓ ✓ 1-Main.html` is drawn for
+  both; `✓ — 1.8-Main-vibration.only.html` is drawn for mobile and has no web view.
 - **Req · Pri**: the requirements the view serves and the highest priority among them (P0 = MVP).
   *N1* to *N10* are the open points in §12 below; *UI-SPEC §12.x* are the ones in UI-SPEC.
 
@@ -31,7 +31,8 @@ The views are drawn twice, once per kind of window, from one tree of views:
   shows these same views in a centred column (ADR-0036), so it has no views of its own.
 - [`web/`](web/): the web app in a wide browser window, with mouse and keyboard. The artboard is
   1440 × 900, a starting value to be settled with the web app's ADR. The web app in a narrow
-  window, as on a phone's browser, shows the mobile views. See [its README](web/README.md).
+  window, as on a phone's browser, shows the mobile views. How the web views differ is in §15
+  and in [its README](web/README.md).
 - [`shared/`](shared/): what both draw with: the components, the subcomponents and the assets.
 
 The same view has **the same ID and file name in both folders**: `mobile/1.4-Main-counters.html`
@@ -39,9 +40,21 @@ and `web/1.4-Main-counters.html` are view 1.4, the Metronome tab with its counte
 window. What a view does is written once, in UI-SPEC, and holds for both. A view only one platform
 has keeps its ID in the same tree, with — in the other's mark.
 
-A component stays in `shared/` while both platforms draw it the same. One that the web draws
-differently, as the bottom sheet may become a dialog there, gets a file of its own in
-`web/components/`, with the same row and name, and the mobile one moves to `mobile/components/`.
+Components and subcomponents go where they are used:
+
+- In `shared/components/` (and `shared/components/subcomponents/`) while both platforms draw
+  them. Every shared component is used by at least one view of each platform.
+- In `mobile/components/` when only the mobile views draw them: the bottom bar (0.1.1) and the
+  bottom sheet (0.7.1), which the web replaces with its top nav (0.9.1) and its window (0.9.2).
+- In `web/components/` (and `web/components/subcomponents/`) when only the web views draw them:
+  the top nav, the window and the close button (0.0.19).
+
+A component the web comes to draw differently gets a file of its own in `web/components/`, with
+the same row and name, and the mobile one moves to `mobile/components/`. A shared one that a
+platform stops using moves to the other platform's folder.
+
+Each platform's folder has its own `components/components.js`, the only script its views load:
+it loads the shared components first, then the platform's own.
 
 ## Naming
 
@@ -54,9 +67,11 @@ New files follow the names already in these folders:
 - Every file is prefixed with its row ID in the map, so it sorts with the tree and can be found
   from it: `1.4-Main-counters.html` is row 1.4. Files with no row, such as the fonts in
   `shared/assets/`, `components.js` and `subcomponents.js`, have no prefix.
-- A component's file in `shared/components/` takes its row in §0 and its name, with `.` between
-  the words: `0.2.2-Beat.lights.js` is row 0.2.2. A subcomponent's file in
-  `shared/components/subcomponents/` does the same with its row in §0.0: `0.0.5-Step.button.js`.
+- A component's file in `shared/components/`, `mobile/components/` or `web/components/` takes its
+  row in §0 and its name, with `.` between the words: `0.2.2-Beat.lights.js` is row 0.2.2. A
+  subcomponent's file in a `subcomponents/` folder does the same with its row in §0.0:
+  `0.0.5-Step.button.js`. The rows are numbered across the three folders, so a number is never
+  used twice.
 - A proposed name keeps the spelling of its parent's file (`Menu-Preferences-…`,
   `Menu-general-…`), so related files sort together.
 - A state that changes only a value, an icon or a label is a prop of its parent's file: an
@@ -97,9 +112,11 @@ Subcomponents
 │   └── 0.0.16 Dropdown ......................... ✓ 0.0.16-Dropdown.js
 ├── Displays
 │   └── 0.0.11 Countdown ........................ ✓ 0.0.11-Countdown.js
-└── Fonts
-    ├── 0.0.9 Rubik font ........................ ✓ 0.0.9-Rubik.font.js
-    └── 0.0.10 Lobster font ..................... ✓ 0.0.10-Lobster.font.js
+├── Fonts
+│   ├── 0.0.9 Rubik font ........................ ✓ 0.0.9-Rubik.font.js
+│   └── 0.0.10 Lobster font ..................... ✓ 0.0.10-Lobster.font.js
+└── Web only, in web/components/subcomponents/
+    └── 0.0.19 Close button ..................... ✓ 0.0.19-Close.button.js
 ```
 
 ### Components
@@ -107,7 +124,7 @@ Subcomponents
 ```
 Components (Shared Pieces)
 ├── 0.1  Navigation
-│   ├── 0.1.1 Bottom bar ........................ ✓ 0.1.1-Bottom.bar.js
+│   ├── 0.1.1 Bottom bar ........................ ✓ 0.1.1-Bottom.bar.js (mobile only)
 │   ├── 0.1.2 Top tabs .......................... ✓ 0.1.2-Top.tabs.js
 │   ├── 0.1.3 Screen header ..................... ✓ 0.1.3-Screen.header.js
 │   ├── 0.1.4 Selection bar ..................... ✓ 0.1.4-Selection.bar.js
@@ -154,7 +171,7 @@ Components (Shared Pieces)
 │   ├── 0.6.5 Dialog ............................ ✓ 0.6.5-Dialog.js
 │   └── 0.6.6 Progress bar ...................... ✓ 0.6.6-Progress.bar.js
 ├── 0.7  Sheets
-│   ├── 0.7.1 Bottom sheet ...................... ✓ 0.7.1-Bottom.sheet.js
+│   ├── 0.7.1 Bottom sheet ...................... ✓ 0.7.1-Bottom.sheet.js (mobile only)
 │   ├── 0.7.2 Length row ........................ ✓ 0.7.2-Length.row.js
 │   ├── 0.7.3 Fields row ........................ ✓ 0.7.3-Fields.row.js
 │   ├── 0.7.4 Choice row ........................ ✓ 0.7.4-Choice.row.js
@@ -162,118 +179,121 @@ Components (Shared Pieces)
 │   ├── 0.7.6 Percent slider .................... ✓ 0.7.6-Percent.slider.js
 │   ├── 0.7.7 Fader row ......................... ✓ 0.7.7-Fader.row.js
 │   └── 0.7.8 Dropdown row ...................... ✓ 0.7.8-Dropdown.row.js
-└── 0.8  Forms
-    ├── 0.8.1 Text field ........................ ✓ 0.8.1-Text.field.js
-    ├── 0.8.2 Radio list ........................ ✓ 0.8.2-Radio.list.js
-    ├── 0.8.3 Slider field ...................... ✓ 0.8.3-Slider.field.js
-    ├── 0.8.4 Latency control ................... ✓ 0.8.4-Latency.control.js
-    ├── 0.8.5 Colour row ........................ ✓ 0.8.5-Colour.row.js
-    ├── 0.8.6 Palette ........................... ✓ 0.8.6-Palette.js
-    └── 0.8.7 Input row ......................... ✓ 0.8.7-Input.row.js
+├── 0.8  Forms
+│   ├── 0.8.1 Text field ........................ ✓ 0.8.1-Text.field.js
+│   ├── 0.8.2 Radio list ........................ ✓ 0.8.2-Radio.list.js
+│   ├── 0.8.3 Slider field ...................... ✓ 0.8.3-Slider.field.js
+│   ├── 0.8.4 Latency control ................... ✓ 0.8.4-Latency.control.js
+│   ├── 0.8.5 Colour row ........................ ✓ 0.8.5-Colour.row.js
+│   ├── 0.8.6 Palette ........................... ✓ 0.8.6-Palette.js
+│   └── 0.8.7 Input row ......................... ✓ 0.8.7-Input.row.js
+└── 0.9  Web only, in web/components/
+    ├── 0.9.1 Top nav ........................... ✓ 0.9.1-Top.nav.js
+    └── 0.9.2 Window ............................ ✓ 0.9.2-Window.js
 ```
 
 ### Views
 
 ```
 Views
-├── 1  Metronome tab ............................ ✓ · 1-Main.html
-│   ├── 1.1  transport states ................... ✓ · 1.1-Main-playing.html
-│   │   └── 1.1.1 paused ........................ ✓ · 1.1.1-Main-paused.html
+├── 1  Metronome tab ............................ ✓ ✓ 1-Main.html
+│   ├── 1.1  transport states ................... ✓ ✓ 1.1-Main-playing.html
+│   │   └── 1.1.1 paused ........................ ✓ ✓ 1.1.1-Main-paused.html
 │   ├── 1.2–1.3  practice and mute states
-│   │   ├── 1.2   timer armed ................... ✓ · 1.2-Main-timer.html
-│   │   ├── 1.2.1 timer armed, paused ........... ✓ · 1.2.1-Main-timer-paused.html
-│   │   ├── 1.2.2 count-in in bars .............. ✓ · 1.2.2-Main-countIn.bars.html
-│   │   └── 1.2.3 count-in in beats ............. ✓ · 1.2.3-Main-countIn.beats.html
-│   ├── 1.4  counters and animation ............. ✓ · 1.4-Main-counters.html
-│   │   ├── 1.4.1 playing ....................... ✓ · 1.4.1-Main-counters-playing.html
-│   │   ├── 1.4.2 with elapsed time ............. ✓ · 1.4.2-Main-counters-elapsed.time.html
-│   │   └── 1.4.3 elapsed time alone ............ ✓ · 1.4.3-Main-counters-elapsed.time.alone.html
-│   ├── 1.5  controls collapsed ................. ✓ · 1.5-Main-buttons.hidden.html
-│   │   └── 1.5.1 with elapsed time ............. ✓ · 1.5.1-Main-buttons.hidden-elapsed.time.html
-│   ├── 1.6  tempo % buttons .................... ✓ · in 1.1-Main-playing.html
+│   │   ├── 1.2   timer armed ................... ✓ ✓ 1.2-Main-timer.html
+│   │   ├── 1.2.1 timer armed, paused ........... ✓ ✓ 1.2.1-Main-timer-paused.html
+│   │   ├── 1.2.2 count-in in bars .............. ✓ ✓ 1.2.2-Main-countIn.bars.html
+│   │   └── 1.2.3 count-in in beats ............. ✓ ✓ 1.2.3-Main-countIn.beats.html
+│   ├── 1.4  counters and animation ............. ✓ ✓ 1.4-Main-counters.html
+│   │   ├── 1.4.1 playing ....................... ✓ ✓ 1.4.1-Main-counters-playing.html
+│   │   ├── 1.4.2 with elapsed time ............. ✓ ✓ 1.4.2-Main-counters-elapsed.time.html
+│   │   └── 1.4.3 elapsed time alone ............ ✓ ✓ 1.4.3-Main-counters-elapsed.time.alone.html
+│   ├── 1.5  controls collapsed ................. ✓ ✓ 1.5-Main-buttons.hidden.html
+│   │   └── 1.5.1 with elapsed time ............. ✓ ✓ 1.5.1-Main-buttons.hidden-elapsed.time.html
+│   ├── 1.6  tempo % buttons .................... ✓ ✓ in 1.1-Main-playing.html
 │   ├── 1.7  beats per bar limits
-│   │   ├── 1.7.1 1 beat per bar ................ ✓ · 1.7.1-Main-beats.per.bar-1.html
-│   │   └── 1.7.2 16 beats per bar .............. ✓ · 1.7.2-Main-beats.per.bar-16.html
-│   │       └── 1.7.2.1 with counters ........... ✓ · 1.7.2.1-Main-beats.per.bar-16-counters.html
+│   │   ├── 1.7.1 1 beat per bar ................ ✓ ✓ 1.7.1-Main-beats.per.bar-1.html
+│   │   └── 1.7.2 16 beats per bar .............. ✓ ✓ 1.7.2-Main-beats.per.bar-16.html
+│   │       └── 1.7.2.1 with counters ........... ✓ ✓ 1.7.2.1-Main-beats.per.bar-16-counters.html
 │   ├── 1.8  vibration only ..................... ✓ — 1.8-Main-vibration.only.html
-│   ├── 1.9  BPM entry .......................... ✓ · 1.9-Main-bpm.entry.html
-│   ├── 1.11 save preset ........................ ✓ · 1.11-Main-save.html (#taken)
-│   │   └── 1.11.1 with a preset loaded ......... ✓ · 1.11.1-Main-save-loaded.html
-│   │       └── 1.11.1.1 replaced, with Undo .... ✓ · 1.11.1.1-Main-save-loaded-replaced.html
-│   ├── 1.12 reset .............................. ✓ · 1.12-Main-reset.html
-│   │   ├── 1.12.1 held ......................... ✓ · 1.12.1-Main-reset-hold.html
-│   │   └── 1.12.2 pattern and tempo reset ...... ✓ · 1.12.2-Main-reset-tempo.html
-│   ├── 1.13 long-press help .................... ✓ · 1.13-Main-long.press.help.html (#light)
-│   └── 1.14 screen flash ....................... ✓ · 1.14-Main-screen.flash.html (#beat, #subdivision)
-├── 2  Pattern tab .............................. ✓ · 2-Patterns.html
-│   ├── 2.1  rhythm editor (grid maximized) ..... ✓ · 2.1-Patterns-maximized.html
-│   │   ├── 2.1.1 reset grid .................... ✓ · 2.1.1-Patterns-maximized-reset.html
-│   │   └── 2.1.2 with counters ................. ✓ · 2.1.2-Patterns-maximized-counters.html
-│   ├── 2.2  polyrhythm generator ............... ✓ · 2.2-Patterns-polyrhythm.html
-│   └── 2.3  playing ............................ ✓ · 2.3-Patterns-playing.html
+│   ├── 1.9  BPM entry .......................... ✓ ✓ 1.9-Main-bpm.entry.html
+│   ├── 1.11 save preset ........................ ✓ ✓ 1.11-Main-save.html (#taken)
+│   │   └── 1.11.1 with a preset loaded ......... ✓ ✓ 1.11.1-Main-save-loaded.html
+│   │       └── 1.11.1.1 replaced, with Undo .... ✓ ✓ 1.11.1.1-Main-save-loaded-replaced.html
+│   ├── 1.12 reset .............................. ✓ ✓ 1.12-Main-reset.html
+│   │   ├── 1.12.1 held ......................... ✓ ✓ 1.12.1-Main-reset-hold.html
+│   │   └── 1.12.2 pattern and tempo reset ...... ✓ ✓ 1.12.2-Main-reset-tempo.html
+│   ├── 1.13 long-press help .................... ✓ ✓ 1.13-Main-long.press.help.html (#light)
+│   └── 1.14 screen flash ....................... ✓ ✓ 1.14-Main-screen.flash.html (#beat, #subdivision)
+├── 2  Pattern tab .............................. ✓ ✓ 2-Patterns.html
+│   ├── 2.1  rhythm editor (grid maximized) ..... ✓ ✓ 2.1-Patterns-maximized.html
+│   │   ├── 2.1.1 reset grid .................... ✓ ✓ 2.1.1-Patterns-maximized-reset.html
+│   │   └── 2.1.2 with counters ................. ✓ ✓ 2.1.2-Patterns-maximized-counters.html
+│   ├── 2.2  polyrhythm generator ............... ✓ ✓ 2.2-Patterns-polyrhythm.html
+│   └── 2.3  playing ............................ ✓ ✓ 2.3-Patterns-playing.html
 ├── 3  Sheets
-│   ├── 3.1  tempo trainer ...................... ✓ · 3.1-Main-tempo.trainer.html
-│   ├── 3.2  timer .............................. ✓ · 3.2-Main-timer.html
-│   └── 3.3  volume & mixer ..................... ✓ · 3.3-Main-volume.html, 3.3-Patterns-volume.html
+│   ├── 3.1  tempo trainer ...................... ✓ ✓ 3.1-Main-tempo.trainer.html
+│   ├── 3.2  timer .............................. ✓ ✓ 3.2-Main-timer.html
+│   └── 3.3  volume & mixer ..................... ✓ ✓ 3.3-Main-volume.html, 3.3-Patterns-volume.html
 ├── 4  Library
-│   ├── 4.1  Presets ............................ ✓ · 4.1-Library-presets.html
-│   │   ├── 4.1.1 row menu ...................... ✓ · 4.1.1-Library-presets-menu.html
-│   │   ├── 4.1.2 multi-select .................. ✓ · 4.1.2-Library-presets-select.html
+│   ├── 4.1  Presets ............................ ✓ ✓ 4.1-Library-presets.html
+│   │   ├── 4.1.1 row menu ...................... ✓ ✓ 4.1.1-Library-presets-menu.html
+│   │   ├── 4.1.2 multi-select .................. ✓ ✓ 4.1.2-Library-presets-select.html
 │   │   ├── 4.1.3 swipe to delete ............... ✓ — 4.1.3-Library-presets-swipe.html (#deleted)
-│   │   ├── 4.1.4 delete in use ................. ✓ · 4.1.4-Library-presets-delete.in.use.html (#deleted, #several)
-│   │   ├── 4.1.5 empty ......................... ✓ · 4.1.5-Library-presets-empty.html
-│   │   └── 4.1.6 no results .................... ✓ · 4.1.6-Library-presets-no.results.html
-│   ├── 4.2  Setlists ........................... ✓ · 4.2-Library-setlists.html
-│   │   ├── 4.2.1 row menu ...................... ✓ · 4.2.1-Library-setlists-menu.html
-│   │   ├── 4.2.2 multi-select .................. ✓ · 4.2.2-Library-setlists-select.html
+│   │   ├── 4.1.4 delete in use ................. ✓ ✓ 4.1.4-Library-presets-delete.in.use.html (#deleted, #several)
+│   │   ├── 4.1.5 empty ......................... ✓ ✓ 4.1.5-Library-presets-empty.html
+│   │   └── 4.1.6 no results .................... ✓ ✓ 4.1.6-Library-presets-no.results.html
+│   ├── 4.2  Setlists ........................... ✓ ✓ 4.2-Library-setlists.html
+│   │   ├── 4.2.1 row menu ...................... ✓ ✓ 4.2.1-Library-setlists-menu.html
+│   │   ├── 4.2.2 multi-select .................. ✓ ✓ 4.2.2-Library-setlists-select.html
 │   │   ├── 4.2.3 swipe to delete ............... ✓ — as 4.1.3
-│   │   └── 4.2.4 empty ......................... ✓ · 4.2.4-Library-setlists-empty.html
-│   ├── 4.3  preset editor ...................... ✓ · 4.3-Library-preset.editor.html (#taken)
-│   │   ├── 4.3.1 pattern mode .................. ✓ · 4.3.1-Library-preset.editor-pattern.html
-│   │   │   └── 4.3.1.1 rhythm editor ........... ✓ · 4.3.1.1-Library-preset.editor-pattern-rhythm.html
-│   │   ├── 4.3.2 unsaved changes ............... ✓ · 4.3.2-Library-preset.editor-discard.html
-│   │   └── 4.3.3 new preset .................... ✓ · 4.3.3-Library-preset.editor-new.html
-│   ├── 4.4  setlist editor ..................... ✓ · 4.4-Library-setlist.editor.html (#empty: new, #taken)
-│   │   └── 4.4.1 preset chooser ................ ✓ · 4.4.1-Library-setlist.editor-chooser.html
-│   └── 4.5  live mode .......................... ✓ · 4.5-Library-live.html
-│       ├── 4.5.3 pattern item .................. ✓ · 4.5.3-Library-live-pattern.html
-│       ├── 4.5.5 empty setlist ................. ✓ · 4.5.5-Library-live-empty.html
-│       ├── 4.5.6 setlist ....................... ✓ · 4.5.6-Library-live-setlist.html
-│       │   └── 4.5.6.1 maximized ............... ✓ · 4.5.6.1-Library-live-setlist-maximized.html
-│       ├── 4.5.7 count-in ...................... ✓ · 4.5.7-Library-live-countIn.html
-│       ├── 4.5.8 pause between items ........... ✓ · 4.5.8-Library-live-waiting.html
+│   │   └── 4.2.4 empty ......................... ✓ ✓ 4.2.4-Library-setlists-empty.html
+│   ├── 4.3  preset editor ...................... ✓ ✓ 4.3-Library-preset.editor.html (#taken)
+│   │   ├── 4.3.1 pattern mode .................. ✓ ✓ 4.3.1-Library-preset.editor-pattern.html
+│   │   │   └── 4.3.1.1 rhythm editor ........... ✓ ✓ 4.3.1.1-Library-preset.editor-pattern-rhythm.html
+│   │   ├── 4.3.2 unsaved changes ............... ✓ ✓ 4.3.2-Library-preset.editor-discard.html
+│   │   └── 4.3.3 new preset .................... ✓ ✓ 4.3.3-Library-preset.editor-new.html
+│   ├── 4.4  setlist editor ..................... ✓ ✓ 4.4-Library-setlist.editor.html (#empty: new, #taken)
+│   │   └── 4.4.1 preset chooser ................ ✓ ✓ 4.4.1-Library-setlist.editor-chooser.html
+│   └── 4.5  live mode .......................... ✓ ✓ 4.5-Library-live.html
+│       ├── 4.5.3 pattern item .................. ✓ ✓ 4.5.3-Library-live-pattern.html
+│       ├── 4.5.5 empty setlist ................. ✓ ✓ 4.5.5-Library-live-empty.html
+│       ├── 4.5.6 setlist ....................... ✓ ✓ 4.5.6-Library-live-setlist.html
+│       │   └── 4.5.6.1 maximized ............... ✓ ✓ 4.5.6.1-Library-live-setlist-maximized.html
+│       ├── 4.5.7 count-in ...................... ✓ ✓ 4.5.7-Library-live-countIn.html
+│       ├── 4.5.8 pause between items ........... ✓ ✓ 4.5.8-Library-live-waiting.html
 │       └── jump pending, timer reached: in the 4.5 mock · no ⋮ menu (N7)
 ├── 5  Menu
-│   ├── 5.1  General ............................ ✓ · 5.1-Menu-general.html
-│   │   ├── 5.1.1 export ........................ ✓ · 5.1.1-Menu-general-export.html (#setlists, #none)
-│   │   ├── 5.1.2 importing ..................... ✓ · 5.1.2-Menu-general-importing.html
-│   │   ├── 5.1.3 duplicate ids ................. ✓ · 5.1.3-Menu-general-duplicates.html
-│   │   ├── 5.1.4 import result ................. ✓ · 5.1.4-Menu-general-result.html (#clean, #newer)
-│   │   ├── 5.1.5 import error .................. ✓ · 5.1.5-Menu-general-error.html (#size, #reference, #limit)
-│   │   ├── 5.3 help ............................ ✓ · 5.3-Menu-general-help.html
-│   │   └── 5.4 about ........................... ✓ · 5.4-Menu-general-about.html
-│   ├── 5.2  Preferences ........................ ✓ · 5.2-Menu-Preferences.html
-│   │   ├── 5.2.1 sound set ..................... ✓ · 5.2.1-Menu-Preferences-sound.set.html (#menu, #deleted, #empty)
-│   │   │   └── 5.2.1.1 rename set .............. ✓ · 5.2.1.1-Menu-Preferences-sound.set-rename.html (#taken)
-│   │   ├── 5.2.2 custom sound .................. ✓ · 5.2.2-Menu-Preferences-custom.sound.html (#saved)
-│   │   │   └── 5.2.2.1 save as set ............. ✓ · 5.2.2.1-Menu-Preferences-custom.sound-save.html (#taken)
-│   │   ├── 5.2.3 audio latency ................. ✓ · 5.2.3-Menu-Preferences-latency.html (#bluetooth)
-│   │   ├── 5.2.4 sound colours ................. ✓ · 5.2.4-Menu-Preferences-sound.colours.html
-│   │   │   └── 5.2.4.1 palette ................. ✓ · 5.2.4.1-Menu-Preferences-sound.colours-palette.html
-│   │   ├── 5.2.5 tempo percentages ............. ✓ · 5.2.5-Menu-Preferences-tempo.percentages.html (#error)
-│   │   ├── 5.2.6 key mapping ................... ✓ · 5.2.6-Menu-Preferences-key.mapping.html (#moved)
-│   │   │   └── 5.2.6.1 press a key ............. ✓ · 5.2.6.1-Menu-Preferences-key.mapping-listen.html (#refused)
-│   │   ├── 5.2.7 MIDI .......................... ✓ · 5.2.7-Menu-Preferences-midi.html
-│   │   │   ├── 5.2.7.1 learn ................... ✓ · 5.2.7.1-Menu-Preferences-midi-learn.html
-│   │   │   ├── 5.2.7.2 channel ................. ✓ · 5.2.7.2-Menu-Preferences-midi-channel.html
-│   │   │   └── 5.2.7.3 off ..................... ✓ · 5.2.7.3-Menu-Preferences-midi-off.html
-│   │   ├── 5.2.8 single choice ................. ✓ · 5.2.8-Menu-Preferences-choice.html (#panning … #strength)
-│   │   ├── 5.2.9 slider ........................ ✓ · 5.2.9-Menu-Preferences-slider.html (#cutoff, #never)
-│   │   ├── 5.2.10 number ....................... ✓ · 5.2.10-Menu-Preferences-number.html (#error)
-│   │   ├── 5.2.11 flash warning ................ ✓ · 5.2.11-Menu-Preferences-flash.warning.html
-│   │   ├── 5.2.12 search results ............... ✓ · 5.2.12-Menu-Preferences-search.html (#none)
-│   │   └── 5.2.13 my sounds .................... ✓ · 5.2.13-Menu-Preferences-my.sounds.html
-├── 6  Onboarding ............................... ✓ · 6-Onboarding-1.html to 6-Onboarding-4.html
+│   ├── 5.1  General ............................ ✓ ✓ 5.1-Menu-general.html
+│   │   ├── 5.1.1 export ........................ ✓ ✓ 5.1.1-Menu-general-export.html (#setlists, #none)
+│   │   ├── 5.1.2 importing ..................... ✓ ✓ 5.1.2-Menu-general-importing.html
+│   │   ├── 5.1.3 duplicate ids ................. ✓ ✓ 5.1.3-Menu-general-duplicates.html
+│   │   ├── 5.1.4 import result ................. ✓ ✓ 5.1.4-Menu-general-result.html (#clean, #newer)
+│   │   ├── 5.1.5 import error .................. ✓ ✓ 5.1.5-Menu-general-error.html (#size, #reference, #limit)
+│   │   ├── 5.3 help ............................ ✓ ✓ 5.3-Menu-general-help.html
+│   │   └── 5.4 about ........................... ✓ ✓ 5.4-Menu-general-about.html
+│   ├── 5.2  Preferences ........................ ✓ ✓ 5.2-Menu-Preferences.html
+│   │   ├── 5.2.1 sound set ..................... ✓ ✓ 5.2.1-Menu-Preferences-sound.set.html (#menu, #deleted, #empty)
+│   │   │   └── 5.2.1.1 rename set .............. ✓ ✓ 5.2.1.1-Menu-Preferences-sound.set-rename.html (#taken)
+│   │   ├── 5.2.2 custom sound .................. ✓ ✓ 5.2.2-Menu-Preferences-custom.sound.html (#saved)
+│   │   │   └── 5.2.2.1 save as set ............. ✓ ✓ 5.2.2.1-Menu-Preferences-custom.sound-save.html (#taken)
+│   │   ├── 5.2.3 audio latency ................. ✓ ✓ 5.2.3-Menu-Preferences-latency.html (#bluetooth)
+│   │   ├── 5.2.4 sound colours ................. ✓ ✓ 5.2.4-Menu-Preferences-sound.colours.html
+│   │   │   └── 5.2.4.1 palette ................. ✓ ✓ 5.2.4.1-Menu-Preferences-sound.colours-palette.html
+│   │   ├── 5.2.5 tempo percentages ............. ✓ ✓ 5.2.5-Menu-Preferences-tempo.percentages.html (#error)
+│   │   ├── 5.2.6 key mapping ................... ✓ ✓ 5.2.6-Menu-Preferences-key.mapping.html (#moved)
+│   │   │   └── 5.2.6.1 press a key ............. ✓ ✓ 5.2.6.1-Menu-Preferences-key.mapping-listen.html (#refused)
+│   │   ├── 5.2.7 MIDI .......................... ✓ ✓ 5.2.7-Menu-Preferences-midi.html
+│   │   │   ├── 5.2.7.1 learn ................... ✓ ✓ 5.2.7.1-Menu-Preferences-midi-learn.html
+│   │   │   ├── 5.2.7.2 channel ................. ✓ ✓ 5.2.7.2-Menu-Preferences-midi-channel.html
+│   │   │   └── 5.2.7.3 off ..................... ✓ ✓ 5.2.7.3-Menu-Preferences-midi-off.html
+│   │   ├── 5.2.8 single choice ................. ✓ ✓ 5.2.8-Menu-Preferences-choice.html (#panning … #strength)
+│   │   ├── 5.2.9 slider ........................ ✓ ✓ 5.2.9-Menu-Preferences-slider.html (#cutoff, #never)
+│   │   ├── 5.2.10 number ....................... ✓ ✓ 5.2.10-Menu-Preferences-number.html (#error)
+│   │   ├── 5.2.11 flash warning ................ ✓ ✓ 5.2.11-Menu-Preferences-flash.warning.html
+│   │   ├── 5.2.12 search results ............... ✓ ✓ 5.2.12-Menu-Preferences-search.html (#none)
+│   │   └── 5.2.13 my sounds .................... ✓ ✓ 5.2.13-Menu-Preferences-my.sounds.html
+├── 6  Onboarding ............................... ✓ ✓ 6-Onboarding-1.html to 6-Onboarding-4.html
 ├── 7  System
 │   ├── 7.1  notification ....................... ✓ — 7.1-System-notification.html (#paused, #live, #off, #lock)
 │   └── share sheet · file picker · MIDI picker · permission · icon
@@ -286,16 +306,19 @@ Views
 
 The pieces that more than one view draws. In the app each is built once, as one composable, and
 reused wherever the tables below say, so it looks and behaves the same in every view. Its
-reference file in [`shared/components/`](shared/components/) is named after its row, and the
-values to replicate are in its inline styles. How the reference files are built and loaded is in
-[the mockups' README](shared/assets/README.md). For now every component is shared by the mobile
-and web views; one the web draws differently splits as *Platforms and folders* says.
+reference file is named after its row, and the values to replicate are in its inline styles. How
+the reference files are built and loaded is in [the mockups' README](shared/assets/README.md).
+The file is in [`shared/components/`](shared/components/), but for the bottom bar (0.1.1) and the
+bottom sheet (0.7.1), in [`mobile/components/`](mobile/components/), and the web's own (§0.9), in
+[`web/components/`](web/components/) (*Platforms and folders*).
 
 What more than one component draws inside itself, such as the Play button or ⋮, is a
 subcomponent (§0.0). The words in backticks in the tables, such as `playing` or `collapsed`, are a
 component's states and settings, named as in its reference file.
 
-**Used in** lists the files that use a component now, and after *later* the proposals that will.
+**Used in** lists the mobile files that use a component now, and after *later* the proposals that
+will. The web file of the same view uses the same shared components, with the top nav and the
+window in place of the bottom bar and the bottom sheet.
 **Req** lists the requirements UI-SPEC §2.2 gives the piece, or its view's where it has none.
 
 ### 0.0 Subcomponents
@@ -340,12 +363,13 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.0.16 | Dropdown | Control | ✓ `0.0.16-Dropdown.js` | 0.4.2 | `DropdownMenu` | `TP-6`, `TP-7` | The chosen value, drawn as the stats row's numbers; a tap opens its options as a 4 × 4 grid, built from those given; opening one grid closes the others. A grid that would cross a screen edge shrinks to fit and scrolls along each axis it lost. |
 | 0.0.18 | Colours | Icon | ✓ `0.0.18-Colours.js` | 0.8.5, 0.8.6 | `Icon` | `VI-4` | The seven named colours of Sound colours (red, orange, yellow, green, blue, purple, white) and a round swatch of one. The names are stored, not the values, so TalkBack can say them. |
 | 0.0.17 | Pause icon | Icon | ✓ `0.0.17-Pause.icon.js` | 0.4.3, 0.4.7 | `Icon` | `TM-6` | The two bars on the Pause button while playing, and on Live mode's Play/Pause key while playing. |
+| 0.0.19 | Close button | Button | ✓ `0.0.19-Close.button.js` (web) | 0.9.2 | `IconButton` | `NF-6` | The small round × at the top right of a web window: a click closes it, as Esc and a click on the scrim do. Grey, lighter on a round background under the mouse, with its name as the tooltip. |
 
 ### 0.1 Navigation
 
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
-| 0.1.1 | Bottom bar | ✓ `0.1.1-Bottom.bar.js` | every file | `MO-1`, `PR-5` | Metronome · Pattern · Library · Menu, the `active` tab in blue. Live mode replaces it with its own transport (0.4.7); the other screens that open on top have none (N3). |
+| 0.1.1 | Bottom bar | ✓ `0.1.1-Bottom.bar.js` (mobile) | every file | `MO-1`, `PR-5` | Metronome · Pattern · Library · Menu, the `active` tab in blue. Live mode replaces it with its own transport (0.4.7); the other screens that open on top have none (N3). |
 | 0.1.2 | Top tabs | ✓ `0.1.2-Top.tabs.js` | 4.1, 4.2, 5.1, 5.1.1, 5.2 | `PR-5` | The `tabs` across the top, the `selected` one underlined in blue. |
 | 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.3, 4.3.1, 4.3.2, 4.4, 4.4.1, 4.5, 4.5.7, 5.1.1, 5.2.1, 5.2.2, 5.2.13; later the other screens that open on top, which have no bottom bar (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. `action-text` makes it a text button in blue instead: Save in the editors, Add 3 in the chooser; `action-disabled` greys it out. |
 | 0.1.4 | Selection bar | ✓ `0.1.4-Selection.bar.js` | 4.1.2, 4.2.2 | `PR-6` | In place of the top tabs while rows are selected: ×, "2 selected", Select all and Delete (greyed out at 0). A long-press on a row starts it. |
@@ -418,7 +442,7 @@ All drawn: 0.6.3 in its view (5.1.5), the others as components.
 
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
-| 0.7.1 | Bottom sheet | ✓ `0.7.1-Bottom.sheet.js` | 3.1, 3.2, 5.2.2; later 2.2, 3.3, 4.5.6 | UI-SPEC §4.2 | A modal sheet over the view and the bottom bar: the scrim, the drag handle, the `heading` in Lobster (0.0.10) and its content, which scrolls when it does not fit. It closes by swiping it down, tapping outside it or the back gesture. |
+| 0.7.1 | Bottom sheet | ✓ `0.7.1-Bottom.sheet.js` (mobile) | 3.1, 3.2, 5.2.2; later 2.2, 3.3, 4.5.6 | UI-SPEC §4.2 | A modal sheet over the view and the bottom bar: the scrim, the drag handle, the `heading` in Lobster (0.0.10) and its content, which scrolls when it does not fit. It closes by swiping it down, tapping outside it or the back gesture. |
 | 0.7.2 | Length row | ✓ `0.7.2-Length.row.js` | 3.1, 3.2 | `TM-1`, `TM-2`, `TM-5`, `ST-1`, `ST-2` | How long, under the switch row it belongs to, and only while that switch is on (`off`): a number field (0.0.12), showing the `time` when the `unit` is Time, and the `units` to choose from (0.0.13). Turning the switch off keeps its values. |
 | 0.7.3 | Fields row | ✓ `0.7.3-Fields.row.js` | 3.1; later 5.2.5 | `ST-3` | Number fields (0.0.12) side by side, each with its name above it; with `inline`, one row per field, its name on the left and its field on the right. |
 | 0.7.4 | Choice row | ✓ `0.7.4-Choice.row.js` | 3.1 | `ST-4`, `ST-8`, `ST-9` | Options across the sheet (0.0.13), under the row that names them or beside its own `name`; only while its switch is on (`off`), if it has one. |
@@ -438,6 +462,16 @@ All drawn: 0.6.3 in its view (5.1.5), the others as components.
 | 0.8.5 | Colour row | ✓ `0.8.5-Colour.row.js` | 5.2.4, 5.2.4.1 | `VI-4`, `ME-5` | Accent, Beat or Subdivision, and the chosen colour at the right as its name and a swatch (0.0.18). A tap opens the palette. |
 | 0.8.6 | Palette | ✓ `0.8.6-Palette.js` | 5.2.4.1 | `VI-4` | The seven colours (0.0.18) as a grid of swatches with their names, the chosen one ringed in white with a tick; a tap chooses and closes. |
 | 0.8.7 | Input row | ✓ `0.8.7-Input.row.js` | 5.2.6, 5.2.6.1, 5.2.7, 5.2.7.1 | `EX-2`, `EX-3` | An action, when it applies (Live mode, Outside live mode), and its inputs as chips with ×, then a button that adds one: Add key or Learn. `waiting` makes the button Listening…. |
+
+### 0.9 Web
+
+The pieces only the web views draw, in [`web/components/`](web/components/). They take the place
+of the bottom bar and of the bottom sheet, which only the mobile views draw (§15).
+
+| ID | Component | File | Used in | Req | What it draws |
+|---|---|---|---|---|---|
+| 0.9.1 | Top nav | ✓ `0.9.1-Top.nav.js` | every web file but Live mode (4.5) | `MO-1`, `PR-5` | The bar across the top of the web view: the app's name at the left, Metronome · Pattern · Library in the middle, the `active` one in blue and underlined, and Menu at the right, which opens the Menu window; `active="menu"` while it is open. The keys 1, 2 and 3 open the tabs. |
+| 0.9.2 | Window | ✓ `0.9.2-Window.js` | web 1.9, 2.2, 3.1–3.3, 4.3–4.4.1, 4.5.6, 4.5.6.1, 5.1–5.4 | UI-SPEC §4.2, §9, §10 | What opens over a web view in place of a sheet or a screen: a card in the middle over a scrim, the `heading` at the top left, ← before it with `back`, an `action-text` button and the close button (0.0.19) at the top right. Esc and a click on the scrim close it. Its content is a column, as the mobile screen it replaces, and scrolls under the title. `width` and `height` set its size: the Menu keeps 640 × 804 for every screen under it. Dialogs (0.6.5) open over it. |
 
 ## 1. Metronome tab
 
@@ -738,3 +772,34 @@ mockups:
 | 20 | Key mapping | 5.2.6 |
 | 21 | MIDI | the MIDI row of 5.2, 5.2.7–5.2.7.3 |
 | §7 | Notification | 7.1 |
+
+## 15. The web views
+
+The web views, in [`web/`](web/), are the mobile ones laid out for a wide window used with a mouse
+and a keyboard, 1440 × 900. They do what the mobile view of the same ID does (UI-SPEC); what
+changes is where things sit and how they are reached:
+
+- **Navigation**: the top nav (0.9.1) in place of the bottom bar: the app's name, the three tabs,
+  and Menu at the right. Live mode keeps its screen header and has no top nav, as on a phone.
+- **Metronome and Pattern tabs** (1, 2): the beat display and the tempo, the *stage*, are the mobile
+  column at 150 % on the left; the stats row, the transport and the action row sit in a panel on
+  the right, whose chevron hides it (1.5), leaving Play or Stop alone. The rhythm editor (2.1)
+  shows the grid across the view with its controls in a panel under it.
+- **Windows** (0.9.2): the Menu, with General and Preferences and every screen under them, the
+  sheets (1.9, 2.2, 3.1–3.3, 4.5.6) and the editors of Library (4.3, 4.4) open in a window with ×
+  over the view they come from. Esc and a click on the scrim close it. Dialogs stay dialogs.
+- **Library** (4.1, 4.2): a column 880 px wide in the middle. Multi-select starts with Ctrl-click
+  (⌘-click on a Mac) or Shift-click, in place of the long-press; a right-click on a row opens its
+  menu. There is no swipe to delete (4.1.3, 4.2.3).
+- **Live mode** (4.5): the whole view, the stage at 140 % and the five keys across the foot.
+- **Click, not tap**: the texts say click. The long-press help (1.13) is shown on hover, after
+  half a second; holding a button down shows it too, and Reset held down still resets the tempo
+  (1.12.1). A click on the tempo opens the BPM entry (1.9).
+- **What the browser cannot do** is left out: vibration (1.8), the notification and the other
+  system surfaces (7), and the preferences Vibration, Vibration strength, Stop on screen lock,
+  Ignore audio focus, BPM in notification and Bluetooth pedals (5.2). Import and My sounds use
+  the browser's file chooser; Export downloads the file.
+- **Onboarding** (6): the four pages in a card over the Metronome tab.
+
+Still open, for the web app's ADR: the artboard, how tickwave plays in the browser, and whether a
+wide window should use the space differently in Library and Live mode.

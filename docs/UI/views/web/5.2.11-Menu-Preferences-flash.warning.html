@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.11 web: the warning before Screen flash is turned on. Same view as mobile/5.2.11-Menu-Preferences-flash.warning.html; UI-SPEC §9, §10, PREFERENCES. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="menu"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+</main>
+<mt-window heading="Menu" width="640" height="calc(100% - 96px)">
+<mt-top-tabs tabs="General, Preferences" selected="Preferences" style="position: relative; width: 100%; flex-shrink: 0"></mt-top-tabs>
+<mt-search-field label="Search preferences" style="position: relative; left: 0; top: 0; width: auto; margin: 16px 16px 8px; flex-shrink: 0"></mt-search-field>
+<div id='prscr' style="position: relative; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 16px; box-sizing: border-box">
+<mt-group-header label="Sound"></mt-group-header>
+<mt-preference-row label="Sound set" detail="Woodblock" value="Woodblock"></mt-preference-row>
+<mt-preference-row label="Custom sound" detail="Sound, pitch and length per role" link></mt-preference-row>
+<mt-preference-row label="My sounds" detail="Add or delete your own sounds" link></mt-preference-row>
+<mt-preference-row label="Panning" detail="Center" value="Center"></mt-preference-row>
+<mt-preference-row label="Latency offset" detail="Speaker · 0 ms" link></mt-preference-row>
+<mt-preference-row label="Audio buffer" detail="Applies at next start" value="Balanced"></mt-preference-row>
+<mt-group-header label="Visuals"></mt-group-header>
+<mt-preference-row label="Beat animation" detail="A ball crosses a line under the lights on every beat" switch="off"></mt-preference-row>
+<mt-preference-row label="Animation cutoff" detail="Hide animation above 300 BPM" value="300" style="opacity: 0.4"></mt-preference-row>
+<mt-preference-row label="Sound colours" detail="Accent orange · Beat yellow · Subdivision green" link></mt-preference-row>
+<mt-preference-row label="Screen flash" switch="off"></mt-preference-row>
+<mt-preference-row label="Flash on accent" switch="on"></mt-preference-row>
+<mt-preference-row label="Flash on beat" switch="on"></mt-preference-row>
+<mt-preference-row label="Flash on subdivision" switch="off"></mt-preference-row>
+<mt-preference-row label="Beat counter" switch="off"></mt-preference-row>
+<mt-preference-row label="Bar counter" switch="off"></mt-preference-row>
+<mt-preference-row label="Reset bar counter" detail="Bars before the counter restarts" value="Never"></mt-preference-row>
+<mt-preference-row label="Elapsed time" detail="Time played, beside the counters" switch="off"></mt-preference-row>
+<mt-preference-row label="Keep after stop" detail="Time, bar and beat keep their values" switch="off"></mt-preference-row>
+<mt-group-header label="Playback"></mt-group-header>
+<mt-preference-row label="Maximum BPM" value="300"></mt-preference-row>
+<mt-preference-row label="Start on tap tempo" switch="on"></mt-preference-row>
+<mt-preference-row label="Tempo percentages" detail="50 · 75 · 85 · 95 %" link></mt-preference-row>
+<mt-preference-row label="Keep screen awake" switch="off"></mt-preference-row>
+<mt-preference-row label="Media buttons" switch="on"></mt-preference-row>
+<mt-group-header label="Controls"></mt-group-header>
+<mt-preference-row label="Key mapping" detail="Previous · Next · Play/Stop" link></mt-preference-row>
+<mt-preference-row label="MIDI" detail="Off · Keyboards and pedals" switch="off" link></mt-preference-row>
+</div>
+</mt-window>
+<mt-dialog heading="Screen flash" icon="warning" buttons="Cancel, Turn on" primary="Turn on" style="max-width: 400px">
+<p style="margin: 0">The flash can trigger seizures in people with photosensitive epilepsy, above all past three flashes per second.</p>
+<p style="margin: 12px 0 0">That happens above 180 BPM, and sooner if subdivisions are chosen. Turn it on only if it is safe for you and for anyone who will see the screen.</p>
+</mt-dialog>
+</div>
+<script>
+// Mock only: the list behind the scrim, scrolled to the row that opened the dialog.
+(() => { const list = document.getElementById("prscr"); const row = document.querySelector('mt-preference-row[label="Screen flash"]'); list.scrollTop = row.firstElementChild.offsetTop - 170; })();
+</script>
+</body>
+</html>

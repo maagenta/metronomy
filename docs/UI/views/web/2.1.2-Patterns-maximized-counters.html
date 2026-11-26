@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 2.1.2 web: the rhythm editor with the counters, between Reset and Mixer. Same view as mobile/2.1.2-Patterns-maximized-counters.html; UI-SPEC §2.2, §4.1. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="pattern"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 0 64px 24px">
+<div id='rgbar' style="position: relative; width: 1040px; height: 80px; flex-shrink: 0">
+<mt-editor-reset style="top: 16px; left: 0"></mt-editor-reset>
+<mt-counters-row show="time bar beat" elapsed="0" bar="1" beat="1" style="position: absolute; left: 50%; top: 0; width: 440px; margin: 0 0 0 -220px"></mt-counters-row>
+<mt-mixer-button style="top: 16px; right: 0"></mt-mixer-button>
+</div>
+<div id='pgrid' style="width: 1040px; zoom: 1.15; flex-shrink: 0">
+<mt-rhythm-grid beats-per-bar="7" clicks-per-beat="3" row-a="1 7 13 16 19" row-b="4 10" row-c="17 18" playhead="4" style="width: max-content; max-width: 100%; margin: 0 auto"></mt-rhythm-grid>
+</div>
+<div id='rgctl' style="width: 480px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 0; border-radius: 28px; background: #2f2e2c; overflow: hidden; display: flex; flex-direction: column">
+<mt-collapse-chevron maximized style="margin: 16px auto 0"></mt-collapse-chevron>
+<mt-editor-transport beats-per-bar="7" clicks-per-beat="3" playing></mt-editor-transport>
+<mt-bpm-strip bpm="74" style="width: 100%; margin-top: 12px"></mt-bpm-strip>
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.1.1 web: Export, in the Menu window, with ← back to General and Export beside ×. Export downloads the .metronomy file, where a phone hands it to the share sheet. #setlists, #none as on mobile. Same view as mobile/5.1.1-Menu-general-export.html; UI-SPEC §9, §10, PREFERENCES. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="menu"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+</main>
+<mt-window heading="Export" back action-text="Export" width="640" height="calc(100% - 96px)">
+<mt-top-tabs id='extab' tabs="Presets, Setlists" selected="Presets" style="position: relative; width: 100%; flex-shrink: 0"></mt-top-tabs>
+<mt-check-row id='exall' label="Select all" style="flex-shrink: 0; margin-top: 4px; border-bottom: 1px solid #3a3936"></mt-check-row>
+<div id='exlst' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
+<mt-preset-row name="Bossa nova" bpm="132" beats-per-bar="4" mode="pattern" select="on"></mt-preset-row>
+<mt-preset-row name="Shuffle 12/8" bpm="88" beats-per-bar="4" mode="pattern" select="off"></mt-preset-row>
+<mt-preset-row name="Ballad" bpm="62" beats-per-bar="4" mode="metronome" select="on"></mt-preset-row>
+<mt-preset-row name="March" bpm="112" beats-per-bar="2" mode="metronome" select="off"></mt-preset-row>
+<mt-preset-row name="Reggae one drop" bpm="76" beats-per-bar="4" mode="pattern" select="off"></mt-preset-row>
+<mt-preset-row name="Scales warm-up" bpm="60" beats-per-bar="4" mode="metronome" select="off"></mt-preset-row>
+<mt-preset-row name="Tango" bpm="66" beats-per-bar="4" mode="pattern" select="off"></mt-preset-row>
+<mt-preset-row name="Waltz practice" bpm="120" beats-per-bar="3" mode="metronome" select="off"></mt-preset-row>
+</div>
+<div id='exsum' style="flex-shrink: 0; padding: 14px 20px 18px; border-top: 1px solid #3a3936; background: #2f2e2c; font-size: 15px; line-height: 1.4; color: #cfcfcf">
+<div style="color: #f2f2f2">2 presets and 1 setlist chosen</div>
+<div style="font-size: 13px; color: #9a9a9a">The file holds 8 presets: a setlist brings its own.</div>
+</div>
+</mt-window>
+</div>
+<script>
+// Mock only: the hashes.
+(() => {
+  const hash = location.hash;
+  const list = document.getElementById("exlst");
+  const sum = document.getElementById("exsum");
+  if (hash === "#setlists") {
+    document.getElementById("extab").setAttribute("selected", "Setlists");
+    list.innerHTML = `
+<mt-setlist-row name="Song for Concert 1" detail="5 presets" select="off"></mt-setlist-row>
+<mt-setlist-row name="With the band" detail="6 presets" select="on"></mt-setlist-row>
+<mt-setlist-row name="Jazz standards" detail="12 presets" select="off"></mt-setlist-row>
+<mt-setlist-row name="Blues songs" detail="4 presets" select="off"></mt-setlist-row>`;
+  }
+  if (hash === "#none") {
+    document.querySelector("mt-window").setAttribute("action-disabled", "");
+    list.querySelectorAll("mt-preset-row").forEach(r => r.setAttribute("select", "off"));
+    sum.innerHTML = `<div style="color: #f2f2f2">Nothing chosen yet</div>
+<div style="font-size: 13px; color: #9a9a9a">Tick presets or setlists. A setlist brings its own presets.</div>`;
+  }
+})();
+</script>
+</body>
+</html>

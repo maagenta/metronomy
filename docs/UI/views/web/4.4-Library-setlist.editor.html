@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 4.4 web: the setlist editor, in a window over Setlists. The items are reordered by dragging ≡ with the mouse, and a row's Delete key, or its right-click menu, takes it out. #empty, #taken as on mobile. Same view as mobile/4.4-Library-setlist.editor.html; UI-SPEC §5. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="library"></mt-top-nav>
+<main id='lbmain' style="flex: 1; min-height: 0; display: flex; justify-content: center; padding-top: 8px">
+<div id='lbcol' style="position: relative; width: 880px; display: flex; flex-direction: column">
+<mt-top-tabs tabs="Presets, Setlists" selected="Setlists" style="position: relative; width: 100%; flex-shrink: 0"></mt-top-tabs>
+<mt-search-field label="Search setlists" style="position: relative; left: 0; top: 0; width: 100%; margin: 16px 0 8px; flex-shrink: 0"></mt-search-field>
+<div id='lblst' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 104px">
+<mt-setlist-row name="Song for Concert 1"></mt-setlist-row>
+<mt-setlist-row name="With the band"></mt-setlist-row>
+<mt-setlist-row name="Jazz Standars"></mt-setlist-row>
+<mt-setlist-row name="Blues Songs"></mt-setlist-row>
+</div>
+<mt-add-button label="Add setlist" style="top: auto; bottom: 32px; right: 0"></mt-add-button>
+</div>
+</main>
+<mt-window heading="Edit setlist" action-text="Save" width="560" height="calc(100% - 96px)">
+<mt-text-field label="Name" value="With the band"></mt-text-field>
+<mt-preference-row id='stpau' icon="rest" label="Pause between items" value="0:05" style="flex-shrink: 0; margin-top: 8px"></mt-preference-row>
+<div id='stacn' style="flex-shrink: 0; margin-top: 8px">
+<mt-link-row icon="select" label="Select presets" detail="Choose from your library"></mt-link-row>
+<mt-link-row icon="add" label="Create new preset" detail="Make one here and add it to the list" plain></mt-link-row>
+</div>
+<mt-group-header label="Items" style="padding-top: 8px"></mt-group-header>
+<div id='stlst' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
+<mt-item-row position="1" name="Waltz practice" bpm="120" handle></mt-item-row>
+<mt-item-row position="2" name="Slow blues" bpm="74" handle></mt-item-row>
+<mt-item-row position="3" name="Funk groove" bpm="96" handle></mt-item-row>
+<mt-item-row position="4" name="50 bpm, 4 beats per bar" bpm="50" handle></mt-item-row>
+<mt-item-row position="5" name="Encore" bpm="140" handle></mt-item-row>
+</div>
+</mt-window>
+</div>
+<script>
+// Mock only: #empty shows a setlist with no items, the state of a new one: the list gives way to a
+// line that says what to do. Save stays greyed out while the name is empty, not for the empty list.
+// #taken: the name of another setlist typed in.
+if (location.hash === "#empty") {
+  document.getElementById("stpau").setAttribute("value", "Off");   // a new setlist has none
+  document.querySelector("mt-window").setAttribute("heading", "New setlist");
+  document.querySelector("mt-text-field").setAttribute("value", "");
+  document.querySelector("mt-text-field").setAttribute("placeholder", "Name your setlist");
+  document.querySelector("mt-window").setAttribute("action-disabled", "");
+  document.getElementById("stlst").innerHTML = '<div style="padding: 40px 32px; text-align: center; color: #9a9a9a"><div style="font-size: 18px; color: #f2f2f2">No presets yet</div><div style="margin-top: 8px; font-size: 14px; line-height: 1.4">Choose some from your library, or create one here.</div></div>';
+}
+if (location.hash === "#taken") {
+  document.querySelector("mt-window").setAttribute("action-disabled", "");
+  const field = document.querySelector("mt-text-field");
+  field.setAttribute("value", "Blues songs");
+  field.setAttribute("focused", "");
+  field.setAttribute("error", "You already have a setlist called Blues songs.");
+}
+</script>
+</body>
+</html>

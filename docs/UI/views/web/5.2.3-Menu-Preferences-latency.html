@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.3 web: Audio latency, in the Menu window, with ← back to Preferences. The output is what the browser reports. #bluetooth as on mobile. Same view as mobile/5.2.3-Menu-Preferences-latency.html; UI-SPEC §9, §10, PREFERENCES. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="menu"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+</main>
+<mt-window heading="Audio latency" back width="640" height="calc(100% - 96px)">
+<mt-latency-control output="Built-in speakers" value="0"></mt-latency-control>
+<div style="padding: 28px 20px 0; font-size: 15px; line-height: 1.5; color: #bdbdbd">
+<p style="margin: 0 0 12px">Press Play and move the slider until the beat lights and the sound line up.</p>
+<p style="margin: 0; font-size: 14px; color: #9a9a9a">Bluetooth speakers and headphones are the usual cause: they play the sound a little late, so the lights seem early. Each kind of output keeps its own value, and the app uses it whenever that output is connected.</p>
+</div>
+</mt-window>
+</div>
+<script>
+if (location.hash === "#bluetooth") {
+  const control = document.querySelector("mt-latency-control");
+  control.setAttribute("output", "Bluetooth headphones");
+  control.setAttribute("value", "180");
+  control.setAttribute("playing", "");
+}
+</script>
+</body>
+</html>

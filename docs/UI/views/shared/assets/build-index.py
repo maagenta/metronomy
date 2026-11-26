@@ -23,9 +23,11 @@ PLATFORMS = {
     "web": {"title": "Web", "w": 1440, "h": 900, "scale": 0.5, "cols": 2},
 }
 
-# Hashes a line abbreviates ("#panning … #strength"): the full list, from the view's own comment.
+# Hashes a line abbreviates ("#panning … #strength"): the full list, from the view's own comment,
+# by platform and file. The web has no vibration, so its 5.2.8 has #panning alone.
 SPELLED_OUT = {
-    "5.2.8-Menu-Preferences-choice.html": ["#panning", "#vibration", "#strength"],
+    ("mobile", "5.2.8-Menu-Preferences-choice.html"): ["#panning", "#vibration", "#strength"],
+    ("web", "5.2.8-Menu-Preferences-choice.html"): ["#panning"],
 }
 
 SECTIONS = {
@@ -73,7 +75,7 @@ def cells(platform):
             section = f.split("-")[0].split(".")[0]
             src = f"{platform}/{f}"
             out.append((section, label, src))
-            for h in SPELLED_OUT.get(f, hashes):
+            for h in SPELLED_OUT.get((platform, f), hashes):
                 out.append((section, label, src + h))
     return out
 

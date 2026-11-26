@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 3.3 web: Volume & mixer, in a window, Restore beside ×. Same view as mobile/3.3-Main-volume.html; UI-SPEC §4.2. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="metronome"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+</main>
+<mt-window heading="Volume &amp; mixer" width="480">
+<mt-preference-row label="Mute" switch="off"></mt-preference-row>
+<mt-fader-row label="Accent" value="100" max="150" color="#f07a12"></mt-fader-row>
+<mt-fader-row label="Beat" value="100" max="150" color="#e3cf1a"></mt-fader-row>
+<mt-fader-row label="Subdivision" value="100" max="150" color="#4cc38a"></mt-fader-row>
+<mt-fader-row label="Master" value="100" max="150" color="#f2f2f2"></mt-fader-row>
+<button aria-label="Restore mixer" title="Restore mixer" style="position: absolute; top: 12px; right: 56px; z-index: 4; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; background: none; border: none; color: #f2f2f2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+</mt-window>
+</div>
+</body>
+</html>

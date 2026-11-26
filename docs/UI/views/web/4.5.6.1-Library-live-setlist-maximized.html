@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 4.5.6.1 web: a long setlist: the window as tall as the view allows, scrolled to the current item, the pause row staying under the title. Same view as mobile/4.5.6.1-Library-live-setlist-maximized.html; UI-SPEC §6. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-screen-header heading="With the band" action="setlist" style="height: 64px; padding: 4px 16px 0; background: #232221"></mt-screen-header>
+<main id='lvmain' style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 0 0 24px">
+<div id='lvstg' style="width: 480px; zoom: 1.4; flex: 1; min-height: 0; display: flex; flex-direction: column">
+<mt-now-playing position="14" count="20" name="Cha-cha-chá" bpm="120" beats-per-bar="4"></mt-now-playing>
+<mt-beat-lights beats-per-bar="4" bpm="120"></mt-beat-lights>
+<div id='sptop' style="flex: 1"></div>
+<mt-counters-row id="bars" show="bar beat" bar="1" beat="1" value-size="90px" style="margin-top: 0"></mt-counters-row>
+<div id='spbot' style="flex: 1"></div>
+<mt-counters-row id="times" show="time setlist" time-label="Song" elapsed="0" setlist-elapsed="0" value-size="40px" style="margin-top: 0"></mt-counters-row>
+</div>
+<div id='lvkey' style="width: 760px; flex-shrink: 0; margin-top: 8px">
+<mt-live-transport></mt-live-transport>
+</div>
+</main>
+<mt-window id='lvsht' heading="With the band" width="480" height="calc(100% - 96px)">
+<mt-preference-row icon="rest" label="Pause between items" value="0:05" style="position: sticky; top: 64px; z-index: 2; background: #2f2e2c; border-bottom: 1px solid #3a3a38"></mt-preference-row>
+<mt-item-row position="1" name="Waltz practice" bpm="120"></mt-item-row>
+<mt-item-row position="2" name="Slow blues" bpm="74"></mt-item-row>
+<mt-item-row position="3" name="Funk groove" bpm="96"></mt-item-row>
+<mt-item-row position="4" name="50 bpm, 4 beats per bar" bpm="50"></mt-item-row>
+<mt-item-row position="5" name="Bossa nova" bpm="132"></mt-item-row>
+<mt-item-row position="6" name="Shuffle 12/8" bpm="88"></mt-item-row>
+<mt-item-row position="7" name="Ballad" bpm="62"></mt-item-row>
+<mt-item-row position="8" name="March" bpm="112"></mt-item-row>
+<mt-item-row position="9" name="Reggae one drop" bpm="76"></mt-item-row>
+<mt-item-row position="10" name="Scales warm-up" bpm="60"></mt-item-row>
+<mt-item-row position="11" name="Tango" bpm="66"></mt-item-row>
+<mt-item-row position="12" name="Samba lenta" bpm="84"></mt-item-row>
+<mt-item-row position="13" name="Swing 4/4" bpm="168"></mt-item-row>
+<mt-item-row position="14" name="Cha-cha-chá" bpm="120" current></mt-item-row>
+<mt-item-row position="15" name="Rumba" bpm="104"></mt-item-row>
+<mt-item-row position="16" name="Paso doble" bpm="116"></mt-item-row>
+<mt-item-row position="17" name="Polka" bpm="126"></mt-item-row>
+<mt-item-row position="18" name="Bulerías" bpm="210"></mt-item-row>
+<mt-item-row position="19" name="Soleá" bpm="72"></mt-item-row>
+<mt-item-row position="20" name="Encore" bpm="140"></mt-item-row>
+</mt-window>
+</div>
+<script>
+// The window opens with the current item in view, a little under the pause row.
+document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(() => {
+  const win = document.getElementById("lvsht");
+  const current = [...win.querySelectorAll("mt-item-row")].find(r => r.hasAttribute("current")).firstElementChild;
+  win.scrollTop = current.offsetTop - 300;
+}));
+</script>
+</body>
+</html>

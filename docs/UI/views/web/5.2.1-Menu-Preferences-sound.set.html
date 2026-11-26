@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.1 web: Sound set, in the Menu window, with ← back to Preferences. #menu, #deleted, #empty as on mobile. Same view as mobile/5.2.1-Menu-Preferences-sound.set.html; UI-SPEC §9, §10, PREFERENCES. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="menu"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+</main>
+<mt-window heading="Sound set" back width="640" height="calc(100% - 96px)">
+<p style="margin: 4px 20px 0; font-size: 14px; line-height: 1.4; color: #9a9a9a">A click plays the set: accent, beat and subdivision. A new set applies the next time you press Play.</p>
+<div id='ssnds' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
+<mt-group-header label="Built in"></mt-group-header>
+<mt-radio-list id='ssbin' label="Built-in sets" options="Woodblock, Click, Clave, Cowbell, Hi-hat, Rimshot" selected="" style="margin: 0; max-height: none"></mt-radio-list>
+<mt-group-header label="My sets"></mt-group-header>
+<mt-radio-list id='ssmin' label="My sets" options="Rehearsal, Quiet practice, Custom" more="Rehearsal, Quiet practice" selected="Rehearsal" style="margin: 0; max-height: none"></mt-radio-list>
+<p id='ssnte' style="margin: 8px 20px 24px; font-size: 13px; line-height: 1.4; color: #9a9a9a">Custom plays what Custom sound holds now. Save it there as a set to keep it.</p>
+</div>
+</mt-window>
+</div>
+<script>
+// Mock only: the hashes. The menu opens under the ⋮ of Rehearsal.
+(() => {
+  const hash = location.hash;
+  const builtIn = document.getElementById("ssbin");
+  const mine = document.getElementById("ssmin");
+  const screen = document.querySelector("mt-window");
+  if (hash === "#empty" || hash === "#deleted") {
+    builtIn.setAttribute("selected", "Woodblock");
+    mine.setAttribute("selected", "");
+  }
+  if (hash === "#empty") {
+    mine.setAttribute("options", "Custom");
+    mine.setAttribute("more", "");
+    document.getElementById("ssnte").textContent = "Custom plays what Custom sound holds now. Save it there as a set, and it appears here.";
+  }
+  if (hash === "#deleted") {
+    mine.setAttribute("options", "Quiet practice, Custom");
+    mine.setAttribute("more", "Quiet practice");
+    screen.insertAdjacentHTML("beforeend", `<mt-snackbar message="Rehearsal deleted" action="Undo" style="bottom: 16px"></mt-snackbar>`);
+  }
+  if (hash === "#menu") {
+    const more = mine.querySelector('[aria-label="More options for Rehearsal"]');
+    const top = more.getBoundingClientRect().bottom - screen.getBoundingClientRect().top - 4;
+    screen.insertAdjacentHTML("beforeend", `<mt-row-menu items="Rename, Copy to Custom, Delete" top="${Math.round(top)}"></mt-row-menu>`);
+  }
+})();
+</script>
+</body>
+</html>

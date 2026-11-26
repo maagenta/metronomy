@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 1.13 web: help on hover, in place of the long-press: the mouse resting on a control for half a second shows its card, and moving off it closes it. Holding a button down shows it too, as on a phone. Screen readers get the same text as the control's description. #light shows it for a beat light. Same view as mobile/1.13-Main-long.press.help.html, which says what it does; UI-SPEC §2.2. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="metronome"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+</main>
+</div>
+<script>
+const pointer = (x, y) => `<svg aria-hidden="true" width="22" height="30" viewBox="0 0 22 30" style="position: absolute; left: ${x}px; top: ${y}px; z-index: 30; pointer-events: none"><path d="M2 2v22l6-5.5 4 9 4-1.8-4-8.7h8z" fill="#ffffff" stroke="#1c1b1a" stroke-width="1.6" stroke-linejoin="round"></path></svg>`;
+// The card goes over the control under the mouse, its arrow pointing at it. Mock only: #light.
+document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(() => {
+  const screen = document.getElementById("bmiyk");
+  const box = screen.getBoundingClientRect();
+  const light = location.hash === "#light";
+  const lights = [...screen.querySelectorAll("mt-beat-lights #mdzia")];
+  const target = light ? lights[1] : screen.querySelector('[aria-label="Tap tempo"]');
+  const r = target.getBoundingClientRect();
+  const cx = r.left + r.width / 2 - box.left;
+  const left = Math.round(cx - 170);
+  const arrow = Math.round(cx - left + 16);
+  screen.insertAdjacentHTML("beforeend", pointer(Math.round(cx + 2), Math.round(r.top - box.top + r.height / 2)));
+  screen.insertAdjacentHTML("beforeend", light
+    ? `<mt-help-tip heading="Beat light" text="One light per beat. Click it to make the beat an accent, a normal beat or a silent one, in turn." top="${Math.round(r.bottom - box.top + 16)}" arrow="${arrow}" below style="left: ${left}px; right: auto; width: 340px"></mt-help-tip>`
+    : `<mt-help-tip heading="Tap tempo" text="Click it in time with the music and the tempo follows your clicks. While stopped, two clicks also start playing, unless Start on tap tempo is off in Preferences." top="0" arrow="${arrow}" style="left: ${left}px; right: auto; width: 340px"></mt-help-tip>`);
+  if (!light) {
+    const tip = screen.lastElementChild;
+    tip.setAttribute("top", Math.round(r.top - box.top - tip.firstElementChild.offsetHeight - 16));
+  }
+}));
+</script>
+</body>
+</html>

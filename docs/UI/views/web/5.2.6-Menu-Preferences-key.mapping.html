@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.6 web: Key mapping, in the Menu window, with ← back to Preferences. On the web it is the main way to play without the mouse, so its defaults are those of a computer keyboard. #moved as on mobile. Same view as mobile/5.2.6-Menu-Preferences-key.mapping.html; UI-SPEC §9, §10, PREFERENCES. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="menu"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+</main>
+<mt-window heading="Key mapping" back action-text="Reset" width="640" height="calc(100% - 96px)">
+<div id='kmlst' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 24px">
+<mt-input-row action="Play / stop" inputs="Space, Enter" button="Add key"></mt-input-row>
+<mt-input-row action="Previous item" detail="Live mode" inputs="Left, Up, Page Up" button="Add key"></mt-input-row>
+<mt-input-row action="Next item" detail="Live mode" inputs="Right, Down, Page Down" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo −5" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo −1" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo +1" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo +5" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tap tempo" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Mute" inputs="" button="Add key"></mt-input-row>
+</div>
+<div id='kmsnk'></div>
+</mt-window>
+</div>
+<script>
+if (location.hash === "#moved") {
+  const rows = document.querySelectorAll("mt-input-row");
+  rows[1].setAttribute("inputs", "Left, Up, Page Up, Page Down");
+  rows[2].setAttribute("inputs", "Right, Down");
+  document.getElementById("kmsnk").innerHTML = '<mt-snackbar message="Page Down moved from Next item" action="Undo" style="bottom: 16px"></mt-snackbar>';
+}
+</script>
+</body>
+</html>

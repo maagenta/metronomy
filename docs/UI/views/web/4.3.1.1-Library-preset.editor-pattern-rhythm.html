@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 4.3.1.1 web: the rhythm editor of the preset, in the same window, wider for the grid, with ← back to the editor. Same view as mobile/4.3.1.1-Library-preset.editor-pattern-rhythm.html; UI-SPEC §5. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="library"></mt-top-nav>
+<main id='lbmain' style="flex: 1; min-height: 0; display: flex; justify-content: center; padding-top: 8px">
+<div id='lbcol' style="position: relative; width: 880px; display: flex; flex-direction: column">
+<mt-top-tabs tabs="Presets, Setlists" selected="Presets" style="position: relative; width: 100%; flex-shrink: 0"></mt-top-tabs>
+<mt-search-field label="Search presets" style="position: relative; left: 0; top: 0; width: 100%; margin: 16px 0 8px; flex-shrink: 0"></mt-search-field>
+<div id='lblst' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 104px">
+<mt-preset-row name="50 bpm, 4 beats per bar" bpm="50" beats-per-bar="4" mode="pattern"></mt-preset-row>
+<mt-preset-row name="50 bpm, 4 beats per bar (2)" bpm="50" beats-per-bar="4" mode="metronome"></mt-preset-row>
+<mt-preset-row name="Funk groove" bpm="96" beats-per-bar="4" mode="pattern"></mt-preset-row>
+<mt-preset-row name="Waltz practice" bpm="120" beats-per-bar="3" mode="metronome"></mt-preset-row>
+</div>
+<mt-add-button label="Add preset" style="top: auto; bottom: 32px; right: 0"></mt-add-button>
+</div>
+</main>
+<mt-window heading="Funk groove" back width="760" height="calc(100% - 96px)">
+<div id='rgtop' style="position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
+<mt-editor-reset style="top: 0"></mt-editor-reset>
+<mt-mixer-button style="top: 0"></mt-mixer-button>
+<mt-rhythm-grid beats-per-bar="4" clicks-per-beat="4" row-a="1 9" row-b="5 13" row-c="3 7 11 12 15" style="width: max-content; max-width: 100%; margin: 0 auto"></mt-rhythm-grid>
+</div>
+<div id='rgbtm' style="flex-shrink: 0; display: flex; flex-direction: column">
+<mt-editor-transport beats-per-bar="4" clicks-per-beat="4"></mt-editor-transport>
+<mt-bpm-strip bpm="96" style="width: 100%"></mt-bpm-strip>
+</div>
+</mt-window>
+</div>
+</body>
+</html>

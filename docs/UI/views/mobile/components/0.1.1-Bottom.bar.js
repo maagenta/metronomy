@@ -6,7 +6,7 @@
 //           style="position: absolute; left: 0; top: 760px; width: 390px; z-index: 2"
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
-window.mt || document.write(`<script src="${new URL("subcomponents/subcomponents.js", document.currentScript.src).href}"><\/script>`);
+window.mt || document.write(`<script src="${new URL("../../shared/components/subcomponents/subcomponents.js", document.currentScript.src).href}"><\/script>`);
 
 (() => {
   const css = `

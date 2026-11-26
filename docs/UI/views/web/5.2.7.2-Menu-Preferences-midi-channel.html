@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.7.2 web: the channel, in a dialog over the window. Same view as mobile/5.2.7.2-Menu-Preferences-midi-channel.html; UI-SPEC §9, §10, PREFERENCES. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="menu"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+</main>
+<mt-window heading="MIDI" back width="640" height="calc(100% - 96px)">
+<mt-main-switch id='mmsw' label="Use MIDI" switch="on"></mt-main-switch>
+<div id='mmlst' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 24px">
+<mt-preference-row label="Channel" detail="Listen on every channel, or on one" value="All"></mt-preference-row>
+<mt-group-header label="Devices" style="padding-top: 8px"></mt-group-header>
+<mt-preference-row label="Roland FS-1-WL" detail="Bluetooth · connected"></mt-preference-row>
+<mt-preference-row label="Akai MPK Mini" detail="USB · connected"></mt-preference-row>
+<mt-link-row icon="add" label="Add a device" detail="Plug it in, or pair it in the computer's settings: it appears here" plain></mt-link-row>
+<mt-group-header label="Actions"></mt-group-header>
+<mt-input-row action="Play / stop" inputs="Note 60" button="Learn"></mt-input-row>
+<mt-input-row action="Previous item" detail="Live mode" inputs="CC 64" button="Learn"></mt-input-row>
+<mt-input-row action="Next item" detail="Live mode" inputs="CC 65" button="Learn"></mt-input-row>
+<mt-input-row action="Tempo −5" detail="Outside live mode" inputs="" button="Learn"></mt-input-row>
+<mt-input-row action="Tempo −1" detail="Outside live mode" inputs="" button="Learn"></mt-input-row>
+<mt-input-row action="Tempo +1" detail="Outside live mode" inputs="" button="Learn"></mt-input-row>
+<mt-input-row action="Tempo +5" detail="Outside live mode" inputs="" button="Learn"></mt-input-row>
+<mt-input-row action="Tap tempo" detail="Outside live mode" inputs="Note 62" button="Learn"></mt-input-row>
+<mt-input-row action="Mute" inputs="" button="Learn"></mt-input-row>
+</div>
+</mt-window>
+<mt-dialog heading="Channel" buttons="" style="max-width: 400px">
+<mt-radio-list label="Channel" options="All, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16" selected="All"></mt-radio-list>
+</mt-dialog>
+</div>
+</body>
+</html>

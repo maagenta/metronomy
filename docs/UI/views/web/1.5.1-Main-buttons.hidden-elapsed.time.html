@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 1.5.1 web: the controls hidden, with the elapsed time beside the counters. Same view as mobile/1.5.1-Main-buttons.hidden-elapsed.time.html, which says what it does; UI-SPEC §2.2. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="metronome"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 56px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.3; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-counters-row show="time bar beat" time-row elapsed="0" bar="1" beat="1"></mt-counters-row>
+<mt-beat-lights beats-per-bar="4" muted="3" playing bpm="74"></mt-beat-lights>
+<mt-animation-track playing bpm="74"></mt-animation-track>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='ctrls' style="width: 144px; flex-shrink: 0; box-sizing: border-box; padding: 8px 0 12px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-transport-row playing collapsed style="flex: none; height: 112px"></mt-transport-row>
+<mt-collapse-chevron collapsed></mt-collapse-chevron>
+</div>
+</main>
+</div>
+</body>
+</html>

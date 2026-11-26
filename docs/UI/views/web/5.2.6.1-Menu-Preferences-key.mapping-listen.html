@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.6.1 web: waiting for a key, in a dialog over the window. #refused: a key the browser keeps. Same view as mobile/5.2.6.1-Menu-Preferences-key.mapping-listen.html; UI-SPEC §9, §10, PREFERENCES. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="menu"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+</main>
+<mt-window heading="Key mapping" back action-text="Reset" width="640" height="calc(100% - 96px)">
+<div id='kmlst' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 24px">
+<mt-input-row action="Play / stop" inputs="Space, Enter" button="Add key"></mt-input-row>
+<mt-input-row action="Previous item" detail="Live mode" inputs="Left, Up, Page Up" button="Add key"></mt-input-row>
+<mt-input-row action="Next item" detail="Live mode" inputs="Right, Down, Page Down" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo −5" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo −1" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo +1" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tempo +5" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Tap tempo" detail="Outside live mode" inputs="" button="Add key"></mt-input-row>
+<mt-input-row action="Mute" inputs="" button="Add key"></mt-input-row>
+</div>
+</mt-window>
+<mt-dialog heading="Press a key" buttons="Cancel" style="max-width: 400px">
+<p id='klmsg' style="margin: 0">Press the key or pedal button for <span style="color: #f2f2f2">Next item</span>.</p>
+<div id='klbox' style="margin-top: 16px; min-height: 56px; padding: 8px 0; box-sizing: border-box; border: 2px solid #6bb7d9; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #9a9a9a; font-size: 15px">Waiting for a key…</div>
+</mt-dialog>
+</div>
+<script>
+document.querySelectorAll("mt-input-row")[2].setAttribute("waiting", "");
+if (location.hash === "#refused") {
+  document.getElementById("klbox").style.borderColor = "#e57373";
+  document.getElementById("klbox").innerHTML = '<span style="color: #e57373; padding: 0 12px; text-align: center">Tab cannot be assigned: the browser keeps it to move between controls. Press another key.</span>';
+}
+</script>
+</body>
+</html>

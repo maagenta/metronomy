@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.4 web: About, in the Menu window. Its text says where the web app keeps the presets: in the browser. Same view as mobile/5.4-Menu-general-about.html; UI-SPEC §9, §10, PREFERENCES. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="menu"></mt-top-nav>
+<main id='wmain' style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 72px; padding: 0 64px 24px">
+<div id='stage' style="width: 440px; zoom: 1.5; flex-shrink: 0; display: flex; flex-direction: column">
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+</div>
+<div id='panel' style="width: 432px; flex-shrink: 0; box-sizing: border-box; padding: 4px 0 24px; border-radius: 28px; background: #2f2e2c; display: flex; flex-direction: column">
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+</main>
+<mt-window heading="About" back width="640" height="calc(100% - 96px)">
+<div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
+<div style="display: flex; flex-direction: column; align-items: center; padding: 24px 32px 20px; text-align: center">
+<div aria-hidden="true" style="width: 88px; height: 88px; border-radius: 24px; background: #ff5722; display: flex; align-items: center; justify-content: center"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path><path d="M7.2 15h9.6"></path></svg></div>
+<div style="margin-top: 16px; font-family: 'Lobster', cursive; font-size: 32px; color: #f2f2f2">Metronomy</div>
+<div style="margin-top: 4px; font-size: 15px; color: #9a9a9a">Version 1.0 (1)</div>
+<p style="margin: 16px 0 0; font-size: 15px; line-height: 1.45; color: #cfcfcf">Free and open source, with no ads and no accounts. Once it has loaded it needs no connection, and your presets stay in this browser, on this computer.</p>
+</div>
+<mt-link-row icon="feedback" label="Send feedback" detail="Opens your email app" external></mt-link-row>
+<mt-link-row icon="privacy" label="Privacy policy" detail="What the app does with your data: nothing leaves your computer" external></mt-link-row>
+<mt-link-row icon="code" label="Source code" detail="Apache License 2.0" external></mt-link-row>
+<mt-link-row icon="licences" label="Open-source licences" detail="The libraries the app is built with"></mt-link-row>
+</div>
+</mt-window>
+</div>
+</body>
+</html>

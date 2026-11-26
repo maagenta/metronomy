@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 4.2 web: the Setlists tab, in the same column. A click on a row opens Live mode (4.5). Same view as mobile/4.2-Library-setlists.html; UI-SPEC §5. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-top-nav active="library"></mt-top-nav>
+<main id='lbmain' style="flex: 1; min-height: 0; display: flex; justify-content: center; padding-top: 8px">
+<div id='lbcol' style="position: relative; width: 880px; display: flex; flex-direction: column">
+<mt-top-tabs tabs="Presets, Setlists" selected="Setlists" style="position: relative; width: 100%; flex-shrink: 0"></mt-top-tabs>
+<mt-search-field label="Search setlists" style="position: relative; left: 0; top: 0; width: 100%; margin: 16px 0 8px; flex-shrink: 0"></mt-search-field>
+<div id='lblst' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 104px">
+<mt-setlist-row name="Song for Concert 1"></mt-setlist-row>
+<mt-setlist-row name="With the band"></mt-setlist-row>
+<mt-setlist-row name="Jazz Standars"></mt-setlist-row>
+<mt-setlist-row name="Blues Songs"></mt-setlist-row>
+</div>
+<mt-add-button label="Add setlist" style="top: auto; bottom: 32px; right: 0"></mt-add-button>
+</div>
+</main>
+</div>
+</body>
+</html>
