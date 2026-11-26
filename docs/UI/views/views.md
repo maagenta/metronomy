@@ -781,9 +781,15 @@ changes is where things sit and how they are reached:
 
 - **Navigation**: the top nav (0.9.1) in place of the bottom bar: the app's name, the three tabs,
   and Menu at the right. Live mode keeps its screen header and has no top nav, as on a phone.
-- **Metronome and Pattern tabs** (1, 2): the beat display and the tempo, the *stage*, are the mobile
-  column at 150 % on the left; the stats row, the transport and the action row sit in a panel on
-  the right, whose chevron hides it (1.5), leaving Play or Stop alone. The rhythm editor (2.1)
+- **Metronome tab** (1): the beat lights alone, at 220 %, in the middle, and every control in a bar
+  across the foot: Save, Reset and Volume, then Tempo trainer and Timer; Play in the middle of the
+  view; Beats/bar and Clicks/beat against the tempo, the rhythm editor's − 74 + at 65 %, with an
+  arrow that opens the tempo slider in a card over the bar (`#slider`); and Tap tempo in the right
+  corner, each group set apart by a divider. A tab over Play hides the bar. For now only view 1 is
+  drawn this way.
+- **The other views of the Metronome and Pattern tabs** (1.x, 2, 3): the beat display and the tempo,
+  the *stage*, are the mobile column at 150 % on the left; the stats row, the transport and the
+  action row sit in a panel on the right, whose chevron hides it (1.5), leaving Play or Stop alone. The rhythm editor (2.1)
   shows the grid across the view and its controls in a bar across the foot: Mixer and Reset at
   the left, Beats/bar · Play · Clicks/beat in the middle, the tempo at the right, and ∧ on a tab
   in the middle of the bar's top edge, right over Play.
