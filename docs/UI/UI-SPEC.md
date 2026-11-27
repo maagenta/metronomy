@@ -704,11 +704,11 @@ its control and its edge cases are defined there; names, types and defaults in
   progress bar appears if the import takes more than 300 ms, and has no buttons (5.1.2).
 - **Already in the library**: when some of the file's presets or setlists have an id the library
   already holds, a dialog says how many and offers Add copies, the default, or Merge, which
-  replaces them ([DATA-FORMAT.md §4.6](../DATA-FORMAT.md#46-import-safety), 5.1.3). Cancel imports
+  replaces them ([METRONOMY-FILE.md §7](../METRONOMY-FILE.md#7-import-safety), 5.1.3). Cancel imports
   nothing.
 - **Result**: a dialog says how many presets and setlists came in, how many values were adjusted
-  when any were ([DATA-FORMAT.md §4.5](../DATA-FORMAT.md#45-validation)), and that parts were skipped
-  when the file comes from a newer version (§4.4). Close, or Show in Library (5.1.4).
+  when any were ([METRONOMY-FILE.md §6](../METRONOMY-FILE.md#6-validation)), and that parts were skipped
+  when the file comes from a newer version ([METRONOMY-FILE.md §5](../METRONOMY-FILE.md#5-versioning)). Close, or Show in Library (5.1.4).
 - Malformed or oversized files are rejected without a crash, and no path from the file contents
   is trusted (`DP-3`). Errors use the inline style from section 8: under the Import row, the
   file's name, why — not a Metronomy file or damaged, over 5 MB, a broken reference, over the

@@ -18,7 +18,8 @@ registered polymorphic hierarchy and `ignoreUnknownKeys = true`.
 
 Shared via `FileProvider` + `ACTION_SEND`, which covers every installed destination.
 
-Full schema, validation table and the example file: DATA-FORMAT.md §4.
+Full schema, validation table and the example file: [METRONOMY-FILE.md](../METRONOMY-FILE.md).
+Its fields take the names, units and values of tickwave ([PROPERTIES.md](../../tickwave/docs/PROPERTIES.md)).
 
 ## Consequences
 
@@ -41,7 +42,7 @@ Full schema, validation table and the example file: DATA-FORMAT.md §4.
 - Closed polymorphism — no reflective or open deserialisation.
 - Parse → validate → write in **one Room transaction**. A failed import leaves the database
   untouched.
-- Every numeric field is validated against the table in DATA-FORMAT.md §4.5, and clamping is
+- Every numeric field is validated against the table in METRONOMY-FILE.md §6, and clamping is
   **reported to the user**, not silent.
 - Fuzz-tested: 10 000 mutated inputs must never throw anything but the declared
   `ImportException` (TESTING.md §2.4).

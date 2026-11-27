@@ -105,7 +105,7 @@ and that the random generator is seedable. That left four questions:
 5. **`setMute()` validates.** It returns `false` and changes nothing if N or M is outside 1–99, a
    percentage is outside 5–95 or not a multiple of 5, or Increase over is not 0, 30, 60, 120 or 300
    seconds. metronomy corrects the values of an imported file before they reach the engine
-   (DATA-FORMAT §4.5), so a `false` is a bug in the app.
+   (METRONOMY-FILE §6), so a `false` is a bug in the app.
 
 6. **Increase over starts its rise again** at the bar (Random bars) or beat (Random beats) where the
    mode is switched on, itself or through Mute bars/beats with it ticked, or where its Increase over

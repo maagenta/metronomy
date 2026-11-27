@@ -106,7 +106,7 @@ Property-based (random inputs with a fixed seed, in C++) over arbitrary valid `P
 | Tempo % | `90 % of 137` stays 123.3 in micro-BPM; round-trips; applies in every mode |
 | Tap tempo | averaging window, outlier rejection, phase alignment (`TP-8`) |
 | My sounds ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md), DATA-FORMAT §3.2) | a valid mono and a valid stereo file are added, the stereo one as one channel; a file that is not Ogg Vorbis, is cut inside its headers, is over 1 MB or decodes to more than 2 s is refused with its own reason and leaves no file and no entry; a name already taken gets " (2)"; no path is made from the file's name (a name with `../` is only shown); deleting a sound sends every role that used it to its default in one write, and Undo puts both back; an unknown or missing sound id loads as the role's default; the same fuzzer as `.metronomy` never makes adding throw anything but the declared error |
-| `.metronomy` | round-trip every fixture; validation table (DATA-FORMAT.md §4.5) exhaustively; **fuzz**: 10 000 mutated inputs must never throw anything but the declared `ImportException` |
+| `.metronomy` | round-trip every fixture; validation table (METRONOMY-FILE.md §6) exhaustively; **fuzz**: 10 000 mutated inputs must never throw anything but the declared `ImportException` |
 
 ### 2.5 The visual render
 
@@ -224,7 +224,7 @@ it the no-allocation rule decays within a month.
 | Media buttons | headset play/pause, and the preference that disables it |
 | Pedals | arrow, d-pad, page-up/down, space/enter in live mode |
 | Room | every migration from each released version, against a fixture DB |
-| Import | an attachment opens the app and imports (DATA-FORMAT.md §4.7) |
+| Import | an attachment opens the app and imports (METRONOMY-FILE.md §8) |
 
 ---
 

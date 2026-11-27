@@ -402,7 +402,7 @@ Three consequences, all of which must be handled:
    taken out of them in the same write, and Undo puts it back where it was
    ([ADR-0033](adr/0033-deleting-a-preset-in-use-takes-it-out-of-its-setlists.md)).
 2. **Exporting** a setlist must transitively include every preset it references
-   (DATA-FORMAT.md §4.3).
+   (METRONOMY-FILE.md §4).
 3. **Importing** must re-link references to the ids as they land in the local database.
 
 ---

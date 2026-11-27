@@ -1,6 +1,7 @@
 # Data and file formats
 
-Covers the on-device database, the user preference store, and the `.metronomy` interchange file.
+Covers the on-device database and the user preference store. The `.metronomy` interchange file
+has its own document: [METRONOMY-FILE.md](METRONOMY-FILE.md).
 
 ---
 
@@ -196,7 +197,8 @@ shown, unique in the list) and `length_ms` (as decoded, to show without decoding
 DataStore beside the `custom_*_sound` keys, so deleting a sound and sending its role back to the
 default is **one write**.
 
-**Adding a sound** treats the file as untrusted input, as §4.6 does:
+**Adding a sound** treats the file as untrusted input, as an imported `.metronomy` file is
+([METRONOMY-FILE.md §7](METRONOMY-FILE.md#7-import-safety)):
 
 1. **No path is ever derived from the file.** The copy is `filesDir/sounds/<uuid>.ogg`, with a
    fresh UUID; the file's name is only shown, never used to build a path.
@@ -240,154 +242,8 @@ taken, is renamed "Set" and the first free number.
 
 ## 4. The `.metronomy` export file
 
-### 4.1 Envelope
-
-UTF-8 JSON. Extension `.metronomy`, MIME `application/vnd.metronomy.beats+json`.
-Not compressed — these files are kilobytes, and plain JSON is inspectable and diffable.
-
-```json
-{
-  "format": "metronomy.export",
-  "formatVersion": 1,
-  "exportedAt": "2026-10-13T11:04:00Z",
-  "app": { "name": "Metronomy", "versionCode": 1 },
-  "presets": [],
-  "setlists": []
-}
-```
-
-### 4.2 A complete example
-
-```json
-{
-  "format": "metronomy.export",
-  "formatVersion": 1,
-  "exportedAt": "2026-10-13T11:04:00Z",
-  "app": { "name": "Metronomy", "versionCode": 1 },
-  "presets": [
-    {
-      "id": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d001",
-      "name": "Gigue — 6/8 in 2",
-      "mode": "STANDARD",
-      "bpm": 72,
-      "beats": [
-        { "slots": [["ACCENT"], ["SUBDIVISION"], ["SUBDIVISION"]] },
-        { "slots": [["BEAT"], ["SUBDIVISION"], ["SUBDIVISION"]] }
-      ],
-      "countIn": { "enabled": true, "type": "BARS", "n": 1 },
-      "timer": { "enabled": false, "type": "BARS", "bars": 16, "seconds": 0 },
-      "tempoTrainer": {
-        "speed": {
-          "enabled": false, "maximumTempoOn": false, "maximumBpm": 135, "stepBpm": 5,
-          "trigger": { "type": "BARS", "bars": 4, "seconds": 30 }, "shape": "UP"
-        },
-        "mute": {
-          "enabled": false,
-          "regularBars": { "enabled": false, "playBars": 3, "muteBars": 1 },
-          "randomBars": { "enabled": false, "percent": 20, "increaseOverSeconds": 0 },
-          "randomBeats": { "enabled": false, "percent": 20, "increaseOverSeconds": 0 }
-        }
-      }
-    },
-    {
-      "id": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d002",
-      "name": "Shuffle",
-      "mode": "ADVANCED",
-      "bpm": 96,
-      "beats": [
-        { "slots": [["ACCENT"], [], ["SUBDIVISION"]] },
-        { "slots": [["BEAT"],   [], ["SUBDIVISION"]] },
-        { "slots": [["BEAT"],   [], ["SUBDIVISION"]] },
-        { "slots": [["BEAT"],   [], ["SUBDIVISION"]] }
-      ]
-    }
-  ],
-  "setlists": [
-    {
-      "id": "b23f88a1-0c6d-4e5a-8f90-6d2b41c7e9aa",
-      "name": "Friday rehearsal",
-      "pauseBetweenItemsSeconds": 5,
-      "items": [
-        { "presetId": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d001" },
-        { "presetId": "0f7a2c9e-5b31-4d08-9f2a-1c44e7b9d002" }
-      ]
-    }
-  ]
-}
-```
-
-### 4.3 Transitive closure
-
-Exporting a setlist **must** include every preset it lists. A file that references an id it
-does not contain is invalid and is rejected on import. The exporter collects them; it is not
-the user's job to tick the right boxes.
-
-### 4.4 Versioning
-
-- `formatVersion` is an integer, bumped only on a breaking change.
-- Readers **ignore unknown fields** (`ignoreUnknownKeys = true`). Adding an optional field is
-  therefore not breaking and does not bump the version.
-- A reader meeting a `formatVersion` higher than it knows imports what it understands and
-  tells the user plainly what was skipped. It does not refuse the file outright.
-- Every format version keeps a round-trip fixture in `src/test/resources/metronomy/`.
-
-### 4.5 Validation
-
-Every numeric field is validated on import. The table is normative.
-
-| Field | Rule | On violation |
-|---|---|---|
-| `bpm` | 1 – 900 | clamp |
-| `beats[]` length | 1 – 16 | truncate to 16; an empty list rejects the file |
-| each beat's `slots[]` length | 1 – 16 | truncate to 16; an empty list becomes one silent click `[]` |
-| each slot | 0 – 3 of `ACCENT`, `BEAT`, `SUBDIVISION`, no repeats | drop unknown and repeated names |
-| `countIn.n` | 1 – 99 | clamp |
-| `timer.bars` | 1 – 9999 | clamp |
-| `timer.seconds` | 0 – 5999 (99:59); 0 means no time set | clamp |
-| `tempoTrainer.speed.stepBpm`, `.maximumBpm` | 1 – 900 | clamp |
-| `tempoTrainer.speed.trigger.bars` | 1 – 99 | clamp |
-| `tempoTrainer.speed.trigger.seconds` | 1 – 600 (10 min) | clamp |
-| `tempoTrainer.mute.regularBars.playBars`, `.muteBars` | 1 – 99 | clamp |
-| `tempoTrainer.mute.randomBars.percent`, `randomBeats.percent` | 5 – 95, a multiple of 5 | clamp, then round to the nearest multiple of 5 |
-| `tempoTrainer.mute.randomBars.increaseOverSeconds`, `randomBeats.increaseOverSeconds` | 0 (Off), 30, 60, 120 or 300 | any other value becomes 0, Off |
-| `pauseBetweenItemsSeconds` | 0 – 3599 (59:59); 0 means none | clamp |
-| `pauseBetweenItemsSeconds` absent | 0, none: a file from before the field reads as it always played | use the default |
-| `countIn`, `timer` absent | off, with the default values (DOMAIN §6) | use the default |
-| `tempoTrainer.speed` absent or `null` | off, with the default values (DOMAIN §6) | use the default |
-| `items[]` | ≤ 500 per setlist | reject file |
-| `presets[]` | ≤ 2 000 per file | reject file |
-| `name` | 1 – 120 chars after trim; not taken by another preset, or setlist, of the library | truncate; blank → generated name; taken → the first free " (2)", " (3)"… (ADR-0034) |
-| ids | RFC 4122 UUID | reject file |
-| any reference | present in the file | reject file |
-
-Clamping is reported: after an import the user sees "Imported 12 presets. 2 values were
-out of range and were adjusted." Silence here is how corrupt libraries are born.
-
-### 4.6 Import safety
-
-A `.metronomy` file arrives from email, Bluetooth or cloud storage. **It is untrusted input.**
-
-1. **No path is ever derived from file content.** Filenames, names and ids never reach a
-   `File` constructor. Path traversal is ruled out by design; the structural
-   defence is that the import code has no filesystem write capability at all.
-2. **Size cap** of 5 MB, enforced on the stream before parsing.
-3. **Strict, closed deserialisation** — `kotlinx.serialization` with a sealed, explicitly
-   registered polymorphic hierarchy. No reflective or open polymorphism.
-4. **Parse on the IO thread, into a staging model**, then validate, then write in **one Room
-   transaction**. A failed import leaves the database untouched.
-5. **Bounded collections** before allocation; a declared length is never trusted to size an
-   array.
-6. **Id collisions**: the user chooses *Merge* (overwrite by id) or *Add copies* (fresh ids,
-   references rewritten). Default is Add copies.
-7. **No crash on malformed input, ever** — this is fuzz-tested (TESTING.md §2.4).
-
-### 4.7 Sharing
-
-Export writes to the app's cache dir and shares via `FileProvider` + `ACTION_SEND`, which
-covers every installed destination (mail, Bluetooth, cloud storage) without enumerating them.
-
-Import registers an intent filter on the extension and MIME type so a received attachment
-opens the app directly, plus an **Import** item in the Menu tab as the fallback.
+Moved to its own document: [METRONOMY-FILE.md](METRONOMY-FILE.md). Its fields take the names,
+units and values of tickwave ([PROPERTIES.md](../tickwave/docs/PROPERTIES.md)).
 
 ---
 
