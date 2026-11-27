@@ -16,7 +16,8 @@ button{font-family:inherit;cursor:pointer}
      "12 bars" for a timer in bars. It counts down while playing and stands still while paused (1.2.1) and during
      the count-in. A tap on it does nothing: to change the timer, stop first. When it reaches 0, playback stops
      (TM-1, TM-2) (N10). -->
-<div id='bmiyk' style="width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-full-screen-button></mt-full-screen-button>
 <div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
 <mt-beat-lights beats-per-bar="4" muted="3" playing bpm="74"></mt-beat-lights>
 <mt-bpm-readout bpm="74"></mt-bpm-readout>

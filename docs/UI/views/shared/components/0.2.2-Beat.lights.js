@@ -12,6 +12,9 @@
 //   bpm            the tempo of that animation (default 74).
 //   current        a still frame: that beat, by number, drawn as the one being played, grown with its
 //                  white ring, with no animation (1.14).
+//   columns        at most that many lights a row, in as many rows as it takes, all of one size, the
+//                  last row starting at the left; for full screen (1.15): 4 on the phone, 8 on the
+//                  web. Without it, the rows above.
 //   style          added to the row's own style.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
@@ -43,7 +46,7 @@ mt-beat-lights{display:contents !important}
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-beat-lights">${css}</style>`);
 
   customElements.define("mt-beat-lights", class extends HTMLElement {
-    static observedAttributes = ["beats-per-bar", "accents", "muted", "playing", "bpm", "current", "style"];
+    static observedAttributes = ["beats-per-bar", "accents", "muted", "playing", "bpm", "current", "columns", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
@@ -72,7 +75,10 @@ mt-beat-lights{display:contents !important}
         lights += `
 <div id='mdzia' style="width: 34px; height: 34px; border-radius: 50%; ${look}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Muted" style="display: ${m ? 'flex' : 'none'}"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg></div>`;
       }
-      const layout = n >= 8
+      const columns = Number(this.getAttribute("columns") ?? 0);
+      const layout = columns > 0
+        ? `display: grid; grid-template-columns: repeat(${Math.min(n, columns)}, 1fr); justify-items: center; row-gap: 18px; padding: 0`
+        : n >= 8
         ? "display: grid; grid-template-columns: repeat(8, 1fr); justify-items: center; row-gap: 24px; padding: 0 3px"
         : `display: flex; justify-content: ${n === 1 ? "center" : "space-between"}; padding: 0 32px`;
       this.innerHTML = `<div id='trckf' style="${layout}; margin: 30px 0; flex-shrink: 0${more}">${lights}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 1.15.1 web: full screen with 16 beats: two rows of eight, every light the size of 1.15's. Same view as mobile/1.15.1-Main-full.screen-16.html; UI-SPEC §2.2. -->
+<div id='bmiyk' style="position: relative; width: 1440px; height: 900px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<mt-full-screen-button exit style="top: 16px; right: 24px"></mt-full-screen-button>
+<div style="width: 416px; zoom: 2.885"><mt-beat-lights beats-per-bar="16" muted="3 7 11 15" accents="1 9" columns="8" playing bpm="74" style="margin: 0"></mt-beat-lights></div>
+</div>
+</body>
+</html>

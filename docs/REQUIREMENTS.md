@@ -79,6 +79,7 @@ advanced grid (`MO-4`). **The drum machine is out of scope.**
 | VI-6 | Dark theme | The app is dark only, with its own palette: no light theme, no Theme preference and no dynamic colour ([ADR-0035](adr/0035-dark-theme-only.md)). | P1 |
 | VI-7 | Large-font support | Layout survives "large"/"huge" system font sizes. | P2 |
 | VI-8 | Hide controls | The chevron under the tempo marking hides the tempo trainer, the timer, the action row and the tempo's readout, slider and marking, leaving the rhythm editor's controls: Beats/bar · Play or Stop · Clicks/beat and the tempo as − BPM +, with the lights and counters larger; the chevron brings them back (UI-SPEC §2.2). On the web the whole bar hides, Play and Stop with it. | P2 |
+| VI-9 | Full screen | A button at the top right of the Metronome and Pattern tabs shows the beat display alone, full screen: the lights, or the mini-grid, playing, as large as the screen allows, with no controls and no bars, to be read from across a room. The lights stay in rows across, at most 4 a row on a phone and 8 in a wide browser window. The same button, in the same place, leaves full screen, as do Back on the phone and Esc in the browser (UI-SPEC §2.2). | P2 |
 
 ## 6. Tempo trainer
 

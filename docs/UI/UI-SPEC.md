@@ -88,6 +88,15 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   of the rhythm editor's controls (§4.1): Beats/bar · Play (or Stop) · Clicks/beat, and the tempo
   as − BPM + across the screen. The lights and the counters grow into the space above, to be read
   from further away (view 1.5). ∧ brings the controls back. In the Pattern tab the same chevron opens the rhythm editor (§4.1).
+- **Full screen** (`VI-9`). A button at the top right of the Metronome and Pattern tabs, four
+  corners pointing out, shows the beat display alone, full screen: the lights in the Metronome tab,
+  the mini-grid in the Pattern tab, as large as the screen allows, with no controls, no counters and
+  no bottom bar (views 1.15, 2.4). It keeps playing, or stopped, as it was. The
+  lights stay in rows across, never in a column: at most 4 a row on a phone, so 5 to 16 beats take
+  up to four rows of lights of one size, the last row starting at the left (view 1.15.1); 8 a row
+  in a wide browser window. In full screen the same button, in the same place, its corners turned
+  in, goes back to the tab, as Back does (Esc in the browser). The rhythm editor (§4.1) has no such
+  button: its grid already fills the screen.
 - **Screens that open on top** (the editors, Live mode, Export, Help, About, the Preferences
   screens) have no bottom bar: a screen header with ← Back, and the back gesture, take the user back
   where they were (views 4.3, 5.1.1, 5.2.1). Nothing on them jumps to another tab by mistake.

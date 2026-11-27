@@ -152,7 +152,8 @@ Components (Shared Pieces)
 │   ├── 0.4.5 Editor transport .................. ✓ 0.4.5-Editor.transport.js
 │   ├── 0.4.6 Mixer button ...................... ✓ 0.4.6-Mixer.button.js
 │   ├── 0.4.7 Live transport .................... ✓ 0.4.7-Live.transport.js
-│   └── 0.4.8 Editor reset ...................... ✓ 0.4.8-Editor.reset.js
+│   ├── 0.4.8 Editor reset ...................... ✓ 0.4.8-Editor.reset.js
+│   └── 0.4.9 Full-screen button ................ ✓ 0.4.9-Full.screen.button.js
 ├── 0.5  Lists
 │   ├── 0.5.1 Search field ...................... ✓ 0.5.1-Search.field.js
 │   ├── 0.5.2 Group header ...................... ✓ 0.5.2-Group.header.js
@@ -226,13 +227,16 @@ Views
 │   │   ├── 1.12.1 held ......................... ✓ ✓ 1.12.1-Main-reset-hold.html
 │   │   └── 1.12.2 pattern and tempo reset ...... ✓ ✓ 1.12.2-Main-reset-tempo.html
 │   ├── 1.13 long-press help .................... ✓ ✓ 1.13-Main-long.press.help.html (#light)
-│   └── 1.14 screen flash ....................... ✓ ✓ 1.14-Main-screen.flash.html (#beat, #subdivision)
+│   ├── 1.14 screen flash ....................... ✓ ✓ 1.14-Main-screen.flash.html (#beat, #subdivision)
+│   └── 1.15 full screen ........................ ✓ ✓ 1.15-Main-full.screen.html
+│       └── 1.15.1 16 beats ..................... ✓ ✓ 1.15.1-Main-full.screen-16.html
 ├── 2  Pattern tab .............................. ✓ ✓ 2-Patterns.html
 │   ├── 2.1  rhythm editor (grid maximized) ..... ✓ ✓ 2.1-Patterns-maximized.html
 │   │   ├── 2.1.1 reset grid .................... ✓ ✓ 2.1.1-Patterns-maximized-reset.html
 │   │   └── 2.1.2 with counters ................. ✓ ✓ 2.1.2-Patterns-maximized-counters.html
 │   ├── 2.2  polyrhythm generator ............... ✓ ✓ 2.2-Patterns-polyrhythm.html
-│   └── 2.3  playing ............................ ✓ ✓ 2.3-Patterns-playing.html
+│   ├── 2.3  playing ............................ ✓ ✓ 2.3-Patterns-playing.html
+│   └── 2.4  full screen ........................ ✓ ✓ 2.4-Patterns-full.screen.html
 ├── 3  Sheets
 │   ├── 3.1  tempo trainer ...................... ✓ ✓ 3.1-Main-tempo.trainer.html
 │   ├── 3.2  timer .............................. ✓ ✓ 3.2-Main-timer.html
@@ -383,7 +387,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
 | 0.2.1 | Counters row | ✓ `0.2.1-Counters.row.js` | 1.4–1.5.1, 1.7.2.1, 2.1.2, 4.5, 4.5.7, 4.5.8 | `TM-8`, `TM-4`, `TM-7`, `TM-5`, `TM-10` | Time · Bar · Beat, whichever are in `show`, in equal columns; one alone is centred. `time-row` gives Time a row of its own, as in 1.5.1; `value-size` sets the size of the values. In Live mode, `time-label` names Time Song, and `setlist` puts the setlist time beside it, its value in grey (4.5); `count-in` puts what is left of the count-in in place of Beat's value, in yellow, under the label Count-in, the type smaller as it grows longer (4.5.7); `next-in` puts what is left of the pause between items there instead, always as mm:ss, in blue and in a smaller type, under the label Next in (4.5.8). |
-| 0.2.2 | Beat lights | ✓ `0.2.2-Beat.lights.js` | every Metronome file, 4.5, 4.5.7; later 4.3, 6 | `VI-1`, `ME-5`, `ME-1` | One light per beat, 1 to 16: one row up to 7, a single light centred, compact from 8 and on two rows from 9 (UI-SPEC §2.2). `muted` beats in grey with the mute icon. `playing` lights the current beat at `bpm`. `current` draws a still frame: that beat as the one being played, with no animation (1.14). Each light is coloured by its beat's state, from `accents` (default beat 1) and `muted`: accent orange, normal yellow, muted grey. |
+| 0.2.2 | Beat lights | ✓ `0.2.2-Beat.lights.js` | every Metronome file, 4.5, 4.5.7; later 4.3, 6 | `VI-1`, `ME-5`, `ME-1` | One light per beat, 1 to 16: one row up to 7, a single light centred, compact from 8 and on two rows from 9 (UI-SPEC §2.2). `muted` beats in grey with the mute icon. `playing` lights the current beat at `bpm`. `current` draws a still frame: that beat as the one being played, with no animation (1.14). `columns` sets the most lights a row, all of one size, the last row starting at the left: 4 on the phone and 8 on the web, in full screen (1.15). Each light is coloured by its beat's state, from `accents` (default beat 1) and `muted`: accent orange, normal yellow, muted grey. |
 | 0.2.3 | Animation track | ✓ `0.2.3-Animation.track.js` | 1.4–1.4.2, 1.5, 1.5.1, 1.7.2.1 | `VI-2`, `VI-3` | The line under the lights; `playing` adds the ball, one crossing per beat. Shown only with Beat animation on, off by default, in the Metronome tab. |
 | 0.2.4 | Mini-grid | ✓ `0.2.4-Mini.grid.js` | 2, 2.3, 4.5 (a pattern item, from its mock script); later 4.3.1, 4.5.3 | `MO-3` | The pattern in place of the lights: rows A/B/C (`row-a`, `row-b`, `row-c`) in the sound colours, one column per slot, and the `playhead`. |
 | 0.2.5 | Rhythm grid | ✓ `0.2.5-Rhythm.grid.js` | 2.1, 2.1.2 | `MO-3` | The grid maximized: the A/B/C labels, beat numbers and separators, 39 px cells, and the `playhead`. |
@@ -411,6 +415,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.4.6 | Mixer button | ✓ `0.4.6-Mixer.button.js` | 2.1, 2.1.2 | not in the docs | The Mixer button at the top right of the rhythm editor; it opens the Volume & mixer sheet (3.3) over it (N8). |
 | 0.4.7 | Live transport | ✓ `0.4.7-Live.transport.js` | 4.5, 4.5.7; later 4.5.3 | `PR-4`, `TM-6` | Previous · Play/Pause · Stop · Stop setlist · Next, five equal 72 px keys across the foot of Live mode, in place of the bottom bar. Stop takes the current item back to its start; Stop setlist, a bar beside the square, takes the setlist back to its first item. Play/Pause in the accent colour, with Pause (0.0.17) while `playing`; dimmed and off during a `count-in`, as there is no pause then (UI-SPEC §3). The others grey with light icons. Previous and Next are greyed out on the `first` and the `last` item. A jump made while playing waits for the next bar, its key ringed in blue until then (`queued`, 4.5.1). |
 | 0.4.8 | Editor reset | ✓ `0.4.8-Editor.reset.js` | 2.1, 2.1.1, 2.1.2, 4.3.1.1 | `MO-5` | ↺ at the top left of the rhythm editor, across from Mixer (0.4.6): the grid back to the standard pattern at once, with Undo (2.1.1) (N8). |
+| 0.4.9 | Full-screen button | ✓ `0.4.9-Full.screen.button.js` | every Metronome and Pattern file but the rhythm editor's (2.1), and the web views drawn over them (3, 5, 6) | `VI-9` | Four corners at the top right of the tab: the beat display alone, full screen (1.15, 2.4). `exit`, the corners turned in, in the same place in full screen: back to the tab. Placed absolutely; the phone puts it 12 px from the top and the right, the web under the top nav. |
 
 ### 0.5 Lists
 
@@ -513,6 +518,8 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 | 1.12.2 | Pattern and tempo reset | Snackbar | ✓ `1.12.2-Main-reset-tempo.html` | `MO-5` · P1 | The ring full: standard pattern, 120 BPM, a short buzz, and "Pattern and tempo reset" with Undo for both. |
 | 1.13 | Long-press help | Overlay | ✓ `1.13-Main-long.press.help.html` | `SE-3` · P2 | Tap tempo held: the help card (0.6.1) above it, and no tap counted. #light: a beat light held, the card under it. The same card on every screen. |
 | 1.14 | Screen flash | Overlay | ✓ `1.14-Main-screen.flash.html` | `VI-4` · P2 | A still frame while playing, at the moment beat 1 sounds: an accent, so the background is the accent's colour, orange, under the controls (0.6.4). The colour is the beat's state, wherever the beat is. #beat: beat 2, a normal beat, yellow. #subdivision: the second click of beat 2, with Flash on subdivision on: green, while the light of beat 2 stays lit. |
+| 1.15 | Full screen | State | ✓ `1.15-Main-full.screen.html` | `VI-9` · P2 | The Full-screen button (0.4.9) at the top right shows the lights alone, playing, as large as the width allows: no counters, no controls, no bottom bar. The lights stay across, at most 4 a row (`columns="4"`). The same button, its corners turned in, in the same place, goes back to the tab; Back does too. |
+| 1.15.1 | Full screen, 16 beats | State | ✓ `1.15.1-Main-full.screen-16.html` | `VI-9` · P2 | Four rows of four, every light the size of 1.15's, the last row starting at the left; 5 to 15 beats fill the rows the same way. |
 
 ## 2. Pattern tab
 
@@ -528,6 +535,7 @@ polyrhythm button appears only here, in the action row between Reset and Volume
 | 2.1.2 | Editor with counters | State | ✓ `2.1.2-Patterns-maximized-counters.html` | `TM-4`, `TM-8` · P2 | The counters row, Time · Bar · Beat, across the top beside Mixer. |
 | 2.2 | Polyrhythm generator | Sheet | ✓ `2.2-Patterns-polyrhythm.html` | `MO-4` · P1 | Three pickers in one centred row: Voice A (the pulse, beats per bar), Voice B and Voice C, each number in the colour of its row in the mini-grid; Voice C is optional, "-" by default, which makes it a two-voice polyrhythm; a caption such as "4 over 6", and below it the clicks per beat, lcm(A, B, C) ÷ A (2 here); only combinations that fit are offered; a line saying the grid will be replaced with no undo; Generate. Voice A writes row A, B row B, C row C (UI-SPEC §12.3). |
 | 2.3 | Pattern playing | State | ✓ `2.3-Patterns-playing.html` | `MO-3` · P1 | As 1.1, in the Pattern tab: Stop, Pause, the tempo % buttons, and the playhead on the mini-grid. |
+| 2.4 | Pattern full screen | State | ✓ `2.4-Patterns-full.screen.html` | `VI-9` · P2 | As 1.15, in the Pattern tab: the mini-grid alone, playing, across the whole width, and the same button to go back. |
 
 ## 3. Sheets
 
@@ -793,6 +801,10 @@ changes is where things sit and how they are reached:
   Stop takes Play's place, Pause the timer's, and the tempo % buttons those of Beats/bar and
   Clicks/beat; Tap tempo goes, as on a phone. A tab over Play hides the whole bar, Play and Stop
   with it, leaving only the tab at the foot to bring it back; Space still plays and stops (1.5).
+- **Full screen** (1.15, 2.4): the button sits at the top right of the stage, under the top nav;
+  in full screen the lights, or the mini-grid, fill the whole window, with no top nav and no bar,
+  and the browser goes full screen too. The lights go up to 8 a row, as the window is wide, so 9 to
+  16 beats take two rows (1.15.1). The same button, in its corner, and Esc go back.
 - **Rhythm editor** (2.1): the grid across the view and its own bar across the foot: Mixer and
   Reset at the left, Beats/bar · Play · Clicks/beat in the middle, the tempo at the right, and ∧ on
   a tab in the middle of the bar's top edge, right over Play.
