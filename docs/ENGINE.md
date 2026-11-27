@@ -291,12 +291,12 @@ void renderBlock(float* buf, int frames) {
     val blockStart = streamFrame
     val blockEnd = blockStart + frames
 
-    // 1. start any voices whose event falls inside this block
+    // 1. start the clicks whose event falls inside this block; each stops the one before it
     while (nextEventFrame >= blockStart && nextEventFrame < blockEnd) {
         startVoice(nextEvent, int(nextEventFrame - blockStart));   // offset inside the block
         advanceToNextEvent()                     // crosses the bar boundary if needed
     }
-    // 2. render every active voice slot into the block
+    // 2. render the click sounding, and any still fading out where a click cut it
     for (int i = 0; i < MAX_VOICES; ++i) if (slotActive[i]) renderVoice(i, buf);
     // 3. master gain, soft limiter
     finish(buf);
@@ -326,12 +326,21 @@ The schedule the loop walks is an array of `ClickEvent` with primitive fields �
 `apply()` time into `int32_t tick[]`, `int32_t voice[]`, `float gain[]` so the inner loop
 touches no objects.
 
-### Voice slots
+### One channel
 
-Fixed pool, `MAX_VOICES = 16`. Oldest-first stealing when exhausted. One kind, the **sample
-voice**: a `FloatArray` holding one of the three sounds of the run. Once decoded it is a plain
-float array, so the file format adds no latency and costs nothing while playing. Played as is:
-nothing changes its pitch on the audio thread. The sound comes from one of two places:
+One click sounds at a time ([ADR-0037](adr/0037-one-channel-sounds-prepared-in-lengths.md)). A
+click plays its sounds together, so a cell `abc` still sums three, and a new click stops the one
+sounding. Each sound is prepared in several lengths, and each click plays the longest that ends
+before the next click with a sound, so normally there is nothing left to stop. What tickwave
+cannot know when the click starts — a tempo or a pattern set later, a preset started now — can
+bring the next click sooner: then the one sounding fades out over 1.5 ms from there. There is no
+voice stealing. `MAX_VOICES` is 4 (`Metronome::kMaxVoices`): the click sounding and those still
+fading out.
+
+One kind of voice, the **sample voice**: a float array holding one of the three sounds of the
+run, in one of its lengths. Once decoded it is a plain float array, so the file format adds no
+latency and costs nothing while playing. Played as is: nothing changes its pitch or its length
+on the audio thread. The sound comes from one of two places:
 
 - **A built-in sound set** (`SN-1`). The sets ship as mono Ogg Vorbis files rendered offline by a
   script in the repository, at 44.1 and 48 kHz ([ADR-0026](adr/0026-sound-sets-ogg-vorbis.md));
@@ -346,6 +355,14 @@ nothing changes its pitch on the audio thread. The sound comes from one of two p
   [ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)). By default every role is at C4
   and uncut, so nothing is processed. The synthesised tone Custom used before ADR-0027 is gone.
 
+**Its lengths.** `setSound()` then makes each sound in shorter versions, each half as long as
+the one before, down to the shortest gap between two clicks: 900 BPM with 16 clicks per beat,
+4.2 ms. Each keeps its first 12 ms as they are and squeezes the rest in time with Signalsmith
+Stretch, at the same pitch; under 32 ms it is cut instead; it ends with a fade. The Clave, 362 ms,
+plays whole at 120 BPM, its 181 ms version at 250 BPM and its 45 ms one at 900 BPM. The versions
+are in RAM, at most twice the whole sound together
+([ADR-0037](adr/0037-one-channel-sounds-prepared-in-lengths.md)).
+
 tickwave keeps nothing between launches of the app. The app reads each sound with `load()` and
 gives the three to `setSound()` as a `SoundSet` — each with its pitch, gain and length, plus the
 output's rate — at launch and as soon as one changes, on the IO thread. `setSound()` changes the
@@ -358,8 +375,9 @@ plays a default set synthesised in code, so the host tests need no files.
 
 ### Cost
 
-16 simultaneous voices × 48 000 frames/s ≈ 0.8 M multiply-adds per second, in one channel —
-roughly 0.1 % of one modern phone core. The DSP budget is a non-issue; this is why the
+One click of up to three sounds × 48 000 frames/s ≈ 0.15 M multiply-adds per second, in one
+channel — well under 0.1 % of one modern phone core. Making the lengths costs a few
+milliseconds per sound, in `setSound()`, never while playing. The DSP budget is a non-issue; this is why the
 language was never the constraint.
 
 ---
@@ -711,9 +729,11 @@ stopped --play--> [count-in] --> playing <--pause/resume--> paused --stop--> sto
 - Anything seen or felt. Lights, counters, times and vibration are the visual render's (§7): the
   engine publishes marks (§3) and nothing made for a screen.
 - Reading or writing MIDI files. MIDI *control* (`EX-3`) is input handling, not audio.
-- Time-stretching (making a sound last longer or shorter), pitch-tracking, tuner. Out of scope.
-  Changing a sound's pitch while keeping its length is in scope, for Custom sound
-  ([ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)).
+- Time-stretching as a feature (making a sound last longer or shorter at the user's choice),
+  pitch-tracking, tuner. Out of scope. Changing a sound's pitch while keeping its length is in
+  scope, for Custom sound ([ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)), and so
+  are the shorter versions tickwave makes of each sound so that a click ends before the next
+  ([ADR-0037](adr/0037-one-channel-sounds-prepared-in-lengths.md), §5).
 - Sub-millisecond latency. Not needed; see §6.
 
 ---

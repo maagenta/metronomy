@@ -191,8 +191,16 @@ Also at this level:
 - **Mute** removes exactly the intended events and nothing else
 - **Parameter change at the next click** produces no discontinuity — assert no sample-to-sample
   jump above a threshold across the seam
-- **Voice stealing** with all three sounds in every cell, at 16 clicks per beat, does not drop a
-  downbeat
+- **One channel** ([ADR-0037](adr/0037-one-channel-sounds-prepared-in-lengths.md),
+  `tickwave/tests/OneChannelTest.cpp`): with all three sounds in a cell and up to 16 clicks per
+  beat at 900 BPM, no two clicks sound at once and none is dropped, also in a block of a second;
+  each click plays, whole, the longest length that ends before the next click with a sound, and
+  an `s` does not shorten the click before it; a click brought forward by a tempo change stops the
+  one sounding with a 1.5 ms fade; the block size does not change the output; `render()`
+  allocates nothing while clicks cut one another. `fitLength` keeps the attack as recorded, ends
+  on 0 and cuts what is too short to squeeze; the lengths halve down to the shortest gap;
+  `setSound()` while playing waits for the next `play()`, and an invalid sound keeps the one
+  prepared
 - **Preview** ([ADR-0023](adr/0023-previews-only-while-stopped.md)): sounds only while stopped,
   and returns `false` while playing or paused; the master volume, the fader of its sound and the
   limiter apply; a new preview cuts the one sounding; `play()` cuts it; it writes no mark;
