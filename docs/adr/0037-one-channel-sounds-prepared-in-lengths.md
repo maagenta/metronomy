@@ -67,6 +67,8 @@ recorded and the decay natural.
    sound at 48 kHz takes about 770 KB with its versions, the three sounds about 2.3 MB. The
    synthesised default click, 30 ms, takes about 11 KB each. Nothing is kept between launches:
    the app calls `setSound()` again at launch (ADR-0031).
+   *Superseded by [ADR-0038](0038-prepared-sound-kept-between-launches.md):* the app keeps the
+   prepared sound in its cache, as bytes tickwave gives it, and hands them back at launch.
 
 ## Consequences
 

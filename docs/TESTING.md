@@ -201,6 +201,14 @@ Also at this level:
   on 0 and cuts what is too short to squeeze; the lengths halve down to the shortest gap;
   `setSound()` while playing waits for the next `play()`, and an invalid sound keeps the one
   prepared
+- **Prepared sound kept between launches** ([ADR-0038](adr/0038-prepared-sound-kept-between-launches.md)):
+  `setSound(set, savePrepared())` returns `true` and renders the same output, sample for sample,
+  as `setSound(set)`; a change to any sample, pitch, length or rate of `set` returns `false` and
+  prepares again; empty, cut, damaged (one bit flipped), wrongly versioned or forged bytes return
+  `false`, never throw or crash, and never allocate more than their size says (fuzzed with the
+  `.metronomy` fuzzer, §2.4); a golden test fails if the prepared default set changes while
+  `kPrepareVersion` does not. On the device: a missing or stale file is written again at launch,
+  and the file is replaced when the sound changes
 - **Preview** ([ADR-0023](adr/0023-previews-only-while-stopped.md)): sounds only while stopped,
   and returns `false` while playing or paused; the master volume, the fader of its sound and the
   limiter apply; a new preview cuts the one sounding; `play()` cuts it; it writes no mark;

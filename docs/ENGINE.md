@@ -363,7 +363,10 @@ plays whole at 120 BPM, its 181 ms version at 250 BPM and its 45 ms one at 900 B
 are in RAM, at most twice the whole sound together
 ([ADR-0037](adr/0037-one-channel-sounds-prepared-in-lengths.md)).
 
-tickwave keeps nothing between launches of the app. The app reads each sound with `load()` and
+tickwave keeps nothing between launches of the app; the app keeps the sound it prepared, as
+bytes `savePrepared()` gives it, in its cache, and hands them back at launch to
+`setSound(set, saved)`, which uses them if they were made from the same sound and prepares again
+if not ([ADR-0038](adr/0038-prepared-sound-kept-between-launches.md)). The app reads each sound with `load()` and
 gives the three to `setSound()` as a `SoundSet` — each with its pitch, gain and length, plus the
 output's rate — at launch and as soon as one changes, on the IO thread. `setSound()` changes the
 pitch, converts the rate and cuts, reusing what did not change; it runs on any thread but the

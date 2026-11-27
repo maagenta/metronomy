@@ -75,6 +75,9 @@ The owner also asked when the sounds are processed. Preparing them takes a few m
    `play()` only puts in use what is ready, so the first click is not delayed (`EN-2`, `EN-6`).
    The app keeps each decoded sound in its cache by id (ADR-0028 item 8) and reads the bytes itself:
    the built-in ones through `AAssetManager`, My sounds from `filesDir/sounds/`.
+   *Amended by [ADR-0038](0038-prepared-sound-kept-between-launches.md):* at launch the app
+   gives `setSound()` the bytes of the sound prepared before, kept in its cache, and the sound is
+   prepared again only if they do not match.
 
 Example, as the app does it when the beat's pitch is let go at 800 Hz:
 

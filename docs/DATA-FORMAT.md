@@ -16,6 +16,7 @@ has its own document: [METRONOMY-FILE.md](METRONOMY-FILE.md).
 | Custom sound's built-in sounds: one Ogg Vorbis file each, in two groups (Metronome, Drum kit) | assets, decoded into memory at load when chosen | not user data; each with its `ASSETS.md` row (ADR-0027) |
 | My sounds: the user's own Ogg Vorbis files | app-private files, `filesDir/sounds/<uuid>.ogg`, listed in DataStore (`my_sounds`, §3.2) | user data, added by the user; carried by backup (§5), never by `.metronomy` files |
 | My sets: Custom sound saved under a name | DataStore (`my_sets`, §3.3) | user data, a few values each; carried by backup (§5), never by `.metronomy` files (ADR-0032) |
+| The sound tickwave prepared: the three sounds in all their lengths, as bytes from `savePrepared()` | cache, `cacheDir/tickwave/prepared.bin`, one file, replaced when the sound changes | not user data: made again whenever it is missing, damaged or stale; never backed up (ADR-0038) |
 
 The *current state* is deliberately not a Room row. Settings must never be lost on rotation or after loading a preset. One typed, continuously-persisted state object with a single writer removes that class.
 
@@ -250,6 +251,7 @@ units and values of tickwave ([PROPERTIES.md](../tickwave/docs/PROPERTIES.md)).
 ## 5. Backup
 
 `android:allowBackup="true"` with a Data Extraction Rules file covering the Room database,
-DataStore (with My sets, §3.3) and the `sounds/` folder of My sounds (§3.2), excluding caches. A restore that brings
+DataStore (with My sets, §3.3) and the `sounds/` folder of My sounds (§3.2), excluding caches,
+such as the prepared sound (§1, ADR-0038). A restore that brings
 the preferences but not a sound's file plays that role's default sound (§3). Cloud sync (`DP-5`) is a later, separate concern and must not be
 a prerequisite for a user keeping their setlists across a phone upgrade.
