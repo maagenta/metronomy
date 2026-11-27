@@ -186,6 +186,10 @@ $RECYCLE.BIN/
 
 _metronome_beats
 
+# Emscripten SDK (compiles tickwave to WebAssembly) and the web engine test
+/emsdk/
+/web-test/
+
 
 # ============================================================
 # Submodule ignores files
