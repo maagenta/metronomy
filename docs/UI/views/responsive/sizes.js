@@ -1,8 +1,8 @@
 // The window sizes every table in index.html shows, in CSS px: the space the page gets, not the
 // screen's pixels. A new size is one line here.
 //   w, h      the window's inner size.
-//   device    "computer" or "tablet". Tablets are listed to see how the views would look on them;
-//             the web is for computers for now (ADR-0040 item 9). A tablet's size is its whole
+//   device    "computer" or "tablet". The web app is for both, a tablet by touch (ADR-0042); a 7"
+//             tablet, under 720 px on its short side, gets the store's page. A tablet's size is its whole
 //             screen, as the web app installed on it shows; in a browser tab its bar takes about
 //             70 px from the height.
 //   note      where a window of that size is found.

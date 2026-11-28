@@ -39,9 +39,9 @@ view loads with the others. The view's outer box, `#bmiyk`, is the size of the w
 | Full screen (`#fsstg`) | The lights (1.15) or the mini-grid (2.4) alone, always in the middle of the window, as large as 92 % of its width (84 % for the lights, as the one sounding grows) or 80 % of its height allow. The lights keep the rows they are drawn in: up to 8 a row | The same |
 | Windows (0.9.2) and the Library column (`#lbcol`) | As drawn | Never closer than 24 px to the sides |
 
-Phones and tablets do not open the web views: the site sends them to the app's store page or says
-the web is for computers (ADR-0040 item 9). The tablet sizes are in the tables to see how the views
-would look there, should the web come to tablets.
+Computers and tablets open the web views; phones do not: a screen whose short side is under
+720 px gets the page of the app's store ([ADR-0042](../../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). So a 7" tablet, 600 px
+on its short side, gets that page too; its sizes stay in the tables to show why.
 
 ## The tablet sizes
 

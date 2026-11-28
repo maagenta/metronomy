@@ -1,6 +1,6 @@
 # ADR-0036 — Portrait only on phones, the same layout in a centred column on large screens
 
-- **Status:** Accepted; not implemented
+- **Status:** Accepted; not implemented; amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): the app is not offered to tablets in this version, and the centred column stays for a phone's large windows (a foldable opened, split screen)
 - **Date:** 2026-11-26
 - **Platform:** Common, Android
 - **Resolves:** REQUIREMENTS open question 1, UI-SPEC §12 item 9

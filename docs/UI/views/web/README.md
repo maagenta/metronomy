@@ -9,8 +9,9 @@ short, is in [views.md](../views.md) §15; each file's comment says it for its v
 - **Size**: drawn at 1440 × 900, dark theme, and filling the browser window: wide (landscape,
   1280 px or more) down to 1280 × 640, upright (portrait, or narrower) down to 720 px wide
   (0.9.3 Responsive). [`../responsive/`](../responsive/) shows every view at every size.
-- **Phones and tablets** do not open the web views: the site sends them to the app's store page
-  or says the web is for computers (ADR-0040 item 9).
+- **Computers and tablets** open the web views, a tablet by touch; **phones** do not: a screen
+  whose short side is under 720 px gets the page of the app's store
+  ([ADR-0042](../../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
 - **Names**: a view keeps the ID and file name it has in `mobile/`: `1-Main.html` here is view 1,
   the Metronome tab, drawn for the web. A view only the web has gets a row of its own in the tree
   of views.md, with — in the mobile mark.

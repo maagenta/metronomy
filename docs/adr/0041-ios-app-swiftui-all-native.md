@@ -90,7 +90,8 @@ calls through a generated layer.
 
 1. The minimum iOS version (ADR-0039 open point 3). *Settled: iOS 17, item 11.*
 2. iPad: whether the centred column of [ADR-0036](0036-portrait-only-centred-column-on-large-screens.md)
-   applies as written.
+   applies as written. *Settled by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): the app is for iPhone only; the iPad uses the web
+   app.*
 
 ## Alternatives considered
 

@@ -1,6 +1,6 @@
 # ADR-0040 — The web app: Lit and TypeScript for the screens, tickwave in WebAssembly in an AudioWorklet
 
-- **Status:** Accepted; not implemented (`web-test/` proves the engine part); tablets still open
+- **Status:** Accepted; not implemented (`web-test/` proves the engine part); item 9 amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): tablets too
 - **Date:** 2026-11-27
 - **Platform:** Web
 - **Settles:** open point 1 of [ADR-0039](0039-android-ios-and-web-on-one-engine.md), the
@@ -77,7 +77,9 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
 8. **Playing in the background.** The Media Session API puts Play and Pause in the system's media
    controls and on the lock screen where the browser offers them.
 
-9. **Computers only, in any browser that has what the app needs.** The web's screens are made
+9. **Computers only, in any browser that has what the app needs.** *Amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md):*
+   computers and tablets, not phones; a screen whose short side is 720 px or more opens the web
+   app, a shorter one the page of the store. The web's screens are made
    for a wide window (the mockups are 1440 × 900); on a phone they would have to be made again,
    and the phone has the app. So:
    - **Supported:** the browsers of a computer that have AudioWorklet, WebAssembly and OPFS with
@@ -113,7 +115,7 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
 4. How the latency offset (PREFERENCES) is kept per output on the web, where the page is not told
    which output is in use.
 5. Tablets: whether the site offers them the web's screens, the store's page, or both; and how a
-   phone is told from a tablet.
+   phone is told from a tablet. *Settled by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): the web app, told by the screen's short side.*
 
 ## Alternatives considered
 

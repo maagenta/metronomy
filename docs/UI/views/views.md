@@ -27,12 +27,13 @@ view does is defined in [UI-SPEC.md](../UI-SPEC.md), what each preference does i
 
 The views are drawn twice, once per kind of window, from one tree of views:
 
-- [`mobile/`](mobile/): phones and tablets, 390 × 844, portrait. A tablet or a wide Android window
-  shows these same views in a centred column (ADR-0036), so it has no views of its own.
-- [`web/`](web/): the web app in a computer's browser, with mouse and keyboard. Each view fills
-  the window: drawn at 1440 × 900, it grows and shrinks with it down to 1280 × 640 when wide, and
-  to 720 px wide when upright (0.9.3 Responsive). Phones and tablets do not open them
-  (ADR-0040 item 9). How the web views differ is in §15 and in [its README](web/README.md).
+- [`mobile/`](mobile/): phones, 390 × 844, portrait. A phone's large window, a foldable opened or
+  split screen, shows these same views in a centred column (ADR-0036), so it has no views of its
+  own. The apps are not offered to tablets in this version ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
+- [`web/`](web/): the web app in the browser of a computer or a tablet, with mouse and keyboard
+  or by touch. Each view fills the window: drawn at 1440 × 900, it grows and shrinks with it down
+  to 1280 × 640 when wide, and to 720 px wide when upright (0.9.3 Responsive). Phones do not open
+  them ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). How the web views differ is in §15 and in [its README](web/README.md).
 - [`responsive/`](responsive/): no views of its own: a page that shows the web views at every
   window size, and the rules of how they fill it ([its README](responsive/README.md)).
 - [`shared/`](shared/): what both draw with: the components, the subcomponents and the assets.
@@ -83,9 +84,10 @@ New files follow the names already in these folders:
   own file.
 
 Every mockup is in the dark theme, the only one (ADR-0035). A mobile mockup uses a 390 × 844
-portrait artboard: phones are portrait only, and a wide Android window shows the same layout in
+portrait artboard: phones are portrait only, and a phone's large window shows the same layout in
 a centred column, so there are no landscape or tablet versions (ADR-0036). A web mockup is drawn
-at 1440 × 900 and fills the browser window (0.9.3, [responsive/](responsive/)).
+at 1440 × 900 and fills the browser window of a computer or a tablet (0.9.3,
+[responsive/](responsive/)).
 
 ## Map
 
@@ -656,13 +658,13 @@ Android draws these. Only the notification has content of ours to design.
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
 | 8.1 | ~~Phone landscape~~ | — | — | `BG-9` | Dropped: phones are portrait only (ADR-0036, UI-SPEC §2.3). |
-| 8.2 | Wide window | Layout | — | `BG-9`, `PR-5` · P1 | No view of its own: a tablet or a wide window shows the portrait layout in a centred column, at most 480 dp wide, bottom bar, sheets and dialogs included, with the background colour on each side; no setlist panel (ADR-0036, UI-SPEC §2.4). Checked on the test tablet, not drawn. |
+| 8.2 | Wide window | Layout | — | `BG-9`, `PR-5` · P1 | No view of its own: a phone's large window (a foldable opened, split screen) shows the portrait layout in a centred column, at most 480 dp wide, bottom bar, sheets and dialogs included, with the background colour on each side; no setlist panel (ADR-0036, UI-SPEC §2.4). Checked on an opened foldable, not drawn. Tablets use the web app (ADR-0042). |
 | 8.3 | Split screen | Layout | — | `BG-8` · P3 | A half-height window. 1.5 is close to what fits. |
 | 8.4 | ~~Light theme~~ | — | — | `VI-6` | Dropped: the app is dark only, now and later; no Theme preference and no dynamic colour (ADR-0035, N9). |
 | 8.5 | Largest font, 200 % display | Accessibility | — | `VI-7` · P2 | The main screen first: the readout, ±1 / ±5 and the stats row must not clip. |
 | 8.6 | Long translations | Localisation | — | `NF-7` · P2 | German and Russian labels on the stats row, the sheets and the preference rows. |
 
-No landscape or tablet layout ships in this version ([ADR-0036](../../adr/0036-portrait-only-centred-column-on-large-screens.md)).
+No landscape or tablet layout of the apps ships in this version ([ADR-0036](../../adr/0036-portrait-only-centred-column-on-large-screens.md)); tablets use the web app ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
 These layouts are of the mobile views. The web app's wide window is not one of them: it has views
 of its own, in [`web/`](web/) (*Platforms and folders*).
 
@@ -790,9 +792,9 @@ mockups:
 
 ## 15. The web views
 
-The web views, in [`web/`](web/), are the mobile ones laid out for a computer's window used with a
-mouse and a keyboard, drawn at 1440 × 900 and filling the window at any size (0.9.3 Responsive,
-[responsive/](responsive/)). They do what the mobile view of the same ID does (UI-SPEC); what
+The web views, in [`web/`](web/), are the mobile ones laid out for the window of a computer, used
+with a mouse and a keyboard, or of a tablet, used by touch, drawn at 1440 × 900 and filling the
+window at any size (0.9.3 Responsive, [responsive/](responsive/)). They do what the mobile view of the same ID does (UI-SPEC); what
 changes is where things sit and how they are reached:
 
 - **Navigation**: the top nav (0.9.1) in place of the bottom bar: the app's name, the three tabs,
@@ -834,6 +836,10 @@ changes is where things sit and how they are reached:
   Ignore audio focus, BPM in notification and Bluetooth pedals (5.2). Import and My sounds use
   the browser's file chooser; Export downloads the file.
 - **Onboarding** (6): the four pages in a card over the Metronome tab.
+- **On a tablet** ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)): the same views, by touch. A long press on a row of Library
+  starts multi-select or opens its menu, as on a phone; every control takes a finger, at least
+  44 × 44 px; the help of a control shows while it is held down (1.13). The screen stays on while
+  the metronome plays, on computers too. Not drawn: the views are those of the web.
 
 How tickwave plays in the browser is settled by
 [ADR-0040](../../adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md). How a view fills
