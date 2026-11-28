@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Responsive — Metronomy web views</title>
 <!-- The web views at every window size of sizes.js, one table per tab of views.js. Each cell is the
-     view itself, from ../web/, in a frame of that size, scaled down: a change to a view shows here
+     view itself, from ../web-tablet/, in a frame of that size, scaled down: a change to a view shows here
      at once. A click on a cell opens it at full size. The address keeps what is chosen:
      index.html#pattern/tablet/20 is the Pattern table, tablet sizes only, at 20 %. -->
 <style>
@@ -91,10 +91,10 @@ function table() {
   document.querySelector("thead").innerHTML = `<tr><th></th>${sizes.map(s =>
     `<th>${s.w} × ${s.h}<small>${s.device === "tablet" ? "Tablet" : "Computer"} · ${s.kind === "wide" ? "wide" : "upright"} layout</small><small>${s.note}</small></th>`).join("")}</tr>`;
   document.querySelector("tbody").innerHTML = tab.views.map(v => `<tr>
-    <td class="view"><b>${v.id}</b> ${v.name}<small>${v.file}</small><a href="../web/${v.file}" target="_blank">Open the file</a></td>
+    <td class="view"><b>${v.id}</b> ${v.name}<small>${v.file}</small><a href="../web-tablet/${v.file}" target="_blank">Open the file</a></td>
     ${sizes.map(s => `<td><div class="cell" data-file="${v.file}" data-w="${s.w}" data-h="${s.h}" data-name="${v.id} ${v.name}"
       style="width:${Math.round(s.w * k)}px;height:${Math.round(s.h * k)}px" title="${v.id} at ${s.w} × ${s.h}: click to open at full size">
-      <iframe loading="lazy" src="../web/${v.file}" width="${s.w}" height="${s.h}" style="transform:scale(${k})" tabindex="-1" title="${v.id} at ${s.w} × ${s.h}"></iframe>
+      <iframe loading="lazy" src="../web-tablet/${v.file}" width="${s.w}" height="${s.h}" style="transform:scale(${k})" tabindex="-1" title="${v.id} at ${s.w} × ${s.h}"></iframe>
     </div></td>`).join("")}</tr>`).join("");
   document.documentElement.style.setProperty("--head", `${document.querySelector("header").offsetHeight}px`);
 }
@@ -127,7 +127,7 @@ function placeFocus() {
 function openFocus(d) {
   current = { w: Number(d.w), h: Number(d.h) };
   document.getElementById("focustitle").textContent = `${d.name} · ${d.w} × ${d.h} · ${d.file}`;
-  frame.src = `../web/${d.file}`;
+  frame.src = `../web-tablet/${d.file}`;
   focus.classList.add("open");
   placeFocus();
 }

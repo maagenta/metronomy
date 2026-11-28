@@ -1,6 +1,6 @@
 // Loads every shared component: the ones both the mobile and the web views draw. A view does not
 // load this file itself but its platform's loader, which loads this one first and then its own
-// components: mobile/components/components.js or web/components/components.js.
+// components: mobile/components/components.js or web-tablet/components/components.js.
 // document.write() adds one <script src> per file right after this one, so every
 // component is defined before the browser reads the body. That works when the
 // page is opened straight from disk (file://): no fetch() and no ES modules.

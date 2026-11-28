@@ -1,6 +1,8 @@
-# Web views
+# Web and tablet views
 
-The views of the web app in a wide browser window, used with a mouse and the keyboard: every view
+The views of the web app in the browser of a computer, used with a mouse and the keyboard, or of a
+tablet, used by touch; later, the native apps on a tablet draw these same views, in Compose and
+SwiftUI ([ADR-0042](../../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). Every view
 of [`../mobile/`](../mobile/) but four: three a browser has no use for, 1.8 vibration only, 4.1.3
 swipe to delete and 7.1 the Android notification, and 1.9 BPM entry, as the web types the tempo
 in its field in the bar. How they differ from the mobile views, in

@@ -1,7 +1,7 @@
 // The web views index.html shows, one table per tab. Only the views that change the layout are
 // here: a view that only changes a state (playing, paused, a button lit) looks like one already
 // listed, and the screens under the Menu share its window. A view is one line; `file` is in
-// ../web/, with its #mark when it has one.
+// ../web-tablet/, with its #mark when it has one.
 window.RESPONSIVE_VIEWS = [
   {
     id: "metronome", name: "Metronome", views: [

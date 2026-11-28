@@ -15,7 +15,7 @@
 `web-test/` runs tickwave, compiled to WebAssembly with Emscripten and used as it is, inside an
 AudioWorklet: `bridge.cpp` gives JavaScript a handful of C functions, and
 `metronome-processor.js` calls `render()` at each block of 128 frames and takes Play, Stop and
-the tempo as messages on the same thread. The web's screens are drawn in `UI/views/web`, 96
+the tempo as messages on the same thread. The web's screens are drawn in `UI/views/web` (now `UI/views/web-tablet`, ADR-0042), 96
 pages built from custom elements, `<mt-beat-lights beats-per-bar="4" playing>`, with no shadow DOM
 and the CSS of each added once to the `<head>`: Web Components, which is what Lit is built on.
 

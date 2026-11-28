@@ -27,19 +27,23 @@ view does is defined in [UI-SPEC.md](../UI-SPEC.md), what each preference does i
 
 The views are drawn twice, once per kind of window, from one tree of views:
 
-- [`mobile/`](mobile/): phones, 390 × 844, portrait. A phone's large window, a foldable opened or
+- [`mobile/`](mobile/): phones (the name is older than the tablets' move), 390 × 844, portrait. A
+  phone's large window, a foldable opened or
   split screen, shows these same views in a centred column (ADR-0036), so it has no views of its
   own. The apps are not offered to tablets in this version ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
-- [`web/`](web/): the web app in the browser of a computer or a tablet, with mouse and keyboard
-  or by touch. Each view fills the window: drawn at 1440 × 900, it grows and shrinks with it down
-  to 1280 × 640 when wide, and to 720 px wide when upright (0.9.3 Responsive). Phones do not open
-  them ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). How the web views differ is in §15 and in [its README](web/README.md).
+- [`web-tablet/`](web-tablet/): the web app in the browser of a computer or a tablet, with mouse
+  and keyboard or by touch, and, later, the native apps on a tablet, which draw these same views
+  ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). Each view fills the window: drawn at 1440 × 900, it grows and shrinks with
+  it down to 1280 × 640 when wide, and to 720 px wide when upright (0.9.3 Responsive). Phones do
+  not open them. How they differ from the phone's views is in §15 and in
+  [its README](web-tablet/README.md). The platform's mark and the components' IDs still say
+  "web".
 - [`responsive/`](responsive/): no views of its own: a page that shows the web views at every
   window size, and the rules of how they fill it ([its README](responsive/README.md)).
 - [`shared/`](shared/): what both draw with: the components, the subcomponents and the assets.
 
 The same view has **the same ID and file name in both folders**: `mobile/1.4-Main-counters.html`
-and `web/1.4-Main-counters.html` are view 1.4, the Metronome tab with its counters, drawn for each
+and `web-tablet/1.4-Main-counters.html` are view 1.4, the Metronome tab with its counters, drawn for each
 window. What a view does is written once, in UI-SPEC, and holds for both. A view only one platform
 has keeps its ID in the same tree, with — in the other's mark.
 
@@ -49,12 +53,12 @@ Components and subcomponents go where they are used:
   them. Every shared component is used by at least one view of each platform.
 - In `mobile/components/` when only the mobile views draw them: the bottom bar (0.1.1) and the
   bottom sheet (0.7.1), which the web replaces with its top nav (0.9.1) and its window (0.9.2).
-- In `web/components/` (and `web/components/subcomponents/`) when only the web views draw them:
+- In `web-tablet/components/` (and `web-tablet/components/subcomponents/`) when only the web views draw them:
   the top nav, the window and the close button (0.0.19).
 - In both, a file each with the same row and name, when the web draws it differently: the BPM
   strip (0.3.5), whose number is a field the keys type into on the web.
 
-A component the web comes to draw differently gets a file of its own in `web/components/`, with
+A component the web comes to draw differently gets a file of its own in `web-tablet/components/`, with
 the same row and name, and the mobile one moves to `mobile/components/`, as the BPM strip did. A shared one that a
 platform stops using moves to the other platform's folder.
 
@@ -72,7 +76,7 @@ New files follow the names already in these folders:
 - Every file is prefixed with its row ID in the map, so it sorts with the tree and can be found
   from it: `1.4-Main-counters.html` is row 1.4. Files with no row, such as the fonts in
   `shared/assets/`, `components.js` and `subcomponents.js`, have no prefix.
-- A component's file in `shared/components/`, `mobile/components/` or `web/components/` takes its
+- A component's file in `shared/components/`, `mobile/components/` or `web-tablet/components/` takes its
   row in §0 and its name, with `.` between the words: `0.2.2-Beat.lights.js` is row 0.2.2. A
   subcomponent's file in a `subcomponents/` folder does the same with its row in §0.0:
   `0.0.5-Step.button.js`. The rows are numbered across the three folders, so a number is never
@@ -121,7 +125,7 @@ Subcomponents
 ├── Fonts
 │   ├── 0.0.9 Rubik font ........................ ✓ 0.0.9-Rubik.font.js
 │   └── 0.0.10 Lobster font ..................... ✓ 0.0.10-Lobster.font.js
-└── Web only, in web/components/subcomponents/
+└── Web only, in web-tablet/components/subcomponents/
     └── 0.0.19 Close button ..................... ✓ 0.0.19-Close.button.js
 ```
 
@@ -194,7 +198,7 @@ Components (Shared Pieces)
 │   ├── 0.8.5 Colour row ........................ ✓ 0.8.5-Colour.row.js
 │   ├── 0.8.6 Palette ........................... ✓ 0.8.6-Palette.js
 │   └── 0.8.7 Input row ......................... ✓ 0.8.7-Input.row.js
-└── 0.9  Web only, in web/components/
+└── 0.9  Web only, in web-tablet/components/
     ├── 0.9.1 Top nav ........................... ✓ 0.9.1-Top.nav.js
     ├── 0.9.2 Window ............................ ✓ 0.9.2-Window.js
     └── 0.9.3 Responsive ........................ ✓ 0.9.3-Responsive.js
@@ -321,7 +325,7 @@ reference file is named after its row, and the values to replicate are in its in
 the reference files are built and loaded is in [the mockups' README](shared/assets/README.md).
 The file is in [`shared/components/`](shared/components/), but for the bottom bar (0.1.1) and the
 bottom sheet (0.7.1), in [`mobile/components/`](mobile/components/); the web's own (§0.9), in
-[`web/components/`](web/components/); and the BPM strip (0.3.5), which has one in each
+[`web-tablet/components/`](web-tablet/components/); and the BPM strip (0.3.5), which has one in each
 (*Platforms and folders*).
 
 What more than one component draws inside itself, such as the Play button or ⋮, is a
@@ -478,7 +482,7 @@ All drawn: 0.6.3 in its view (5.1.5), the others as components.
 
 ### 0.9 Web
 
-The pieces only the web views draw, in [`web/components/`](web/components/). They take the place
+The pieces only the web views draw, in [`web-tablet/components/`](web-tablet/components/). They take the place
 of the bottom bar and of the bottom sheet, which only the mobile views draw (§15).
 
 | ID | Component | File | Used in | Req | What it draws |
@@ -666,7 +670,7 @@ Android draws these. Only the notification has content of ours to design.
 
 No landscape or tablet layout of the apps ships in this version ([ADR-0036](../../adr/0036-portrait-only-centred-column-on-large-screens.md)); tablets use the web app ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
 These layouts are of the mobile views. The web app's wide window is not one of them: it has views
-of its own, in [`web/`](web/) (*Platforms and folders*).
+of its own, in [`web-tablet/`](web-tablet/) (*Platforms and folders*).
 
 ## 9. Edge states
 
@@ -792,7 +796,7 @@ mockups:
 
 ## 15. The web views
 
-The web views, in [`web/`](web/), are the mobile ones laid out for the window of a computer, used
+The web views, in [`web-tablet/`](web-tablet/), are the mobile ones laid out for the window of a computer, used
 with a mouse and a keyboard, or of a tablet, used by touch, drawn at 1440 × 900 and filling the
 window at any size (0.9.3 Responsive, [responsive/](responsive/)). They do what the mobile view of the same ID does (UI-SPEC); what
 changes is where things sit and how they are reached:

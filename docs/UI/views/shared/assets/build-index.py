@@ -2,7 +2,7 @@
 """Builds ../../index.html: every view of views.md in a grid, by platform and by section.
 
 Reads the tree under "Views" in views.md, in its order, so a new view shows up once it has its
-line there. A line gives two marks before its file, mobile first and web second: ✓ drawn, · not
+line there. A line gives two marks before its file, mobile first and web (web-tablet/) second: ✓ drawn, · not
 drawn yet, — not on that platform. Each drawn file gets one cell in its platform; each of its hash
 variants, written in brackets after the file ("(#taken)", "(#menu, #deleted)"), gets a cell of its
 own. Run it again after adding a view:
@@ -17,10 +17,12 @@ HERE = Path(__file__).resolve().parent
 VIEWS = HERE.parent.parent
 TREE = (VIEWS / "views.md").read_text(encoding="utf-8")
 
-# Each platform: its folder, its title, the size of its artboard and the scale of its cells.
+# Each platform: its folder, its title, the size of its artboard and the scale of its cells. The
+# key is the platform's mark in the tree of views.md; the web's views are in web-tablet/, as the
+# tablet apps will draw them too (ADR-0042).
 PLATFORMS = {
-    "mobile": {"title": "Mobile", "w": 390, "h": 844, "scale": 1, "cols": 3},
-    "web": {"title": "Web", "w": 1440, "h": 900, "scale": 0.5, "cols": 2},
+    "mobile": {"folder": "mobile", "title": "Mobile", "w": 390, "h": 844, "scale": 1, "cols": 3},
+    "web": {"folder": "web-tablet", "title": "Web and tablet", "w": 1440, "h": 900, "scale": 0.5, "cols": 2},
 }
 
 # Hashes a line abbreviates ("#panning … #strength"): the full list, from the view's own comment,
@@ -71,11 +73,12 @@ def cells(platform):
         bracket = re.search(r"\(([^)]*)\)\s*$", m.group("rest"))
         hashes = re.findall(r"#[\w.-]+", bracket.group(1)) if bracket else []
         for f in files_of(m.group("rest")):
-            if f in seen or not (VIEWS / platform / f).exists():
+            folder = PLATFORMS[platform]["folder"]
+            if f in seen or not (VIEWS / folder / f).exists():
                 continue
             seen.add(f)
             section = f.split("-")[0].split(".")[0]
-            src = f"{platform}/{f}"
+            src = f"{folder}/{f}"
             out.append((section, label, src))
             for h in SPELLED_OUT.get((platform, f), hashes):
                 out.append((section, label, src + h))
@@ -95,7 +98,7 @@ def platform_block(platform):
     cw, ch = round(p["w"] * p["scale"]), round(p["h"] * p["scale"])
     body = [f"<h1 id='{platform}'>{p['title']} <span>{total} views and variants, {p['w']} × {p['h']}</span></h1>"]
     if not by_section:
-        body.append(f"<p class='none'>None drawn yet: the files go in <code>{platform}/</code>.</p>")
+        body.append(f"<p class='none'>None drawn yet: the files go in <code>{p['folder']}/</code>.</p>")
     for s, items in by_section.items():
         body.append(
             f"<h2 id='{platform}{s}'>{html.escape(SECTIONS.get(s, s))} <span>{len(items)}</span></h2>"

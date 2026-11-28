@@ -210,8 +210,9 @@ tablet ([ADR-0036](../adr/0036-portrait-only-centred-column-on-large-screens.md)
 
 In this version the apps are not offered to tablets: a tablet uses the web app, which fills its
 screen, upright or on its side, and works by touch. The column is for the large windows a phone can
-have, a foldable opened or split screen, and the test tablet becomes an opened foldable. Designs of
-their own for tablets come later
+have, a foldable opened or split screen, and the test tablet becomes an opened foldable. Later, after
+each app's MVP, the apps on a tablet draw the web's views natively, in
+[`views/web-tablet/`](views/web-tablet/)
 ([ADR-0042](../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
 
 ---

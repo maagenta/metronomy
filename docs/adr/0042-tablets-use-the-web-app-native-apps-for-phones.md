@@ -52,9 +52,16 @@ only a 7" tablet, 600 px on its short side, does not.
      the iPhone apps, and iPadOS shows it in a window of a phone's size; the iPad's way to
      Metronomy is the web app.
 
-5. **Designs of their own for tablets come later, in the apps**, each in an ADR of its own. The
-   web's two layouts, wide and upright, are where they start: the bar across the foot, the beat
-   display filling the space, the rhythm editor's beats over several lines.
+5. **On a tablet the apps will draw the web's views**, after each app's MVP. The views of the web
+   app are the tablet's design for the three platforms: the same layouts, wide and upright (the
+   bar across the foot, the beat display filling the space, the rhythm editor's beats over several
+   lines), the same rules of 0.9.3 Responsive for when each is used, and the same touch rules as
+   item 2. Android draws them in Compose and iOS in SwiftUI: native code, as ADR-0007 and ADR-0041
+   ask, not the web inside the app. Until then tablets use the web app (item 1).
+
+6. **The views' folder is renamed** from `UI/views/web/` to `UI/views/web-tablet/`, since its
+   views are the tablets' too. The views keep their files and IDs; the platform's mark in the tree
+   of views.md and the components' IDs (0.9) still say "web".
 
 ## Consequences
 
@@ -67,9 +74,16 @@ only a 7" tablet, 600 px on its short side, does not.
   store pages say that tablets use the web app.
 - The Android app's test tablet (TESTING §6) is replaced by an opened foldable, the large window
   a phone can have.
+- One design for large screens on three platforms: a change to a view in `web-tablet/` is the
+  web's change now and the tablet apps' later. Each app will have two layouts in code, the phone's
+  and the tablet's.
+- When the tablet apps come, the apps are offered to tablets again in Google Play and the App
+  Store, with an ADR of their own that says when.
 - Documents changed with this ADR: REQUIREMENTS (`BG-9`, decisions table), UI-SPEC §2.4, TESTING
   §6, views.md (the folders, 8.2, §15), the web views' README, the responsive README, the ADR
-  index, and notes in ADR-0036, ADR-0040 and ADR-0041.
+  index, and notes in ADR-0036, ADR-0040 and ADR-0041. With item 6: the folder `UI/views/web/`
+  renamed, views.md, the READMEs of the views, the responsive table, the index builder and notes
+  in ADR-0039 and ADR-0040.
 
 ## Open points
 
@@ -86,4 +100,7 @@ only a 7" tablet, 600 px on its short side, does not.
 | A tablet layout of the apps now | A second set of screens to draw and keep in step before the first version ships |
 | No tablets at all, the web included | The web views already fit a tablet; leaving tablets out would leave their users with nothing |
 | The web app on phones too | Its screens would have to be drawn again for a phone, and the phone has the app |
+| The tablet apps showing the web app inside them (a web view) | Not native, as ADR-0007 and ADR-0041 ask; the sound would go through the browser, with more latency, instead of Oboe or RemoteIO; and playing in the background, the notification and the lock-screen controls would be lost |
+| A tablet design of the apps drawn apart from the web's | Two designs of large screens to draw and keep in step, when the web's already fits a tablet |
+| Keeping the folder's name, `web/` | It would hide that the tablet apps draw these views too |
 | Telling a tablet by the browser's user agent | iPadOS's Safari says it is a Mac; the screen's size is what matters to the layout |

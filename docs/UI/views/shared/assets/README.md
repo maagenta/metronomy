@@ -15,7 +15,7 @@ changed.
 - `../../mobile/` — one page per mobile screen or state (phones and tablets, 390 × 844), numbered
   by its row in views.md. A page lays out the screen and places the components on it, each set by
   its attributes.
-- `../../web/` — the same for the web app in a wide window (1440 × 900), with the same row and
+- `../../web-tablet/` — the same for the web app, and later the tablet apps (drawn at 1440 × 900, filling the window), with the same row and
   file name as the mobile page of the same view. See its README.
 - `../../index.html` — every view and its hash variants in a grid, by platform and by section, in
   the order of the tree in views.md. `build-index.py` builds it from that tree and its mobile and
@@ -27,10 +27,10 @@ changed.
   its file.
 - `../components/subcomponents/` — the pieces that more than one component draws inside itself,
   one per file, numbered by its row in views.md §0.0. `subcomponents.js` loads them all.
-- `../../mobile/components/` and `../../web/components/` — the components only one platform
+- `../../mobile/components/` and `../../web-tablet/components/` — the components only one platform
   draws (views.md, Platforms and folders), and each platform's `components.js`, the only script
   its pages need: it loads the shared components, then its own. The web's own subcomponents are
-  in `../../web/components/subcomponents/`.
+  in `../../web-tablet/components/subcomponents/`.
 - `assets/*.ttf`, `assets/*.otf` — the font files. Subcomponents 0.0.9 and 0.0.10 declare them;
   a page only names Rubik, with `font-family: 'Rubik'` on its outer box.
 - `assets/live.mode.js` — mock only: makes the Live mode pages (views.md 4.5 and its states)
@@ -41,7 +41,7 @@ changed.
 
 ## Viewing
 
-Open any page straight from disk, e.g. `mobile/1-Main.html` or `web/1-Main.html`. Everything loads
+Open any page straight from disk, e.g. `mobile/1-Main.html` or `web-tablet/1-Main.html`. Everything loads
 with plain `<script src>` tags, so no server is needed.
 
 ## Components
@@ -73,7 +73,7 @@ the tags and sets each one with the attributes that the comment at the top of it
   content into place. The web's Window (0.9.2) does not move it: the tag is the card itself, and
   its title goes in first, before what it holds.
 - A new component is a file in `shared/components/`, or in `mobile/components/` or
-  `web/components/` when only that platform draws it, named after its row in views.md §0, and a
+  `web-tablet/components/` when only that platform draws it, named after its row in views.md §0, and a
   line in the `components.js` of its folder, in the order of the map. Its file starts by importing
   the subcomponents, by their path from its own folder.
 
@@ -106,6 +106,6 @@ ${mt.stepButton({ label: "-1" })}
 - A subcomponent's name on `mt` is the words of its file's name in camelCase:
   `0.0.5-Step.button.js` defines `mt.stepButton`.
 - A new subcomponent is a file in `shared/components/subcomponents/`, or in
-  `web/components/subcomponents/` when only the web draws it, named after its row in views.md
+  `web-tablet/components/subcomponents/` when only the web draws it, named after its row in views.md
   §0.0, and a line in the `subcomponents.js` of its folder. The web's `subcomponents.js` adds to
   `mt` and never makes it again: the shared one has made it by then.

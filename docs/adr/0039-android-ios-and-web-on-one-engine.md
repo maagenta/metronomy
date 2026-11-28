@@ -15,7 +15,7 @@
 The documents describe an Android app, with iOS left open for later: the engine is C++ behind a
 seam and the file format is platform-neutral, "so the door stays open without paying for it
 now". The web has a test, `web-test/`, that runs tickwave compiled to WebAssembly in an
-AudioWorklet, and its screens are drawn in `UI/views/web`. The owner decided that the app is
+AudioWorklet, and its screens are drawn in `UI/views/web` (now `UI/views/web-tablet`, ADR-0042). The owner decided that the app is
 made for the three.
 
 ## Decision
