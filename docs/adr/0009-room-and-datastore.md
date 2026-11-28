@@ -37,7 +37,8 @@ Rules:
 - Typed settings with defaults in one schema; no stringly-typed `SharedPreferences` keys.
 - Continuous persistence of live state removes the whole class of state-loss bugs.
 - `allowBackup` with extraction rules means a phone upgrade does not lose a setlist, without
-  waiting for cloud sync (`DP-5`).
+  waiting for cloud sync (`DP-5`). *Later:* `DP-5` was dropped, there is no account, ever
+  (`NF-8`), so the backup is how the library survives a phone upgrade.
 - Cost: migrations must be written and tested by hand. That is the price of never destroying
   a user's library, and it is worth paying.
 

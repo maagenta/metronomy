@@ -7,7 +7,8 @@
 ## Context
 
 Users need to move presets and setlists between devices — email, Bluetooth, cloud storage and the share sheet all work, and it is the feature that makes a phone upgrade
-survivable before any cloud sync exists.
+survivable before any cloud sync exists. *Later:* no cloud sync will exist (`DP-5` dropped, `NF-8`):
+the file and the device's backup are the only ways.
 
 A file that arrives by email from another person is **untrusted input**. Import must never trust its paths or sizes.
 

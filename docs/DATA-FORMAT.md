@@ -253,5 +253,5 @@ units and values of tickwave ([PROPERTIES.md](../tickwave/docs/PROPERTIES.md)).
 `android:allowBackup="true"` with a Data Extraction Rules file covering the Room database,
 DataStore (with My sets, §3.3) and the `sounds/` folder of My sounds (§3.2), excluding caches,
 such as the prepared sound (§1, ADR-0038). A restore that brings
-the preferences but not a sound's file plays that role's default sound (§3). Cloud sync (`DP-5`) is a later, separate concern and must not be
-a prerequisite for a user keeping their setlists across a phone upgrade.
+the preferences but not a sound's file plays that role's default sound (§3). There is no cloud sync (`DP-5` was dropped: no account, ever, `NF-8`): the backup and
+the `.metronomy` file are how a user keeps their setlists across a phone upgrade.

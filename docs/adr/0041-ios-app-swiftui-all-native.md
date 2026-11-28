@@ -1,10 +1,10 @@
 # ADR-0041 — The iOS app: Swift and SwiftUI, all native; tickwave through C, its output a C++ render callback
 
-- **Status:** Accepted; not implemented; the minimum iOS version still open
+- **Status:** Accepted; not implemented
 - **Date:** 2026-11-27
 - **Platform:** iOS
 - **Settles:** open point 2 of [ADR-0039](0039-android-ios-and-web-on-one-engine.md), the
-  architecture of iOS, but for its minimum version (open point 3).
+  architecture of iOS, and its minimum version (open point 3).
 - **Builds on:** ADR-0039 (one product, one engine), [ADR-0021](0021-sound-only-engine.md) (the
   screen follows the frames heard), [ADR-0024](0024-android-output-oboe-callback.md) (Android's
   output, the counterpart of this one), [ADR-0031](0031-sound-loaded-and-prepared-ahead.md) and
@@ -68,6 +68,10 @@ calls through a generated layer.
 
 10. **tickwave is built for iOS as an XCFramework** with its CMake build; no source changes.
 
+11. **iOS 17 or later**, which runs on the iPhone XS and XR (2018) and every later iPhone. It
+    brings SwiftUI's `@Observable`, so a screen reads the state it shows with no extra code.
+    iOS is built last (ADR-0039 item 5); the minimum is looked at again when its code starts.
+
 ## Consequences
 
 - Each rule is written in Kotlin for Android, in Swift for iOS and in TypeScript for the web. The
@@ -84,7 +88,7 @@ calls through a generated layer.
 
 ## Open points
 
-1. The minimum iOS version (ADR-0039 open point 3); iOS 17 proposed.
+1. The minimum iOS version (ADR-0039 open point 3). *Settled: iOS 17, item 11.*
 2. iPad: whether the centred column of [ADR-0036](0036-portrait-only-centred-column-on-large-screens.md)
    applies as written.
 

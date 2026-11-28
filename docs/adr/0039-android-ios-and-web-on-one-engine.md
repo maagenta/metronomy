@@ -1,6 +1,6 @@
 # ADR-0039 — Metronomy is made for Android, iOS and the web, on one engine
 
-- **Status:** Accepted; the web's architecture settled by [ADR-0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md), iOS's by [ADR-0041](0041-ios-app-swiftui-all-native.md); the minimum versions and the order still open
+- **Status:** Accepted; the web's architecture settled by [ADR-0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md), iOS's by [ADR-0041](0041-ios-app-swiftui-all-native.md); built Android first, then the web, then iOS
 - **Date:** 2026-11-27
 - **Platform:** Common
 - **Supersedes:** in REQUIREMENTS, the decision "iOS later" and `DP-4`'s "iOS sibling app"; in
@@ -37,6 +37,13 @@ made for the three.
    are written, a part of a common document written for Android (the storage of DATA-FORMAT, the
    output of ENGINE §6, the cache of ADR-0038) is Android's, and iOS and the web decide theirs.
 
+5. **Built in this order: Android, then the web, then iOS.** Android is the platform the
+   documents describe most. The web follows: `web-test/` already plays tickwave in a browser,
+   and the C functions written for it are the ones iOS calls (ADR-0041). iOS comes last; it
+   needs a Mac and a paid Apple developer account to be published. A platform starts when the
+   one before it has the MVP (REQUIREMENTS); the screens and rules it shares follow the common
+   documents, not the code of the one before.
+
 ## Consequences
 
 - `DP-4` reads files written by the app on another of the three platforms; the format already
@@ -52,8 +59,9 @@ made for the three.
 1. The architecture of the web: output, bridge, storage, screens, background. *Settled by
    [ADR-0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md).*
 2. The architecture of iOS: the same. *Settled by [ADR-0041](0041-ios-app-swiftui-all-native.md).*
-3. The minimum versions: iOS, and the browsers supported.
-4. The order in which the three are built.
+3. The minimum versions: iOS, and the browsers supported. *Settled: iOS 17 in
+   [ADR-0041](0041-ios-app-swiftui-all-native.md); the browsers of a computer in ADR-0040.*
+4. The order in which the three are built. *Settled: item 5.*
 
 ## Alternatives considered
 

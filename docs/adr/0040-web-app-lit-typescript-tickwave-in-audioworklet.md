@@ -1,10 +1,10 @@
 # ADR-0040 — The web app: Lit and TypeScript for the screens, tickwave in WebAssembly in an AudioWorklet
 
-- **Status:** Accepted; not implemented (`web-test/` proves the engine part)
+- **Status:** Accepted; not implemented (`web-test/` proves the engine part); tablets still open
 - **Date:** 2026-11-27
 - **Platform:** Web
 - **Settles:** open point 1 of [ADR-0039](0039-android-ios-and-web-on-one-engine.md), the
-  architecture of the web, but for the browsers supported (open point 3).
+  architecture of the web, and the browsers supported (open point 3).
 - **Builds on:** ADR-0039 (one product, one engine), [ADR-0021](0021-sound-only-engine.md) (the
   screen follows the frames heard), [ADR-0031](0031-sound-loaded-and-prepared-ahead.md) and
   [ADR-0038](0038-prepared-sound-kept-between-launches.md) (the sound prepared ahead and kept as
@@ -77,6 +77,17 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
 8. **Playing in the background.** The Media Session API puts Play and Pause in the system's media
    controls and on the lock screen where the browser offers them.
 
+9. **Computers only, in any browser that has what the app needs.** The web's screens are made
+   for a wide window (the mockups are 1440 × 900); on a phone they would have to be made again,
+   and the phone has the app. So:
+   - **Supported:** the browsers of a computer that have AudioWorklet, WebAssembly and OPFS with
+     synchronous access (`createSyncAccessHandle`, which `opfs-sahpool` uses): Chrome and Edge
+     108, Firefox 111, Safari 16.4 and later. The app is tested in the latest version of each.
+   - **An older browser** gets a page that says it cannot run Metronomy and why, checked before
+     anything loads, instead of an app that fails halfway.
+   - **On a phone** the site opens a page to get the app: Google Play on Android, the App Store
+     on an iPhone, each a link to the store's page.
+
 ## Consequences
 
 - tickwave needs one more method before the web is built: one that puts in use the bytes the
@@ -86,8 +97,8 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
 - The first visit downloads the app, tickwave, SQLite (about 1 MB, 400 KB compressed) and the
   built-in sounds; later visits and the installed app load them from the device.
 - Lit is the one library the screens depend on; it is about 5 KB.
-- The web cannot play with the screen locked where the browser stops a page's audio, as Safari
-  on the iPhone is believed to do: there the iOS app is the one to use. To be checked.
+- The web is not made for phones (item 9), so whether Safari on the iPhone plays with the screen
+  locked no longer matters: there the iOS app is the one to use.
 - The parts of DATA-FORMAT and ENGINE §6 written for Android get a web counterpart when the code
   starts.
 - Documents changed with this ADR: the documentation's README, REQUIREMENTS (decisions table),
@@ -95,11 +106,14 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
 
 ## Open points
 
-1. The browsers supported, and their versions (ADR-0039 open point 3).
-2. Whether Safari on the iPhone keeps playing with the screen locked, installed or not.
+1. The browsers supported, and their versions (ADR-0039 open point 3). *Settled: item 9.*
+2. Whether Safari on the iPhone keeps playing with the screen locked, installed or not. *No
+   longer asked: the web is not made for phones (item 9).*
 3. The folder of the web app in the repository, and the tool that compiles and bundles it.
 4. How the latency offset (PREFERENCES) is kept per output on the web, where the page is not told
    which output is in use.
+5. Tablets: whether the site offers them the web's screens, the store's page, or both; and how a
+   phone is told from a tablet.
 
 ## Alternatives considered
 
