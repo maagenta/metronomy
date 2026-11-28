@@ -34,7 +34,7 @@ mt-window{max-width:calc(100% - 48px)}
 }
 @media ${UPRIGHT}{
 #bmiyk{min-width:720px}
-#mnbar{height:auto !important;flex-wrap:wrap;row-gap:12px;padding:14px 32px 18px !important}
+#mnbar{height:auto !important;flex-wrap:wrap;row-gap:12px;padding:14px 32px 22px !important}
 #mnbar > span[style*="flex: 1"]{display:none}
 #mnbar #olkmq{order:1;margin-left:auto !important}
 #mnbar #crfxj{order:2}

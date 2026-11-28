@@ -157,6 +157,10 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   phase-preserving ([ENGINE.md §8](../ENGINE.md)), and the readout shows the tempo after the percentage (`tempoAfterPercent`). The
   tempo slider animates from the old position to the new one; the animation is visual only, the
   click does not ramp. It follows the system animation scale (§8, Motion).
+- **Transport and action rows.** Their grey buttons carry a short name under the icon (Trainer, Timer,
+  Save, Reset, Volume, Polyrhythm), so no icon has to be guessed; the name follows the button, so
+  it reads Pause, then Resume, where the timer was. Play and Stop have none. On a phone each row
+  is in equal columns, under Beats/bar, Clicks/beat and Tap tempo.
 - **Transport row.** The tempo trainer is on the left, beside Play, and shows an unmistakable active
   state (`ST-5`). Play is in the centre: the largest control, in the accent colour, in the bottom
   third. The timer is on the right (`TM-1`); tapping it opens the timer sheet (4.2). While playing,

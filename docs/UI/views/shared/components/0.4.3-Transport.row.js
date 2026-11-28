@@ -1,6 +1,7 @@
 // 0.4.3 Transport row: <mt-transport-row playing></mt-transport-row>
-// Tempo trainer · Play · Timer (UI-SPEC §2.2): grey icon buttons (0.0.6) beside
-// the Play button (0.0.7).
+// Tempo trainer · Play · Timer (UI-SPEC §2.2): grey icon buttons (0.0.6), each with its
+// name under it, beside the Play button (0.0.7). The three sit in three equal columns, the
+// same as the stats row above (0.4.2), so each button is under its column.
 //   playing    Stop in place of Play, and Pause in place of the timer.
 //   paused     with playing: ▶, Resume, in Pause's place; Stop stays in the centre (N1).
 //   count-in   with playing: what is left of the count-in (0.0.11) in place of
@@ -44,12 +45,12 @@ mt-transport-row{display:contents !important}
       const playing = this.hasAttribute("playing");
       const accent = this.getAttribute("accent") ?? '#ff5722';
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
-      this.innerHTML = `<div id='zayxs' style="display: flex; align-items: center; justify-content: space-between; padding: 0 44px; margin-top: 15px; flex-shrink: 0${more}">
-${mt.iconButton({ label: "Tempo trainer off", icon: icons.trainer })}
+      this.innerHTML = `<div id='zayxs' style="display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; align-items: center; margin-top: 15px; flex-shrink: 0${more}">
+${mt.iconButton({ label: "Tempo trainer off", icon: icons.trainer, name: "Trainer" })}
 ${mt.playButton({ playing, accent })}
 ${playing ? withLeft(this.hasAttribute("count-in") ? mt.countdown({ value: this.getAttribute("count-in") })
-  : this.hasAttribute("paused") ? mt.iconButton({ label: "Resume", icon: icons.resume })
-  : mt.iconButton({ label: "Pause", icon: mt.pauseIcon }), this.getAttribute("timer-left")) : mt.iconButton({ label: "Timer off", icon: icons.timer })}
+  : this.hasAttribute("paused") ? mt.iconButton({ label: "Resume", icon: icons.resume, name: "Resume" })
+  : mt.iconButton({ label: "Pause", icon: mt.pauseIcon, name: "Pause" }), this.getAttribute("timer-left")) : mt.iconButton({ label: "Timer off", icon: icons.timer, name: "Timer" })}
 </div>`;
     }
   });

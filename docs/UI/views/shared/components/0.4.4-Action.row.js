@@ -1,5 +1,6 @@
 // 0.4.4 Action row: <mt-action-row></mt-action-row>
-// Save · Reset · Volume (UI-SPEC §2.2), grey icon buttons (0.0.6).
+// Save · Reset · Volume (UI-SPEC §2.2), grey icon buttons (0.0.6), each with its name under
+// it, in equal columns: three, under those of the stats row (0.4.2), or four with Polyrhythm.
 //   polyrhythm  the Pattern tab's Polyrhythm button, between Reset and Volume
 //               (ADR-0015).
 //   vibration   Vibration only (1.8): Volume in a darker grey, as disabled, with
@@ -30,11 +31,11 @@ mt-action-row{display:contents !important}
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
-      const polyrhythm = this.hasAttribute("polyrhythm") ? "\n" + mt.iconButton({ label: "Polyrhythm", icon: icons.polyrhythm }) : "";
-      this.innerHTML = `<div id='gxcjt' style="display: flex; justify-content: space-between; align-items: center; padding: 0 44px; margin-top: 15px; flex-shrink: 0${more}">
-${mt.iconButton({ label: "Save preset", icon: icons.save })}
-${mt.iconButton({ label: "Reset", icon: icons.reset })}${polyrhythm}
-${this.hasAttribute("vibration") ? mt.iconButton({ label: "Volume, unavailable: vibration only", icon: icons.vibration, style: "color: #5e5d5a" }) : mt.iconButton({ label: "Volume", icon: icons.sound })}
+      const polyrhythm = this.hasAttribute("polyrhythm") ? "\n" + mt.iconButton({ label: "Polyrhythm", icon: icons.polyrhythm, name: "Polyrhythm" }) : "";
+      this.innerHTML = `<div id='gxcjt' style="display: grid; grid-template-columns: repeat(${polyrhythm ? 4 : 3}, 1fr); justify-items: center; align-items: center; margin-top: 15px; flex-shrink: 0${more}">
+${mt.iconButton({ label: "Save preset", icon: icons.save, name: "Save" })}
+${mt.iconButton({ label: "Reset", icon: icons.reset, name: "Reset" })}${polyrhythm}
+${this.hasAttribute("vibration") ? mt.iconButton({ label: "Volume, unavailable: vibration only", icon: icons.vibration, name: "Volume", style: "color: #5e5d5a" }) : mt.iconButton({ label: "Volume", icon: icons.sound, name: "Volume" })}
 </div>`;
     }
   });

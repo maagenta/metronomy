@@ -33,16 +33,16 @@ button{font-family:inherit;cursor:pointer}
 <mt-bottom-bar active="metronome"></mt-bottom-bar>
 </div>
 <script>
-// The card over Reset, its arrow pointing at it, and the ring centred on the icon. Mock only.
+// The card over Reset, its arrow pointing at it, and the ring around the button: its icon and its name. Mock only.
 document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(() => {
   const screen = document.getElementById("bmiyk");
   const box = screen.getBoundingClientRect();
   const button = screen.querySelector('[aria-label="Reset"]');
-  // The icon's circle is centred in its viewBox, so the ring centres on the icon's box.
-  const r = button.querySelector("svg").getBoundingClientRect();
+  // The ring centres on the button, wide enough to go round the icon and the name under it.
+  const r = button.getBoundingClientRect();
   const cx = r.left + r.width / 2 - box.left, cy = r.top + r.height / 2 - box.top;
-  const size = 60;
-  screen.insertAdjacentHTML("beforeend", `<div aria-hidden="true" style="position: absolute; left: ${cx - size / 2}px; top: ${cy - size / 2}px; width: ${size}px; height: ${size}px; border-radius: 50%; background: conic-gradient(#6bb7d9 0 33%, #3a3936 33% 100%); -webkit-mask: radial-gradient(circle, transparent 26px, #000 27px); mask: radial-gradient(circle, transparent 26px, #000 27px); pointer-events: none"></div>`);
+  const size = 72;
+  screen.insertAdjacentHTML("beforeend", `<div aria-hidden="true" style="position: absolute; left: ${cx - size / 2}px; top: ${cy - size / 2}px; width: ${size}px; height: ${size}px; border-radius: 50%; background: conic-gradient(#6bb7d9 0 33%, #3a3936 33% 100%); -webkit-mask: radial-gradient(circle, transparent 32px, #000 33px); mask: radial-gradient(circle, transparent 32px, #000 33px); pointer-events: none"></div>`);
   screen.insertAdjacentHTML("beforeend", `<mt-help-tip heading="Reset" text="A tap sets the pattern back to its default: accent on beat 1, the rest normal. Keep holding until the ring is full to set the tempo back to 120 BPM too. Undo brings back what was there." top="${Math.round(button.getBoundingClientRect().top - box.top - 178)}" arrow="${Math.round(cx)}"></mt-help-tip>`);
 }));
 </script>
