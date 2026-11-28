@@ -6,7 +6,7 @@
 <!-- The web views at every window size of sizes.js, one table per tab of views.js. Each cell is the
      view itself, from ../web/, in a frame of that size, scaled down: a change to a view shows here
      at once. A click on a cell opens it at full size. The address keeps what is chosen:
-     index.html#pattern/upright/20 is the Pattern table, upright sizes only, at 20 %. -->
+     index.html#pattern/tablet/20 is the Pattern table, tablet sizes only, at 20 %. -->
 <style>
 :root{color-scheme:dark}
 body{margin:0;background:#161615;color:#eee;font:14px/1.45 system-ui,sans-serif}
@@ -53,14 +53,16 @@ thead small,.view small{display:block;color:#999;font-weight:400}
 <script>
 const SIZES = window.RESPONSIVE_SIZES, TABS = window.RESPONSIVE_VIEWS;
 const SCALES = [10, 15, 20, 25, 33, 50];
-const KINDS = [["all", "All"], ["wide", "Wide"], ["upright", "Upright"],
-  ...SIZES.map(s => [`${s.w}x${s.h}`, `${s.w} × ${s.h}`])];
+// Wide or upright, as 0.9.3 Responsive lays the size out.
+SIZES.forEach(s => { s.kind = s.w >= 1280 && s.w >= s.h ? "wide" : "upright"; });
+const KINDS = [["all", "All"], ["computer", "Computers"], ["tablet", "Tablets"], ["wide", "Wide"], ["upright", "Upright"]];
+const ONE = SIZES.map(s => [`${s.device}-${s.w}x${s.h}`, `${s.w} × ${s.h}${s.device === "tablet" ? " (tablet)" : ""}`]);
 const state = { tab: TABS[0].id, kind: "all", scale: 20 };
 
 function readHash() {
   const [tab, kind, scale] = location.hash.slice(1).split("/");
   if (TABS.some(t => t.id === tab)) state.tab = tab;
-  if (KINDS.some(k => k[0] === kind)) state.kind = kind;
+  if (KINDS.some(k => k[0] === kind) || ONE.some(k => k[0] === kind)) state.kind = kind;
   if (SCALES.includes(Number(scale))) state.scale = Number(scale);
 }
 function writeHash() { history.replaceState(null, "", `#${state.tab}/${state.kind}/${state.scale}`); }
@@ -68,14 +70,17 @@ function writeHash() { history.replaceState(null, "", `#${state.tab}/${state.kin
 function sizesShown() {
   if (state.kind === "all") return SIZES;
   if (state.kind === "wide" || state.kind === "upright") return SIZES.filter(s => s.kind === state.kind);
-  return SIZES.filter(s => `${s.w}x${s.h}` === state.kind);
+  if (state.kind === "computer" || state.kind === "tablet") return SIZES.filter(s => s.device === state.kind);
+  return SIZES.filter(s => `${s.device}-${s.w}x${s.h}` === state.kind);
 }
 
 function controls() {
   const tabs = document.getElementById("tabs");
   tabs.innerHTML = TABS.map(t => `<button data-tab="${t.id}" aria-pressed="${t.id === state.tab}">${t.name}</button>`).join("");
   const kinds = document.getElementById("kinds");
-  kinds.innerHTML = `<span>Sizes</span>` + KINDS.map(([id, label]) => `<button data-kind="${id}" aria-pressed="${id === state.kind}">${label}</button>`).join("");
+  kinds.innerHTML = `<span>Sizes</span>` + KINDS.map(([id, label]) => `<button data-kind="${id}" aria-pressed="${id === state.kind}">${label}</button>`).join("")
+    + `<select id="one" aria-label="One size"><option value="">One size…</option>${ONE.map(([id, label]) =>
+      `<option value="${id}"${id === state.kind ? " selected" : ""}>${label}</option>`).join("")}</select>`;
   const scale = document.getElementById("scale");
   scale.innerHTML = SCALES.map(s => `<option value="${s}"${s === state.scale ? " selected" : ""}>${s} %</option>`).join("");
 }
@@ -84,7 +89,7 @@ function table() {
   const sizes = sizesShown(), k = state.scale / 100;
   const tab = TABS.find(t => t.id === state.tab);
   document.querySelector("thead").innerHTML = `<tr><th></th>${sizes.map(s =>
-    `<th>${s.w} × ${s.h}<small>${s.kind === "wide" ? "Wide" : "Upright"} · ${s.note}</small></th>`).join("")}</tr>`;
+    `<th>${s.w} × ${s.h}<small>${s.device === "tablet" ? "Tablet" : "Computer"} · ${s.kind === "wide" ? "wide" : "upright"} layout</small><small>${s.note}</small></th>`).join("")}</tr>`;
   document.querySelector("tbody").innerHTML = tab.views.map(v => `<tr>
     <td class="view"><b>${v.id}</b> ${v.name}<small>${v.file}</small><a href="../web/${v.file}" target="_blank">Open the file</a></td>
     ${sizes.map(s => `<td><div class="cell" data-file="${v.file}" data-w="${s.w}" data-h="${s.h}" data-name="${v.id} ${v.name}"
@@ -102,7 +107,10 @@ document.addEventListener("click", e => {
   else if (kind) { state.kind = kind.dataset.kind; render(); }
   else if (cell) openFocus(cell.dataset);
 });
-document.getElementById("scale").addEventListener("change", e => { state.scale = Number(e.target.value); render(); });
+document.addEventListener("change", e => {
+  if (e.target.id === "scale") { state.scale = Number(e.target.value); render(); }
+  if (e.target.id === "one" && e.target.value) { state.kind = e.target.value; render(); }
+});
 
 // The view at full size, in a frame of exactly the window size of its column; Fit to screen
 // scales it down when it is larger than the screen.

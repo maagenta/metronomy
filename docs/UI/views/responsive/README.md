@@ -7,9 +7,10 @@ Library). Each row is a view and each column is a window size. Each cell is the 
 [`../web/`](../web/), in a frame of that size, scaled down. A change to a view or to a component
 shows here as soon as the page is reloaded; nothing is copied. A click on a cell opens the view at
 full size, and *Fit to screen* scales it down when it is larger than the screen. The address keeps
-what is chosen: `index.html#pattern/upright/20` is the Pattern table, upright sizes only, at 20 %.
+what is chosen: `index.html#pattern/tablet/20` is the Pattern table, tablet sizes only, at 20 %.
 
-- [`sizes.js`](sizes.js): the window sizes, one line each.
+- [`sizes.js`](sizes.js): the window sizes, one line each: 7 of computers and 10 of tablets, each
+  tablet upright and on its side.
 - [`views.js`](views.js): the views of each table, one line each.
 
 ## Which views are in the tables
@@ -39,7 +40,22 @@ view loads with the others. The view's outer box, `#bmiyk`, is the size of the w
 | Windows (0.9.2) and the Library column (`#lbcol`) | As drawn | Never closer than 24 px to the sides |
 
 Phones and tablets do not open the web views: the site sends them to the app's store page or says
-the web is for computers (ADR-0040 item 9).
+the web is for computers (ADR-0040 item 9). The tablet sizes are in the tables to see how the views
+would look there, should the web come to tablets.
+
+## The tablet sizes
+
+A 6" screen is a phone, 390 to 412 px wide; tablets start at 7". One of each common size, upright
+and on its side, at its whole screen, as the web app installed on it shows (in a browser tab the
+bar takes about 70 px from the height):
+
+| Size | Example | Upright | On its side | Why |
+|---|---|---|---|---|
+| 7" | Amazon Fire 7 | 600 × 1024 | 1024 × 600 | The smallest; narrower than the upright minimum of 720 |
+| 8.3" | iPad mini | 744 × 1133 | 1133 × 744 | The most common small tablet |
+| 11" | iPad, iPad Air, iPad Pro 11" | 834 × 1194 | 1194 × 834 | The common iPad |
+| 11" | Galaxy Tab S9, Android of 10 to 11" | 800 × 1280 | 1280 × 800 | Android's longer shape |
+| 13" | iPad Pro 13" | 1024 × 1366 | 1366 × 1024 | The largest; on its side it gets the wide layout of a computer |
 
 ## Known gaps
 
