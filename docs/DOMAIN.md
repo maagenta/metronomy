@@ -24,8 +24,7 @@ the types of the app live in the Kotlin `:core:model` module. The types of §5 t
 | **Sample** | One recorded sound that Custom plays for a sound: built in, or one of My sounds, treated as C4 ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). The screens call it a sound ("My sounds"). | A Sound: the accent, beat or subdivision it plays as |
 | **Cell** | One click slot of a beat. It plays any of the three sounds, several at once, or none. | A tick |
 | **Voice** | One line of a polyrhythm: clicks spread evenly over the bar. | An engine voice, one sound being played (ENGINE.md §5) |
-| **Pattern** | The contents of one bar, before it is compiled for playback. The same type in both modes. | Schedule |
-| **Schedule** | A compiled, mode-independent list of click events for one bar. What the engine plays. | Pattern |
+| **Pattern** | The contents of one bar. The same type in both modes, and what the engine plays, as it is ([ADR-0044](adr/0044-engine-plays-the-pattern-from-the-last-tempo-change.md)). | Preset, which also holds the tempo and the practice settings |
 | **Polyrhythm** | Two or three voices over one bar, written into the advanced grid by the generator (§5.3). | A mode. It is not one |
 | **Preset** | A named snapshot of the music and the practice settings: tempo, metre, accents, mode, count-in, timer, tempo trainer. | Sound set, which is a global preference |
 | **Setlist** | An ordered list of presets, for a rehearsal or a gig. | Preset |
@@ -164,38 +163,26 @@ converts.
 
 ---
 
-## 5. Compiling a pattern to a schedule
+## 5. How a pattern becomes clicks
 
-Every mode compiles down to the same thing, so the engine only ever understands one structure:
-
-```kotlin
-/** One sounding event, positioned in the bar. */
-data class ClickEvent(
-    val tick: Int,          // 0 until TICKS_PER_BEAT * beatsPerBar
-    val sound: Sound,       // which of the three
-    val gain: Float,        // 0f..1f, before mixer and master volume
-)
-
-/** A compiled bar. Immutable, sorted by tick, safe to hand to the audio thread. */
-class BarSchedule(
-    val beatsPerBar: Int,
-    val lengthTicks: Int,
-    val events: Array<ClickEvent>,   // sorted ascending by tick
-)
-```
+Every mode writes the same `Pattern`, and the engine plays it as it is: there is no compile step
+and no schedule ([ADR-0044](adr/0044-engine-plays-the-pattern-from-the-last-tempo-change.md)). In tickwave the `Pattern` is a plain value of
+fixed size: 1 to 16 beats, each of 1 to 16 cells, each cell a set of 0 to 3 of the three sounds.
+Read from its text with `Pattern::parse` (PROPERTIES §4.1), off the audio thread; then copied whole
+to it, with the other settings.
 
 ### 5.1 Standard
 
 For beat `b` with `k` clicks, and click `s` of that beat:
 
 - `tick = b * TICKS_PER_BEAT + s * TICKS_PER_BEAT / k`
-- the click plays the sounds of its cell (§5.2). A cell with no sounds is silence and emits no event.
+- the click plays the sounds of its cell (§5.2). A cell with no sounds is silence and plays nothing.
 - Muting a beat (ME-5) silences all its clicks, subdivisions included
   ([ADR-0019](adr/0019-flexible-beat-cells.md)).
 
 ### 5.2 Advanced
 
-A click is a cell. It emits one event per sound it holds — none, one, two or all three, at the same
+A click is a cell. It plays every sound it holds — none, one, two or all three, at the same
 tick; the mixer sums them. Any beat can have any number of cells, from 1 to 16, and any cell can hold
 any sounds, in any position ([ADR-0019](adr/0019-flexible-beat-cells.md)).
 
@@ -231,13 +218,16 @@ is opened from is decided in [ADR-0015](adr/0015-polyrhythm-button-in-action-row
 
 ### Invariants (property-tested — see TESTING.md §2)
 
-1. `events` is sorted by `tick`, ascending.
-2. Every `tick` satisfies `0 <= tick < lengthTicks`.
-3. Every `tick` is reachable exactly: no rounding is performed during compilation.
-4. Compilation is pure and deterministic — same `Pattern`, same `BarSchedule`.
-5. An empty cell (silence) contributes zero events; a cell holding `k` sounds
-   contributes `k` events at the same tick.
-6. Compilation allocates; it therefore happens off the audio thread, once per change.
+On the clicks the engine plays, for any valid `Pattern`:
+
+1. They come in tick order, one after another, bar after bar.
+2. Each is at `b × TICKS_PER_BEAT + s × TICKS_PER_BEAT / k` within its bar, and every tick is
+   reachable exactly: no rounding happens in ticks.
+3. Each sounds on its exact frame, worked out from the last tempo change (ENGINE.md §4).
+4. The same `Pattern` at the same tempo always plays the same clicks.
+5. An empty cell (silence) plays nothing; a cell holding `k` sounds plays the `k` at the same
+   tick.
+6. Nothing is built or allocated on the audio thread: the `Pattern` is copied to it as it is.
 
 ---
 
@@ -415,4 +405,4 @@ Three consequences, all of which must be handled:
 - `click` for an audible event, `beat` for a pulse. A function called `onBeat` must not fire
   on subdivisions.
 - `gain` is linear 0..1+; `volume` is the user-facing 0–150 % control. Convert at the boundary.
-- Anything named `*Config` or `*Schedule` is immutable and safe to publish to the audio thread.
+- Anything named `*Config`, and the `Pattern`, is immutable and safe to publish to the audio thread.

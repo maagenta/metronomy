@@ -5,6 +5,9 @@
 - **Platform:** Common
 - **Amended:** 2026-11-02 — two modes, not three: a polyrhythm is written into the advanced grid, not a mode. The decision itself is unchanged.
 - **Amended:** 2026-11-05 — standard and advanced share one pattern type; beats may have different numbers of cells ([ADR-0019](0019-flexible-beat-cells.md)). The decision itself is unchanged; the `toAdvanced()` conversion mentioned below is no longer needed.
+- **Amended by:** [ADR-0044](0044-engine-plays-the-pattern-from-the-last-tempo-change.md): the engine plays the `Pattern` itself, with no
+  compiled `BarSchedule`. The aim of this ADR stands: one structure for every mode, and no mode in
+  the engine; that structure is the `Pattern`.
 
 ## Context
 
@@ -31,6 +34,9 @@ class BarSchedule(
 
 The engine understands `BarSchedule` and nothing else. It has no knowledge of modes at all.
 Compilation happens off the audio thread, once per change (DOMAIN.md §5).
+
+*Superseded by [ADR-0044](0044-engine-plays-the-pattern-from-the-last-tempo-change.md):* there is no `BarSchedule`. Both editors write the same
+`Pattern` (ADR-0019), and the engine plays it as it is, still with no knowledge of modes.
 
 ## Consequences
 

@@ -54,8 +54,8 @@ mt-window{max-width:calc(100% - 48px)}
 @media (max-width: 899px){
 #mnbar{padding-left:20px !important;padding-right:20px !important}
 #mnbar::after{flex-basis:calc(100% + 40px);margin:0 -20px}
-#mnbar #olkmq{width:88px !important}
-#mnbar #crfxj{width:104px !important;margin-right:10px !important}
+#mnbar #olkmq{width:108px !important}
+#mnbar #crfxj{width:124px !important;margin-right:10px !important}
 #mnbar #oxetz{margin-left:8px !important;padding-left:12px !important}
 }
 `;

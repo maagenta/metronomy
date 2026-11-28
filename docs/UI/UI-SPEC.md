@@ -153,8 +153,8 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 - **Tempo % buttons** (`TP-9`). While playing — count-in, playing and paused — five buttons take
   the place of the stats row: the four values of the Tempo percentages preference and 100 %, in
   ascending order. Stopping brings the stats row back. There is no swipe between the two rows.
-  The active button is filled; 100 % is active by default. A tap changes the tempo at once,
-  phase-preserving ([ENGINE.md §8](../ENGINE.md)), and the readout shows the tempo after the percentage (`tempoAfterPercent`). The
+  The active button is filled; 100 % is active by default. A tap changes the tempo at the
+  next click ([ADR-0043](../adr/0043-tempo-changes-at-next-click-from-last-click.md)), and the readout shows the tempo after the percentage (`tempoAfterPercent`). The
   tempo slider animates from the old position to the new one; the animation is visual only, the
   click does not ramp. It follows the system animation scale (§8, Motion).
 - **Transport and action rows.** Their grey buttons carry a short name under the icon (Trainer, Timer,

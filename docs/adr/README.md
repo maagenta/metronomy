@@ -21,7 +21,7 @@ is listed once: the common ones, also those with a part for one platform, under 
 |---|---|---|
 | [0002](0002-sample-domain-scheduling.md) | Sample-domain scheduling, not wall-clock timers | Accepted |
 | [0003](0003-integer-tick-grid.md) | Integer tick grid at 720 720 ticks per beat | Accepted |
-| [0004](0004-unified-bar-schedule.md) | One compiled bar schedule for every mode | Accepted |
+| [0004](0004-unified-bar-schedule.md) | One compiled bar schedule for every mode | Accepted; the compiled schedule superseded by 0044: the one structure is the `Pattern`, played as it is |
 | [0005](0005-engine-module-has-no-android.md) | The engine module has no Android dependency | Accepted |
 | [0006](0006-immutable-config-snapshots.md) | Immutable config snapshots for UI → audio | Accepted; the reverse direction amended by 0021; the snapshot built inside tickwave, by its setters, since 0020 |
 | [0010](0010-json-metronomy-format.md) | JSON `.metronomy` interchange format | Accepted |
@@ -30,7 +30,7 @@ is listed once: the common ones, also those with a part for one platform, under 
 | [0014](0014-bottom-bar-navigation.md) | Bottom-bar navigation, no top app bar on the main screen | Accepted; amended by 0015 |
 | [0015](0015-polyrhythm-button-in-action-row.md) | Polyrhythm button in the Pattern tab's action row | Accepted |
 | [0016](0016-cpp-audio-engine.md) | C++20 audio engine (`tickwave`), supersedes 0001 | Accepted |
-| [0017](0017-rhythm-changes-at-next-click.md) | Rhythm changes apply at the next click; supersedes the next-bar rule of ENGINE §8 | Accepted |
+| [0017](0017-rhythm-changes-at-next-click.md) | Rhythm changes apply at the next click; supersedes the next-bar rule of ENGINE §8 | Accepted; tempo brought to the same rule by 0043 |
 | [0018](0018-sound-changes-at-next-start.md) | Sound changes apply at the next start; supersedes the next-block rule of ENGINE §8 for sound | Accepted; EN-4 amended to match |
 | [0019](0019-flexible-beat-cells.md) | One pattern format: beats with flexible cells; supersedes the rectangular grid of DOMAIN §3 and §5.2 | Accepted |
 | [0020](0020-live-mode-switches-presets-in-one-run.md) | Live mode switches presets inside one run: `startPreset(preset, At)` beside the setters, a `Preset` written with designated initializers, the played frames of the whole run counted by the engine, `cancelPending()` to withdraw the preset that waits, and the pause between items made by the app with the engine stopped; supersedes the stop between presets of ENGINE §10 | Accepted 2026-11-24; implemented in tickwave; amended 2026-11-25 (`cancelPending`, the pause between items) |
@@ -53,6 +53,8 @@ is listed once: the common ones, also those with a part for one platform, under 
 | [0038](0038-prepared-sound-kept-between-launches.md) | The app keeps the sound tickwave prepared between launches: `savePrepared()` gives it as bytes, and `setSound(set, saved)` uses them when their fingerprint (a hash of the samples, the settings and `kPrepareVersion`) and CRC match, or prepares again; one file, the sound in use, in `cacheDir` on Android and in OPFS on the web, never backed up; tickwave still reads and writes no file; supersedes "nothing is kept between launches" of ADR-0037 item 6 | Accepted; not implemented |
 | [0039](0039-android-ios-and-web-on-one-engine.md) | Metronomy is made for Android, iOS and the web: one product, one engine (tickwave), and each platform's output, bridge, storage, screens and background in ADRs of its own; every ADR says its platform in a `Platform` line, and the index lists them by platform; built Android first, then the web, then iOS; supersedes "iOS later" of REQUIREMENTS | Accepted; the web's architecture settled by 0040, iOS's by 0041 |
 | [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md) | Tablets use the web app in this version, told by the screen's short side (720 px or more), with touch, larger targets and the screen kept on while playing; the native apps are for phones (Android not offered to tablets in Google Play, iOS for iPhone only), ADR-0036's centred column staying for a phone's large windows; later, after each app's MVP, the tablet apps draw the web's views natively, in `UI/views/web-tablet/` (renamed from `web/`). Amends 0036 and 0040 item 9 | Accepted; not implemented |
+| [0043](0043-tempo-changes-at-next-click-from-last-click.md) | A change of tempo or tempo % applies at the next click, at the distance of the new tempo from the last click that sounded, never earlier than now; the speed trainer's step too; resolves PROPERTIES C17 and supersedes the phase-preserving tempo change of ENGINE §8 and the tempo line of ADR-0017 | Accepted; implemented in tickwave |
+| [0044](0044-engine-plays-the-pattern-from-the-last-tempo-change.md) | The engine plays the `Pattern` itself, with no compiled `BarSchedule`, and places each click from the last tempo change with `ticksToFrames`, exact and rounded down, carrying nothing from bar to bar; resolves PROPERTIES C13 and supersedes the `BarSchedule` of ADR-0004 and DOMAIN §5 and the per-bar arithmetic of ENGINE §4 | Accepted; implemented in tickwave |
 
 ## Android
 

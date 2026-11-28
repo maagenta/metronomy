@@ -5,6 +5,8 @@
 - **Platform:** Common
 - **Supersedes:** the "next bar" rule of [ENGINE.md §8](../ENGINE.md) for `beatsPerBar`, `clicksPerBeat`,
   pattern, mode, and accent or mute of a beat.
+- **Amended by:** [ADR-0043](0043-tempo-changes-at-next-click-from-last-click.md): tempo and tempo %
+  also change at the next click, at the new distance from the last click.
 
 ## Context
 
@@ -18,6 +20,8 @@ A next-bar rule can delay a change by a whole bar. At 60 BPM with four beats, th
 
 A change to the rhythm takes effect at the next click that has not sounded yet. This covers meter,
 subdivisions, pattern, accents and mute of a beat, and mode. Tempo and tempo % keep the rule of ENGINE §8.
+*Superseded by [ADR-0043](0043-tempo-changes-at-next-click-from-last-click.md):* tempo and tempo %
+change at the next click too, at the distance of the new tempo from the last click that sounded.
 
 - The next click is computed from the last click that sounded, under the new rhythm. So a change never
   leaves the scheduler on a position that the new rhythm does not have.

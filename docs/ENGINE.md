@@ -120,7 +120,7 @@ speed trainer. The app plans its steps and tickwave places each one on its beat
 | Thread | Owns | May allocate | May block |
 |---|---|---|---|
 | Main / UI | Compose state, user input, the engine's setters and `startPreset`, the visual render (§7) | yes | no (normal UI rules) |
-| **Audio** | the render loop, `BarSchedule` consumption, voice slots, writing the marks | **never** | **never** |
+| **Audio** | the render loop, reading the `Pattern` for the next click, voice slots, writing the marks | **never** | **never** |
 | IO | sample decoding (`tickwave_ogg`, ADR-0026), Room, file import/export | yes | yes |
 
 One audio thread: Oboe's callback thread, which exists while the stream is open (§6, §10). The app
@@ -204,70 +204,75 @@ underrun count (§6).
 
 ## 4. The timing arithmetic
 
-This section is normative. The numbers are verified by the tickwave tests (`tickwave/tests/`).
+This section is normative. The numbers are verified by the tickwave tests
+(`tickwave/tests/TimingTest.cpp`). The engine plays the `Pattern` itself and places every click
+from the last tempo change ([ADR-0044](adr/0044-engine-plays-the-pattern-from-the-last-tempo-change.md)).
 
-### 4.1 Constants
+### 4.1 Constants and the position of a click
 
 ```cpp
-constexpr int32_t TICKS_PER_BEAT = 720'720;          // lcm(1..16); see DOMAIN.md §4
-// 720'720 / gcd(720'720, 60'000'000) = 3003
-// 60'000'000 / gcd(720'720, 60'000'000) = 250'000
-constexpr int64_t TICK_NUM = 250'000;
-constexpr int64_t TICK_DEN = 3'003;
+constexpr int64_t kTicksPerBeat = 720'720;   // lcm(1..16); see DOMAIN.md §4
 ```
 
-### 4.2 Position of an event within its bar
+Cell `s` of the `k` cells of beat `b` is at tick `b × kTicksPerBeat + s × kTicksPerBeat / k`, a
+whole number for every `k` from 1 to 16. The next click is the first cell after the last click
+scheduled, read from the `Pattern`: at most one beat away, crossing into the next bar when the bar
+ends. A silent cell is a click that plays nothing. Ticks count from the first beat of the preset,
+the count-in included; the marks count them from bar 1 (§3).
+
+### 4.2 Ticks to frames
 
 ```cpp
-// Exact sample offset of a tick from the start of its bar.
-int64_t tickToFrame(int32_t tick, int64_t microBpm, int32_t sampleRate) {
-    return (int64_t(tick) * sampleRate * TICK_NUM) / (TICK_DEN * microBpm);
+// The frames in `ticks` at a tempo, exact and rounded down:
+// ticks × 60 × sampleRate × 10⁶ / (kTicksPerBeat × microBpm).
+int64_t ticksToFrames(int64_t ticks, int64_t microBpm, int64_t sampleRate) {
+    const int64_t P = 60 * sampleRate * 1'000'000;      // a beat is P / microBpm frames
+    const int64_t whole = P / microBpm, part = P % microBpm;
+    const int64_t beats = ticks / kTicksPerBeat, rest = ticks % kTicksPerBeat;
+    const int64_t scaled = beats * part;
+    return beats * whole + scaled / microBpm
+         + ((scaled % microBpm) * kTicksPerBeat + rest * P) / (kTicksPerBeat * microBpm);
 }
 ```
 
-Derivation: `frames = tick × sampleRate × 60 × 10⁶ / (TICKS_PER_BEAT × microBpm)`, reduced by
-`gcd(720 720, 60 000 000) = 240`.
+`ticks` is split into whole beats and the rest of a beat, so that no step overflows: each whole
+beat is `whole` frames and `part / microBpm` of one, and the last line adds the fractions left and
+the rest. The result is the exact fraction, rounded down.
 
-**Why the reduction matters:** unreduced, the numerator overflows `Long` at large bars. Reduced,
-the worst case is `11 531 520 ticks × 192 000 Hz × 250 000 = 5.5 × 10¹⁷`, against a `Long` ceiling
-of `9.2 × 10¹⁸` — **16× headroom** at 192 kHz with a 16-beat bar. Verified by test.
+**The ceiling is 192 kHz.** The largest step, `rest × P` plus what is left of the beats, is
+8.3 × 10¹⁸ at 192 kHz, against a 64-bit ceiling of 9.2 × 10¹⁸; a `SoundSet` asks for 192 000 Hz at
+most ([ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md)). `beats × part` stays under the
+ceiling for more than ten billion beats at any tempo: 21 years at 900 BPM. Verified by test.
 
-Error versus exact rational arithmetic: **< 1 sample** (< 21 µs at 48 kHz), non-accumulating,
-because each position is computed from its own `tick` and not from the previous one.
-
-### 4.3 Bar boundaries
-
-`samplesPerBar` is almost always fractional. Rounding it per bar would reintroduce exactly the
-drift that rounding produces. Instead carry the remainder:
-
-```cpp
-// num / den == samples per bar, exactly
-int64_t num = int64_t(beatsPerBar) * sampleRate * 60'000'000;
-int64_t den = microBpm;
-int64_t barStartFrame = 0;
-int64_t rem = 0;
-
-void advanceBar() {
-    const int64_t t = rem + num;
-    barStartFrame += t / den
-    rem = t % den
-}
-```
-
-Error after one million bars: **< 1 sample**, and bounded — it is the current remainder, not
-an accumulation. Verified by test at prime tempi.
-
-On a tempo change, recompute `den`, set `rem = 0`, and keep `barStartFrame`. The one-off
-discontinuity is sub-sample.
-
-### 4.4 Absolute frame of an event
+### 4.3 The anchor
 
 ```
-frameOf(event) = barStartFrame + tickToFrame(event.tick, microBpm, sampleRate)
+frame(click) = anchorFrame + ticksToFrames(click.tick − anchorTick, microBpm, sampleRate)
 ```
 
-Both terms are `Long` frame indices in the output stream. This is the only place musical time
-becomes physical time.
+The anchor is the frame and tick where the tempo in force began: the start of a run or of a
+preset, or the click where a tempo change applied
+([ADR-0043](adr/0043-tempo-changes-at-next-click-from-last-click.md)). Every click is worked out
+from the anchor in one step, never from the click before it and never bar by bar, so its error is
+under one frame and does not build up, however long the run. A tempo change moves the anchor to a
+frame, a whole number, so nothing builds up across changes either.
+
+Example: at 137 BPM and 48 kHz a beat is 21 021.897… frames. Beat 1 000 000 lands on frame
+21 021 897 810, the exact fraction rounded down, because it is worked out in one step and not by
+adding up a million beats.
+
+### 4.4 Frames to ticks
+
+Where the sound is between two clicks (a pause, the end of a timer in seconds, a mark written
+there) is the same conversion backwards, from the anchor and rounded down:
+
+```
+tick(frame) = anchorTick + ⌊(frame − anchorFrame) × 3003 × microBpm / (250 000 × sampleRate)⌋
+```
+
+reduced by `gcd(720 720, 60 000 000) = 240`, with the product worked out in 128 bits, and never past
+the next click. This is the only place physical time becomes musical time inside the engine; the
+visual render makes the same conversion from the marks (§7).
 
 ---
 
@@ -282,7 +287,7 @@ from call to call:
 // Called by the output, on its audio thread, for every block. Never waits (R2).
 void render(float* buf, int frames) {
     Settings s;
-    if (settingsBox.take(seenSettings, s)) apply(s);   // §3; may recompile the bar schedule
+    if (settingsBox.take(seenSettings, s)) apply(s);   // §3; a new pattern or tempo waits for the next click
     renderBlock(buf, frames);
 }
 
@@ -291,10 +296,10 @@ void renderBlock(float* buf, int frames) {
     val blockStart = streamFrame
     val blockEnd = blockStart + frames
 
-    // 1. start the clicks whose event falls inside this block; each stops the one before it
-    while (nextEventFrame >= blockStart && nextEventFrame < blockEnd) {
-        startVoice(nextEvent, int(nextEventFrame - blockStart));   // offset inside the block
-        advanceToNextEvent()                     // crosses the bar boundary if needed
+    // 1. start the clicks that fall inside this block; each stops the one before it
+    while (nextClickFrame >= blockStart && nextClickFrame < blockEnd) {
+        startVoice(nextClick, int(nextClickFrame - blockStart));   // offset inside the block
+        nextClick = nextClickAfter(nextClick)    // the Pattern's next cell, into the next bar if needed (§4)
     }
     // 2. render the click sounding, and any still fading out where a click cut it
     for (int i = 0; i < MAX_VOICES; ++i) if (slotActive[i]) renderVoice(i, buf);
@@ -322,9 +327,9 @@ loading, and any object created on the audio thread.
 
 Required: pre-sized primitive arrays, indexed `for` loops, parallel arrays for voice slots.
 
-The schedule the loop walks is an array of `ClickEvent` with primitive fields — flattened at
-`apply()` time into `int32_t tick[]`, `int32_t voice[]`, `float gain[]` so the inner loop
-touches no objects.
+The loop reads the `Pattern` itself: a fixed array of cells, a plain value copied whole with the
+settings (§3), so finding the next click touches no object and allocates nothing. There is no
+compiled schedule ([ADR-0044](adr/0044-engine-plays-the-pattern-from-the-last-tempo-change.md)).
 
 ### One channel
 
@@ -563,7 +568,7 @@ shifted. The value used is the one for the active output — speaker, wired or B
 
 | Change | Takes effect | Why |
 |---|---|---|
-| Tempo, tempo % | immediately, **phase-preserving** — the current beat is not restarted | A tempo nudge mid-bar must not stutter |
+| Tempo, tempo % | next click, at the new distance from the last click that sounded, and never earlier than now ([ADR-0043](adr/0043-tempo-changes-at-next-click-from-last-click.md)) | A tempo nudge mid-bar must not stutter; tempo and rhythm follow one rule |
 | Scheduled tempo step (`setTempoAt`) | at the first click of its beat (§9) | The speed trainer's steps land on the beat the app chose ([ADR-0022](adr/0022-speed-trainer-split-app-engine.md)) |
 | Volume, mixer | next block (~10 ms) | Inaudible |
 | Sound set, custom sound | next start ([ADR-0018](adr/0018-sound-changes-at-next-start.md)) | A run keeps one sound; a change while playing needs a stop and a start |
@@ -595,8 +600,11 @@ is set, one block at most, then frees the old sound and puts the new one in plac
 *swapping* is set, `render()` leaves the preview sound alone. `render()` never waits, allocates or
 frees (ADR-0023).
 
-Phase-preserving tempo change: keep the current position within the bar as a *fraction*,
-recompute `num`/`den`, and rebase `barStartFrame` so that fraction is unchanged.
+Tempo change: the next click comes at the distance of the new tempo from the last click that
+sounded, or at once if that moment has gone by; the clicks after it follow the new tempo. At 60 BPM,
+a change to 120 BPM half a second after a click sounds the next click at once
+([ADR-0043](adr/0043-tempo-changes-at-next-click-from-last-click.md)). The beat is not restarted,
+and the bars go on as they were counted.
 
 Changing clicks per beat while playing must never leave the metronome stuck. The next click is always computed from the last click that sounded, under the new rhythm, so no change can point at a position that does not exist ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)).
 

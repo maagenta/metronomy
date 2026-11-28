@@ -9,7 +9,7 @@ actually in time. Most of this document is about making that provable.
 
 | Level | Where | Speed | Covers |
 |---|---|---|---|
-| **L0** Pure logic | Host unit (C++, CTest); JVM unit for the visual render | ms | tick maths, schedule compilation, tempo trainer, timer, marks, file format; the visual render's arithmetic (§2.5) |
+| **L0** Pure logic | Host unit (C++, CTest); JVM unit for the visual render | ms | tick maths, the clicks a pattern plays, tempo trainer, timer, marks, file format; the visual render's arithmetic (§2.5) |
 | **L1** Offline render | Host unit (C++, CTest) | ms | the real render path, onset positions, gains, limiter |
 | **L2** UI | Robolectric / Compose | s | screens, state retention, interaction rules |
 | **L3** Instrumented | device / emulator | min | the Oboe stream, service, notification, focus, Room migrations |
@@ -35,19 +35,21 @@ Kotlin, and its tests run on the JVM.
 
 ### 2.1 Drift
 
-The claim: **no cumulative drift, ever.** Tested directly rather than inferred.
+The claim: **no cumulative drift, ever.** Tested directly rather than inferred, in
+`tickwave/tests/TimingTest.cpp` ([ADR-0044](adr/0044-engine-plays-the-pattern-from-the-last-tempo-change.md)).
 
 ```kotlin
-@Test fun `tickToFrame never drifts from exact rational position`() {
-    for (bpm in listOf(1, 2, 40, 60, 100, 120, 137, 199, 300, 500, 900)) {
-        for (beats in listOf(1, 3, 4, 5, 7, 16)) {
-            for (clicks in listOf(1, 3, 4, 7, 16)) {
-                for (n in 0..beats * clicks) {
-                    val tick = n * TICKS_PER_BEAT / clicks
-                    val got = tickToFrame(tick, bpm * 1_000_000L, 48_000)
-                    val exact = BigFraction(tick.toLong() * 48_000 * 60 * 1_000_000,
-                                            TICKS_PER_BEAT.toLong() * bpm * 1_000_000)
-                    assertThat(abs(got - exact)).isLessThan(1.0)   // samples
+@Test fun `ticksToFrames is the exact fraction, rounded down`() {
+    for (bpm in listOf(1, 2, 40, 60, 100, 120, 123.3, 137, 199, 300, 500, 900)) {
+        for (rate in listOf(44_100, 48_000, 96_000, 192_000)) {
+            for (beats in listOf(1, 3, 4, 5, 7, 16)) {
+                for (clicks in listOf(1, 3, 4, 7, 16)) {
+                    for (n in 0..beats * clicks) {
+                        val tick = n * TICKS_PER_BEAT / clicks
+                        val exact = BigFraction(tick.toLong() * rate * 60 * 1_000_000,
+                                                TICKS_PER_BEAT.toLong() * microBpm(bpm))
+                        assertThat(ticksToFrames(tick, microBpm(bpm), rate)).isEqualTo(exact.floor())
+                    }
                 }
             }
         }
@@ -55,38 +57,45 @@ The claim: **no cumulative drift, ever.** Tested directly rather than inferred.
 }
 ```
 
-Reference run of this arithmetic: worst-case error **0.995 samples** (21 µs at 48 kHz),
-non-accumulating.
+Reference run: 55 008 positions, every one the exact frame. The error against the exact time is
+under one frame (21 µs at 48 kHz), because each click is worked out from the anchor in one step
+(ENGINE.md §4.3), never by adding up the clicks before it.
 
 ```kotlin
-@Test fun `bar boundaries do not accumulate error over a million bars`() {
-    // remainder-carry algorithm, ENGINE.md 4.3
-    // reference result: < 1 sample after 1_000_000 bars at 137 BPM
+@Test fun `a million bars at 137 bpm are exact`() {
+    // ticksToFrames from the anchor, in 4/4 and in 7/8: the exact frame, rounded down
+}
+
+@Test fun `thirty minutes do not drift`() {
+    // NF-1: at 1, 60, 300 and 900 BPM, every click of 30 minutes on its exact frame
+}
+
+@Test fun `after a tempo change the clicks count from the new anchor`() {
+    // 2 000 beats on, still exact (ADR-0043)
 }
 ```
 
 One million bars at 137 BPM is about three weeks of continuous playback. The requirement
-(`NF-1`) asks for 30 minutes.
+(`NF-1`) asks for 30 minutes, and the test plays them.
 
 ### 2.2 Overflow
 
-`tickToFrame` must not overflow at the extremes: 16 beats/bar × 16 clicks, 192 kHz, 1 BPM.
-Assert the computed numerator against `Long.MAX_VALUE` with margin — the reference reduction
-leaves 16× headroom, and a test pins that so a future "simplification" of the arithmetic
-cannot silently remove it.
+`ticksToFrames` must not overflow at the extremes: a 16-beat bar of 16 cells, 192 kHz, 1 and
+900 BPM, and runs of ten billion beats. At 192 kHz its largest step is 8.3 × 10¹⁸ against a
+ceiling of 9.2 × 10¹⁸ (ENGINE.md §4.2): a test pins the extremes so a future "simplification" of
+the arithmetic cannot silently overflow.
 
-### 2.3 Schedule compilation
+### 2.3 The clicks a pattern plays
 
-Property-based (random inputs with a fixed seed, in C++) over arbitrary valid `Pattern`s:
+Property-based (random inputs with a fixed seed, in C++) over arbitrary valid `Pattern`s, played
+by the engine with a sound one frame long, so every click leaves one frame that is not zero:
 
-- events sorted ascending by tick
-- `0 <= tick < lengthTicks` for all
-- event count equals the analytically expected count
-- empty cells (silence) contribute zero events; a cell holding `k` sounds, `k` events at
-  the same tick
-- compilation is pure: same input, equal output, twice
-- beats with different numbers of cells compile to the right tick for every cell (`b·T + s·T/k`), and the standard and advanced editors compile to
-  **identical** schedules
+- 300 random patterns, at tempos from 37.3 to 900 BPM, rendered in blocks of random sizes: every
+  cell that sounds plays on its exact frame, at `b·T + s·T/k`, with all its sounds and nothing
+  else, in order
+- empty cells (silence) play nothing; a cell holding `k` sounds plays the `k` together
+- the same pattern plays the same clicks: the block size does not change the output
+- the standard and advanced editors write **identical** patterns
 - the polyrhythm generator, with two voices (A and B) or three (A, B and C), puts each voice on evenly spaced cells, starting with the first;
   voices share a cell only where they coincide; a spec that does not fit is rejected
 - for every beat with `k` cells, `k` divides `TICKS_PER_BEAT` (k from 1 to 16), so every cell sits on a whole tick
@@ -135,7 +144,7 @@ written by hand. They need no engine, no audio and no screen.
 deterministically with no hardware.
 
 ```kotlin
-@Test fun `onsets land within one sample of the schedule at 137 bpm`() {
+@Test fun `onsets land within one sample of their exact frames at 137 bpm`() {
     val pcm = renderOffline(config(bpm = 137, beats = 4, clicks = 3), seconds = 60)
     val onsets = detectOnsets(pcm, threshold = 0.05f)
     val expected = expectedFrames(config, seconds = 60)
