@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; implemented in tickwave on the synthesised click (2026-11-27)
 - **Date:** 2026-11-27
+- **Platform:** Common
 - **Supersedes:** in [ENGINE §5](../ENGINE.md#5-the-render-loop), the voice slots
   (`MAX_VOICES = 16`, oldest-first stealing); in TESTING §3, the voice-stealing test; in
   PROPERTIES-1, `maxVoices`, `voiceStealingPolicy` and conflict C4; the overlap of long sounds in

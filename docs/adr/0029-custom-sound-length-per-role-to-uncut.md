@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; not implemented
 - **Date:** 2026-11-13
+- **Platform:** Common
 - **Supersedes:** the one length shared by the three sounds, 5 to 200 ms, of
   [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md) (item 1) and of
   [ADR-0028](0028-sound-reaches-tickwave-decoded.md) (`SoundSet.lengthMs`, items 1 and 6).

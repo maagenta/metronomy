@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Platform:** Common
 - **Replaces:** the proposed `0011-free-pro-split.md`, which left three options open
 
 ## Context

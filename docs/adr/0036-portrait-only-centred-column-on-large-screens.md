@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; not implemented
 - **Date:** 2026-11-26
+- **Platform:** Common, Android
 - **Resolves:** REQUIREMENTS open question 1, UI-SPEC §12 item 9
 - **Supersedes:** `BG-9` as written (free rotation everywhere, a phone landscape layout, a tablet
   preference for the orientation), the large-screen setlist panel of `PR-5`, UI-SPEC §2.3 and §2.4,

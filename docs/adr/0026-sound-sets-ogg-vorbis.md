@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-13
+- **Platform:** Common
 - **Supersedes:** "WAV files" as the format of the built-in sound sets, in
   [ADR-0013](0013-open-source-and-licensing.md) §4, [ENGINE.md](../ENGINE.md) §5 (*Sample voice*),
   REQUIREMENTS (*Sound assets*), PREFERENCES (*Sound set*), DATA-FORMAT §1 and TESTING §3 (*Sound

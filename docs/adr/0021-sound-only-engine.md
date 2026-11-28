@@ -3,6 +3,7 @@
 - **Status:** Accepted; the speed trainer amended by
   [ADR-0022](0022-speed-trainer-split-app-engine.md)
 - **Date:** 2026-11-10
+- **Platform:** Common
 - **Supersedes:** in [ENGINE.md](../ENGINE.md), the values the UI polled from the engine (§3:
   `currentFrame`, `barIndex`, `beatIndex`, `firstBarFrame`) and the engine's part in the elapsed time
   and the counters (§7, §9); in [ADR-0006](0006-immutable-config-snapshots.md), the reverse direction,

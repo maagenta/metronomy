@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; not implemented
 - **Date:** 2026-11-25
+- **Platform:** Common, Android
 - **Amends:** [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md) item 8 (deleting one of
   My sounds also sends the roles of My sets that used it to their default), and the single-choice
   list of [PREFERENCES *Sound set*](../PREFERENCES.md#sound-set) and UI-SPEC §4.4 (two groups).

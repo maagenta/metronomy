@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; not implemented
 - **Date:** 2026-11-13
+- **Platform:** Common, Android
 - **Supersedes:** in [ADR-0028](0028-sound-reaches-tickwave-decoded.md), item 8 (the app calls
   `setSound()` before a `play()` whenever the sound changed) and the consequence that `setSound()`
   may run on the IO thread "as long as no other control call runs at the same time"; in

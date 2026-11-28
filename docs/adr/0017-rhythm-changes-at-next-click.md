@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-05
+- **Platform:** Common
 - **Supersedes:** the "next bar" rule of [ENGINE.md §8](../ENGINE.md) for `beatsPerBar`, `clicksPerBeat`,
   pattern, mode, and accent or mute of a beat.
 

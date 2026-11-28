@@ -4,20 +4,28 @@ One file per decision. Short and dated. ADRs can be edited, but when a decision 
 prefer a **new** ADR that supersedes the old one, so the reasoning that was true at the time
 stays readable.
 
+Metronomy is made for Android, iOS and the web ([ADR-0039](0039-android-ios-and-web-on-one-engine.md)).
+Each ADR says in its header which platform it is for (**Platform:**):
+
+- **Common**: every platform. The engine, the app's rules, its screens and its files.
+- **Android**, **iOS** or **Web**: that platform only.
+- **Common, Android** (or another platform): a common decision with a part written for that
+  platform; the other platforms decide theirs in ADRs of their own.
+
+The numbers are one sequence for all platforms, and an ADR keeps its number and its file. Each
+is listed once: the common ones, also those with a part for one platform, under Common.
+
+## Common
+
 | # | Decision | Status |
 |---|---|---|
-| [0001](0001-pure-kotlin-audio-engine.md) | Pure Kotlin audio engine, no NDK | Superseded by 0016 |
 | [0002](0002-sample-domain-scheduling.md) | Sample-domain scheduling, not wall-clock timers | Accepted |
 | [0003](0003-integer-tick-grid.md) | Integer tick grid at 720 720 ticks per beat | Accepted |
 | [0004](0004-unified-bar-schedule.md) | One compiled bar schedule for every mode | Accepted |
 | [0005](0005-engine-module-has-no-android.md) | The engine module has no Android dependency | Accepted |
 | [0006](0006-immutable-config-snapshots.md) | Immutable config snapshots for UI → audio | Accepted; the reverse direction amended by 0021; the snapshot built inside tickwave, by its setters, since 0020 |
-| [0007](0007-compose-single-source-of-truth.md) | Compose with one source of truth per screen | Accepted |
-| [0008](0008-foreground-service-playback.md) | Foreground service + MediaSession | Accepted |
-| [0009](0009-room-and-datastore.md) | Room for the library, DataStore for settings | Accepted |
 | [0010](0010-json-metronomy-format.md) | JSON `.metronomy` interchange format | Accepted |
 | [0011](0011-no-paid-tier.md) | No paid tier, no ads, no billing | Accepted |
-| [0012](0012-minsdk-26.md) | minSdk 26 | Accepted |
 | [0013](0013-open-source-and-licensing.md) | Open source, licensing, asset provenance | Accepted; the sound set format amended by 0026, Custom sound's assets by 0027, a dependency (Signalsmith Stretch) added by 0030 |
 | [0014](0014-bottom-bar-navigation.md) | Bottom-bar navigation, no top app bar on the main screen | Accepted; amended by 0015 |
 | [0015](0015-polyrhythm-button-in-action-row.md) | Polyrhythm button in the Pattern tab's action row | Accepted |
@@ -29,7 +37,6 @@ stays readable.
 | [0021](0021-sound-only-engine.md) | The engine makes sound only: tickwave marks the frame from which each change holds, the output says which frame is being heard, and the visual render works out what is seen; supersedes the values the UI polled (ENGINE §3, ADR-0006) | Accepted; marks implemented, in a ring of 64; open points listed in the ADR; the speed trainer amended by 0022 |
 | [0022](0022-speed-trainer-split-app-engine.md) | The speed trainer is split: the app plans the steps, the engine places each on its beat with `setTempoAt`; supersedes the whole-trainer-in-the-engine of ENGINE §2 and §9 | Accepted |
 | [0023](0023-previews-only-while-stopped.md) | Previews sound only while stopped, and tickwave plays them with `preview(sound, type)` and `previewSet(sound)`; Preferences, Sound settings and a switch between the Metronome and Pattern tabs stop playback | Accepted; Custom sound's ▶ buttons amended by 0027 and 0029, the type of the sound (`SoundSet`) by 0028 |
-| [0024](0024-android-output-oboe-callback.md) | The Android output is Oboe with a data callback: the engine has no thread of its own and `render()` runs in Oboe's callback, so R2 says it never blocks; a disconnected stream is reopened at the run's rate; a fourth buffer profile, Minimum, only where underruns are counted; resolves PROPERTIES-1 C12 and supersedes the `AudioTrack` output of ENGINE §5 and §6 | Accepted |
 | [0025](0025-mute-one-seed-a-die-per-number.md) | Mute bars/beats: one seed, given in `MuteSpec` or drawn at each `play()`, and a die per bar and per beat, independent; switching off sounds at the next click; Regular bars restarts its cycle and Increase over its rise when changed; `setMute()` validates and `getMuteSeed()` reads the seed; supersedes the cycle from bar 1 and the seeded generator of ENGINE §9 | Accepted; implemented in tickwave |
 | [0026](0026-sound-sets-ogg-vorbis.md) | The built-in sound sets ship as Ogg Vorbis, decoded once at load by `tickwave_ogg` with stb_vorbis (copied and pinned in `tickwave/third_party`); the core `tickwave` keeps no dependency; the asset test checks the decoded sound; supersedes the WAV files of ADR-0013 §4 and ENGINE §5 | Accepted; how the `Metronome` receives the sound settled by 0028; the core's one dependency (Signalsmith Stretch) added by 0030 |
 | [0027](0027-custom-sound-recorded-sounds-and-my-sounds.md) | Custom sound plays a recorded sound per role, treated as C4, with its pitch in Hz (200–4 000, the nearest note shown) and one length; built-in sounds in two groups, and My sounds, the user's own Ogg Vorbis files (up to 2 s), added and deleted in a screen of their own; tickwave keeps nothing and receives the sound from the app; supersedes the synthesised tone of PREFERENCES *Custom sound*, ENGINE §5 and ADR-0013 §4 | Accepted; open point 1 settled by 0028, open point 2 listed in the ADR; the shared length superseded by 0029; the speed change, the range and the default pitches superseded by 0030; deleting a sound amended by 0032 |
@@ -44,5 +51,33 @@ stays readable.
 | [0036](0036-portrait-only-centred-column-on-large-screens.md) | Phones are portrait only; large screens (600 dp and up) turn freely, as Android 16 requires, and show the portrait layout in a centred column at most 480 dp wide; no landscape or tablet layout, no Tablet orientation preference; supersedes `BG-9` as written, the setlist panel of `PR-5` and UI-SPEC §2.3–2.4 | Accepted; not implemented |
 | [0037](0037-one-channel-sounds-prepared-in-lengths.md) | One channel: a click never sounds over the next; `setSound()` prepares each sound in lengths that halve down to the shortest gap (900 BPM × 16, 4.2 ms) with `fitLength` — the first 12 ms as recorded and the rest squeezed with Signalsmith Stretch, cut under 32 ms — and each click plays the longest that ends before the next click with a sound; a click brought forward stops the one sounding with a 1.5 ms fade; supersedes the voice slots of ENGINE §5 | Accepted; implemented in tickwave on the synthesised click; nothing kept between launches superseded by 0038 |
 | [0038](0038-prepared-sound-kept-between-launches.md) | The app keeps the sound tickwave prepared between launches: `savePrepared()` gives it as bytes, and `setSound(set, saved)` uses them when their fingerprint (a hash of the samples, the settings and `kPrepareVersion`) and CRC match, or prepares again; one file, the sound in use, in `cacheDir` on Android and in OPFS on the web, never backed up; tickwave still reads and writes no file; supersedes "nothing is kept between launches" of ADR-0037 item 6 | Accepted; not implemented |
+| [0039](0039-android-ios-and-web-on-one-engine.md) | Metronomy is made for Android, iOS and the web: one product, one engine (tickwave), and each platform's output, bridge, storage, screens and background in ADRs of its own; every ADR says its platform in a `Platform` line, and the index lists them by platform; supersedes "iOS later" of REQUIREMENTS | Accepted; the web's architecture settled by 0040, iOS's by 0041; the minimum versions still open |
+
+## Android
+
+| # | Decision | Status |
+|---|---|---|
+| [0001](0001-pure-kotlin-audio-engine.md) | Pure Kotlin audio engine, no NDK | Superseded by 0016 |
+| [0007](0007-compose-single-source-of-truth.md) | Compose with one source of truth per screen | Accepted |
+| [0008](0008-foreground-service-playback.md) | Foreground service + MediaSession | Accepted |
+| [0009](0009-room-and-datastore.md) | Room for the library, DataStore for settings | Accepted |
+| [0012](0012-minsdk-26.md) | minSdk 26 | Accepted |
+| [0024](0024-android-output-oboe-callback.md) | The Android output is Oboe with a data callback: the engine has no thread of its own and `render()` runs in Oboe's callback, so R2 says it never blocks; a disconnected stream is reopened at the run's rate; a fourth buffer profile, Minimum, only where underruns are counted; resolves PROPERTIES-1 C12 and supersedes the `AudioTrack` output of ENGINE §5 and §6 | Accepted |
+
+With a part for Android, listed under Common: [0016](0016-cpp-audio-engine.md), [0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), [0028](0028-sound-reaches-tickwave-decoded.md), [0031](0031-sound-loaded-and-prepared-ahead.md), [0032](0032-custom-sound-saved-as-sets.md), [0036](0036-portrait-only-centred-column-on-large-screens.md), [0038](0038-prepared-sound-kept-between-launches.md).
+
+## iOS
+
+| # | Decision | Status |
+|---|---|---|
+| [0041](0041-ios-app-swiftui-all-native.md) | The iOS app: Swift and SwiftUI, all native, no Kotlin or Compose Multiplatform; tickwave through the C functions the web uses too; the output a RemoteIO audio unit with a render callback in C++; audio session `.playback`, Now Playing and remote commands; the system's SQLite with Room's schema, a JSON file for preferences, My sounds in `Application Support`, the prepared sound in `Library/Caches` | Accepted; not implemented; the minimum iOS version still open |
+
+## Web
+
+| # | Decision | Status |
+|---|---|---|
+| [0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md) | The web app: screens in Lit and TypeScript, custom elements as in the mockups, Lit copied and pinned in the repository; tickwave in WebAssembly, unchanged, in an AudioWorklet that only renders; a Web Worker prepares the sound and sends the bytes of `savePrepared()`, and holds SQLite (`opfs-sahpool`, Room's schema) and the files in OPFS; messages, no `SharedArrayBuffer`; an installable PWA with the Media Session API | Accepted; not implemented; the browsers supported still open |
+
+With a part for the web, listed under Common: [0038](0038-prepared-sound-kept-between-launches.md).
 
 Template: Context → Decision → Consequences → Alternatives considered.

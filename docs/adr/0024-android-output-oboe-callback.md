@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-13
+- **Platform:** Android
 - **Resolves:** PROPERTIES-1 C12 (the Android output backend), left open by
   [ADR-0016](0016-cpp-audio-engine.md).
 - **Supersedes:** in [ENGINE.md](../ENGINE.md), the `AudioTrack` output of §6, the blocking render

@@ -3,6 +3,7 @@
 - **Status:** Accepted; open point 1 settled by [ADR-0028](0028-sound-reaches-tickwave-decoded.md),
   open point 2 listed below
 - **Date:** 2026-11-13
+- **Platform:** Common, Android
 - **Supersedes:** the synthesised tone of Custom sound in [PREFERENCES](../PREFERENCES.md#custom-sound)
   (*Custom sound*), [ENGINE §5](../ENGINE.md) (*Synth voice*), [ADR-0013](0013-open-source-and-licensing.md)
   §4 ("Custom sounds need no assets"), REQUIREMENTS (`SN-2` and *Sound assets*), UI-SPEC §4.4 and

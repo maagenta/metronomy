@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; not implemented
 - **Date:** 2026-11-27
+- **Platform:** Common, Android, Web
 - **Supersedes:** in [ADR-0037](0037-one-channel-sounds-prepared-in-lengths.md) item 6, "Nothing
   is kept between launches"; in [ADR-0031](0031-sound-loaded-and-prepared-ahead.md) item 5, that
   the app prepares the sound again at every launch.
@@ -98,6 +99,12 @@ made on the first launch, kept in the app's cache, and replaced when the sound c
    page is on the home screen, a private window when it closes, the user when clearing site
    data — and the next visit prepares again. Browsers change these rules: they are checked
    again when the web version is built.
+   *Amended by [ADR-0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md):* on the web the bytes also carry the
+   sound from the Web Worker that prepares it to the AudioWorklet that plays it, and
+   `persist()` is asked for at the first launch.
+
+   *On iOS* ([ADR-0041](0041-ios-app-swiftui-all-native.md)): `Library/Caches/tickwave/prepared.bin`, left out of
+   the backup and emptied by iOS when storage runs low, with the same steps as on Android.
 
 ## Consequences
 

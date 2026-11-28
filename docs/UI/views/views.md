@@ -830,5 +830,6 @@ changes is where things sit and how they are reached:
   the browser's file chooser; Export downloads the file.
 - **Onboarding** (6): the four pages in a card over the Metronome tab.
 
-Still open, for the web app's ADR: the artboard, how tickwave plays in the browser, and whether a
-wide window should use the space differently in Library and Live mode.
+How tickwave plays in the browser is settled by
+[ADR-0040](../../adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md). Still open: the
+artboard, and whether a wide window should use the space differently in Library and Live mode.

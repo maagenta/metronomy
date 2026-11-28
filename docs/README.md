@@ -1,7 +1,7 @@
 # Metronomy — documentation
 
-An Android metronome.
-Kotlin for the app: UI, data and file format. The audio engine is a C++20 library, `tickwave` ([ADR-0016](adr/0016-cpp-audio-engine.md)).
+A metronome for Android, iOS and the web ([ADR-0039](adr/0039-android-ios-and-web-on-one-engine.md)).
+Kotlin for the Android app: UI, data and file format; Lit and TypeScript for the web app ([ADR-0040](adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md)); Swift and SwiftUI for the iOS app ([ADR-0041](adr/0041-ios-app-swiftui-all-native.md)). The audio engine is a C++20 library, `tickwave` ([ADR-0016](adr/0016-cpp-audio-engine.md)).
 The engine makes the sound and nothing else; what is seen while it plays is the app's work ([ADR-0021](adr/0021-sound-only-engine.md)).
 Open source, every feature free, no ads, no billing, no tracking.
 

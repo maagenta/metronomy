@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; the licence, Apache-2.0, confirmed on 2026-11-26
 - **Date:** 2026-10-13
+- **Platform:** Common
 - **Amended:** 2026-11-13 — the built-in sound sets ship as Ogg Vorbis, not WAV, decoded at load
   with stb_vorbis ([ADR-0026](0026-sound-sets-ogg-vorbis.md)). They are still rendered by our own
   script, so §4 holds unchanged; stb_vorbis is the dependency §3 asks to justify.
@@ -9,6 +10,9 @@
   changes a sound's pitch while keeping its length; it is justified in
   [ADR-0030](0030-pitch-keeps-length-signalsmith-stretch.md) as §3 asks. Rubber Band was not taken
   because it is GPL. §1 stays open: MIT fits either licence.
+- **Amended:** 2026-11-27 — the web app's screens use Lit (BSD-3-Clause), copied and pinned in
+  the repository, and its storage the WebAssembly build of SQLite (public domain); both are
+  justified in [ADR-0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md) as §3 asks.
 
 ## Context
 

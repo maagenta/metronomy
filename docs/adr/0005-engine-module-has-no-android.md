@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Platform:** Common
 - **Amended:** 2026-11-05 — the engine is a C++17 library ([ADR-0016](0016-cpp-audio-engine.md)). The rule below still holds, with C++ headers in place of Android imports.
 - **Amended:** 2026-11-13 — the Android sink uses Oboe, in the native part of `:core:audio` ([ADR-0024](0024-android-output-oboe-callback.md)). tickwave still depends on neither Oboe nor Android.
 

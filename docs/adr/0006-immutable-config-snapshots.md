@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Platform:** Common
 - **Amended:** 2026-11-10 — the reverse direction, from audio to UI, is no longer a set of loose values: the engine writes marks ([ADR-0021](0021-sound-only-engine.md)). The decision itself, the snapshot from UI to audio, is unchanged.
 - **Amended:** 2026-11-24 — the snapshot is built inside tickwave: each setter publishes the whole configuration at once, in two slots and an atomic index, and the app calls the setters instead of building one ([ADR-0020](0020-live-mode-switches-presets-in-one-run.md), ENGINE.md §3).
 

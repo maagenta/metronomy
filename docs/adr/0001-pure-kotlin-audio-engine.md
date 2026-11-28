@@ -2,6 +2,7 @@
 
 - **Status:** Superseded by [ADR-0016](0016-cpp-audio-engine.md) (2026-11-05): the engine is a C++17 library. This record is kept as it was.
 - **Date:** 2026-10-13
+- **Platform:** Android
 - **Supersedes:** the C++/Oboe recommendation in the first REQUIREMENTS.md draft
 
 ## Context

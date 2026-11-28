@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-05
+- **Platform:** Common, Android
 - **Supersedes:** [ADR-0001](0001-pure-kotlin-audio-engine.md) (pure Kotlin engine, no NDK)
 - **Amended:** 2026-11-10 — tickwave makes sound and nothing else; what is seen while it plays is worked out by the app ([ADR-0021](0021-sound-only-engine.md)). The decision itself is unchanged.
 - **Amended:** 2026-11-13 — C++20 instead of C++17, decided by the owner, so that tickwave's plain

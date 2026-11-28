@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-05
+- **Platform:** Common
 - **Supersedes:** the "next block" rule of [ENGINE.md §8](../ENGINE.md) for the sound set and the custom
   sound (the rule for mixer, volume and pan is unchanged).
 

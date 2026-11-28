@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-10
+- **Platform:** Common
 - **Accepted:** 2026-11-24 by the owner, and implemented in tickwave the same day
   (`tickwave/tests/PresetTest.cpp`). What the implementation had to settle is under *Settled while
   implementing*.

@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-03
+- **Platform:** Common
 - **Amends:** [ADR-0014](0014-bottom-bar-navigation.md), points 6 and 8. UI-SPEC.md §12 item 3
   loses its placement question.
 

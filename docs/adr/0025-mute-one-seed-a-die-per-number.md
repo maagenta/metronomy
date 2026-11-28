@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-13
+- **Platform:** Common
 - **Supersedes:** in [ENGINE.md](../ENGINE.md) §9, "Regular bars cycles through play N, mute M from
   bar 1" and "the random generator is seedable"; in PROPERTIES-1 §9.3, the rule that every change
   applies at the next bar or beat.

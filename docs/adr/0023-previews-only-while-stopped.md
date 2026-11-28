@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-12
+- **Platform:** Common
 - **Supersedes:** in [UI-SPEC §4.2](../UI/UI-SPEC.md), the mixer's audition at any time; in
   [ENGINE §8](../ENGINE.md), "mode" among the changes that take effect while the main screen plays.
 - **Amended by:** [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), item 7: Custom

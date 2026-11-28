@@ -3,6 +3,7 @@
 - **Status:** Accepted; partly implemented (`shiftPitch` exists, with its tests, but still with the
   old range 200–4 000 Hz; `setSound()` does not use it yet, see ADR-0028)
 - **Date:** 2026-11-13
+- **Platform:** Common
 - **Supersedes:** in [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), item 2's
   speed change ("faster or slower by `Hz / 261.63`: an octave up plays it twice as fast and half as
   long") and item 1's range and default pitches; in

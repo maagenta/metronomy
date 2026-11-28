@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Platform:** Common
 - **Amended:** 2026-11-13 — the output is Oboe with a data callback ([ADR-0024](0024-android-output-oboe-callback.md)): R2 says the render loop never blocks, and the audio clock is read from the stream's timestamp. The decision itself is unchanged.
 
 ## Context

@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; not implemented
 - **Date:** 2026-11-26
+- **Platform:** Common
 - **Resolves:** views.md N13
 - **Builds on:** [ADR-0032](0032-custom-sound-saved-as-sets.md) (the names of My sets are unique,
   the same way), UI-SPEC §5 (Copy names the copy " (2)", " (3)"…).

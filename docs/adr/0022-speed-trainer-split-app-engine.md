@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-12
+- **Platform:** Common
 - **Supersedes:** in [ENGINE.md](../ENGINE.md), the speed trainer as a whole inside the engine (§2,
   table "Changes what sounds"; §9, *Speed trainer* and the `UP_THEN_DOWN` line); in
   [ADR-0021](0021-sound-only-engine.md), "the speed trainer" in the tickwave column of its table,

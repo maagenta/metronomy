@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; not implemented
 - **Date:** 2026-11-26
+- **Platform:** Common
 - **Resolves:** views.md N9
 - **Supersedes:** `VI-6` as written (light and dark themes, dynamic colour, following the system)
   and the *Theme* preference of PREFERENCES §3.

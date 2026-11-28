@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Platform:** Android
 - **Amended:** 2026-11-02 — the Metronome and Pattern tabs, and the Library tabs, each keep one state holder (see Consequences). The decision itself is unchanged.
 
 ## Context

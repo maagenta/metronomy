@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; not implemented
 - **Date:** 2026-11-13
+- **Platform:** Common, Android
 - **Resolves:** PROPERTIES-1 C9 (the half [ADR-0026](0026-sound-sets-ogg-vorbis.md) left open: how the
   `Metronome` receives a decoded sound), ADR-0026's open conversion for a device at neither 44.1
   nor 48 kHz, and [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md)'s first open point.

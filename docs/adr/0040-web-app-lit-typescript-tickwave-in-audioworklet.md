@@ -1,0 +1,114 @@
+# ADR-0040 — The web app: Lit and TypeScript for the screens, tickwave in WebAssembly in an AudioWorklet
+
+- **Status:** Accepted; not implemented (`web-test/` proves the engine part)
+- **Date:** 2026-11-27
+- **Platform:** Web
+- **Settles:** open point 1 of [ADR-0039](0039-android-ios-and-web-on-one-engine.md), the
+  architecture of the web, but for the browsers supported (open point 3).
+- **Builds on:** ADR-0039 (one product, one engine), [ADR-0021](0021-sound-only-engine.md) (the
+  screen follows the frames heard), [ADR-0031](0031-sound-loaded-and-prepared-ahead.md) and
+  [ADR-0038](0038-prepared-sound-kept-between-launches.md) (the sound prepared ahead and kept as
+  bytes), [ADR-0013](0013-open-source-and-licensing.md) (dependencies and licences).
+
+## Context
+
+`web-test/` runs tickwave, compiled to WebAssembly with Emscripten and used as it is, inside an
+AudioWorklet: `bridge.cpp` gives JavaScript a handful of C functions, and
+`metronome-processor.js` calls `render()` at each block of 128 frames and takes Play, Stop and
+the tempo as messages on the same thread. The web's screens are drawn in `UI/views/web`, 96
+pages built from custom elements, `<mt-beat-lights beats-per-bar="4" playing>`, with no shadow DOM
+and the CSS of each added once to the `<head>`: Web Components, which is what Lit is built on.
+
+Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioWorklet has about
+2.7 ms to fill each block at 48 kHz, so it can never prepare one.
+
+## Decision
+
+1. **Screens: Lit and TypeScript.** Each component is a custom element named as in the mockups,
+   `mt-` and its name, and a `LitElement`: its properties are its attributes, plus objects such as
+   a preset (`.preset=${preset}`), and Lit updates only the parts that changed, so a slider being
+   dragged is not drawn again under the finger. As in the mockups, no shadow DOM
+   (`createRenderRoot()` returns the element itself) and the component's CSS once in the page.
+   TypeScript is compiled to JavaScript and bundled before publishing.
+
+2. **Lit is copied into the repository**, at a pinned version, with its licence (BSD-3-Clause),
+   its version and its SHA-256, as stb_vorbis and Signalsmith Stretch are in
+   `tickwave/third_party/`, and named in the app's open-source licences (ADR-0013 §3). If Lit is
+   no longer maintained, the copy keeps working, and a component can be written without it one at
+   a time: the pages only see its tag.
+
+3. **tickwave in WebAssembly, unchanged**, built with Emscripten. JavaScript reaches it through C
+   functions, as `bridge.cpp` does.
+
+4. **Three threads:**
+
+   | Thread | What runs there |
+   |---|---|
+   | **The page** | The screens, and the beat display drawn with `requestAnimationFrame` |
+   | **The AudioWorklet** | One `Metronome`: `render()` in `process()`, each block of 128 frames. Play, Stop, the tempo and every other control arrive as messages and run between two blocks, so `play()` and `stop()` never overlap `render()` (PROPERTIES-1 §13.4). It never prepares a sound |
+   | **A Web Worker** | A second copy of tickwave, which prepares the sound (`setSound()`) and sends the worklet the bytes of `savePrepared()` (ADR-0038), transferred, not copied; the database; the files in OPFS |
+
+   Example, a pitch let go at 800 Hz: the page tells the Worker; the Worker decodes, prepares and
+   sends the bytes to the worklet; the worklet puts them in use at the next `play()`, as
+   `setSound()` does (ADR-0018).
+
+5. **Messages, not shared memory.** The threads talk with `postMessage`, so the site needs no
+   cross-origin isolation headers (COOP/COEP), which `SharedArrayBuffer` requires. The worklet
+   sends the page its new marks (`marks()`) and the frames it has rendered every few blocks; the
+   page knows the frame being heard from `AudioContext.getOutputTimestamp()` and draws from it
+   (ADR-0021).
+
+6. **Storage, all in the Worker:**
+   - **Presets, setlists and preferences:** SQLite, in the WebAssembly build the SQLite project
+     publishes, with the `opfs-sahpool` storage, in the page's private file system (OPFS). The
+     schema is Room's (DATA-FORMAT §2), so the queries, the transactions (ADR-0033) and the
+     migrations are written once.
+   - **My sounds:** OPFS, `sounds/<uuid>.ogg`, with the rules of DATA-FORMAT §3.2.
+   - **The prepared sound:** OPFS, `tickwave/prepared.bin` (ADR-0038 item 5).
+   - At the first launch the app asks the browser to keep its data
+     (`navigator.storage.persist()`): presets and My sounds cannot be made again.
+   - **One tab at a time.** `opfs-sahpool` opens the database from one tab only; a second tab
+     shows that Metronomy is open in another and offers to use it there.
+
+7. **An installable app (PWA).** A service worker keeps the app, the WebAssembly and the built-in
+   sounds, so it works offline once loaded. Installed, Safari does not clear its data after 7
+   days without a visit.
+
+8. **Playing in the background.** The Media Session API puts Play and Pause in the system's media
+   controls and on the lock screen where the browser offers them.
+
+## Consequences
+
+- tickwave needs one more method before the web is built: one that puts in use the bytes the
+  Worker prepared without the `SoundSet`, since computing the fingerprint of ADR-0038 in the
+  worklet would cost it the time of several blocks. The Worker checks the fingerprint; the worklet
+  checks only that the bytes are whole.
+- The first visit downloads the app, tickwave, SQLite (about 1 MB, 400 KB compressed) and the
+  built-in sounds; later visits and the installed app load them from the device.
+- Lit is the one library the screens depend on; it is about 5 KB.
+- The web cannot play with the screen locked where the browser stops a page's audio, as Safari
+  on the iPhone is believed to do: there the iOS app is the one to use. To be checked.
+- The parts of DATA-FORMAT and ENGINE §6 written for Android get a web counterpart when the code
+  starts.
+- Documents changed with this ADR: the documentation's README, REQUIREMENTS (decisions table),
+  the ADR index and notes in ADR-0013, ADR-0038 and ADR-0039.
+
+## Open points
+
+1. The browsers supported, and their versions (ADR-0039 open point 3).
+2. Whether Safari on the iPhone keeps playing with the screen locked, installed or not.
+3. The folder of the web app in the repository, and the tool that compiles and bundles it.
+4. How the latency offset (PREFERENCES) is kept per output on the web, where the page is not told
+   which output is in use.
+
+## Alternatives considered
+
+| Option | Rejected because |
+|---|---|
+| React | Its components exist only inside React: leaving it means writing every screen again; JSX is not the mockups' HTML; about 45 KB |
+| Svelte | A compiler of its own, and the same lock-in as React; its main gain, components close to HTML, Lit has too |
+| Plain JavaScript or TypeScript, as the mockups | Each component draws itself again whole (`innerHTML`), which loses a slider being dragged, takes only text attributes, and needs its events connected again; keeping 96 screens equal to the state by hand is what ADR-0007 avoids on Android |
+| Preparing the sound in the AudioWorklet | Up to about 0.4 s in a thread that has about 2.7 ms per block: the sound would break |
+| `SharedArrayBuffer` between the threads | Needs COOP/COEP on every response, and messages are enough for marks every few blocks |
+| IndexedDB instead of SQLite | No SQL: a second data layer, with its own migrations and transactions, unlike Android's |
+| SQLite with the `opfs` storage | Several tabs at once, but needs COOP/COEP and is slower |

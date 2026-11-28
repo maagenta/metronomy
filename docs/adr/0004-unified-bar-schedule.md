@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-10-13
+- **Platform:** Common
 - **Amended:** 2026-11-02 — two modes, not three: a polyrhythm is written into the advanced grid, not a mode. The decision itself is unchanged.
 - **Amended:** 2026-11-05 — standard and advanced share one pattern type; beats may have different numbers of cells ([ADR-0019](0019-flexible-beat-cells.md)). The decision itself is unchanged; the `toAdvanced()` conversion mentioned below is no longer needed.
 

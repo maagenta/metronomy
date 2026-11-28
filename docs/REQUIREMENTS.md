@@ -1,6 +1,8 @@
 # Metronomy — Requirements
 
-Requirements for an Android metronome app.
+Requirements for a metronome app on Android, iOS and the web ([ADR-0039](adr/0039-android-ios-and-web-on-one-engine.md)).
+Some are still written for Android only (background playback, sharing, compatibility,
+accessibility, languages, distribution); their iOS and web counterparts are still to be written.
 
 
 **Companion documents**
@@ -165,7 +167,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 | DP-1 | Export | **Export** in the Menu tab: multi-select presets/setlists, produce a single `.metronomy` file, hand it to the Android share sheet (mail, Bluetooth, Drive, Dropbox, …). | P2 |
 | DP-2 | Import | Register the file type so opening a `.metronomy` attachment launches the app and imports; **Import** item in the Menu tab as a fallback. | P2 |
 | DP-3 | Safe import | No path traversal from file contents; no crash on malformed or oversized payloads. | P1 |
-| DP-4 | Cross-platform import | Read files written by the iOS sibling app. | P3 |
+| DP-4 | Cross-platform import | Read files written by the app on another platform: Android, iOS or the web ([ADR-0039](adr/0039-android-ios-and-web-on-one-engine.md)). | P3 |
 | DP-5 | Account sync | Optional login that syncs presets/setlists across devices. | P3 |
 | DP-6 | Auto-save state | Current settings persist across app restarts with no explicit save. Reloading a preset must leave the UI controls consistent. | P0 |
 
@@ -203,15 +205,15 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 | NF-6 | Accessibility | TalkBack labels on every control, 48 dp touch targets, no colour-only state (accent/mute must also differ in shape or icon). | P1 |
 | NF-7 | Localisation | Eight languages: English (`en`, default and fallback), Spanish (`es`), German (`de`), French (`fr`), Portuguese — Brazil (`pt-BR`), Japanese (`ja`), Italian (`it`), Russian (`ru`). All eight are declared in the app's locale config so they appear in the Android 13+ per-app language setting. The app follows the system language; there is no in-app language picker and no preference key for it. | P2 |
 | NF-8 | Privacy | **No analytics, no trackers, no third-party SDKs, and no network requests at all.** No account, ever, for any feature that ships. A crash reporter, if added, is opt-in and self-hosted. Published privacy policy saying exactly this. | P0 |
-| NF-9 | Offline | Full functionality with no network, except sync and store purchase. | P0 |
+| NF-9 | Offline | Full functionality with no network, except sync (`DP-5`). There is nothing to buy ([ADR-0011](adr/0011-no-paid-tier.md)). | P0 |
 
 ---
 
 ## Suggested MVP cut (P0 only)
 
-Standard mode only: the C++ engine `tickwave` (output backend still open, [ADR-0016](adr/0016-cpp-audio-engine.md)), 1–300 BPM with ±1/±5, slider and tap tempo, 1–16 beats per bar,
+Standard mode only: the C++ engine `tickwave` ([ADR-0016](adr/0016-cpp-audio-engine.md); on Android its output is Oboe, [ADR-0024](adr/0024-android-output-oboe-callback.md)), 1–300 BPM with ±1/±5, slider and tap tempo, 1–16 beats per bar,
 1–16 clicks per beat, per-beat accent/mute cycle, beat lights + animation, preset sounds, mute toggle,
-foreground-service background playback, auto-saved state, Material 3 light/dark.
+foreground-service background playback, auto-saved state, the dark theme ([ADR-0035](adr/0035-dark-theme-only.md)).
 
 Then: timer + count-in + speed trainer (P1) → advanced rhythms and polyrhythms (P1) →
 presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
@@ -222,7 +224,9 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 |---|---|---|
 | Engine language | **C++20 library `tickwave`.** Accuracy comes from sample-domain scheduling, not the language; the arithmetic is verified exact, and the engine is unit-testable on the host with no device. The app stays Kotlin. | [ADR-0016](adr/0016-cpp-audio-engine.md) (supersedes [ADR-0001](adr/0001-pure-kotlin-audio-engine.md)), [ADR-0002](adr/0002-sample-domain-scheduling.md) |
 | minSdk | **26**, so the low-latency path and notification channels are unconditional. | [ADR-0012](adr/0012-minsdk-26.md) |
-| iOS later | Engine is C++ behind an `AudioSink` seam and the file format is platform-neutral, so the door stays open without paying for it now. | [ADR-0005](adr/0005-engine-module-has-no-android.md), [ADR-0010](adr/0010-json-metronomy-format.md) |
+| Platforms | **Android, iOS and the web**, one product on one engine: tickwave is the same code on the three, and each platform adds its output, bridge, storage, screens and background, in ADRs of its own. Before, iOS was left for later. | [ADR-0039](adr/0039-android-ios-and-web-on-one-engine.md), [ADR-0005](adr/0005-engine-module-has-no-android.md), [ADR-0010](adr/0010-json-metronomy-format.md) |
+| The web app | **Lit and TypeScript** for the screens, custom elements as in the mockups; tickwave in WebAssembly in an AudioWorklet, a Web Worker that prepares the sound and holds SQLite and the files in OPFS; installable, offline. | [ADR-0040](adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md) |
+| The iOS app | **Swift and SwiftUI, all native**: no code shared with Android but tickwave, reached through the same C functions as the web; a RemoteIO render callback in C++; the system's SQLite with Room's schema. | [ADR-0041](adr/0041-ios-app-swiftui-all-native.md) |
 | Songs and saved tempo-trainer exercises | **Out of scope.** Setlists hold presets only; there is no song mode, no song sections and no saved exercises. | — |
 | Sound: per preset or global | **Global.** Sound set, custom sound, My sets, mixer, volume and pan apply to the whole app; a preset keeps the music and the practice settings. | [PREFERENCES.md](PREFERENCES.md) |
 | Deleting a preset that a setlist uses | **Asks, names the setlists, then takes it out of them** and deletes it, with Undo. Not blocked. | [ADR-0033](adr/0033-deleting-a-preset-in-use-takes-it-out-of-its-setlists.md) |

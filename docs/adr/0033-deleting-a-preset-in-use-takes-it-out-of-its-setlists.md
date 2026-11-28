@@ -2,6 +2,7 @@
 
 - **Status:** Accepted; not implemented
 - **Date:** 2026-11-26
+- **Platform:** Common
 - **Resolves:** views.md N14
 - **Amends:** UI-SPEC §5 (deleting a referenced preset was blocked) and DATA-FORMAT §2.2 (the
   `ON DELETE RESTRICT` rule meant the delete was refused).

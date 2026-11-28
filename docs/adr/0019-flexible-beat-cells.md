@@ -2,6 +2,7 @@
 
 - **Status:** Accepted
 - **Date:** 2026-11-05
+- **Platform:** Common
 - **Supersedes:** the rectangular-grid rule of [DOMAIN.md §3 and §5.2](../DOMAIN.md) (one `clicksPerBeat` for
   the whole bar), and the rule of [DATA-FORMAT.md §4.5](../DATA-FORMAT.md) that a beat's `slots[]` must have
   `clicksPerBeat` entries.
