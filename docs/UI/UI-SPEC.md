@@ -147,7 +147,7 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 - **Stats row**: Beats/bar, Clicks/beat and the Tap tempo button. Clicks/beat sets the same number of clicks for every beat ([ADR-0019](../adr/0019-flexible-beat-cells.md)). The first two are dropdowns
   listing 1 to 16 each, showing the chosen value; opening one closes the others. Tap tempo (`TP-6`) averages recent taps into a BPM. While
   stopped, it starts playback if `start_on_tap_tempo` is on (`TP-7`). The row is shown only while
-  stopped: while playing, the tempo % buttons take its place, so tap-to-realign (`TP-8`) is
+  stopped: while playing, the tempo % buttons take its place, so tap tempo while playing is
   reached through a pedal, key or MIDI input mapped to Tap tempo
   ([PREFERENCES.md §5](../PREFERENCES.md#5-controls)).
 - **Tempo % buttons** (`TP-9`). While playing — count-in, playing and paused — five buttons take

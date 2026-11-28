@@ -38,9 +38,8 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 | TP-4 | Nudge buttons | −1 / +1 and −5 / +5 buttons flanking the BPM readout, readable at a glance, one-handed reach. These are the primary tempo input. | P0 |
 | TP-5 | Numeric entry | Long-press the BPM readout to open a sheet and type an exact BPM. Must not crash on absurd input. | P1 |
 | TP-6 | Tap tempo | A Tap tempo button in the main screen's stats row averages recent taps into a BPM. | P0 |
-| TP-7 | Tap-to-start | Tapping tempo while stopped starts the metronome; preference to disable this. | P2 |
-| TP-8 | Tap-to-realign | Tapping while playing re-aligns beat phase to the taps. | P2 |
-| TP-9 | Tempo % buttons | While playing, the stats row (Beats/bar, Clicks/beat, Tap tempo) is replaced by five percentage buttons — four editable, plus a fixed 100 % — that scale the tempo for slow practice; stopping brings the stats row back. A tap on a button changes the tempo at once, and the tempo slider animates to the new position. There is no swipe between the two rows. | P1 |
+| TP-7 | Tap-to-start | Tapping tempo while stopped starts the metronome at the second tap, at the tempo of the taps; preference to disable this. | P2 |
+| TP-9 | Tempo % buttons | While playing, the stats row (Beats/bar, Clicks/beat, Tap tempo) is replaced by five percentage buttons — four editable, plus a fixed 100 % — that scale the tempo for slow practice; stopping brings the stats row back. A tap on a button changes the tempo at the next click ([ADR-0043](adr/0043-tempo-changes-at-next-click-from-last-click.md)), and the tempo slider animates to the new position. There is no swipe between the two rows. | P1 |
 | TP-10 | Editable % values | The user can change the four editable percentages; 100 % is always there. | P2 |
 | TP-11 | Italian tempo markings | Display Largo / Adagio / Andante / Allegro / Vivace / Presto etc. next to the BPM. | P2 |
 
@@ -247,6 +246,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Two presets, or two setlists, with the same name | **Not allowed.** A taken name cannot be saved; copies and imports get " (2)". A setlist may be empty. | [ADR-0034](adr/0034-preset-and-setlist-names-are-unique.md) |
 | Number of tempo % buttons | **Five**: four editable, plus a fixed 100 %. | [PREFERENCES.md](PREFERENCES.md) |
 | Hiding the tempo slider (`TP-12`) | **Dropped.** The slider is always shown, so `TP-12` is a gap. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
+| Tap-to-realign (`TP-8`) | **Dropped** (2026-11-28). A tap while playing changes only the tempo, at the next click; the clicks are not moved onto the taps. Tap-to-start (`TP-7`) starts at the second tap, at once. `TP-8` is a gap. | [PREFERENCES.md](PREFERENCES.md#start-on-tap-tempo), [ADR-0043](adr/0043-tempo-changes-at-next-click-from-last-click.md) |
 | Where the tempo % buttons go | **In place of the stats row while playing**, with no swipe. A tap animates the tempo slider to the new tempo. | [UI-SPEC.md §2.2](UI/UI-SPEC.md) |
 | Scope of the latency offset | **One value per output type**: phone speaker, wired/USB, Bluetooth. | [PREFERENCES.md](PREFERENCES.md) |
 | Sounds in the app | **Three**, app-wide: accent, beat, subdivision. Sound sets, Custom, the mixer, the flash colours and the advanced grid's rows all use those three. | [DOMAIN.md §3](DOMAIN.md) |

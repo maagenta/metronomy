@@ -415,10 +415,12 @@ group of Preferences, after Elapsed time.
 
 **Keys** `start_on_tap_tempo` · **Requirement** `TP-7` · **Control** switch.
 
-- On: tapping the Tap tempo button while stopped starts playback as soon as two taps give a tempo,
-  with the next beat landing where the next tap would.
+- On: tapping the Tap tempo button while stopped starts playback at the second tap, at the tempo
+  of the two taps: the first beat sounds then.
 - Off: taps only set the tempo; Play starts.
-- Tapping while playing re-aligns the beat either way (`TP-8`).
+- Tapping while playing changes only the tempo, either way, at the next click
+  ([ADR-0043](adr/0043-tempo-changes-at-next-click-from-last-click.md)).
+  The clicks are not moved onto the taps: tap-to-realign (`TP-8`) was dropped.
 - **Why this default:** tapping a tempo and hearing it straight away is the quickest way to start.
   Off is for people who tap only to measure a tempo.
 
