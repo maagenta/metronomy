@@ -29,10 +29,12 @@ The views are drawn twice, once per kind of window, from one tree of views:
 
 - [`mobile/`](mobile/): phones and tablets, 390 × 844, portrait. A tablet or a wide Android window
   shows these same views in a centred column (ADR-0036), so it has no views of its own.
-- [`web/`](web/): the web app in a wide browser window, with mouse and keyboard. The artboard is
-  1440 × 900, a starting value to be settled with the web app's ADR. The web app in a narrow
-  window, as on a phone's browser, shows the mobile views. How the web views differ is in §15
-  and in [its README](web/README.md).
+- [`web/`](web/): the web app in a computer's browser, with mouse and keyboard. Each view fills
+  the window: drawn at 1440 × 900, it grows and shrinks with it down to 1280 × 640 when wide, and
+  to 720 px wide when upright (0.9.3 Responsive). Phones and tablets do not open them
+  (ADR-0040 item 9). How the web views differ is in §15 and in [its README](web/README.md).
+- [`responsive/`](responsive/): no views of its own: a page that shows the web views at every
+  window size, and the rules of how they fill it ([its README](responsive/README.md)).
 - [`shared/`](shared/): what both draw with: the components, the subcomponents and the assets.
 
 The same view has **the same ID and file name in both folders**: `mobile/1.4-Main-counters.html`
@@ -82,8 +84,8 @@ New files follow the names already in these folders:
 
 Every mockup is in the dark theme, the only one (ADR-0035). A mobile mockup uses a 390 × 844
 portrait artboard: phones are portrait only, and a wide Android window shows the same layout in
-a centred column, so there are no landscape or tablet versions (ADR-0036). A web mockup uses a
-1440 × 900 artboard.
+a centred column, so there are no landscape or tablet versions (ADR-0036). A web mockup is drawn
+at 1440 × 900 and fills the browser window (0.9.3, [responsive/](responsive/)).
 
 ## Map
 
@@ -192,7 +194,8 @@ Components (Shared Pieces)
 │   └── 0.8.7 Input row ......................... ✓ 0.8.7-Input.row.js
 └── 0.9  Web only, in web/components/
     ├── 0.9.1 Top nav ........................... ✓ 0.9.1-Top.nav.js
-    └── 0.9.2 Window ............................ ✓ 0.9.2-Window.js
+    ├── 0.9.2 Window ............................ ✓ 0.9.2-Window.js
+    └── 0.9.3 Responsive ........................ ✓ 0.9.3-Responsive.js
 ```
 
 ### Views
@@ -480,6 +483,7 @@ of the bottom bar and of the bottom sheet, which only the mobile views draw (§1
 |---|---|---|---|---|---|
 | 0.9.1 | Top nav | ✓ `0.9.1-Top.nav.js` | every web file but Live mode (4.5) | `MO-1`, `PR-5` | The bar across the top of the web view: the app's name at the left, Metronome · Pattern · Library in the middle, the `active` one in blue and underlined, and Menu at the right, which opens the Menu window; `active="menu"` while it is open. The keys 1, 2 and 3 open the tabs. |
 | 0.9.2 | Window | ✓ `0.9.2-Window.js` | web 2.2, 3.1–3.3, 4.3–4.4.1, 4.5.6, 4.5.6.1, 5.1–5.4 | UI-SPEC §4.2, §9, §10 | What opens over a web view in place of a sheet or a screen: a card in the middle over a scrim, the `heading` at the top left, ← before it with `back`, an `action-text` button and the close button (0.0.19) at the top right. Esc and a click on the scrim close it. Its content is a column, as the mobile screen it replaces, and scrolls under the title. `width` and `height` set its size: the Menu keeps 640 × 804 for every screen under it. Dialogs (0.6.5) open over it. |
+| 0.9.3 | Responsive | ✓ `0.9.3-Responsive.js` | every web file | ADR-0040 item 9 | Nothing it draws: the stylesheet and the script that make a web view fill the browser window. Wide (landscape, 1280 px or more), at least 1280 × 640, the bar in one row; upright (portrait, or narrower), at least 720 px wide, the bars in two rows. The lights grow and shrink with the window; the mini-grid and the rhythm editor's grid fill the space, the editor's beats over several lines when upright. The rules, and a table of every view at every size, are in [responsive/](responsive/). |
 
 ## 1. Metronome tab
 
@@ -786,8 +790,9 @@ mockups:
 
 ## 15. The web views
 
-The web views, in [`web/`](web/), are the mobile ones laid out for a wide window used with a mouse
-and a keyboard, 1440 × 900. They do what the mobile view of the same ID does (UI-SPEC); what
+The web views, in [`web/`](web/), are the mobile ones laid out for a computer's window used with a
+mouse and a keyboard, drawn at 1440 × 900 and filling the window at any size (0.9.3 Responsive,
+[responsive/](responsive/)). They do what the mobile view of the same ID does (UI-SPEC); what
 changes is where things sit and how they are reached:
 
 - **Navigation**: the top nav (0.9.1) in place of the bottom bar: the app's name, the three tabs,
@@ -831,5 +836,6 @@ changes is where things sit and how they are reached:
 - **Onboarding** (6): the four pages in a card over the Metronome tab.
 
 How tickwave plays in the browser is settled by
-[ADR-0040](../../adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md). Still open: the
-artboard, and whether a wide window should use the space differently in Library and Live mode.
+[ADR-0040](../../adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md). How a view fills
+the window is in [responsive/](responsive/), with the gaps still seen there. Still open: whether a
+wide window should use the space differently in Library and Live mode.

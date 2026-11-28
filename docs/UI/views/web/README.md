@@ -6,9 +6,11 @@ swipe to delete and 7.1 the Android notification, and 1.9 BPM entry, as the web 
 in its field in the bar. How they differ from the mobile views, in
 short, is in [views.md](../views.md) §15; each file's comment says it for its view.
 
-- **Artboard**: 1440 × 900, dark theme. A starting value, to be settled with the web app's ADR.
-- **Narrow windows**: the web app in a narrow window, as on a phone's browser, shows the mobile
-  views. These files are for the wide window only.
+- **Size**: drawn at 1440 × 900, dark theme, and filling the browser window: wide (landscape,
+  1280 px or more) down to 1280 × 640, upright (portrait, or narrower) down to 720 px wide
+  (0.9.3 Responsive). [`../responsive/`](../responsive/) shows every view at every size.
+- **Phones and tablets** do not open the web views: the site sends them to the app's store page
+  or says the web is for computers (ADR-0040 item 9).
 - **Names**: a view keeps the ID and file name it has in `mobile/`: `1-Main.html` here is view 1,
   the Metronome tab, drawn for the web. A view only the web has gets a row of its own in the tree
   of views.md, with — in the mobile mark.
@@ -23,7 +25,7 @@ Each page loads one script, which loads the shared components and then the web's
 <script src="components/components.js"></script>
 ```
 
-Its outer box is the 1440 × 900 view, `#bmiyk`, with `position: relative`. In it:
+Its outer box is the view, `#bmiyk`, the size of the window, with `position: relative`. In it:
 
 - **The top nav** (`<mt-top-nav active="metronome">`, 0.9.1), in place of the bottom bar.
 - **The content**, made of the shared components, laid out for the width:
@@ -48,13 +50,14 @@ In [`components/`](components/), numbered in views.md §0.3, §0.9 and §0.0:
   mobile one, which is not, is in `../mobile/components/`.
 - `0.9.1-Top.nav.js`: the top nav.
 - `0.9.2-Window.js`: the window, with its title, ← back, an action and ×.
+- `0.9.3-Responsive.js`: no drawing: what makes a view fill the window, the bars in two rows when
+  it is upright, and the beat display and the rhythm editor's grid fit to the space.
 - `subcomponents/0.0.19-Close.button.js`: the × of the window.
 
 ## Still to decide, in the web app's ADR
 
-- The artboard, and how the layout grows or shrinks with the window between the phone's width
-  and 1440 px.
-- How tickwave plays in the browser.
+- How tickwave plays in the browser: settled by
+  [ADR-0040](../../../adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md).
 - Whether Library and Live mode should use the width differently, as a setlist panel beside the
   stage in Live mode.
 - The preferences left out of the web, and the texts changed for it (About, Help, Key mapping),

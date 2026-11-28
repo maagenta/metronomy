@@ -1,0 +1,60 @@
+# Responsive
+
+How the web views fill a browser window of any size, and a page that shows them at every size.
+
+Open [`index.html`](index.html) from disk. It has one table per tab (Metronome, Pattern, Windows,
+Library). Each row is a view and each column is a window size. Each cell is the view itself, from
+[`../web/`](../web/), in a frame of that size, scaled down. A change to a view or to a component
+shows here as soon as the page is reloaded; nothing is copied. A click on a cell opens the view at
+full size, and *Fit to screen* scales it down when it is larger than the screen. The address keeps
+what is chosen: `index.html#pattern/upright/20` is the Pattern table, upright sizes only, at 20 %.
+
+- [`sizes.js`](sizes.js): the window sizes, one line each.
+- [`views.js`](views.js): the views of each table, one line each.
+
+## Which views are in the tables
+
+Only the views that change the layout: where things sit, or how much room they take. A view that
+only changes a state (playing, paused, a button lit, a count-in in Pause's place) looks like one
+already listed. The screens under the Menu share its window, so Preferences, Custom sound and Key
+mapping stand for all of them. Small dialogs and menus are left out. A view that comes to change
+the layout gets its line in `views.js`.
+
+## The rules
+
+The CSS and the script that apply them are one component, 0.9.3 Responsive
+([`../web/components/0.9.3-Responsive.js`](../web/components/0.9.3-Responsive.js)), which every web
+view loads with the others. The view's outer box, `#bmiyk`, is the size of the window.
+
+| | Wide | Upright |
+|---|---|---|
+| When | Landscape and at least 1280 px wide | Portrait, or narrower than 1280 px |
+| Smallest size | 1280 × 640; below it, the page scrolls | 720 px wide; below it, the page scrolls |
+| The bar of the Metronome and Pattern tabs (`#mnbar`) | One row. From 1440 px, Play in the middle of the view; below 1440 px it joins the row, between the trainer and the timer, as it would cover Beats/bar there | Two rows. Above, centred: Beats/bar, Clicks/beat, the tempo, Tap tempo. Below: Save, Reset and Volume at the left, the trainer and the timer at the right, Play in the middle under the tab. Below 900 px the gaps of the top row narrow so Tap tempo stays in it |
+| The rhythm editor's bar (`#rgctl`) | One row, as drawn | Two rows. Above: Beats/bar, Play, Clicks/beat. Below: Mixer and Reset at the left, the tempo at the right |
+| The lights (`#stage`) | Their size at 1440 × 900, grown or shrunk with the window | Their size against a window 1280 wide, grown or shrunk with the width |
+| The mini-grid (`#stage`) | Fills the stage: up to 88 % of its width or 70 % of its height, whichever comes first | The same |
+| The rhythm editor's grid (`#pgrid`) | Fills the space above the bar: up to 94 % of its width or 80 % of its height | The same, with the beats split over the number of lines that gives the largest cells: 7 beats as 4 + 3. Each line keeps the beat numbers of the bar |
+| Full screen (`#fsstg`) | The lights (1.15) or the mini-grid (2.4) alone, always in the middle of the window, as large as 92 % of its width (84 % for the lights, as the one sounding grows) or 80 % of its height allow. The lights keep the rows they are drawn in: up to 8 a row | The same |
+| Windows (0.9.2) and the Library column (`#lbcol`) | As drawn | Never closer than 24 px to the sides |
+
+Phones and tablets do not open the web views: the site sends them to the app's store page or says
+the web is for computers (ADR-0040 item 9).
+
+## Known gaps
+
+Seen in the tables, not yet fixed:
+
+- The onboarding card is 880 × 560, wider than an upright window of 720.
+- Live mode (4.5) keeps its stage at 140 % at every size: on a large or tall window it stays
+  small in the middle.
+- On a large monitor, the cells of the mini-grid and the rhythm editor grow without limit; a
+  largest cell size is not chosen yet.
+- With 7 beats over 3 lines the split is 3 + 3 + 1; an even split (3 + 2 + 2) is not done yet.
+- The mockups' rhythm grid draws at most 8 beats; the app has 16.
+
+## Checking a size by hand
+
+A headless browser does not give a page exactly the window size it is asked for, so a screenshot
+of a view alone can come out at another size than it says. A frame does: check sizes through
+`index.html`, or a page that holds the view in an `<iframe>` of that size.

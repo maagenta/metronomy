@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Responsive — Metronomy web views</title>
+<!-- The web views at every window size of sizes.js, one table per tab of views.js. Each cell is the
+     view itself, from ../web/, in a frame of that size, scaled down: a change to a view shows here
+     at once. A click on a cell opens it at full size. The address keeps what is chosen:
+     index.html#pattern/upright/20 is the Pattern table, upright sizes only, at 20 %. -->
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#161615;color:#eee;font:14px/1.45 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:14px 24px;background:#1f1e1d;border-bottom:1px solid #333}
+h1{margin:0;font-size:18px;font-weight:600}
+.group{display:flex;align-items:center;gap:6px}
+.group span{color:#999;margin-right:2px}
+button{font:inherit;color:#ddd;background:#2b2a28;border:1px solid #3a3936;border-radius:16px;padding:4px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:#2b4b5a;border-color:#6bb7d9;color:#fff}
+select{font:inherit;color:#ddd;background:#2b2a28;border:1px solid #3a3936;border-radius:8px;padding:3px 6px}
+main{padding:16px 24px 48px}
+table{border-collapse:separate;border-spacing:16px 0}
+th,td{vertical-align:top;text-align:left;padding:0 0 22px}
+thead th{position:sticky;top:var(--head,58px);z-index:4;background:#161615;padding:8px 0;font-weight:500}
+thead small,.view small{display:block;color:#999;font-weight:400}
+.view{width:170px}
+.view b{font-size:15px}
+.view a{color:#7cc4e4;font-size:12px}
+.cell{position:relative;overflow:hidden;border:2px solid #3a3936;border-radius:6px;background:#282725;cursor:zoom-in}
+.cell:hover{border-color:#6bb7d9}
+.cell iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none}
+#focus{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;background:rgba(0,0,0,.85)}
+#focus.open{display:flex}
+#focus .bar{display:flex;align-items:center;gap:16px;padding:10px 20px;background:#1f1e1d}
+#focus .bar span{flex:1}
+#focus .scroll{flex:1;overflow:auto;padding:20px}
+#focus iframe{display:block;border:0;background:#282725;box-shadow:0 0 0 2px #6bb7d9}
+</style>
+<script src="sizes.js"></script>
+<script src="views.js"></script>
+</head>
+<body>
+<header>
+  <h1>Responsive</h1>
+  <div class="group" id="tabs"></div>
+  <div class="group" id="kinds"><span>Sizes</span></div>
+  <div class="group"><span>Scale</span><select id="scale"></select></div>
+</header>
+<main><table><thead></thead><tbody></tbody></table></main>
+<div id="focus" role="dialog" aria-label="The view at full size">
+  <div class="bar"><span id="focustitle"></span><button id="fit" aria-pressed="false">Fit to screen</button><button id="close">Close (Esc)</button></div>
+  <div class="scroll"><iframe id="focusframe" title="View at full size"></iframe></div>
+</div>
+<script>
+const SIZES = window.RESPONSIVE_SIZES, TABS = window.RESPONSIVE_VIEWS;
+const SCALES = [10, 15, 20, 25, 33, 50];
+const KINDS = [["all", "All"], ["wide", "Wide"], ["upright", "Upright"],
+  ...SIZES.map(s => [`${s.w}x${s.h}`, `${s.w} × ${s.h}`])];
+const state = { tab: TABS[0].id, kind: "all", scale: 20 };
+
+function readHash() {
+  const [tab, kind, scale] = location.hash.slice(1).split("/");
+  if (TABS.some(t => t.id === tab)) state.tab = tab;
+  if (KINDS.some(k => k[0] === kind)) state.kind = kind;
+  if (SCALES.includes(Number(scale))) state.scale = Number(scale);
+}
+function writeHash() { history.replaceState(null, "", `#${state.tab}/${state.kind}/${state.scale}`); }
+
+function sizesShown() {
+  if (state.kind === "all") return SIZES;
+  if (state.kind === "wide" || state.kind === "upright") return SIZES.filter(s => s.kind === state.kind);
+  return SIZES.filter(s => `${s.w}x${s.h}` === state.kind);
+}
+
+function controls() {
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = TABS.map(t => `<button data-tab="${t.id}" aria-pressed="${t.id === state.tab}">${t.name}</button>`).join("");
+  const kinds = document.getElementById("kinds");
+  kinds.innerHTML = `<span>Sizes</span>` + KINDS.map(([id, label]) => `<button data-kind="${id}" aria-pressed="${id === state.kind}">${label}</button>`).join("");
+  const scale = document.getElementById("scale");
+  scale.innerHTML = SCALES.map(s => `<option value="${s}"${s === state.scale ? " selected" : ""}>${s} %</option>`).join("");
+}
+
+function table() {
+  const sizes = sizesShown(), k = state.scale / 100;
+  const tab = TABS.find(t => t.id === state.tab);
+  document.querySelector("thead").innerHTML = `<tr><th></th>${sizes.map(s =>
+    `<th>${s.w} × ${s.h}<small>${s.kind === "wide" ? "Wide" : "Upright"} · ${s.note}</small></th>`).join("")}</tr>`;
+  document.querySelector("tbody").innerHTML = tab.views.map(v => `<tr>
+    <td class="view"><b>${v.id}</b> ${v.name}<small>${v.file}</small><a href="../web/${v.file}" target="_blank">Open the file</a></td>
+    ${sizes.map(s => `<td><div class="cell" data-file="${v.file}" data-w="${s.w}" data-h="${s.h}" data-name="${v.id} ${v.name}"
+      style="width:${Math.round(s.w * k)}px;height:${Math.round(s.h * k)}px" title="${v.id} at ${s.w} × ${s.h}: click to open at full size">
+      <iframe loading="lazy" src="../web/${v.file}" width="${s.w}" height="${s.h}" style="transform:scale(${k})" tabindex="-1" title="${v.id} at ${s.w} × ${s.h}"></iframe>
+    </div></td>`).join("")}</tr>`).join("");
+  document.documentElement.style.setProperty("--head", `${document.querySelector("header").offsetHeight}px`);
+}
+
+function render() { controls(); table(); writeHash(); }
+
+document.addEventListener("click", e => {
+  const tab = e.target.closest("[data-tab]"), kind = e.target.closest("[data-kind]"), cell = e.target.closest(".cell");
+  if (tab) { state.tab = tab.dataset.tab; render(); }
+  else if (kind) { state.kind = kind.dataset.kind; render(); }
+  else if (cell) openFocus(cell.dataset);
+});
+document.getElementById("scale").addEventListener("change", e => { state.scale = Number(e.target.value); render(); });
+
+// The view at full size, in a frame of exactly the window size of its column; Fit to screen
+// scales it down when it is larger than the screen.
+const focus = document.getElementById("focus"), frame = document.getElementById("focusframe"), fit = document.getElementById("fit");
+let current = null;
+function placeFocus() {
+  const { w, h } = current;
+  const box = focus.querySelector(".scroll");
+  const k = fit.getAttribute("aria-pressed") === "true" ? Math.min(1, (box.clientWidth - 40) / w, (box.clientHeight - 40) / h) : 1;
+  frame.width = w; frame.height = h;
+  frame.style.transform = `scale(${k})`; frame.style.transformOrigin = "0 0";
+  frame.style.marginBottom = `${h * (k - 1)}px`; frame.style.marginRight = `${w * (k - 1)}px`;
+}
+function openFocus(d) {
+  current = { w: Number(d.w), h: Number(d.h) };
+  document.getElementById("focustitle").textContent = `${d.name} · ${d.w} × ${d.h} · ${d.file}`;
+  frame.src = `../web/${d.file}`;
+  focus.classList.add("open");
+  placeFocus();
+}
+function closeFocus() { focus.classList.remove("open"); frame.src = "about:blank"; }
+fit.addEventListener("click", () => { fit.setAttribute("aria-pressed", fit.getAttribute("aria-pressed") !== "true"); placeFocus(); });
+document.getElementById("close").addEventListener("click", closeFocus);
+addEventListener("keydown", e => { if (e.key === "Escape" && focus.classList.contains("open")) closeFocus(); });
+addEventListener("resize", () => { if (focus.classList.contains("open")) placeFocus(); });
+addEventListener("hashchange", () => { readHash(); render(); });
+
+readHash();
+render();
+</script>
+</body>
+</html>

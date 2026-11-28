@@ -15,6 +15,7 @@
     "0.3.5-BPM.strip.js",
     "0.9.1-Top.nav.js",
     "0.9.2-Window.js",
+    "0.9.3-Responsive.js",
   ];
   const base = document.currentScript.src;
   for (const file of files) {
