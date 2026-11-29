@@ -52,7 +52,8 @@ button{font-family:inherit;cursor:pointer}
   const groups = [
     { name: "My sounds", own: true, files: ["mi-clave.ogg", "cencerro.ogg", "golpe-mesa.ogg"] },
     { name: "Metronome", files: [
-      "000_Clave(L).wav", "001_wittner.wav", "002_Cow Bell(L).wav", "003_templeblock_hi.wav",
+      "000_Woodblock.ogg", "001_Clave(L).wav", "002_wittner.wav", "003_Cow Bell(L).wav",
+      "004_templeblock_hi.wav", "005_Marimba.ogg", "006_Beep.ogg", "007_Ping.ogg", "008_Knock.ogg",
     ] },
     { name: "Drum kit", files: [
       "000_Sticks(L).ogg", "001_Clap(L).ogg", "002_Rim Tap(L).ogg", "003_Cow Bell(L).ogg",
@@ -76,10 +77,10 @@ button{font-family:inherit;cursor:pointer}
     return s[0].toUpperCase() + s.slice(1);
   };
   // How long each sound lasts, in ms. The built-in ones are the real lengths of the files in
-  // sound_for_tickwave (C4), in the order of the lists above; My sounds are examples. The app takes
+  // tickwave/sounds (C4), in the order of the lists above; My sounds are examples. The app takes
   // the length from the decoded sound (ADR-0029).
   const builtInMs = [
-    363, 96, 210, 363,
+    300, 363, 96, 210, 363, 800, 65, 900, 180,
     182, 229, 741, 260, 333, 468, 1000, 1000, 1000, 283, 722, 1000, 920, 475, 1000, 275, 369, 251,
     282, 361, 652, 785, 1000, 800, 665, 622, 607, 311, 847, 417, 121, 465, 88, 1000, 511, 221,
     372, 179, 902, 355, 351, 380, 235, 303, 462,
@@ -94,8 +95,8 @@ button{font-family:inherit;cursor:pointer}
   // 0 means uncut. The defaults: every role at C4 and uncut (ADR-0030).
   const C4 = 261.6256;
   const roles = [
-    { key: "accent", label: "Accent", sound: "000_Clave(L).wav", value: C4, length: 0, color: "#f07a12", play: "Play the accent" },
-    { key: "beat", label: "Beat", sound: "001_wittner.wav", value: C4, length: 0, color: "#e3cf1a", play: "Play the beat" },
+    { key: "accent", label: "Accent", sound: "000_Woodblock.ogg", value: C4, length: 0, color: "#f07a12", play: "Play the accent" },
+    { key: "beat", label: "Beat", sound: "002_wittner.wav", value: C4, length: 0, color: "#e3cf1a", play: "Play the beat" },
     { key: "subdivision", label: "Subdivision", sound: "013_Hi-Hat Closed(L).ogg", value: C4, length: 0, color: "#4cc38a", play: "Play the subdivision" },
   ];
   if (location.hash === "#edited") {

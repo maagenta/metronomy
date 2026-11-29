@@ -54,10 +54,10 @@ is. Most percussion has no clear note at all.
    click. A sound shorter than the length ends on its own.
 
 4. **The list has three groups**, in this order: **My sounds** (the user's own), **Metronome** and
-   **Drum kit** (built in). The built-in sounds, 4 and 45, are the ones the owner listed and
+   **Drum kit** (built in). The built-in sounds, 9 and 45, are the ones the owner listed and
    views 5.2.2 shows. They ship as mono Ogg Vorbis in the app's assets, like the sound sets
    (ADR-0026); the Metronome group was supplied as WAV and is encoded to Ogg Vorbis once. The
-   defaults are Clave for the accent and Wittner for the beat, from Metronome, and Hi-Hat
+   defaults are Woodblock for the accent and Wittner for the beat, from Metronome, and Hi-Hat
    Closed for the subdivision, from Drum kit.
 
    *Changed on 2026-11-29: the groups had 9 and 44 sounds. The owner took Std Snr 1, Std Kick,
@@ -65,6 +65,12 @@ is. Most percussion has no clear note at all.
    already had its own recording of each but Hi-Hat Foot, which moved to it as 034, after the
    808 hats. The default subdivision is now the Drum kit's Hi-Hat Closed. Clave ff
    was renamed Clave, with the id `metronome.clave`.*
+
+   *Changed again on 2026-11-29: Metronome had 4 sounds. The owner added five made from scratch
+   by `tickwave/sounds/generar.py`, with no recording: Woodblock, which goes first, then the
+   four before (Clave, Wittner, Cow Bell, Templeblock hi), then Marimba, Beep, Ping and Knock.
+   They are tuned to C4 like the rest. The ids do not change with the order, which is only the
+   files' number. Woodblock is also the accent's default now, in place of Clave.*
 
 5. **Choosing a sound.** A tap on a role's sound opens a sheet with the three groups. A tap on a
    sound chooses it and plays it with that role's pitch and the length, as the run will play it.

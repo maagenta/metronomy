@@ -84,6 +84,9 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
    exactly as recorded and whole, and Signalsmith does not run until a pitch is moved. The roles
    are told apart by their timbre.
 
+   *Changed on 2026-11-29: the accent's default is now Woodblock, 300 ms, in place of Clave
+   ([ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md) item 4).*
+
 7. **The end of the length slider is the sound's own length**, as recorded: the pitch no longer
    moves it. The Wittner reads `96 ms (uncut)` at any pitch. `kMaxLengthMs` becomes 2 000, the
    longest sound allowed (ADR-0027 item 7); a length longer than the sound still plays it whole.
