@@ -404,4 +404,5 @@ Three consequences, all of which must be handled:
 - `click` for an audible event, `beat` for a pulse. A function called `onBeat` must not fire
   on subdivisions.
 - `gain` is linear 0..1+; `volume` is the user-facing 0–150 % control. Convert at the boundary.
-- Anything named `*Config`, and the `Pattern`, is immutable and safe to publish to the audio thread.
+- Anything named `*Config`, and the `Pattern`, is immutable. Nothing the app holds is shared with
+  the audio thread: tickwave copies what its setters are given (ENGINE.md §3).

@@ -27,7 +27,9 @@ module shows JavaScript only functions that take numbers, and a block of memory.
 reaches tickwave through a thin layer of C functions, each a line or two that calls tickwave:
 
 ```cpp
-extern "C" void tw_set_tempo(tw_metronome* m, double bpm) { m->setTempo(Tempo{bpm}); }
+extern "C" int tw_set_tempo(tw_metronome* m, double bpm) {
+    return m->setTempo(std::llround(bpm * 1e6)) ? 0 : 1;  // tickwave counts in micro-BPM; 1: out of range
+}
 ```
 
 ```swift

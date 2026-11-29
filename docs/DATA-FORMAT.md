@@ -101,7 +101,7 @@ sound.
 | [`sound_set`](PREFERENCES.md#sound-set) | string | a built-in sound set id (`SN-1`), `custom`, or one of My sets, `set.` and its UUID (§3.3) | `woodblock` |
 | [`custom_accent_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.clave_ff` |
 | [`custom_beat_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.wittner` |
-| [`custom_subdivision_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.hi_hat_closed` |
+| [`custom_subdivision_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `drums.hi_hat_closed` |
 | [`custom_accent_hz`](PREFERENCES.md#custom-sound) | float | 32.7032 – 2 093.0048 (C1 – C7) | 261.6256 (C4: as recorded) |
 | [`custom_beat_hz`](PREFERENCES.md#custom-sound) | float | as `custom_accent_hz` | 261.6256 |
 | [`custom_subdivision_hz`](PREFERENCES.md#custom-sound) | float | as `custom_accent_hz` | 261.6256 |

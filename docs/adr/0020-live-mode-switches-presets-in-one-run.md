@@ -13,6 +13,8 @@
 - **Revised:** 2026-11-25 — `cancelPending()` joins `startPreset` (item 6), and the pause between
   items of live mode is made by the app, with the engine stopped (item 10). The engine learns
   nothing about the pause.
+- **Amended by:** [ADR-0028](0028-sound-reaches-tickwave-decoded.md): `setSound()` takes a
+  `SoundSet`, not the `ClickConfig` of the sketch below; nothing else here changes.
 - **Supersedes:** in [ENGINE.md](../ENGINE.md), the setlist time "kept by live mode, not by the engine"
   (§9) and the stop between the presets of a setlist (§10).
 - **Builds on:** [ADR-0006](0006-immutable-config-snapshots.md) (one snapshot),

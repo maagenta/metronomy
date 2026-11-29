@@ -45,8 +45,6 @@ button{font-family:inherit;cursor:pointer}
     { name: "My sounds", own: true, files: ["mi-clave.ogg", "cencerro.ogg", "golpe-mesa.ogg"] },
     { name: "Metronome", files: [
       "000_Clave ff(L).wav", "001_wittner.wav", "002_Cow Bell(L).wav", "003_templeblock_hi.wav",
-      "004_Std Snr 1(L).wav", "005_Std Kick(L).wav", "006_Hi-Hat Closed(L).wav",
-      "007_Hi-Hat Foot(L).wav", "008_Hi-Hat Half-Open(L).wav",
     ] },
     { name: "Drum kit", files: [
       "000_Sticks(L).ogg", "001_Clap(L).ogg", "002_Rim Tap(L).ogg", "003_Cow Bell(L).ogg",
@@ -58,10 +56,10 @@ button{font-family:inherit;cursor:pointer}
       "021_Power Snare 1(L).ogg", "022_Tom Low(L).ogg", "023_Tom Med(L).ogg", "024_Tom Hi(L).ogg",
       "025_Power Bass Drum 2(L.ogg", "026_Electronic Snr 1(L).ogg", "027_Elec Kick2(L).ogg",
       "028_ElectTom(L).ogg", "029_808 Kick 2.ogg", "030_808 Snare 1.ogg", "031_808 Clap.ogg",
-      "032_808 Closed Hat.ogg", "033_808 Open Hat.ogg", "034_808 Tom 3.ogg", "035_808 Tom 4.ogg",
-      "036_808 Tom 6.ogg", "037_808 Ride.ogg", "038_808 Cowbell.ogg", "039_Snr 2-1(L).ogg",
-      "040_Std Kick 7(L).ogg", "041_Std Kick 5(L).ogg", "042_Brush Snr 1(L).ogg",
-      "043_Brush Snr 2(L).ogg",
+      "032_808 Closed Hat.ogg", "033_808 Open Hat.ogg", "034_Hi-Hat Foot(L).ogg",
+      "035_808 Tom 3.ogg", "036_808 Tom 4.ogg", "037_808 Tom 6.ogg", "038_808 Ride.ogg",
+      "039_808 Cowbell.ogg", "040_Snr 2-1(L).ogg", "041_Std Kick 7(L).ogg",
+      "042_Std Kick 5(L).ogg", "043_Brush Snr 1(L).ogg", "044_Brush Snr 2(L).ogg",
     ] },
   ];
   const nameOf = (file, own) => {
@@ -73,10 +71,10 @@ button{font-family:inherit;cursor:pointer}
   // sound_for_tickwave (C4), in the order of the lists above; My sounds are examples. The app takes
   // the length from the decoded sound (ADR-0029).
   const builtInMs = [
-    363, 96, 210, 363, 468, 283, 711, 511, 1000,
+    363, 96, 210, 363,
     182, 229, 741, 260, 333, 468, 1000, 1000, 1000, 283, 722, 1000, 920, 475, 1000, 275, 369, 251,
-    282, 361, 652, 785, 1000, 800, 665, 622, 607, 311, 847, 417, 121, 465, 88, 1000, 221, 372, 179,
-    902, 355, 351, 380, 235, 303, 462,
+    282, 361, 652, 785, 1000, 800, 665, 622, 607, 311, 847, 417, 121, 465, 88, 1000, 511, 221,
+    372, 179, 902, 355, 351, 380, 235, 303, 462,
   ];
   const myMs = [420, 655, 180];
   const sounds = groups.flatMap(g => g.files.map(file => ({ file, name: nameOf(file, g.own), group: g.name })));
@@ -90,7 +88,7 @@ button{font-family:inherit;cursor:pointer}
   const roles = [
     { key: "accent", label: "Accent", sound: "000_Clave ff(L).wav", value: C4, length: 0, color: "#f07a12", play: "Play the accent" },
     { key: "beat", label: "Beat", sound: "001_wittner.wav", value: C4, length: 0, color: "#e3cf1a", play: "Play the beat" },
-    { key: "subdivision", label: "Subdivision", sound: "006_Hi-Hat Closed(L).wav", value: C4, length: 0, color: "#4cc38a", play: "Play the subdivision" },
+    { key: "subdivision", label: "Subdivision", sound: "013_Hi-Hat Closed(L).ogg", value: C4, length: 0, color: "#4cc38a", play: "Play the subdivision" },
   ];
   if (location.hash === "#edited") {
     roles[0].value = 2 * C4;   // the accent an octave up: C5, and still as long

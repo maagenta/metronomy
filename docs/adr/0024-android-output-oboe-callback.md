@@ -47,7 +47,8 @@ allows. Oboe recommends the callback for low latency.
    back to shared when exclusive is refused), float samples, stereo, usage media and content type
    music. At `play()` the sample rate is left unset, so the stream opens at the device's native
    rate (a stream reopened mid-run asks for the run's rate instead, item 7); the
-   output reads it and the app passes it to tickwave in `ClickConfig::sampleRate` before `play()`.
+   output reads it and the app passes it to tickwave in `SoundSet::sampleRate`, with `setSound()`,
+   before `play()` ([ADR-0028](0028-sound-reaches-tickwave-decoded.md)).
    The frames per callback are left unset, so Oboe calls once per burst; their number can vary from
    call to call, and `render()` takes any size.
 

@@ -142,8 +142,10 @@ engine, no audio and no screen. iOS and the web test the same rows in their own 
 
 ## 3. L1 — offline render
 
-`OfflineSink` calls `render()` block after block, as fast as it can, into a growable buffer, so the real `renderBlock` runs
-deterministically with no hardware.
+tickwave's tests call `render()` block after block, as fast as they can, into a growable buffer
+(`renderAll` in `tickwave/tests/TestSupport.hpp`), so the real render loop runs deterministically
+with no hardware. The app's `OfflineSink` does the same through the output's interface (ENGINE.md
+§2).
 
 ```kotlin
 @Test fun `onsets land within one sample of their exact frames at 137 bpm`() {

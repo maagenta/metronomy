@@ -77,9 +77,11 @@ public:
 };
 ```
 
-Two implementations: the Android sink, `OboeSink` (production, §6,
-[ADR-0024](adr/0024-android-output-oboe-callback.md)), and `OfflineSink` (tests — calls `render()`
-block after block, as fast as it can, and keeps the buffer for analysis).
+Two implementations, both the app's: the Android sink, `OboeSink` (production, §6,
+[ADR-0024](adr/0024-android-output-oboe-callback.md)), and `OfflineSink`, which calls `render()`
+block after block, as fast as it can, and keeps the buffer: for exporting a pattern as audio
+(`SN-7`, §11) and for the app's own tests of the output. tickwave's tests need no sink: they call
+`render()` the same way themselves (`tickwave/tests/TestSupport.hpp`).
 
 ### Three parts
 

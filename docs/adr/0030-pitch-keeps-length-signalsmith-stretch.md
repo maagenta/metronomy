@@ -80,7 +80,7 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
    notch catches only when the knob is let go, not while it moves.
 
 6. **Custom starts at C4, uncut.** Each role's default pitch is `kC4Hz` and its default length
-   is 0. The three default sounds (Clave ff, 363 ms; Wittner, 96 ms; Hi-Hat Closed, 711 ms) play
+   is 0. The three default sounds (Clave ff, 363 ms; Wittner, 96 ms; Hi-Hat Closed, 475 ms) play
    exactly as recorded and whole, and Signalsmith does not run until a pitch is moved. The roles
    are told apart by their timbre.
 
@@ -104,8 +104,10 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
   when). Not yet measured on a device.
 - Signalsmith can also change a sound's tempo. tickwave does not use that; changing how long a
   sound lasts by stretching it stays out of scope (ENGINE §11).
-- **Uncut defaults overlap at fast tempos.** The Hi-Hat Closed lasts 711 ms: as the subdivision at
-  16 clicks a second it holds about 11 of the 16 voices (ENGINE §5, ADR-0029).
+- **Uncut defaults overlap at fast tempos.** The Hi-Hat Closed lasts 475 ms: as the subdivision at
+  16 clicks a second it holds about 8 of the 16 voices (ENGINE §5, ADR-0029). *Until 2026-11-29
+  the default was the Metronome group's Hi-Hat Closed, 711 ms and about 11 voices (ADR-0027
+  item 4).*
 - A new preview cuts the one still sounding (ADR-0023 item 4); an uncut preview can last up to
   2 s.
 - Implemented in tickwave on 2026-11-28: `shiftPitch` runs from C1 to C7, and `setSound()`

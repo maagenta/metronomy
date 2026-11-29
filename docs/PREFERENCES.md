@@ -114,10 +114,10 @@ each role, the sound it plays, with a ▶ beside it, and under it a pitch slider
 - The values are kept while another set is in use; choosing Custom again brings them back.
 - A sound that is missing — deleted from My sounds, or not brought back by a restore — plays as
   its role's default sound, in Custom and in My sets alike.
-- **Why these defaults:** three different timbres from the Metronome group — Clave ff, Wittner and
-  Hi-Hat Closed — so the roles can be told apart before the pitch or the mixer is touched. Every
-  pitch is C4 and every length uncut, so each sound plays exactly as recorded and whole, with
-  nothing processed.
+- **Why these defaults:** three different timbres — Clave ff and Wittner from the Metronome
+  group, Hi-Hat Closed from the Drum kit — so the roles can be told apart before the pitch or the
+  mixer is touched. Every pitch is C4 and every length uncut, so each sound plays exactly as
+  recorded and whole, with nothing processed.
 
 ### My sounds
 
