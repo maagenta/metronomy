@@ -52,8 +52,11 @@ screen of its own, opened by the Sound set row of Preferences, in two groups (UI
 - Chooses the timbre of the three sounds every click is made of — accent, beat and subdivision —
   in every mode and for every preset. Each set has exactly those three, told apart by pitch or
   timbre and not only by volume, because in advanced mode any of them can sound anywhere.
-- The built-in sets ship as Ogg Vorbis files rendered by a script in the repository and decoded
-  at load ([ENGINE.md §5](ENGINE.md), [ADR-0026](adr/0026-sound-sets-ogg-vorbis.md)).
+- **The built-in sets** are one per sound of Custom sound's Metronome group, in its order:
+  **Knock**, Woodblock, Marimba, Beep and Ping. Each is its sound at three pitches: the accent a
+  fifth up (G4), the beat as it is (C4) and the subdivision a fourth down (G3), so the roles are
+  told apart by pitch. A set has no files of its own; it is prepared as Custom sound is
+  ([ENGINE.md §5](ENGINE.md), [ADR-0047](adr/0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md)).
 - The list has two groups: **Built in**, the sets that ship with the app, and **My sets**, the
   ones the user saved from Custom sound, in the order they were saved
   ([ADR-0032](adr/0032-custom-sound-saved-as-sets.md)). It ends with **Custom**, which plays the
@@ -70,7 +73,8 @@ screen of its own, opened by the Sound set row of Preferences, in two groups (UI
   ([ENGINE.md §8](ENGINE.md), [ADR-0018](adr/0018-sound-changes-at-next-start.md)).
 - An unknown id in storage — a set removed in a later version, or one of My sets that is gone —
   falls back to the default.
-- **Why this default:** a short, dry sound that is easy to hear against most instruments.
+- **Why this default:** Knock, as the owner chose: a soft, short sound, the same one Custom sound
+  starts with.
 
 ### Custom sound
 
@@ -90,8 +94,8 @@ each role, the sound it plays, with a ▶ beside it, and under it a pitch slider
   as that role will; the sheet stays open to try others, and a tap outside closes it. My sounds
   ends with a row that opens the My sounds screen.
 - **The pitch.** Every sound is treated as C4 (261.63 Hz): at C4 it plays as recorded, untouched.
-  Any other pitch moves it up or down and **keeps its length**: the Wittner at C5 sounds an
-  octave higher and still lasts 96 ms. The slider runs from C1 to C7 (33 to 2 093 Hz), three
+  Any other pitch moves it up or down and **keeps its length**: the Knock at C5 sounds an
+  octave higher and still lasts 180 ms. The slider runs from C1 to C7 (33 to 2 093 Hz), three
   octaves each way, with every octave the same width and C4 in the middle. The value shows the
   nearest note in parentheses, `523 Hz (C5)`, and so do the ends of the range. For a sound with no
   note, such as a hi-hat, C4 just means "as recorded".
@@ -114,10 +118,10 @@ each role, the sound it plays, with a ▶ beside it, and under it a pitch slider
 - The values are kept while another set is in use; choosing Custom again brings them back.
 - A sound that is missing — deleted from My sounds, or not brought back by a restore — plays as
   its role's default sound, in Custom and in My sets alike.
-- **Why these defaults:** three different timbres — Woodblock and Wittner from the Metronome
-  group, Hi-Hat Closed from the Drum kit — so the roles can be told apart before the pitch or the
-  mixer is touched. Every pitch is C4 and every length uncut, so each sound plays exactly as
-  recorded and whole, with nothing processed.
+- **Why these defaults:** Knock in all three roles, as the owner chose: a soft, short sound to
+  start from. Every pitch is C4 and every length uncut, so it plays exactly as made and whole,
+  with nothing processed. The three roles sound alike until a pitch is moved or another sound
+  chosen; the built-in sets are the ones told apart from the start.
 
 ### My sounds
 

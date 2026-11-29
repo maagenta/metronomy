@@ -54,11 +54,10 @@ is. Most percussion has no clear note at all.
    click. A sound shorter than the length ends on its own.
 
 4. **The list has three groups**, in this order: **My sounds** (the user's own), **Metronome** and
-   **Drum kit** (built in). The built-in sounds, 9 and 45, are the ones the owner listed and
-   views 5.2.2 shows. They ship as mono Ogg Vorbis in the app's assets, like the sound sets
-   (ADR-0026); the Metronome group was supplied as WAV and is encoded to Ogg Vorbis once. The
-   defaults are Woodblock for the accent and Wittner for the beat, from Metronome, and Hi-Hat
-   Closed for the subdivision, from Drum kit.
+   **Drum kit** (built in). The built-in sounds, 5 and 45, are the ones the owner listed and
+   views 5.2.2 shows. They ship as mono Ogg Vorbis in the app's assets
+   (ADR-0026); the Metronome group is made by `tickwave/sounds/generar.py`. The default is Knock,
+   from Metronome, in all three roles.
 
    *Changed on 2026-11-29: the groups had 9 and 44 sounds. The owner took Std Snr 1, Std Kick,
    Hi-Hat Closed, Hi-Hat Foot and Hi-Hat Half-Open out of Metronome, as drum sounds. The Drum kit
@@ -71,6 +70,12 @@ is. Most percussion has no clear note at all.
    four before (Clave, Wittner, Cow Bell, Templeblock hi), then Marimba, Beep, Ping and Knock.
    They are tuned to C4 like the rest. The ids do not change with the order, which is only the
    files' number. Woodblock is also the accent's default now, in place of Clave.*
+
+   *Changed by [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md) on 2026-11-29: Metronome had 9 sounds. The four recordings,
+   Clave, Wittner, Cow Bell and Templeblock hi, are removed, as they appear to come from another
+   app. Metronome keeps the five made by `generar.py`, numbered 000 to 004: Knock, Woodblock,
+   Marimba, Beep and Ping. The defaults are Knock in all three roles, in place of Woodblock,
+   Wittner and Hi-Hat Closed.*
 
 5. **Choosing a sound.** A tap on a role's sound opens a sheet with the three groups. A tap on a
    sound chooses it and plays it with that role's pitch and the length, as the run will play it.

@@ -40,8 +40,9 @@ chose instead to keep them and let a Custom setup be saved as a set.
    empty or taken cannot be saved: the field says why and Save, or Rename, is greyed out. The
    dialog starts with "Set" and the first number no set has yet, selected so that typing replaces
    it. A built-in set's name may be reused, as the groups tell them apart.
-6. **Deleting the set in use selects the default set** (`woodblock`), in the same write. Undo
-   brings both back.
+6. **Deleting the set in use selects the default set** (`knock`, since
+   [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md); `woodblock` before),
+   in the same write. Undo brings both back.
 7. **Deleting one of My sounds** sends to its default sound every role that used it: the roles of
    Custom, as before, and the roles of My sets. One DataStore write, and Undo writes all of them
    back.

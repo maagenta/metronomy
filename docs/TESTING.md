@@ -161,10 +161,11 @@ Also at this level:
 
 - **First beat is never clipped** — assert a non-zero sample within the attack window of
   frame 0
-- **Sound assets**: every sound set's Ogg Vorbis file, decoded with `decodeOgg` as the app does
-  (ADR-0026), is mono, at 44.1 or 48 kHz, exactly as long as the script rendered it, starts on its
-  first sample with no leading silence, ends near zero and peaks within the agreed range — so a
-  regenerated, re-encoded or cut file cannot shift the timing unnoticed. The test checks the
+- **Sound assets**: every Metronome sound, which the built-in sound sets also use (ADR-0047),
+  decoded with `decodeOgg` as the app does (ADR-0026), is mono, at 44.1 kHz, exactly as long as
+  `tickwave/sounds/generar.py` made it, starts on its first sample with no leading silence, ends
+  near zero and peaks within the agreed range — so a regenerated, re-encoded or cut file cannot
+  shift the timing unnoticed. The test checks the
   decoded sound, not the file, because lossy coding can move what plays
 - **Custom sound's built-in sounds** (ADR-0027): every one decodes with `decodeOgg`, is mono,
   lasts at most 2 seconds and starts with no leading silence, so a re-encoded file cannot shift the

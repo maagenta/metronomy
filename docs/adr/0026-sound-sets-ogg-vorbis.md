@@ -1,6 +1,7 @@
 # ADR-0026 — Built-in sound sets ship as Ogg Vorbis, decoded at load with stb_vorbis
 
-- **Status:** Accepted
+- **Status:** Accepted; item 1 superseded by [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md): a set has no files of its
+  own, it is a Metronome sound at three pitches. Items 2 to 4 still hold
 - **Date:** 2026-11-13
 - **Platform:** Common
 - **Supersedes:** "WAV files" as the format of the built-in sound sets, in

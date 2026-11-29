@@ -85,7 +85,9 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
    are told apart by their timbre.
 
    *Changed on 2026-11-29: the accent's default is now Woodblock, 300 ms, in place of Clave
-   ([ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md) item 4).*
+   ([ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md) item 4). Changed again by
+   [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md): the default is Knock, 180 ms, in all three roles, so at
+   their defaults the roles sound alike until a pitch is moved or another sound chosen.*
 
 7. **The end of the length slider is the sound's own length**, as recorded: the pitch no longer
    moves it. The Wittner reads `96 ms (uncut)` at any pitch. `kMaxLengthMs` becomes 2 000, the
@@ -101,7 +103,9 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
 - **The attack stays in place.** In tickwave's test, a click taken three octaves up moves its
   onset by 0.38 ms; the test allows 2 ms.
 - **Artifacts grow with the shift**, which is why the range stops at three octaves. A sound at C4
-  is never processed, so the sound sets and the defaults are not affected at all.
+  is never processed, so the sound sets and the defaults are not affected at all. *Since
+  [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md), a built-in set is its sound at three pitches: its accent and
+  its subdivision are shifted, a fifth up and a fourth down; its beat is not.*
 - `shiftPitch` allocates and takes a few milliseconds per sound, so it runs only where loading
   happens, never on the audio thread ([ADR-0031](0031-sound-loaded-and-prepared-ahead.md) says
   when). Not yet measured on a device.
@@ -110,7 +114,8 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
 - **Uncut defaults overlap at fast tempos.** The Hi-Hat Closed lasts 475 ms: as the subdivision at
   16 clicks a second it holds about 8 of the 16 voices (ENGINE §5, ADR-0029). *Until 2026-11-29
   the default was the Metronome group's Hi-Hat Closed, 711 ms and about 11 voices (ADR-0027
-  item 4).*
+  item 4). Since [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md) the
+  default subdivision is Knock, 180 ms.*
 - A new preview cuts the one still sounding (ADR-0023 item 4); an uncut preview can last up to
   2 s.
 - Implemented in tickwave on 2026-11-28: `shiftPitch` runs from C1 to C7, and `setSound()`

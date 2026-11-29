@@ -12,7 +12,7 @@ has its own document: [METRONOMY-FILE.md](METRONOMY-FILE.md).
 | Presets, setlists | **Room** (SQLite) | relational, referenced by id, needs transactions |
 | App preferences — [PREFERENCES.md](PREFERENCES.md) | **DataStore (Proto)** | small, typed, no relations |
 | Current state: what a preset saves (tempo, metre, accents, mode, count-in, timer, tempo trainer), the patterns of **both** modes, plus tempo %, volume, mute and mixer | **DataStore** | must survive process death and restore exactly (`DP-6`); switching modes loses neither pattern (DOMAIN.md §6) |
-| Sound sets: three Ogg Vorbis files each | assets, decoded into memory at load | not user data; rendered by our own script (ENGINE.md §5, ADR-0026) |
+| Built-in sounds: Ogg Vorbis files, the Metronome and Drum kit groups | assets, decoded into memory at load | not user data; the built-in sound sets use the Metronome ones and have no files of their own (ENGINE.md §5, [ADR-0047](adr/0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md)) |
 | Custom sound's built-in sounds: one Ogg Vorbis file each, in two groups (Metronome, Drum kit) | assets, decoded into memory at load when chosen | not user data; each with its `ASSETS.md` row (ADR-0027) |
 | My sounds: the user's own Ogg Vorbis files | app-private files, `filesDir/sounds/<uuid>.ogg`, listed in DataStore (`my_sounds`, §3.2) | user data, added by the user; carried by backup (§5), never by `.metronomy` files |
 | My sets: Custom sound saved under a name | DataStore (`my_sets`, §3.3) | user data, a few values each; carried by backup (§5), never by `.metronomy` files (ADR-0032) |
@@ -98,10 +98,10 @@ sound.
 | Key | Type | Allowed values | Default |
 |---|---|---|---|
 | **Sound** | | | |
-| [`sound_set`](PREFERENCES.md#sound-set) | string | a built-in sound set id (`SN-1`), `custom`, or one of My sets, `set.` and its UUID (§3.3) | `woodblock` |
-| [`custom_accent_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.woodblock` |
-| [`custom_beat_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.wittner` |
-| [`custom_subdivision_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `drums.hi_hat_closed` |
+| [`sound_set`](PREFERENCES.md#sound-set) | string | a built-in sound set id (`SN-1`: `knock`, `woodblock`, `marimba`, `beep`, `ping`), `custom`, or one of My sets, `set.` and its UUID (§3.3) | `knock` |
+| [`custom_accent_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.knock` |
+| [`custom_beat_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.knock` |
+| [`custom_subdivision_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.knock` |
 | [`custom_accent_hz`](PREFERENCES.md#custom-sound) | float | 32.7032 – 2 093.0048 (C1 – C7) | 261.6256 (C4: as recorded) |
 | [`custom_beat_hz`](PREFERENCES.md#custom-sound) | float | as `custom_accent_hz` | 261.6256 |
 | [`custom_subdivision_hz`](PREFERENCES.md#custom-sound) | float | as `custom_accent_hz` | 261.6256 |
@@ -189,7 +189,7 @@ What [PREFERENCES *My sounds*](PREFERENCES.md#my-sounds) adds, and the ids Custo
 ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)).
 
 **Sound ids.** A built-in sound is its group and its name, in lower case with spaces and dashes
-as `_`: `metronome.clave`, `drums.808_kick_2`. One of My sounds is `user.` and a UUID:
+as `_`: `metronome.woodblock`, `drums.808_kick_2`. One of My sounds is `user.` and a UUID:
 `user.3f2a…`. `custom_*_sound` stores the id, not the name, and a built-in id never changes once
 shipped, even if the name shown does.
 

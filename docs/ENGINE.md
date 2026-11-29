@@ -372,10 +372,12 @@ run, in one of its lengths. Once decoded it is a plain float array, so the file 
 latency and costs nothing while playing. Played as is: nothing changes its pitch or its length
 on the audio thread. The sound comes from one of two places:
 
-- **A built-in sound set** (`SN-1`). The sets ship as mono Ogg Vorbis files rendered offline by a
-  script in the repository, at 44.1 and 48 kHz ([ADR-0026](adr/0026-sound-sets-ogg-vorbis.md));
-  the file for the device's rate is decoded once, at load, by `tickwave_ogg` (stb_vorbis), and any
-  other rate is converted once, by `setSound()` ([ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md)).
+- **A built-in sound set** (`SN-1`). Each is one of Custom sound's Metronome sounds at three
+  pitches: the accent a fifth up (G4), the beat as it is (C4), the subdivision a fourth down (G3)
+  ([ADR-0047](adr/0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md)). It has no files of its own: its sound is decoded
+  once, at load, by `tickwave_ogg` (stb_vorbis, [ADR-0026](adr/0026-sound-sets-ogg-vorbis.md)), and
+  prepared as Custom sound is, below; any other rate is converted once, by `setSound()`
+  ([ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md)).
 - **Custom sound** (`SN-2`, [ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)): for
   each role, a recorded sound — built in, or one of the user's own (`SN-9`) — decoded at load the
   same way. It is treated as C4 (261.63 Hz). Each sound is prepared once, in three steps: its pitch
@@ -388,8 +390,8 @@ on the audio thread. The sound comes from one of two places:
 **Its lengths.** `setSound()` then makes each sound in shorter versions, each half as long as
 the one before, down to the shortest gap between two clicks: 900 BPM with 16 clicks per beat,
 4.2 ms. Each keeps its first 12 ms as they are and squeezes the rest in time with Signalsmith
-Stretch, at the same pitch; under 32 ms it is cut instead; it ends with a fade. The Clave, 362 ms,
-plays whole at 120 BPM, its 181 ms version at 250 BPM and its 45 ms one at 900 BPM. The versions
+Stretch, at the same pitch; under 32 ms it is cut instead; it ends with a fade. The Woodblock, 300 ms,
+plays whole at 120 BPM, its 150 ms version at 250 BPM and its 37.5 ms one at 900 BPM. The versions
 are in RAM, at most twice the whole sound together
 ([ADR-0037](adr/0037-one-channel-sounds-prepared-in-lengths.md)).
 

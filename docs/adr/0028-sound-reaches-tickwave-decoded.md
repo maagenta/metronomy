@@ -176,6 +176,9 @@ tickwave::SoundSet woodblock{ 48000, { wbAccent }, { wbBeat }, { wbSubdivision }
 met.setSound(woodblock);
 ```
 
+*Changed by [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md): a built-in set has no sounds of its own. It is one Metronome
+sound at three pitches, `{ 48000, { wb, 392.00f }, { wb }, { wb, 196.00f } }`, prepared as Custom is.*
+
 ## Consequences
 
 - One path for every sound: sets and Custom are both a `SoundSet`, prepared the same way, so C9 is
