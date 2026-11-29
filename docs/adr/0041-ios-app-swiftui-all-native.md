@@ -1,6 +1,6 @@
 # ADR-0041 — The iOS app: Swift and SwiftUI, all native; tickwave through C, its output a C++ render callback
 
-- **Status:** Accepted; not implemented
+- **Status:** Accepted; not implemented; items 2, 8 and 10 amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): `tickwave_sync` beside tickwave
 - **Date:** 2026-11-27
 - **Platform:** iOS
 - **Settles:** open point 2 of [ADR-0039](0039-android-ios-and-web-on-one-engine.md), the
@@ -27,6 +27,7 @@ calls through a generated layer.
 2. **tickwave through C functions.** Swift imports C as it is, while tickwave's C++20 types
    (`std::span`, `shared_ptr`, designated initializers) do not cross into Swift cleanly. The C
    functions are the same ones the web calls (ADR-0040): one C API over tickwave, used by both.
+   It covers `tickwave_sync` too: `markAt` and `positionAt` ([ADR-0045](0045-tickwave-sync-says-where-the-music-is.md)).
 
 3. **The output: an Audio Unit (RemoteIO) with a render callback in C++.** The callback calls
    `render()` and nothing else: no Swift and no Objective-C run in it, since either can allocate
@@ -61,12 +62,14 @@ calls through a generated layer.
 
 8. **The beat display** is drawn with `CADisplayLink`. The frame being heard comes from the time
    stamp of the render callback plus the output's latency and buffer
-   (`AVAudioSession.outputLatency`, `ioBufferDuration`), as ADR-0021 asks.
+   (`AVAudioSession.outputLatency`, `ioBufferDuration`), as ADR-0021 asks. Where the music is at
+   that frame comes from `tickwave_sync` (ADR-0045).
 
 9. **Files.** `.metronomy` is declared as the app's document type: exported with the share sheet,
    opened from Files or from another app.
 
 10. **tickwave is built for iOS as an XCFramework** with its CMake build; no source changes.
+    `tickwave_sync` goes in the same XCFramework.
 
 11. **iOS 17 or later**, which runs on the iPhone XS and XR (2018) and every later iPhone. It
     brings SwiftUI's `@Observable`, so a screen reads the state it shows with no extra code.

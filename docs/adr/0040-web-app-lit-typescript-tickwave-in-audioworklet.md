@@ -1,6 +1,6 @@
 # ADR-0040 — The web app: Lit and TypeScript for the screens, tickwave in WebAssembly in an AudioWorklet
 
-- **Status:** Accepted; not implemented (`web-test/` proves the engine part); item 9 amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): tablets too
+- **Status:** Accepted; not implemented (`web-test/` proves the engine part); item 9 amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): tablets too; item 5 amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): the page asks `tickwave_sync` where the music is
 - **Date:** 2026-11-27
 - **Platform:** Web
 - **Settles:** open point 1 of [ADR-0039](0039-android-ios-and-web-on-one-engine.md), the
@@ -54,9 +54,12 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
 
 5. **Messages, not shared memory.** The threads talk with `postMessage`, so the site needs no
    cross-origin isolation headers (COOP/COEP), which `SharedArrayBuffer` requires. The worklet
-   sends the page its new marks (`marks()`) and the frames it has rendered every few blocks; the
-   page knows the frame being heard from `AudioContext.getOutputTimestamp()` and draws from it
-   (ADR-0021).
+   sends the page each new mark (`marks()`) as soon as it is written, as bytes, and the frames it
+   has rendered every few blocks; the page knows the frame being heard from
+   `AudioContext.getOutputTimestamp()` and draws from it (ADR-0021). It asks where the music is
+   at that frame from `tickwave_sync`, loaded on the page as a WebAssembly module of its own,
+   small and without the engine, and built in the same build as the worklet's tickwave, so both
+   read a mark's bytes the same way ([ADR-0045](0045-tickwave-sync-says-where-the-music-is.md)).
 
 6. **Storage, all in the Worker:**
    - **Presets, setlists and preferences:** SQLite, in the WebAssembly build the SQLite project

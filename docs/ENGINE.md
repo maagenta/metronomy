@@ -6,8 +6,10 @@ Android or UI dependency. [ADR-0002](adr/0002-sample-domain-scheduling.md) is th
 
 The engine makes sound and nothing else. What is seen while it plays — beat lights, counters, times,
 what is left of a count-in — is worked out by the app's visual render from the frames that have
-sounded ([ADR-0021](adr/0021-sound-only-engine.md)). This document covers the three parts and says
-which is which: the engine (§3 to §5, §8, §9), the output (§6, §10) and the visual render (§7).
+sounded ([ADR-0021](adr/0021-sound-only-engine.md)), from where `tickwave_sync`, a library beside
+the engine, says the music is ([ADR-0045](adr/0045-tickwave-sync-says-where-the-music-is.md)). This document covers the three parts
+and says which is which: the engine (§3 to §5, §8, §9), the output (§6, §10) and the visual render
+(§7).
 
 ---
 
@@ -38,6 +40,7 @@ Everything that follows is in service of two rules:
 ```
 tickwave        C++20         the sound: scheduler, mixer, renderer, marks, pitch change    <-- host-testable, no Android
 tickwave_ogg    C++20         reads and decodes Ogg Vorbis sounds — sets, Custom's, My sounds — at load, load() (ADR-0026, -0027, -0031); optional
+tickwave_sync   C++20         where the music is at a frame, from the marks: markAt(), positionAt() (ADR-0045); optional, makes no sound
 :core:model     Kotlin        app domain types (DOMAIN.md)
 :core:audio     Android       the output: Oboe sink (native, ADR-0024), the frame being heard, focus, service plumbing
 :core:data      Android       Room, DataStore
@@ -97,11 +100,13 @@ block after block, as fast as it can, and keeps the buffer for analysis).
   knows which frame is being heard. Everything Android around the sound is here too: the Oboe stream,
   audio focus, the service (§10).
 - **The visual render**, in `:app`, draws what moves with the sound. It has no clock: it takes the
-  frame being heard and the marks, and works out the rest (§7).
+  frame being heard, asks `tickwave_sync` where the music is at that frame, from the marks, and
+  works out from that position what is seen (§7).
 
 One question places anything new: **does it change what sounds?** If it does, it is tickwave's. If
-it is only seen or felt, it is the visual render's, and tickwave knows nothing of it
-([ADR-0021](adr/0021-sound-only-engine.md)). One thing that changes what sounds is shared: the
+it says where the music is, or what sounds, at a frame, it is `tickwave_sync`'s, the library beside
+tickwave ([ADR-0045](adr/0045-tickwave-sync-says-where-the-music-is.md)). If it is only how that is seen or felt, it is the visual
+render's, and tickwave knows nothing of it ([ADR-0021](adr/0021-sound-only-engine.md)). One thing that changes what sounds is shared: the
 speed trainer. The app plans its steps and tickwave places each one on its beat
 ([ADR-0022](adr/0022-speed-trainer-split-app-engine.md), §9).
 
@@ -110,7 +115,7 @@ speed trainer. The app plans its steps and tickwave places each one on its beat
 | the clicks of a count-in | what is left of the count-in, on screen |
 | the timer that ends the run | the stop-after countdown |
 | the speed trainer's steps, on their beat, and Mute bars/beats | the BPM readout as it moves |
-| the position of the music | beat lights, the playhead, Bar and Beat, screen flash, vibration |
+| the position of the music, which `tickwave_sync` gives at any frame | beat lights, the playhead, Bar and Beat, screen flash, vibration |
 | the frames played | the elapsed time, and what Keep after stop holds |
 
 ---
@@ -271,8 +276,9 @@ tick(frame) = anchorTick + ⌊(frame − anchorFrame) × 3003 × microBpm / (250
 ```
 
 reduced by `gcd(720 720, 60 000 000) = 240`, with the product worked out in 128 bits, and never past
-the next click. This is the only place physical time becomes musical time inside the engine; the
-visual render makes the same conversion from the marks (§7).
+the next click. This is the only place physical time becomes musical time inside the engine;
+`tickwave_sync` makes the same conversion from the marks, for whoever follows the sound (§7,
+[ADR-0045](adr/0045-tickwave-sync-says-where-the-music-is.md)).
 
 ---
 
@@ -501,39 +507,36 @@ counted from the first frame of the run, like the marks. A timestamp is not alwa
 (early after start, some devices). Fall back to the frames rendered so far minus the buffer size,
 and re-acquire.
 
-**The mark that holds for that frame** (§3): the newest one whose `frame` is not after it.
+**Where the music is at that frame**, from `tickwave_sync`, the library beside tickwave that
+follows the sound ([ADR-0045](adr/0045-tickwave-sync-says-where-the-music-is.md)). `markAt` finds the mark that holds for the
+frame, the newest one whose `frame` is not after it (§3), and `positionAt` works out the position
+from it with the arithmetic of §4.4, in 64-bit integers, whole beats first:
 
-From the two it gets the position of the sound, with the arithmetic of §4.2 run backwards, in
-integers:
-
-```
-n      = presentedFrame - mark.frame                  // frames heard since the mark
-beats  = n * microBpm / (sampleRate * 60'000'000)     // whole beats; `rest` is what the division leaves
-t      = mark.tick + beats * TICKS_PER_BEAT + rest * TICKS_PER_BEAT / (sampleRate * 60'000'000)
-
-barTicks = beats of mark.pattern * TICKS_PER_BEAT     // from bar 1 on:
-bar      = mark.bar + (t - mark.barTick) / barTicks
-inBar    = (t - mark.barTick) % barTicks              // ticks into that bar
+```cpp
+const tickwave::Mark* mark = tickwave::markAt(marks, count, presentedFrame);
+tickwave::Position pos = tickwave::positionAt(*mark, presentedFrame, sampleRate);
+// pos.bar, pos.beat, pos.cell, pos.tick, pos.cellFrame, pos.sounds, pos.muted, pos.playedFrames …
 ```
 
-`t` moves only while the mark is `Playing`; otherwise it stays at `mark.tick`. Whole beats come
-first because a single multiplication, `n × microBpm × TICKS_PER_BEAT`, leaves `Long` within
-seconds at ordinary tempos.
+The position moves only while the mark is `Playing`; otherwise it stays where the mark put it. It
+matches the clicks tickwave played to within one frame. The visual render makes no conversion of
+its own: on Android it calls `tickwave_sync` through JNI, on iOS through the C functions over
+tickwave, and on the web as a WebAssembly module of its own on the page.
 
 Everything on screen is a function of that position:
 
 | What is shown | Worked out from |
 |---|---|
-| The current beat, the pendulum, the mini-grid's playhead (`VI-1`, `VI-2`) | `inBar`, over the beats and the cells of `pattern` |
-| Screen flash (`VI-4`) and vibration (`SN-8`) | the clicks of `pattern`, as `inBar` passes them; none while the mark is `muted` |
-| Bar and Beat (`TM-8`) | `bar` and `inBar`. The bar counter's reset is applied here, not in the engine |
-| What is left of a count-in (`TM-5`) | `-t`, the ticks still to go before bar 1, while `t` is negative. `countInBar` splits it into bars and beats |
-| The elapsed time (`TM-4`) | `playedFrames`, plus `n` while the mark is `Playing` and past the count-in |
+| The current beat, the pendulum, the mini-grid's playhead (`VI-1`, `VI-2`) | `beat` and `cell`, and `tick` for what moves between clicks |
+| Screen flash (`VI-4`) and vibration (`SN-8`) | a new `cellFrame` whose `sounds` include a chosen sound; none while `muted` |
+| Bar and Beat (`TM-8`) | `bar` and `beat`. The bar counter's reset is applied here, not in tickwave |
+| What is left of a count-in (`TM-5`) | `-tick`, the ticks still to go before bar 1, while `tick` is negative. The mark's `countInBar` splits it into bars and beats |
+| The elapsed time (`TM-4`) | `playedFrames`, which already counts the frames heard since the mark |
 | Live mode's song and setlist times (`TM-7`) | The song time as the elapsed time: `playedFrames` starts again with each item. The setlist time the same way from `runPlayedFrames`, which adds up every item of the run ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)). A stop ends the run, so what the setlist time keeps across a Stop is live mode's, taken from the `Ended` mark |
 | The current item in live mode | `preset`: the item changes on screen when the frame heard reaches a mark with a new number |
 | The stop-after countdown (`TM-3`) | the timer that was set, less the bars or the frames played so far |
 | The BPM readout while the speed trainer moves it | `microBpm` |
-| The transport state ([UI-SPEC §3](UI/UI-SPEC.md)) | `state`. `COUNT_IN` is `Playing` with a negative `t`; an `Ended` mark is the way back to `IDLE` when the timer runs out |
+| The transport state ([UI-SPEC §3](UI/UI-SPEC.md)) | `state`. `COUNT_IN` is `Playing` with a negative `tick`; an `Ended` mark is the way back to `IDLE` when the timer runs out |
 
 The result is animation locked to what the speaker is doing, including the hardware output
 latency, for free. If the audio stalls, the frame being heard stops advancing and everything on

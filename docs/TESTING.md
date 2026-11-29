@@ -9,7 +9,7 @@ actually in time. Most of this document is about making that provable.
 
 | Level | Where | Speed | Covers |
 |---|---|---|---|
-| **L0** Pure logic | Host unit (C++, CTest); JVM unit for the visual render | ms | tick maths, the clicks a pattern plays, tempo trainer, timer, marks, file format; the visual render's arithmetic (§2.5) |
+| **L0** Pure logic | Host unit (C++, CTest); JVM unit for the visual render | ms | tick maths, the clicks a pattern plays, tempo trainer, timer, marks, file format; where the music is at a frame (`tickwave_sync`) and what the visual render makes of it (§2.5) |
 | **L1** Offline render | Host unit (C++, CTest) | ms | the real render path, onset positions, gains, limiter |
 | **L2** UI | Robolectric / Compose | s | screens, state retention, interaction rules |
 | **L3** Instrumented | device / emulator | min | the Oboe stream, service, notification, focus, Room migrations |
@@ -119,14 +119,16 @@ by the engine with a sound one frame long, so every click leaves one frame that 
 
 ### 2.5 The visual render
 
-Not the engine: the part of the app that works out what is seen ([ENGINE.md §7](ENGINE.md)). Its
-arithmetic takes marks and a frame and gives a position, so these are JVM unit tests with marks
-written by hand. They need no engine, no audio and no screen.
+Not the engine: the part of the app that works out what is seen ([ENGINE.md §7](ENGINE.md)). The
+position comes from `tickwave_sync`, tested on the host against tickwave's own render
+([ADR-0045](adr/0045-tickwave-sync-says-where-the-music-is.md)): the first two rows. The rest is what
+the app makes of a position: JVM unit tests with positions and marks written by hand, with no
+engine, no audio and no screen. iOS and the web test the same rows in their own languages.
 
 | Area | Tests |
 |---|---|
-| Position | bar, beat and cell from a mark and a frame, at the frame of every click of the bar and one frame before it; 1 and 900 BPM; 1 and 16 beats; 16 cells; a mark that is hours old stays inside `Long` |
-| Choosing the mark | the newest mark not after the frame heard; a frame before the first mark shows the start; a missed mark is put right by the next one |
+| Position (`tickwave_sync`, `tickwave/tests/SyncTest.cpp`) | runs rendered by tickwave with a count-in in bars and in beats, changes of tempo and rhythm, pauses, presets, Mute bars/beats and timers: at the frame of every click, `positionAt` gives that click to within one frame, and between clicks the click before; the count-in's beats need no division of a negative number; 1 and 900 BPM; 1 and 16 beats; 16 cells; a run of hours at 900 BPM stays inside 64 bits |
+| Choosing the mark (`tickwave_sync`) | `markAt` gives the newest mark not after the frame heard; none before the first mark; a full ring of 64; a missed mark is put right by the next one |
 | Counters | Bar and Beat from the position; the reset every N bars, and 0 for never; no reset in live mode; neither moves before bar 1 or under a `Paused` mark |
 | Count-in | what is left, from the ticks before bar 1: 4, 3, 2, 1 in beats and 4.4, 4.3 … 1.1 in bars; Bar, Beat and the times do not move |
 | Elapsed time | `playedFrames` plus the frames heard since the mark; frozen while paused; zero after stop; 59:59 → 1:00:00 |

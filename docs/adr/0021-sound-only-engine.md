@@ -1,7 +1,8 @@
 # ADR-0021 — The engine makes sound only; the visual render follows the frames heard
 
 - **Status:** Accepted; the speed trainer amended by
-  [ADR-0022](0022-speed-trainer-split-app-engine.md)
+  [ADR-0022](0022-speed-trainer-split-app-engine.md); the rule, item 4 and the open points amended by
+  [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md)
 - **Date:** 2026-11-10
 - **Platform:** Common
 - **Supersedes:** in [ENGINE.md](../ENGINE.md), the values the UI polled from the engine (§3:
@@ -32,6 +33,10 @@ visual is worked out apart.
 ## Decision
 
 Three parts, and one question to tell them apart: **does it change what sounds?**
+
+*Amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md):* a second question, *does it say where the music is at a
+frame?*, places that in `tickwave_sync`, a library beside tickwave. Only how it is shown or felt
+is the visual render's.
 
 ```
         the app: tempo, pattern, play …
@@ -69,6 +74,9 @@ Three parts, and one question to tell them apart: **does it change what sounds?*
    the position of the sound with the arithmetic of ENGINE §4 run backwards. Beat lights, the
    playhead, screen flash, the counters, the elapsed time, what is left of a count-in and the state
    the buttons show are all functions of that position (ENGINE §7). Vibration is placed the same way.
+   *Amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md):* the visual render does not work the position out itself.
+   It asks `tickwave_sync` (`markAt`, `positionAt`) with the frame heard, and works out from the
+   position it gets what is seen.
 
 5. **What must react to a change reads the newest mark; what is seen reads the mark for the frame
    heard.** The two differ by the depth of the buffer.
@@ -140,7 +148,8 @@ frame 60 000 is being heard, the visual render sees 12 000 frames since the mark
   its exact duration on screen (`TM-9`).
 - Tests: tickwave is tested for its marks, on the host, like the rest of its timing. The visual
   render's arithmetic is a pure function of marks and a frame, tested on the JVM with no device and no
-  audio ([TESTING.md §2.5](../TESTING.md)).
+  audio ([TESTING.md §2.5](../TESTING.md)). *Since ADR-0045, the position is `tickwave_sync`'s,
+  tested on the host against tickwave's render; the app tests what it makes of it.*
 - [ADR-0020](0020-live-mode-switches-presets-in-one-run.md) adds two fields to the
   mark, `preset` and `runPlayedFrames`, in place of the polled values it listed.
 - Documents changed with this ADR: ENGINE (§2, §3, §5 to §12), REQUIREMENTS (`EN-3` and the
@@ -149,7 +158,7 @@ frame 60 000 is being heard, the visual render sees 12 000 frames since the mark
   in tickwave, the README, PROPERTIES.md (part D) and PROPERTIES-1.
 - Cost: the arithmetic between ticks and frames is written in both directions, once in tickwave and
   once in the app, and the app has to follow the rules a mark implies, such as bars counted from
-  `barTick`.
+  `barTick`. *Since ADR-0045 both directions are tickwave's: the conversion back is `tickwave_sync`.*
 
 ## Alternatives considered
 
@@ -166,10 +175,12 @@ frame 60 000 is being heard, the visual render sees 12 000 frames since the mark
 - ~~The exact fields of a mark and the size of the ring are settled when tickwave implements them.~~
   Settled 2026-11-24, when tickwave implemented them: the fields above, `preset` and
   `runPlayedFrames` from ADR-0020, and a ring of 64 whose oldest mark is written over (ENGINE §3).
-- Whether tickwave also ships the conversion from a mark and a frame to a position, as a pure function
-  tested against `render` on the host, or the app writes its own.
-- Which module holds the visual render's arithmetic. Vibration and the notification use it from the
-  service, so it cannot live inside a screen.
+- ~~Whether tickwave also ships the conversion from a mark and a frame to a position, as a pure function
+  tested against `render` on the host, or the app writes its own.~~ Settled 2026-11-28 by
+  [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): tickwave ships it, in the library `tickwave_sync`.
+- ~~Which module holds the visual render's arithmetic. Vibration and the notification use it from the
+  service, so it cannot live inside a screen.~~ Settled by ADR-0045: none of the app's;
+  `tickwave_sync` is called from the service and from the screens alike.
 - ~~Screen flash and vibration during bars and beats silenced by Mute bars/beats.~~ Decided
   2026-11-11: they stop with the sound. The mark carries `muted`, because the random bars and beats
   are drawn inside tickwave.
