@@ -99,7 +99,7 @@ sound.
 |---|---|---|---|
 | **Sound** | | | |
 | [`sound_set`](PREFERENCES.md#sound-set) | string | a built-in sound set id (`SN-1`), `custom`, or one of My sets, `set.` and its UUID (§3.3) | `woodblock` |
-| [`custom_accent_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.clave_ff` |
+| [`custom_accent_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.clave` |
 | [`custom_beat_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.wittner` |
 | [`custom_subdivision_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `drums.hi_hat_closed` |
 | [`custom_accent_hz`](PREFERENCES.md#custom-sound) | float | 32.7032 – 2 093.0048 (C1 – C7) | 261.6256 (C4: as recorded) |
@@ -189,7 +189,7 @@ What [PREFERENCES *My sounds*](PREFERENCES.md#my-sounds) adds, and the ids Custo
 ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)).
 
 **Sound ids.** A built-in sound is its group and its name, in lower case with spaces and dashes
-as `_`: `metronome.clave_ff`, `drums.808_kick_2`. One of My sounds is `user.` and a UUID:
+as `_`: `metronome.clave`, `drums.808_kick_2`. One of My sounds is `user.` and a UUID:
 `user.3f2a…`. `custom_*_sound` stores the id, not the name, and a built-in id never changes once
 shipped, even if the name shown does.
 

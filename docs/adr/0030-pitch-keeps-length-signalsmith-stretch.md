@@ -25,7 +25,7 @@ wants the pitch to change and the length to stay.
 
 That needs a pitch shifter: an algorithm that cuts the sound into short overlapping blocks, moves
 the frequencies of each and joins them again. It blurs the attack a little, and more the bigger
-the shift. The owner listened to the three default sounds (Clave ff, Wittner, Hi-Hat Closed) from
+the shift. The owner listened to the three default sounds (Clave, Wittner, Hi-Hat Closed) from
 three octaves down to three up with five methods: Rubber Band R2 with crispness 6, Rubber Band
 R3, Signalsmith Stretch with its default 120 ms blocks, Signalsmith Stretch with 30 ms blocks, and
 the resampling the app used. The owner chose **Signalsmith Stretch with 30 ms blocks**.
@@ -80,7 +80,7 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
    notch catches only when the knob is let go, not while it moves.
 
 6. **Custom starts at C4, uncut.** Each role's default pitch is `kC4Hz` and its default length
-   is 0. The three default sounds (Clave ff, 363 ms; Wittner, 96 ms; Hi-Hat Closed, 475 ms) play
+   is 0. The three default sounds (Clave, 363 ms; Wittner, 96 ms; Hi-Hat Closed, 475 ms) play
    exactly as recorded and whole, and Signalsmith does not run until a pitch is moved. The roles
    are told apart by their timbre.
 

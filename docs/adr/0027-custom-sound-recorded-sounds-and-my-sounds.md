@@ -57,13 +57,14 @@ is. Most percussion has no clear note at all.
    **Drum kit** (built in). The built-in sounds, 4 and 45, are the ones the owner listed and
    views 5.2.2 shows. They ship as mono Ogg Vorbis in the app's assets, like the sound sets
    (ADR-0026); the Metronome group was supplied as WAV and is encoded to Ogg Vorbis once. The
-   defaults are Clave ff for the accent and Wittner for the beat, from Metronome, and Hi-Hat
+   defaults are Clave for the accent and Wittner for the beat, from Metronome, and Hi-Hat
    Closed for the subdivision, from Drum kit.
 
    *Changed on 2026-11-29: the groups had 9 and 44 sounds. The owner took Std Snr 1, Std Kick,
    Hi-Hat Closed, Hi-Hat Foot and Hi-Hat Half-Open out of Metronome, as drum sounds. The Drum kit
    already had its own recording of each but Hi-Hat Foot, which moved to it as 034, after the
-   808 hats. The default subdivision is now the Drum kit's Hi-Hat Closed.*
+   808 hats. The default subdivision is now the Drum kit's Hi-Hat Closed. Clave ff
+   was renamed Clave, with the id `metronome.clave`.*
 
 5. **Choosing a sound.** A tap on a role's sound opens a sheet with the three groups. A tap on a
    sound chooses it and plays it with that role's pitch and the length, as the run will play it.
