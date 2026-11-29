@@ -422,7 +422,8 @@ Also in the sheet:
   name plays that sound so the user can hear it while adjusting, only while stopped: while playing
   or paused the tap does nothing, and the fader is heard on the running clicks
   ([ADR-0023](../adr/0023-previews-only-while-stopped.md)). Opening the sheet does not stop
-  playback.
+  playback. The faders do not reach the count-in: it plays at the master volume, so a fader at
+  0 % never leaves a start without its count-in.
 - **Restore mixer**, a small restore icon to the right of the sheet's title, in both modes. It sets the click faders
   (accent, beat and subdivision; A, B and C in Pattern mode) back to 100 %, at once and with no
   confirmation, as Reset does: a snackbar offers Undo, which brings the previous levels back

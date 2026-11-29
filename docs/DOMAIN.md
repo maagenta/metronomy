@@ -319,7 +319,8 @@ data class RandomMute(
 )
 
 /**
- * One fader per click type (SN-3). Global, like the volume: not saved in a preset.
+ * One fader per click type (SN-3). Global, like the volume: not saved in a preset. The count-in's
+ * clicks do not go through them: only the master volume and mute reach those.
  * Restore mixer sets all three back to the defaults below; master volume and mute are not part of it.
  */
 data class MixerSettings(

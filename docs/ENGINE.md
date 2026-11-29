@@ -171,7 +171,11 @@ effect: a run starts, bar 1 starts after a count-in, the tempo or the rhythm in 
 a scheduled tempo step takes effect (§9),
 Mute bars/beats starts or stops silencing (§9), a pause, a resume, another preset starts
 (`startPreset`, [ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)), the end of the run
-— a stop, or the timer.
+— a stop, or the timer. And between two clicks, in the block where it takes a change that makes
+the next click sound later than the tempo in force would reach it — a slower tempo or tempo %, a
+step down, fewer cells — or, for a step, at the click before: that mark holds the position before
+the click, which writes its own mark when it sounds
+([PROPERTIES C20](../tickwave/docs/PROPERTIES.md)). One such mark between two clicks.
 
 | Field | What it says |
 |---|---|
@@ -186,6 +190,7 @@ Mute bars/beats starts or stops silencing (§9), a pause, a resume, another pres
 | `muted` | Whether Mute bars/beats silences the bar or beat that starts at `frame` (§9). Its random bars and beats are drawn inside the engine, so only the mark can say so |
 | `preset` | 1 after `play()`, one more at each preset started inside the run (ADR-0020). A new number in the mark for the frame heard is the next item on screen; in the newest mark, it tells live mode that the item has started |
 | `runPlayedFrames` | The frames played inside bars since `play()`, over every preset of the run: no count-in, no pause. Live mode's setlist time is made from it (§7) |
+| `holdTick` | The position stays before this tick while the mark holds: the next cell of `pattern` after the last click, when a change taken since makes the next click sound later. `kNoHold` in every other mark. Counted like `tick` |
 
 - **Self-contained.** The position in a mark is absolute, never a step from the mark before. A
   reader that misses one is wrong only until the next takes effect, and nothing accumulates.
@@ -529,9 +534,9 @@ tickwave::Position pos = tickwave::positionAt(*mark, presentedFrame, sampleRate)
 ```
 
 The position moves only while the mark is `Playing`; otherwise it stays where the mark put it. It
-matches the clicks tickwave played to within one frame. A slower tempo is known only at its click:
-until then the position runs on at the tempo before ([PROPERTIES C20](../tickwave/docs/PROPERTIES.md),
-pending). The visual render makes no conversion of
+matches the clicks tickwave played to within one frame. When a change moves the next click later,
+the mark that holds the position (`holdTick`, §3) keeps it before that click, so nothing on screen
+moves on, lights, flashes or vibrates before the click sounds. The visual render makes no conversion of
 its own: on Android it calls `tickwave_sync` through JNI, on iOS through the C functions over
 tickwave, and on the web as a WebAssembly module of its own on the page.
 
@@ -624,7 +629,8 @@ and the bars go on as they were counted.
 Changing clicks per beat while playing must never leave the metronome stuck. The next click is always computed from the last click that sounded, under the new rhythm, so no change can point at a position that does not exist ([ADR-0017](adr/0017-rhythm-changes-at-next-click.md)).
 
 A change of tempo or rhythm writes a mark at the frame where it takes effect (§3). That is how the
-visual render keeps its place across the change (§7).
+visual render keeps its place across the change (§7). One that makes the next click sound later
+also writes one where it is taken, which holds the position until that click (§3).
 
 ---
 
@@ -636,7 +642,9 @@ wall clock.
 - **Count-in** — N bars or N beats before bar 1. In bars, the first beat of each bar clicks with
   the accent sound and the rest with the beat sound; in beats, all click with the beat sound.
   The timer does not run during it. The position counts up to bar 1 from below zero (§3), which
-  is how the visual render knows that Bar, Beat and the times do not move yet (§7).
+  is how the visual render knows that Bar, Beat and the times do not move yet (§7). The mixer's
+  faders do not apply to its clicks, only the master volume and mute, so a fader at 0 % never
+  takes the count-in away ([PROPERTIES C7](../tickwave/docs/PROPERTIES.md)).
 - **Timer** — a target in bars or in seconds, counted from bar 1. In bars it is reached at the
   first frame of the bar after the last, the bars counted as in the marks (§3); in seconds, when
   the played frames (below) reach it, at that exact frame, even in the middle of a bar. Playback

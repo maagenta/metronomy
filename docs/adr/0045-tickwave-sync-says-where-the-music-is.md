@@ -1,7 +1,7 @@
 # ADR-0045 — `tickwave_sync` says where the music is at a frame; the app shows it
 
-- **Status:** Accepted; implemented in tickwave (2026-11-28); open: a slower tempo before its
-  click (PROPERTIES C20)
+- **Status:** Accepted; implemented in tickwave (2026-11-28); a slower tempo before its click
+  settled on 2026-11-29 (PROPERTIES C20)
 - **Date:** 2026-11-28
 - **Platform:** Common
 - **Amends:** [ADR-0021](0021-sound-only-engine.md): the rule that places each thing (a third
@@ -152,13 +152,20 @@ cell 0: the app lights the second beat. On Android, iOS and the web the same cod
   `Pattern`'s default constructor is in its header, so that a `Mark` can be made from the headers
   alone. The C functions come with each platform's bridge.
 
-## Open
+## Open points
 
-- **A slower tempo, before its click** (PROPERTIES C20). A change of tempo applies at the next click
-  (ADR-0043), and its mark is written there; until then the mark before holds, and the position
-  runs on at the tempo before. Slowing down, it reaches the next click before it sounds: from 120 to
-  60 BPM just after a click, half a second early. The same with a change of rhythm to fewer cells.
-  The fix is the engine's, a mark written as soon as it takes the change: the owner decides.
+1. ~~**A slower tempo, before its click** (PROPERTIES C20). A change of tempo applies at the next
+   click (ADR-0043), and its mark is written there; until then the mark before holds, and the
+   position runs on at the tempo before. Slowing down, it reaches the next click before it sounds:
+   from 120 to 60 BPM just after a click, half a second early. The same with a change of rhythm to
+   fewer cells. The fix is the engine's, a mark written as soon as it takes the change: the owner
+   decides.~~ Settled on 2026-11-29 by the owner, with the engine's fix: in the block where tickwave
+   takes a change that makes the next click sound later (for a step of the speed trainer, at the
+   click before), it writes a mark with a new field, `holdTick`, the next cell of the pattern in
+   force, and `positionAt` keeps the position before it until the click writes its own mark. One
+   such mark between two clicks; a faster change needs none. A larger drop was worse than written
+   here: from 120 to 30 BPM the position reached bar 2 and jumped back. `tests/SyncTest.cpp`
+   checks every frame of each case (TESTING §2.5).
 
 ## Alternatives considered
 
