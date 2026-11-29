@@ -190,6 +190,10 @@ _metronome_beats
 /emsdk/
 /web-test/
 
+# The web app's build output and its tools (ADR-0046)
+/apps/web/dist/
+node_modules/
+
 
 # ============================================================
 # Submodule ignores files

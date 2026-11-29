@@ -115,6 +115,7 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
 2. Whether Safari on the iPhone keeps playing with the screen locked, installed or not. *No
    longer asked: the web is not made for phones (item 9).*
 3. The folder of the web app in the repository, and the tool that compiles and bundles it.
+   *Settled by [ADR-0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md): `apps/web/`, built with esbuild.*
 4. How the latency offset (PREFERENCES) is kept per output on the web, where the page is not told
    which output is in use.
 5. Tablets: whether the site offers them the web's screens, the store's page, or both; and how a

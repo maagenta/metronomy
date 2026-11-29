@@ -30,7 +30,8 @@ Then `adr/0021`: the engine only makes that sound, and the screen follows the fr
 
 ## Status
 
-Specification for the app. The engine library has code in `tickwave/`.
+Specification for the app. The engine library has code in `tickwave/`; the apps have their folders
+in `apps/`, with no code yet ([ADR-0046](adr/0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md)).
 
 ## Conventions
 

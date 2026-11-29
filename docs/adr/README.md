@@ -56,6 +56,7 @@ is listed once: the common ones, also those with a part for one platform, under 
 | [0043](0043-tempo-changes-at-next-click-from-last-click.md) | A change of tempo or tempo % applies at the next click, at the distance of the new tempo from the last click that sounded, never earlier than now; the speed trainer's step too; resolves PROPERTIES C17 and supersedes the phase-preserving tempo change of ENGINE §8 and the tempo line of ADR-0017 | Accepted; implemented in tickwave |
 | [0044](0044-engine-plays-the-pattern-from-the-last-tempo-change.md) | The engine plays the `Pattern` itself, with no compiled `BarSchedule`, and places each click from the last tempo change with `ticksToFrames`, exact and rounded down, carrying nothing from bar to bar; resolves PROPERTIES C13 and supersedes the `BarSchedule` of ADR-0004 and DOMAIN §5 and the per-bar arithmetic of ENGINE §4 | Accepted; implemented in tickwave |
 | [0045](0045-tickwave-sync-says-where-the-music-is.md) | `tickwave_sync`, a library beside tickwave in its repository, says where the music is at a frame from the marks (`markAt`, `positionAt`), for every platform; the rule restated: tickwave makes the sound and says where the sound is, never what is seen; resolves PROPERTIES C15 and settles the open points of 0021 | Accepted; implemented in tickwave; a slower tempo before its click settled (PROPERTIES C20) |
+| [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md) | The apps live in `apps/`, one folder per platform (`android/`, `ios/`, `web/`) and `shared/` for what they share: the C functions over tickwave, which iOS and the web call, as Swift and JavaScript cannot call C++, and the rules' test cases. The web is built with esbuild. Settles 0040 open point 3 | Accepted; the folders made, no code yet |
 
 ## Android
 
@@ -68,7 +69,7 @@ is listed once: the common ones, also those with a part for one platform, under 
 | [0012](0012-minsdk-26.md) | minSdk 26 | Accepted |
 | [0024](0024-android-output-oboe-callback.md) | The Android output is Oboe with a data callback: the engine has no thread of its own and `render()` runs in Oboe's callback, so R2 says it never blocks; a disconnected stream is reopened at the run's rate; a fourth buffer profile, Minimum, only where underruns are counted; resolves PROPERTIES-1 C12 and supersedes the `AudioTrack` output of ENGINE §5 and §6 | Accepted |
 
-With a part for Android, listed under Common: [0016](0016-cpp-audio-engine.md), [0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), [0028](0028-sound-reaches-tickwave-decoded.md), [0031](0031-sound-loaded-and-prepared-ahead.md), [0032](0032-custom-sound-saved-as-sets.md), [0036](0036-portrait-only-centred-column-on-large-screens.md), [0038](0038-prepared-sound-kept-between-launches.md), [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md).
+With a part for Android, listed under Common: [0016](0016-cpp-audio-engine.md), [0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), [0028](0028-sound-reaches-tickwave-decoded.md), [0031](0031-sound-loaded-and-prepared-ahead.md), [0032](0032-custom-sound-saved-as-sets.md), [0036](0036-portrait-only-centred-column-on-large-screens.md), [0038](0038-prepared-sound-kept-between-launches.md), [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md), [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md).
 
 ## iOS
 
@@ -76,7 +77,7 @@ With a part for Android, listed under Common: [0016](0016-cpp-audio-engine.md), 
 |---|---|---|
 | [0041](0041-ios-app-swiftui-all-native.md) | The iOS app: Swift and SwiftUI, all native, no Kotlin or Compose Multiplatform; tickwave through the C functions the web uses too; the output a RemoteIO audio unit with a render callback in C++; audio session `.playback`, Now Playing and remote commands; the system's SQLite with Room's schema, a JSON file for preferences, My sounds in `Application Support`, the prepared sound in `Library/Caches`; iOS 17 or later | Accepted; not implemented; items 2, 8 and 10 amended by 0045 |
 
-With a part for iOS, listed under Common: [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md).
+With a part for iOS, listed under Common: [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md), [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md).
 
 ## Web
 
@@ -84,6 +85,6 @@ With a part for iOS, listed under Common: [0042](0042-tablets-use-the-web-app-na
 |---|---|---|
 | [0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md) | The web app: screens in Lit and TypeScript, custom elements as in the mockups, Lit copied and pinned in the repository; tickwave in WebAssembly, unchanged, in an AudioWorklet that only renders; a Web Worker prepares the sound and sends the bytes of `savePrepared()`, and holds SQLite (`opfs-sahpool`, Room's schema) and the files in OPFS; messages, no `SharedArrayBuffer`; an installable PWA with the Media Session API; computers and tablets (ADR-0042), in the browsers with what it needs, and a phone sent to the store | Accepted; not implemented; item 9 amended by 0042, item 5 by 0045 |
 
-With a part for the web, listed under Common: [0038](0038-prepared-sound-kept-between-launches.md), [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md).
+With a part for the web, listed under Common: [0038](0038-prepared-sound-kept-between-launches.md), [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md), [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md).
 
 Template: Context → Decision → Consequences → Alternatives considered.

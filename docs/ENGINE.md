@@ -47,6 +47,11 @@ tickwave_sync   C++20         where the music is at a frame, from the marks: mar
 :app            Android       Compose UI, and in it the visual render (§7)
 ```
 
+In the repository, `tickwave` is its own repository, in `tickwave/`; the Android modules are in
+`apps/android/` (`:app` in `app/`, `:core:audio` in `core/audio/`, and so on), the iOS and web apps
+in `apps/ios/` and `apps/web/`, and the C functions over tickwave, which iOS and the web call, in
+`apps/shared/tickwave-c/` ([ADR-0046](adr/0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md)).
+
 `tickwave` has **no Android dependency**. It renders into a float buffer handed to it by
 an `AudioSink`, the output, which calls it for every block the device needs. That is what lets the
 entire timing model run in millisecond-fast host tests with no device and no hardware

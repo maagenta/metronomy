@@ -80,9 +80,10 @@ calls through a generated layer.
 - Each rule is written in Kotlin for Android, in Swift for iOS and in TypeScript for the web. The
   test cases that state a rule (the validation table of METRONOMY-FILE, the unique names of
   ADR-0034, the transaction of ADR-0033) are kept as data files that the three test suites read,
-  so the three cannot differ without a test failing.
+  so the three cannot differ without a test failing. They live in `apps/shared/test-cases/`
+  ([ADR-0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md)).
 - The C API over tickwave is written once, for iOS and the web; `web-test/bridge.cpp` is its
-  first draft.
+  first draft. It lives in `apps/shared/tickwave-c/` (ADR-0046).
 - The latency offset (PREFERENCES) can be one value per output, as on Android: iOS says which
   output is in use (the route's port type).
 - No dependency is added: SQLite, the audio unit and the media controls are part of iOS.
