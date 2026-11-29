@@ -127,11 +127,11 @@ engine, no audio and no screen. iOS and the web test the same rows in their own 
 
 | Area | Tests |
 |---|---|
-| Position (`tickwave_sync`, `tickwave/tests/SyncTest.cpp`) | runs rendered by tickwave with a count-in in bars and in beats, changes of tempo and rhythm, pauses, presets, Mute bars/beats and timers: at the frame of every click, `positionAt` gives that click to within one frame, and between clicks the click before; the count-in's beats need no division of a negative number; 1 and 900 BPM; 1 and 16 beats; 16 cells; a run of hours at 900 BPM stays inside 64 bits |
-| Choosing the mark (`tickwave_sync`) | `markAt` gives the newest mark not after the frame heard; none before the first mark; a full ring of 64; a missed mark is put right by the next one |
+| Position (`tickwave_sync`: `tickwave/tests/SyncTest.cpp` against the render, `SyncAloneTest.cpp` with marks written by hand and an exact 128-bit reference) | runs rendered by tickwave with a count-in in bars and in beats, changes of tempo and rhythm, pauses, presets, Mute bars/beats and timers: at the frame of every click, `positionAt` gives that click to within one frame, and exactly from the start of a run; between clicks the click before; the count-in's beats need no division of a negative number; 1 and 900 BPM; 1 and 16 beats; 16 cells; the arithmetic against an exact reference up to a billion beats from a mark, at 44.1 to 192 kHz |
+| Choosing the mark (`tickwave_sync`) | `markAt` gives the newest mark not after the frame heard, the newer of two on one frame, and none before the first mark; from the count-in's mark alone, as when the mark of bar 1 was missed, the same clicks after bar 1 |
 | Counters | Bar and Beat from the position; the reset every N bars, and 0 for never; no reset in live mode; neither moves before bar 1 or under a `Paused` mark |
-| Count-in | what is left, from the ticks before bar 1: 4, 3, 2, 1 in beats and 4.4, 4.3 … 1.1 in bars; Bar, Beat and the times do not move |
-| Elapsed time | `playedFrames` plus the frames heard since the mark; frozen while paused; zero after stop; 59:59 → 1:00:00 |
+| Count-in | what is left, from the position's negative `bar` and its `beat`, with no division: 4, 3, 2, 1 in beats and 4.4, 4.3 … 1.1 in bars; Bar, Beat and the times do not move |
+| Elapsed time | the position's `playedFrames`, which already holds the frames heard since the mark, shown as it is and never added to; frozen while paused; zero after stop; 59:59 → 1:00:00 |
 | Live mode times | song time restarts at the bar boundary where the next item starts, and on a jump while stopped; setlist time adds up every item, survives item changes and pauses, ignores Keep after stop, resets on stop and on leaving live mode; count-ins and pauses excluded from both |
 | Keep after stop | off: counters and elapsed time back to 1 and 00:00 on stop; on: final values held until the next play, then 1 and 00:00; an N-second timer leaves exactly N s, from the `Ended` mark; pause unaffected either way |
 | Transport state | `IDLE`, `COUNT_IN`, `PLAYING` and `PAUSED` from `state` and the sign of the position; an `Ended` mark returns to `IDLE` |
@@ -168,12 +168,13 @@ Also at this level:
   lasts at most 2 seconds and starts with no leading silence, so a re-encoded file cannot shift the
   click
 - **Pitch change** (`tickwave/tests/PitchShiftTest.cpp`, ADR-0030): `shiftPitch` gives back
-  exactly as many frames as it took, at any pitch; a 440 Hz sine an octave up comes out within 1 %
-  of 880 Hz, and taken down to the lowest pitch within 2 %, because short blocks are less exact
-  going down; a click three octaves up keeps its attack within 2 ms of where it was (0.38 ms
-  measured); at 261.63 Hz the sound comes back untouched; a sound shorter than one block still
-  works; nothing is NaN; a pitch outside the range or an empty sound throws. *Today the test uses
-  the old range, 200–4 000 Hz; it follows the constants when they move to C1–C7.*
+  exactly as many frames as it took, at any pitch; the range is C1 to C7; a 440 Hz sine one and
+  three octaves up comes out within 1 % of 880 and 3 520 Hz; going down it is less exact, because
+  short blocks resolve low frequencies less finely: within 10 cents an octave down, and within
+  70 cents three octaves down, at C1 (36 cents measured); a click three octaves up keeps its
+  attack within 2 ms of where it was (0.38 ms measured); at 261.63 Hz the sound comes back
+  untouched; a sound shorter than one block still works; nothing is NaN; a pitch outside C1–C7 or
+  an empty sound throws
 - **Custom sound's pitch and length** (ADR-0027, ADR-0029, ADR-0030): a sound at 261.63 Hz at the
   output's rate is used as decoded; at 523.25 Hz it is an octave higher and as long as recorded; a
   44.1 kHz file on a 48 kHz output is pitched at its own rate first, then converted; each sound is

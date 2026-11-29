@@ -233,18 +233,16 @@ On the clicks the engine plays, for any valid `Pattern`:
 
 ## 6. Playback state
 
-```kotlin
-/** The snapshot of the sound handed to the engine. Immutable. Assembled from the current state
- *  and the global sound preferences — see PREFERENCES.md. */
-data class PlaybackConfig(
-    val tempo: Tempo,
-    val tempoPercent: Int = 100,     // the % practice buttons, TP-9
-    val pattern: Pattern,            // the active mode's pattern (Current state, below)
-    val sounds: SoundBank,           // synth parameters and any decoded samples; never loaded lazily
-    val mixer: MixerSettings,
-    val masterGain: Float,
-)   // No pan: the engine writes mono, and the output pans when it duplicates it (ENGINE.md §6)
+What sounds is not handed to the engine as one value. The app calls tickwave's setters with the
+current state (below) and the sound preferences ([PREFERENCES.md](PREFERENCES.md)): `setTempo` and
+`setTempoPercent`, `setPattern` with the active mode's pattern, `setSound` with the three sounds
+in a `SoundSet`, decoded and prepared ahead ([ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md),
+[ADR-0031](adr/0031-sound-loaded-and-prepared-ahead.md)), and `setMasterVolume` and
+`setMixerFader`, in percent. tickwave keeps its own copy of them, the snapshot of ENGINE.md §3
+([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)); the app builds none. No pan: the
+engine writes mono, and the output pans when it duplicates it (ENGINE.md §6).
 
+```kotlin
 /** Practice settings. Saved with a preset. They change what sounds — the count-in's clicks, the
  *  stop, the tempo steps, the silenced bars. The engine needs the count-in, the timer and Mute
  *  bars/beats (ENGINE.md §9). They reach it through its setters, and a whole preset through
@@ -331,9 +329,9 @@ data class MixerSettings(
 )
 ```
 
-`tempoAfterPercent = tempo × tempoPercent / 100`, computed by the engine from the two values of
-`PlaybackConfig`, in micro-BPM so that 90 % of 137 BPM
-is 123.3 BPM exactly rather than drifting to an integer. The UI displays the rounded value.
+`tempoAfterPercent = tempo × tempoPercent / 100`, computed by the engine from what `setTempo` and
+`setTempoPercent` set, in micro-BPM so that 90 % of 137 BPM is 123.3 BPM exactly rather than
+drifting to an integer. The UI displays the rounded value.
 
 ### Current state
 

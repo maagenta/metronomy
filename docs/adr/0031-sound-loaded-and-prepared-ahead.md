@@ -1,6 +1,6 @@
 # ADR-0031 — The sound is given in one call, files are read with `load()`, and `setSound()` prepares it as soon as it changes, on any thread but the audio one
 
-- **Status:** Accepted; not implemented
+- **Status:** Accepted; implemented in tickwave (2026-11-28)
 - **Date:** 2026-11-13
 - **Platform:** Common, Android
 - **Supersedes:** in [ADR-0028](0028-sound-reaches-tickwave-decoded.md), item 8 (the app calls
@@ -103,7 +103,9 @@ met.setSound({
 - Memory: the decoded sound and its pitched copy are kept for each role in use, for the reuse in
   item 3. A 2-second sound at 48 kHz is about 384 KB as floats; the three roles take a few MB at
   most.
-- Not implemented: `load()` does not exist, and `setSound()` still takes a `ClickConfig` (ADR-0028).
+- Implemented in tickwave on 2026-11-28: `load()` (item 2), the reuse of item 3 and the threads
+  of item 4, with `setSound()` run against `play()` under ThreadSanitizer
+  (`tickwave/tests/SoundTest.cpp`). When the app calls it (item 5) is the app's and comes with it.
 - Documents changed with this ADR: ENGINE §5, REQUIREMENTS (decisions table), the ADR index and
   ADR-0028 (notes); in tickwave, the README and PROPERTIES-1 (§5.2, §13.1, §13.3, §13.4, §13.5).
 

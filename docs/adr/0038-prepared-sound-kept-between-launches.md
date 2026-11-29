@@ -1,6 +1,6 @@
 # ADR-0038 — The app keeps the sound tickwave prepared between launches, as bytes in its cache
 
-- **Status:** Accepted; not implemented
+- **Status:** Accepted; implemented in tickwave (2026-11-28)
 - **Date:** 2026-11-27
 - **Platform:** Common, Android, Web
 - **Supersedes:** in [ADR-0037](0037-one-channel-sounds-prepared-in-lengths.md) item 6, "Nothing
@@ -51,8 +51,7 @@ made on the first launch, kept in the app's cache, and replaced when the sound c
    bool setSound(const SoundSet& set, std::span<const std::uint8_t> saved);
    ```
 
-   `setSound(set)` stays as it is. Until ADR-0028 is implemented, both take the `ClickConfig` of
-   today.
+   `setSound(set)` stays as it is. Both take a `SoundSet` (ADR-0028).
 
 2. **The bytes say what made them.** They hold, little-endian, as on every target (ARM, x86,
    WebAssembly):
@@ -122,6 +121,9 @@ made on the first launch, kept in the app's cache, and replaced when the sound c
   launch after it prepares again.
 - The bytes are untrusted input, as an imported file is: a cut, damaged or forged file is
   refused and the sound prepared, never a crash, never an allocation larger than the bytes say.
+- Implemented in tickwave on 2026-11-28: `savePrepared()` and `setSound(set, saved)`, items 1 and
+  2, with their tests, golden and forged bytes included (`tickwave/tests/SavedSoundTest.cpp`). The
+  file, on Android and on the web (items 4 and 5), is the app's and comes with it.
 - Documents changed with this ADR: ENGINE §5, DATA-FORMAT §1 and §5, TESTING §3, REQUIREMENTS
   (decisions table), the ADR index and notes in ADR-0031 and ADR-0037; in tickwave, the README
   and PROPERTIES-1 (§5.2, §13.1, §13.4).

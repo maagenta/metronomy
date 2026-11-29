@@ -1,6 +1,7 @@
 # ADR-0045 — `tickwave_sync` says where the music is at a frame; the app shows it
 
-- **Status:** Accepted; not implemented
+- **Status:** Accepted; implemented in tickwave (2026-11-28); open: a slower tempo before its
+  click (PROPERTIES C20)
 - **Date:** 2026-11-28
 - **Platform:** Common
 - **Amends:** [ADR-0021](0021-sound-only-engine.md): the rule that places each thing (a third
@@ -69,7 +70,8 @@ table puts it on tickwave's side, and the beat lights on the other.
        std::int64_t bar;               // from bar 1 on, the bar sounding (0 is bar 1),
        int beat;                       //   the beat in it
        int cell;                       //   and the cell in that beat
-       std::int64_t cellFrame;         // the frame where that cell began
+       std::int64_t beatTick;          // where that beat starts
+       std::int64_t cellTick;          // where that cell starts: a new value is the next click
        std::uint8_t sounds;            // which of the three sounds that cell plays; 0 for none
        bool muted;                     // Mute bars/beats silences it
        std::int64_t microBpm;          // the tempo
@@ -87,15 +89,20 @@ table puts it on tickwave's side, and the beat lights on the other.
    }  // namespace tickwave
    ```
 
-   The fields are a sketch: the exact ones are settled when `tickwave_sync` is implemented, as the
-   fields of a mark were (ADR-0021), held to item 1. A count-in included: its beats come out in a
-   form no reader has to divide while negative.
+   Implemented with these fields (PROPERTIES §10.1, `include/tickwave/Sync.hpp`), held to item 1.
+   In a count-in `bar` is negative, −1 being the last bar before bar 1, and `beat` is the beat in
+   it, so no reader has to divide a negative number; a count-in in beats has no bars, so each of
+   its beats is a bar of one beat.
 
-4. **The arithmetic is ENGINE §4.4 from the mark**, in 64-bit integers, whole beats first, so a run
-   of hours stays exact. It gives the clicks the engine played to within one frame: the engine places
-   each click from the last tempo change (ADR-0044), while a mark may have been written at another
-   click, such as a change of rhythm or a resume. One frame is 21 µs at 48 kHz; a screen draws every
-   16 ms.
+4. **The arithmetic is the exact inverse of `ticksToFrames`, from the mark**: `tick` is the last
+   tick whose frame, worked out as the engine works it out, has been reached, in 64-bit integers
+   with the product in 128 bits, so a run of hours stays exact. It is not the formula of ENGINE
+   §4.4, which the engine uses between clicks and which can fall one frame short of a click; ENGINE
+   §4.4 gives the example. It gives the clicks the engine played to within one frame: exactly from
+   a mark where the tempo began, at most one frame early from a mark written at another click (a
+   change of rhythm, bar 1), and at most one frame late from one written between clicks (a resume),
+   since the engine places each click from the last tempo change (ADR-0044). One frame is 21 µs at
+   48 kHz; a screen draws every 16 ms.
 
 5. **Nothing for a screen.** No formatted time, no "what is left of the count-in", no counter reset,
    no Keep after stop, no colour, no state for a button. The latency offset (`EN-5`) is the app's:
@@ -113,11 +120,14 @@ table puts it on tickwave's side, and the beat lights on the other.
      worklet's tickwave, so both read a mark's bytes the same way. The worklet posts each new mark to
      the page as soon as it is written, as bytes (ADR-0040 item 5).
 
-7. **Tests, on the host, against the real sound.** `tickwave_sync`'s tests link tickwave and render
-   runs with a count-in in bars and in beats, changes of tempo and rhythm, pauses, presets, Mute
-   bars/beats and timers. At the frame of every click, `positionAt` gives that click, to within one
-   frame; between clicks, the click before. `markAt` with a full ring of 64. A run of hours at 900
-   BPM stays inside 64 bits. The apps test only what they make of a position (TESTING §2.5).
+7. **Tests, on the host, against the real sound.** `tests/SyncTest.cpp` links tickwave and renders
+   runs with a count-in in bars and in beats, faster and slower tempos, a change of rhythm, a pause,
+   presets, Mute bars/beats and a timer, at 1 to 900 BPM. At the frame of every click, `positionAt`
+   gives that click, to within one frame, and exactly from the start of a run; between clicks, the
+   click before. `tests/SyncAloneTest.cpp` links `tickwave_sync` without the engine, with marks
+   written by hand: `markAt`, the count-in, and the arithmetic against an exact reference in 128
+   bits, up to a billion beats from a mark at 44.1 to 192 kHz. The apps test only what they make of
+   a position (TESTING §2.5).
 
 Example, at 120 BPM in 4/4 and 48 kHz, a beat is 24 000 frames. tickwave writes a mark at frame
 96 000, where bar 1 starts. The output says frame 120 000 is being heard. The app calls
@@ -137,7 +147,18 @@ cell 0: the app lights the second beat. On Android, iOS and the web the same cod
 - Documents changed with this ADR: ADR-0021 (amended), ADR-0040 (item 5), ADR-0041 (items 2, 8 and
   10), ENGINE (§2, §4.4, §7), TESTING §2.5, REQUIREMENTS (decisions table), the ADR index; in
   tickwave, PROPERTIES (the libraries, §10.1, C15).
-- Not implemented: `tickwave_sync`, its tests and its C functions come with the code.
+- Implemented on 2026-11-28: `include/tickwave/Sync.hpp` and `src/Sync.cpp`, with `src/MulDiv.hpp`,
+  the 128-bit product, now shared with the engine; `kTicksPerBeat` is public, in `Mark.hpp`, and
+  `Pattern`'s default constructor is in its header, so that a `Mark` can be made from the headers
+  alone. The C functions come with each platform's bridge.
+
+## Open
+
+- **A slower tempo, before its click** (PROPERTIES C20). A change of tempo applies at the next click
+  (ADR-0043), and its mark is written there; until then the mark before holds, and the position
+  runs on at the tempo before. Slowing down, it reaches the next click before it sounds: from 120 to
+  60 BPM just after a click, half a second early. The same with a change of rhythm to fewer cells.
+  The fix is the engine's, a mark written as soon as it takes the change: the owner decides.
 
 ## Alternatives considered
 

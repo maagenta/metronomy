@@ -1,7 +1,6 @@
 # ADR-0030 — Changing the pitch keeps the length: Signalsmith Stretch, copied into tickwave; C1 to C7; Custom starts at C4, uncut
 
-- **Status:** Accepted; partly implemented (`shiftPitch` exists, with its tests, but still with the
-  old range 200–4 000 Hz; `setSound()` does not use it yet, see ADR-0028)
+- **Status:** Accepted; implemented in tickwave (2026-11-28)
 - **Date:** 2026-11-13
 - **Platform:** Common
 - **Supersedes:** in [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), item 2's
@@ -109,8 +108,11 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
   16 clicks a second it holds about 11 of the 16 voices (ENGINE §5, ADR-0029).
 - A new preview cuts the one still sounding (ADR-0023 item 4); an uncut preview can last up to
   2 s.
-- Not fully implemented: `shiftPitch` exists with its tests, still with 200–4 000 Hz;
-  `setSound()` still synthesises (ADR-0028).
+- Implemented in tickwave on 2026-11-28: `shiftPitch` runs from C1 to C7, and `setSound()`
+  prepares each sound in the three steps of item 4. Its test measures three octaves down in cents,
+  within the 70 cents measured here (36 cents at C1 today), and the attack three octaves up moves
+  0.38 ms (`tickwave/tests/PitchShiftTest.cpp`). Custom's defaults and its sliders (items 6 and 7)
+  are the app's and come with it.
 - Documents changed with this ADR: PREFERENCES (*Custom sound*), DATA-FORMAT §3, REQUIREMENTS
   (`SN-2` and the decisions table), UI-SPEC §4.4, ENGINE (§2, §5, §11), TESTING §3, views.md 5.2.2
   and its mock, ADR-0013, ADR-0026, ADR-0027, ADR-0028 and ADR-0029 (notes), the ADR index; in

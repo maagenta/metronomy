@@ -276,9 +276,16 @@ tick(frame) = anchorTick + ⌊(frame − anchorFrame) × 3003 × microBpm / (250
 ```
 
 reduced by `gcd(720 720, 60 000 000) = 240`, with the product worked out in 128 bits, and never past
-the next click. This is the only place physical time becomes musical time inside the engine;
-`tickwave_sync` makes the same conversion from the marks, for whoever follows the sound (§7,
-[ADR-0045](adr/0045-tickwave-sync-says-where-the-music-is.md)).
+the next click. This is the only place physical time becomes musical time inside the engine.
+
+`tickwave_sync`, which follows the sound from the marks (§7,
+[ADR-0045](adr/0045-tickwave-sync-says-where-the-music-is.md)), does not use this formula. It takes
+the exact inverse of `ticksToFrames` (§4.2): the last tick whose frame, worked out as the engine
+works it out, is not after the frame asked for, so a click counts as sounded from its own frame on.
+The formula above can fall one frame short of that. At 120 BPM and 48 kHz a frame is 30.03 ticks,
+and the second of seven cells, at tick 102 960, sounds at frame 3 428: there the formula gives tick
+102 942, before the cell, and the inverse 102 972, past it. Its product is worked out in 128 bits
+too.
 
 ---
 
@@ -422,7 +429,9 @@ stream->setBufferSizeInFrames(bursts * stream->getFramesPerBurst());   // the pr
 ```
 
 The rate the stream opened at, `stream->getSampleRate()`, is the one the app gives tickwave in
-`ClickConfig::sampleRate` before `play()`.
+`SoundSet::sampleRate`, with `setSound()`, before `play()`
+([ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md)). If the next stream opens at another rate,
+the app calls `setSound()` again, and the sound is prepared for it.
 
 Nothing waits: Oboe calls `onAudioReady` on its audio thread each time the device needs the next
 block, which paces the engine.
@@ -510,16 +519,19 @@ and re-acquire.
 **Where the music is at that frame**, from `tickwave_sync`, the library beside tickwave that
 follows the sound ([ADR-0045](adr/0045-tickwave-sync-says-where-the-music-is.md)). `markAt` finds the mark that holds for the
 frame, the newest one whose `frame` is not after it (§3), and `positionAt` works out the position
-from it with the arithmetic of §4.4, in 64-bit integers, whole beats first:
+from it: the last tick whose frame has been reached, the exact inverse of `ticksToFrames` (§4.4), in
+64-bit integers with the product in 128 bits:
 
 ```cpp
 const tickwave::Mark* mark = tickwave::markAt(marks, count, presentedFrame);
 tickwave::Position pos = tickwave::positionAt(*mark, presentedFrame, sampleRate);
-// pos.bar, pos.beat, pos.cell, pos.tick, pos.cellFrame, pos.sounds, pos.muted, pos.playedFrames …
+// pos.bar, pos.beat, pos.cell, pos.tick, pos.cellTick, pos.sounds, pos.muted, pos.playedFrames …
 ```
 
 The position moves only while the mark is `Playing`; otherwise it stays where the mark put it. It
-matches the clicks tickwave played to within one frame. The visual render makes no conversion of
+matches the clicks tickwave played to within one frame. A slower tempo is known only at its click:
+until then the position runs on at the tempo before ([PROPERTIES C20](../tickwave/docs/PROPERTIES.md),
+pending). The visual render makes no conversion of
 its own: on Android it calls `tickwave_sync` through JNI, on iOS through the C functions over
 tickwave, and on the web as a WebAssembly module of its own on the page.
 
@@ -528,9 +540,9 @@ Everything on screen is a function of that position:
 | What is shown | Worked out from |
 |---|---|
 | The current beat, the pendulum, the mini-grid's playhead (`VI-1`, `VI-2`) | `beat` and `cell`, and `tick` for what moves between clicks |
-| Screen flash (`VI-4`) and vibration (`SN-8`) | a new `cellFrame` whose `sounds` include a chosen sound; none while `muted` |
+| Screen flash (`VI-4`) and vibration (`SN-8`) | a new `cellTick` whose `sounds` include a chosen sound; none while `muted` |
 | Bar and Beat (`TM-8`) | `bar` and `beat`. The bar counter's reset is applied here, not in tickwave |
-| What is left of a count-in (`TM-5`) | `-tick`, the ticks still to go before bar 1, while `tick` is negative. The mark's `countInBar` splits it into bars and beats |
+| What is left of a count-in (`TM-5`) | `bar` and `beat` while `tick` is negative: `-bar` is the bars still to go, −1 being the last before bar 1, and the mark's `countInBar` less `beat` the beats left in that bar. A count-in in beats is a bar of one beat each, so `-bar` alone. Nothing negative is left to divide |
 | The elapsed time (`TM-4`) | `playedFrames`, which already counts the frames heard since the mark |
 | Live mode's song and setlist times (`TM-7`) | The song time as the elapsed time: `playedFrames` starts again with each item. The setlist time the same way from `runPlayedFrames`, which adds up every item of the run ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)). A stop ends the run, so what the setlist time keeps across a Stop is live mode's, taken from the `Ended` mark |
 | The current item in live mode | `preset`: the item changes on screen when the frame heard reaches a mark with a new number |

@@ -1,6 +1,6 @@
 # ADR-0022 — The speed trainer is split: the app plans the steps, the engine places them on the beat
 
-- **Status:** Accepted
+- **Status:** Accepted; implemented in tickwave (2026-11-28)
 - **Date:** 2026-11-12
 - **Platform:** Common
 - **Supersedes:** in [ENGINE.md](../ENGINE.md), the speed trainer as a whole inside the engine (§2,
@@ -90,6 +90,9 @@ tempo   100 ──── 105 ──── 110 ──── 115 ─ 130 ───
 - Brought in line on 2026-11-12: ENGINE §2, §3, §8 and §9; ADR-0021 (status, decision 1 and its
   table); DOMAIN §6; DATA-FORMAT §4.2 and §4.5; TESTING §2.4; UI-SPEC §4.2; the tempo trainer
   view (3.1).
+- Implemented in tickwave on 2026-11-28: `setTempoAt()` and `cancelTempoAt()`, with their tests
+  (`tickwave/tests/TempoStepTest.cpp`). The app's part, the planning of the steps, comes with the
+  app.
 
 ## Alternatives considered
 

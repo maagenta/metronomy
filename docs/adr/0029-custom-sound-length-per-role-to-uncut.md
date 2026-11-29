@@ -1,6 +1,6 @@
 # ADR-0029 — Each sound of Custom has its own length, from 5 ms to uncut
 
-- **Status:** Accepted; not implemented
+- **Status:** Accepted; implemented in tickwave (2026-11-28)
 - **Date:** 2026-11-13
 - **Platform:** Common
 - **Supersedes:** the one length shared by the three sounds, 5 to 200 ms, of
@@ -101,7 +101,10 @@ met.setSound(custom);                                                          /
   up to 2.6 s, so a second tap is more likely to land while the first still sounds.
 - Memory does not change: a prepared sound is never longer than the whole sound, which ADR-0028
   already counted.
-- Not implemented: tickwave still synthesises with `ClickConfig` (ADR-0028).
+- Implemented in tickwave on 2026-11-28 (item 7): each `ClickSound` has its own `lengthMs`, 0 or
+  5 to 2 000 ms (ADR-0030), cut with a 2 ms fade, and a length longer than the sound leaves it
+  whole (`tickwave/tests/SoundTest.cpp`). The sliders and the ▶ (items 2, 5 and 6) are the app's
+  and come with it.
 - Documents changed with this ADR: PREFERENCES (*Custom sound*), DATA-FORMAT §3, REQUIREMENTS
   (`SN-2` and the decisions table), UI-SPEC §4.4, ENGINE §5, TESTING §3, views.md 5.2.2, the mocks
   5.2 and 5.2.2, ADR-0023, ADR-0027 and ADR-0028 (notes) and the ADR index; in tickwave,

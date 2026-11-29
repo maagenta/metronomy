@@ -1,6 +1,6 @@
 # ADR-0037 — One channel: each click plays a version of its sound that ends before the next click
 
-- **Status:** Accepted; implemented in tickwave on the synthesised click (2026-11-27)
+- **Status:** Accepted; implemented in tickwave (2026-11-27; recorded sounds since 2026-11-28)
 - **Date:** 2026-11-27
 - **Platform:** Common
 - **Supersedes:** in [ENGINE §5](../ENGINE.md#5-the-render-loop), the voice slots
@@ -84,9 +84,9 @@ recorded and the decay natural.
 - `render()` still allocates nothing and locks nothing (R2): the versions are plain float arrays
   made before the run; choosing one is a loop over at most a dozen lengths.
 - `fitLength()` is in `tickwave` (`include/tickwave/FitLength.hpp`), next to `shiftPitch`.
-- Implemented on today's input, the synthesised `ClickConfig`; recorded sounds come with
-  ADR-0028 and ADR-0031, and get their versions the same way. Making the versions in `setSound()`
-  is the part of ADR-0031 item 3 done now; the threads of ADR-0031 item 4 are not.
+- Implemented on 2026-11-27 on the synthesised click, and since 2026-11-28 on recorded sounds,
+  which get their versions the same way in `setSound()`, on any thread but the audio one
+  (ADR-0028, ADR-0031).
 - Documents changed with this ADR: ENGINE §5 and §11, TESTING §3, REQUIREMENTS (decisions table), the ADR
   index; in tickwave, the README, PROPERTIES-1 (§1, §5.2, §6, §13.1, §13.3, C4) and
   `third_party/signalsmith/README.md`.

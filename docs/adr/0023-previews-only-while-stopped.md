@@ -1,6 +1,6 @@
 # ADR-0023 — Previews sound only while stopped, and tickwave plays them
 
-- **Status:** Accepted
+- **Status:** Accepted; implemented in tickwave (2026-11-28)
 - **Date:** 2026-11-12
 - **Platform:** Common
 - **Supersedes:** in [UI-SPEC §4.2](../UI/UI-SPEC.md), the mixer's audition at any time; in
@@ -148,9 +148,9 @@ met.preview(met.getSound(), tickwave::ClickType::Subdivision);   // heard at 40 
   tickwave renders.
 - Except in Audio latency, no preference changes while the metronome plays. A change made in
   Preferences or Sound settings is heard, or seen, from the next start.
-- The mixer's audition is only right once tickwave has the master volume and the faders
-  ([PROPERTIES-1](../../tickwave/docs/PROPERTIES-1.md) C10). Auditioning a built-in set needs its
-  sound files, decoded (C9; Ogg Vorbis since [ADR-0026](0026-sound-sets-ogg-vorbis.md)).
+- The mixer's audition needs the master volume and the faders, which tickwave has since
+  2026-11-28 ([PROPERTIES-1](../../tickwave/docs/PROPERTIES.md) C10). Auditioning a built-in set
+  needs its sound files, decoded (C9; Ogg Vorbis since [ADR-0026](0026-sound-sets-ogg-vorbis.md)).
 - A new sound for a preview is built and freed on the control thread, never on the audio thread,
   and `render()` never reads one that is being freed (decision 8). For previews, that settles the
   question the config snapshots still have (ENGINE §3, PROPERTIES-1 C14).
@@ -162,6 +162,9 @@ met.preview(met.getSound(), tickwave::ClickType::Subdivision);   // heard at 40 
   preview cuts the one sounding; `play()` cuts it; it writes no mark; `isPreviewing()` turns false
   when its click ends; previews sent in a burst from another thread while `render()` runs never
   read a freed sound (ThreadSanitizer).
+- Implemented in tickwave on 2026-11-28: `preview()`, `previewSet()` and `isPreviewing()`, taking
+  a `SoundSet` (ADR-0028), with the tests above (`tickwave/tests/PreviewTest.cpp`). When the app
+  stops the metronome and opens the stream for a preview comes with the app.
 - Documents changed with this ADR: REQUIREMENTS (`MO-1`, `SN-3` and the decisions table), UI-SPEC
   (§2.2, §3, §4.1, §4.2, §4.4, §4.5), PREFERENCES (§1, *Custom sound*, *Panning*), DOMAIN §6,
   ENGINE (§3, §5, §6, §8, §10), TESTING §3, views.md (5.2.2) and adr/README; in tickwave,

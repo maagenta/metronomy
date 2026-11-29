@@ -1,6 +1,6 @@
 # ADR-0028 — The app gives tickwave each sound decoded, with its pitch and length; tickwave prepares it in `setSound()`
 
-- **Status:** Accepted; not implemented
+- **Status:** Accepted; implemented in tickwave (2026-11-28)
 - **Date:** 2026-11-13
 - **Platform:** Common, Android
 - **Resolves:** PROPERTIES-1 C9 (the half [ADR-0026](0026-sound-sets-ogg-vorbis.md) left open: how the
@@ -194,7 +194,11 @@ met.setSound(woodblock);
   thread, as long as no other control call runs at the same time.
   *Superseded by [ADR-0031](0031-sound-loaded-and-prepared-ahead.md): it may run at the same time
   as `play()`, which takes the last sound fully prepared.*
-- Not implemented yet. PROPERTIES-1 marks each part as **No** under *Implementado*.
+- Implemented in tickwave on 2026-11-28, items 1 to 7 with the amendments of ADR-0029, ADR-0030
+  and ADR-0031, and tested (`tickwave/tests/SoundTest.cpp`, `ClickLibraryTest.cpp`,
+  `OggDecoderTest.cpp`). One difference from item 2: `getSound()` returns a copy, not a
+  reference, because `setSound()` can change the sound from another thread (ADR-0031). Item 8 is
+  the app's and comes with it.
 - Documents changed with this ADR: ENGINE §5, REQUIREMENTS (decisions table), TESTING §3,
   ADR-0023, ADR-0026 and ADR-0027 (notes), the ADR index; in tickwave, PROPERTIES-1 (the
   introduction, §2, §5 and the new §5.2, §6, §13, §14, C6, C9) and the README.
