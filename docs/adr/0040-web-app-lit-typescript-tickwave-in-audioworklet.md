@@ -93,6 +93,17 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
    - **On a phone** the site opens a page to get the app: Google Play on Android, the App Store
      on an iPhone, each a link to the store's page.
 
+10. **One latency offset on the web, for every output** (2026-11-29). The browser does not tell
+    the page which output is playing, so it cannot keep a value per output as Android does
+    (PREFERENCES *Latency offset*). It keeps one, `latency_offset_web_ms`, and Audio latency
+    names no output. The browser already counts each output's own delay in
+    `getOutputTimestamp()` (item 5), so the offset only corrects what it gets wrong, mostly
+    Bluetooth, and a tablet seldom changes output. Someone who switches between two outputs that
+    need different corrections sets it again when they switch, as with two Bluetooth devices on
+    Android. Guessing the output from `devicechange` or `outputLatency`, or asking the user to
+    pick it, was set aside: the first is not reliable across browsers, the second adds a choice
+    to remember for a case that is rare.
+
 ## Consequences
 
 - tickwave needs one more method before the web is built: one that puts in use the bytes the
@@ -117,7 +128,7 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
 3. The folder of the web app in the repository, and the tool that compiles and bundles it.
    *Settled by [ADR-0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md): `apps/web/`, built with esbuild.*
 4. How the latency offset (PREFERENCES) is kept per output on the web, where the page is not told
-   which output is in use.
+   which output is in use. *Settled: item 10, one value for every output.*
 5. Tablets: whether the site offers them the web's screens, the store's page, or both; and how a
    phone is told from a tablet. *Settled by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): the web app, told by the screen's short side.*
 

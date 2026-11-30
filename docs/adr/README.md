@@ -85,7 +85,7 @@ With a part for iOS, listed under Common: [0042](0042-tablets-use-the-web-app-na
 
 | # | Decision | Status |
 |---|---|---|
-| [0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md) | The web app: screens in Lit and TypeScript, custom elements as in the mockups, Lit copied and pinned in the repository; tickwave in WebAssembly, unchanged, in an AudioWorklet that only renders; a Web Worker prepares the sound and sends the bytes of `savePrepared()`, and holds SQLite (`opfs-sahpool`, Room's schema) and the files in OPFS; messages, no `SharedArrayBuffer`; an installable PWA with the Media Session API; computers and tablets (ADR-0042), in the browsers with what it needs, and a phone sent to the store | Accepted; not implemented; item 9 amended by 0042, item 5 by 0045 |
+| [0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md) | The web app: screens in Lit and TypeScript, custom elements as in the mockups, Lit copied and pinned in the repository; tickwave in WebAssembly, unchanged, in an AudioWorklet that only renders; a Web Worker prepares the sound and sends the bytes of `savePrepared()`, and holds SQLite (`opfs-sahpool`, Room's schema) and the files in OPFS; messages, no `SharedArrayBuffer`; an installable PWA with the Media Session API; computers and tablets (ADR-0042), in the browsers with what it needs, and a phone sent to the store | Accepted; not implemented; item 9 amended by 0042, item 5 by 0045; open point 4 settled by item 10 (one latency offset on the web) |
 
 With a part for the web, listed under Common: [0038](0038-prepared-sound-kept-between-launches.md), [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md), [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md).
 

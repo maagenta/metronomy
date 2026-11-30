@@ -114,6 +114,7 @@ sound.
 | [`latency_offset_speaker_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
 | [`latency_offset_wired_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
 | [`latency_offset_bluetooth_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500 | 0 |
+| [`latency_offset_web_ms`](PREFERENCES.md#latency-offset) | int | −200 – +500; the web app's one value for every output, in place of the three above | 0 |
 | [`audio_buffer_profile`](PREFERENCES.md#audio-buffer) | enum | `MINIMUM` · `LOW_LATENCY` · `BALANCED` · `STABLE` | `BALANCED` |
 | [`vibration_mode`](PREFERENCES.md#vibration) | enum | `OFF` · `WITH_SOUND` · `ONLY` | `OFF` |
 | [`vibration_strength`](PREFERENCES.md#vibration) | enum | `LIGHT` · `MEDIUM` · `STRONG` | `STRONG` |

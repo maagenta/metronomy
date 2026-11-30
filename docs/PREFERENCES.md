@@ -164,6 +164,7 @@ centre, right.
 ### Latency offset
 
 **Keys** `latency_offset_speaker_ms` · `latency_offset_wired_ms` · `latency_offset_bluetooth_ms` ·
+`latency_offset_web_ms` ·
 **Requirement** `EN-5` · **Control** a slider in Audio latency (UI-SPEC.md §4.5), beside a
 start/stop button so it can be adjusted while listening.
 
@@ -177,6 +178,9 @@ start/stop button so it can be adjusted while listening.
 - Audio latency names the active output, and the slider edits that output's value only.
 - All Bluetooth devices share one value, so two headsets with different delays need re-adjusting
   when swapped. Remembering each device is a possible refinement, not a requirement.
+- **On the web, one value for every output** (`latency_offset_web_ms`): the browser does not say
+  which output is playing, so Audio latency names none and its slider edits that one value. The
+  three per-output keys are not used there ([ADR-0040](adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md) item 10).
 - **Why this default:** the visuals already follow the position each device reports for its
   output (ENGINE.md §7). The offset only corrects devices that report it wrongly — mostly
   Bluetooth.

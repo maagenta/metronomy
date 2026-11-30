@@ -23,7 +23,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 5.2.3 web: Audio latency, in the Menu window, with ← back to Preferences. The output is what the browser reports. #bluetooth as on mobile. Same view as mobile/5.2.3-Menu-Preferences-latency.html; UI-SPEC §9, §10, PREFERENCES. -->
+<!-- 5.2.3 web: Audio latency, in the Menu window, with ← back to Preferences. The browser does not say which output plays, so the web keeps one value for every output and names none (ADR-0040 item 10). #playing shows it adjusted to +40 ms, with the click sounding. Otherwise the same view as mobile/5.2.3-Menu-Preferences-latency.html; UI-SPEC §4.5, §9, §10, PREFERENCES. -->
 <div id='bmiyk' style="position: relative; width: 100vw; height: 100vh; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-full-screen-button style="top: 80px; right: 24px"></mt-full-screen-button>
 <mt-top-nav active="menu"></mt-top-nav>
@@ -53,18 +53,17 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </div>
 <mt-window heading="Audio latency" back width="640" height="calc(100% - 96px)">
-<mt-latency-control output="Built-in speakers" value="0"></mt-latency-control>
+<mt-latency-control output="One value for every output" value="0"></mt-latency-control>
 <div style="padding: 28px 20px 0; font-size: 15px; line-height: 1.5; color: #bdbdbd">
 <p style="margin: 0 0 12px">Press Play and move the slider until the beat lights and the sound line up.</p>
-<p style="margin: 0; font-size: 14px; color: #9a9a9a">Bluetooth speakers and headphones are the usual cause: they play the sound a little late, so the lights seem early. Each kind of output keeps its own value, and the app uses it whenever that output is connected.</p>
+<p style="margin: 0; font-size: 14px; color: #9a9a9a">Bluetooth speakers and headphones are the usual cause: they play the sound a little late, so the lights seem early. The browser does not say which output is playing, so one value serves every output: set it for the one you use most.</p>
 </div>
 </mt-window>
 </div>
 <script>
-if (location.hash === "#bluetooth") {
+if (location.hash === "#playing") {
   const control = document.querySelector("mt-latency-control");
-  control.setAttribute("output", "Bluetooth headphones");
-  control.setAttribute("value", "180");
+  control.setAttribute("value", "40");
   control.setAttribute("playing", "");
 }
 </script>

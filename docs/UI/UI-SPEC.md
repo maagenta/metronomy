@@ -494,7 +494,9 @@ them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
 A slider for the latency offset, with a start/stop button beside it so the user adjusts while
 hearing the click. Opening Preferences stopped playback; this button starts it again here
 ([ADR-0023](../adr/0023-previews-only-while-stopped.md)). Above it, the name of the active output — phone speaker, wired/USB or
-Bluetooth; the slider edits that output's offset only (`EN-5`). The help text says to move the
+Bluetooth; the slider edits that output's offset only (`EN-5`). On the web it names no output, as
+the browser does not say which one plays: it reads *One value for every output*, and the slider
+edits that one value ([ADR-0040](../adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md) item 10). The help text says to move the
 slider until the sound and the visuals line up, and mentions Bluetooth speakers and headphones as
 the usual cause. The offset moves the visuals; it does not change timing accuracy (see
 [ENGINE.md §6](../ENGINE.md)).
