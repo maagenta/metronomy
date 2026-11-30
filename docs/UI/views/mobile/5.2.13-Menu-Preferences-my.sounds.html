@@ -30,9 +30,9 @@ button{font-family:inherit;cursor:pointer}
 // default sound. Open the mock with #empty for the empty list, or #error for a refused file.
 (() => {
   const sounds = [
-    { name: "mi-clave", seconds: 0.4 },
-    { name: "cencerro", seconds: 0.2 },
-    { name: "golpe-mesa", seconds: 1.1 },
+    { name: "my-clave", seconds: 0.4 },
+    { name: "cowbell", seconds: 0.2 },
+    { name: "table-knock", seconds: 1.1 },
   ];
   const state = location.hash.slice(1);
   if (state === "empty") sounds.length = 0;
@@ -59,7 +59,7 @@ button{font-family:inherit;cursor:pointer}
   // A refused file: the reason, inline, under the explanation. Nothing was added.
   if (state === "error") {
     document.getElementById("mserr").innerHTML = `
-<div role="alert" style="margin: 0 20px 12px; padding: 12px 14px; border-radius: 8px; background: #3a2826; color: #f2b8b0; font-size: 14px; line-height: 1.4">“ensayo.mp3” is not an Ogg Vorbis file. Nothing was added.</div>`;
+<div role="alert" style="margin: 0 20px 12px; padding: 12px 14px; border-radius: 8px; background: #3a2826; color: #f2b8b0; font-size: 14px; line-height: 1.4">“rehearsal.mp3” is not an Ogg Vorbis file. Nothing was added.</div>`;
   }
 
   list.addEventListener("click", e => {
