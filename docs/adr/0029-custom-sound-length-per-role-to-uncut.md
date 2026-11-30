@@ -18,7 +18,7 @@
 
 Custom sound had one length for its three sounds, 5 to 200 ms, 30 by default, kept from the
 synthesised tone it replaced. Since ADR-0027 each role plays a recorded sound, and recorded sounds
-differ: a hi-hat rings for a few hundred milliseconds, a clave is over in a few dozen. One length
+differ: a hi-hat rings for a few hundred milliseconds, a rim tap is over in a few dozen. One length
 cuts them all the same, and 200 ms never lets a long sound ring out.
 
 The owner wants each sound to have its own length, from 5 ms up to the whole sound, with the
@@ -40,8 +40,8 @@ length of the whole sound shown at the end of the slider.
    200 ms, so its slider runs from 5 ms to `200 ms (uncut)`. Moving the pitch moves that end; a
    length in milliseconds stays put, so its knob moves along the slider.
    *Superseded by [ADR-0030](0030-pitch-keeps-length-signalsmith-stretch.md):* the pitch keeps the
-   length, so the end is the recorded length and does not move with the pitch: the Wittner reads
-   `96 ms (uncut)` at any pitch.
+   length, so the end is the recorded length and does not move with the pitch: Knock reads
+   `180 ms (uncut)` at any pitch.
 
 4. **A length longer than the sound plays it whole**, and the slider reads uncut. The length is
    kept: lowering the pitch again, or choosing a longer sound, brings the cut back. Choosing
@@ -82,9 +82,9 @@ Example, with the three sounds decoded as in ADR-0028:
 ```cpp
 tickwave::SoundSet custom;
 custom.sampleRate  = 48000;
-custom.accent      = { .sample = clave,   .hz = 2000.0f, .lengthMs = 30.0f };  // cut at 30 ms
-custom.beat        = { .sample = wittner, .hz = 1000.0f, .lengthMs = 30.0f };
-custom.subdivision = { .sample = hihat,   .hz =  750.0f };                     // 0: uncut
+custom.accent      = { .sample = knock,     .hz = 2000.0f, .lengthMs = 30.0f };  // cut at 30 ms
+custom.beat        = { .sample = woodblock, .hz = 1000.0f, .lengthMs = 30.0f };
+custom.subdivision = { .sample = beep,      .hz =  750.0f };                     // 0: uncut
 met.setSound(custom);                                                          // heard at the next play()
 ```
 
@@ -96,7 +96,11 @@ met.setSound(custom);                                                          /
 - **Long sounds overlap.** An uncut sound rings into the clicks after it. tickwave has 16 voices
   and steals the oldest (ENGINE §5): at 240 BPM with four clicks per beat, 16 clicks a second, an
   uncut 1-second sound fills all 16, and each new click cuts the oldest short. The 200 ms top
-  kept this away; now the user chooses.
+  kept this away; now the user chooses. *Superseded by
+  [ADR-0037](0037-one-channel-sounds-prepared-in-lengths.md): one click sounds at a time, so
+  sounds no longer pile up. Each click plays the longest version of its sound that ends before
+  the next click; only a click that comes sooner than planned cuts the one sounding, with a
+  1.5 ms fade. `Metronome::kMaxVoices` is 4: the click sounding and those still fading out.*
 - A new preview cuts the one sounding with no fade (ADR-0023 item 4). An uncut preview can last
   up to 2.6 s, so a second tap is more likely to land while the first still sounds.
 - Memory does not change: a prepared sound is never longer than the whole sound, which ADR-0028
@@ -114,7 +118,7 @@ met.setSound(custom);                                                          /
 
 | Option | Rejected because |
 |---|---|
-| One length for the three (ADR-0027) | The owner wants each sound to have its own; a clave and a hi-hat need different cuts |
+| One length for the three (ADR-0027) | The owner wants each sound to have its own; a rim tap and a hi-hat need different cuts |
 | Keep the top at 200 ms | A long sound, such as a crash or an 808 kick, could never ring out |
 | One fixed top for every sound, such as 2 000 ms | For a short sound most of the slider would do nothing: a 100 ms sound would use about 5 % of it |
 | The top at the recorded length, before the pitch | The cut comes after the pitch change, so the part above the length at that pitch would do nothing: at the default 2 000 Hz, 87 % of the slider |

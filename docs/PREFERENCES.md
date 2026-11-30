@@ -189,13 +189,11 @@ latency: Minimum, Low latency, Balanced, Stable.
 - Sets how much audio is queued ahead of the speaker ([ENGINE.md §6](ENGINE.md)). A smaller
   buffer makes Play respond sooner; a larger one survives devices that stutter. The spacing
   between clicks is exact with all four — only the delay before the first click changes.
-- Minimum is offered only where the app can count dropouts ([ENGINE.md §6](ENGINE.md)): it can
-  drop out on slow devices, and only there can the app notice and suggest a larger buffer. Today
-  that hides it on Android 8.0. A stored Minimum on such a device (a restored backup) plays as
-  Low latency.
+- Minimum is offered on every device. It can drop out on slow devices, and the dialog says so in
+  its one line: *Minimum can cut out on some devices* ([ENGINE.md §6](ENGINE.md), [ADR-0048](adr/0048-no-dropout-warning-minimum-buffer-everywhere.md)).
 - Applies the next time playback starts. The output is never rebuilt mid-playback.
-- After repeated dropouts the app suggests a larger buffer once, with a link to this row
-  (`buffer_hint_shown`, §7). It never changes the setting by itself.
+- The app does not watch for dropouts and never suggests a larger buffer: it changes only when
+  the user changes it ([ADR-0048](adr/0048-no-dropout-warning-minimum-buffer-everywhere.md)).
 - **Why this default:** it is the size ENGINE.md §6 picks for every device, and it meets the
   `EN-2` latency target.
 
@@ -613,7 +611,6 @@ Stored with the preferences, never shown in the Preferences screen.
 | Key | Meaning |
 |---|---|
 | `onboarding_completed` | Set when the first-run flow (`SE-4`) is finished or skipped. While it is false, the app opens on onboarding. |
-| `buffer_hint_shown` | Set once the app has suggested a larger audio buffer after repeated dropouts ([ENGINE.md §6](ENGINE.md)), so the suggestion appears only once. Cleared when the user changes Audio buffer. |
 
 ---
 

@@ -25,7 +25,7 @@ wants the pitch to change and the length to stay.
 
 That needs a pitch shifter: an algorithm that cuts the sound into short overlapping blocks, moves
 the frequencies of each and joins them again. It blurs the attack a little, and more the bigger
-the shift. The owner listened to the three default sounds (Clave, Wittner, Hi-Hat Closed) from
+the shift. The owner listened to the three default sounds of the time, all recorded, from
 three octaves down to three up with five methods: Rubber Band R2 with crispness 6, Rubber Band
 R3, Signalsmith Stretch with its default 120 ms blocks, Signalsmith Stretch with 30 ms blocks, and
 the resampling the app used. The owner chose **Signalsmith Stretch with 30 ms blocks**.
@@ -41,8 +41,8 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
    metallic. At `kC4Hz` it gives the sound back untouched.
 
    ```cpp
-   auto wittner = tickwave::decodeOgg(bytes.data(), bytes.size());   // 96 ms
-   auto higher  = tickwave::shiftPitch(wittner, 523.25f);             // an octave up, still 96 ms
+   auto knock  = tickwave::decodeOgg(bytes.data(), bytes.size());   // 180 ms
+   auto higher = tickwave::shiftPitch(knock, 523.25f);               // an octave up, still 180 ms
    ```
 
 2. **The library is copied, not linked.** Three header files, as they are:
@@ -80,17 +80,13 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
    notch catches only when the knob is let go, not while it moves.
 
 6. **Custom starts at C4, uncut.** Each role's default pitch is `kC4Hz` and its default length
-   is 0. The three default sounds (Clave, 363 ms; Wittner, 96 ms; Hi-Hat Closed, 475 ms) play
-   exactly as recorded and whole, and Signalsmith does not run until a pitch is moved. The roles
-   are told apart by their timbre.
-
-   *Changed on 2026-11-29: the accent's default is now Woodblock, 300 ms, in place of Clave
-   ([ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md) item 4). Changed again by
-   [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md): the default is Knock, 180 ms, in all three roles, so at
-   their defaults the roles sound alike until a pitch is moved or another sound chosen.*
+   is 0. The default sound, Knock (180 ms) in all three roles
+   ([ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md)), plays exactly as
+   made and whole, and Signalsmith does not run until a pitch is moved. At their defaults the
+   roles sound alike until a pitch is moved or another sound chosen.
 
 7. **The end of the length slider is the sound's own length**, as recorded: the pitch no longer
-   moves it. The Wittner reads `96 ms (uncut)` at any pitch. `kMaxLengthMs` becomes 2 000, the
+   moves it. Knock reads `180 ms (uncut)` at any pitch. `kMaxLengthMs` becomes 2 000, the
    longest sound allowed (ADR-0027 item 7); a length longer than the sound still plays it whole.
 
 ## Consequences
@@ -111,11 +107,10 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
   when). Not yet measured on a device.
 - Signalsmith can also change a sound's tempo. tickwave does not use that; changing how long a
   sound lasts by stretching it stays out of scope (ENGINE §11).
-- **Uncut defaults overlap at fast tempos.** The Hi-Hat Closed lasts 475 ms: as the subdivision at
-  16 clicks a second it holds about 8 of the 16 voices (ENGINE §5, ADR-0029). *Until 2026-11-29
-  the default was the Metronome group's Hi-Hat Closed, 711 ms and about 11 voices (ADR-0027
-  item 4). Since [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md) the
-  default subdivision is Knock, 180 ms.*
+- **Uncut sounds do not overlap at fast tempos.** One click sounds at a time
+  ([ADR-0037](0037-one-channel-sounds-prepared-in-lengths.md)): at 16 clicks a second, 62.5 ms
+  apart, each click plays a version of its sound short enough to end before the next, Knock's
+  45 ms one.
 - A new preview cuts the one still sounding (ADR-0023 item 4); an uncut preview can last up to
   2 s.
 - Implemented in tickwave on 2026-11-28: `shiftPitch` runs from C1 to C7, and `setSound()`

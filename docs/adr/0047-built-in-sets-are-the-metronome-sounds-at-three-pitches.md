@@ -22,14 +22,12 @@
 `SN-1` asks for built-in sound sets, each with three sounds, accent, beat and subdivision, told
 apart by pitch or timbre and not only by volume. The documents said how the sets ship (three Ogg
 Vorbis files each, rendered by a script, ADR-0026) but not which sets there are. REQUIREMENTS named
-wood block, beep, cowbell, hi-hats, kick and snare, djembe; view 5.2.1 showed Woodblock, Click,
-Clave, Cowbell, Hi-hat and Rimshot, as names that were not fixed. Neither the script nor any file
-existed.
+wood block, beep, cowbell, hi-hats, kick and snare, djembe; view 5.2.1 showed six names that were
+not fixed. Neither the script nor any file existed.
 
-Custom sound's Metronome group had nine sounds. Four of them, Clave, Wittner, Cow Bell and
-Templeblock hi, were recordings that appear to come from another metronome app: their originals
-sit in a folder unpacked from that app's package, and nothing says they may be shipped (`DI-5`,
-ADR-0013). The other five, Knock, Woodblock, Marimba, Beep and Ping, were made from scratch on
+Custom sound's Metronome group had nine sounds. Four of them were recordings that appear to come
+from another metronome app: their originals sit in a folder unpacked from that app's package, and
+nothing says they may be shipped (`DI-5`, ADR-0013). The other five, Knock, Woodblock, Marimba, Beep and Ping, were made from scratch on
 2026-11-29 by `tickwave/sounds/generar.py`, with no recording.
 
 The owner wants one built-in set per Metronome sound. Each set's three roles can then be the same
@@ -37,10 +35,10 @@ sound at three pitches, which tickwave already does for Custom sound (ADR-0030).
 
 ## Decision
 
-1. **The four recordings are removed** from the Metronome group: Clave, Wittner, Cow Bell and
-   Templeblock hi. The group keeps its five self-made sounds, numbered 000 to 004: Knock,
-   which goes first, Woodblock, Marimba, Beep and Ping. The Drum kit stays as it is, as the owner chose; its origin is
-   still to be recorded before release (ADR-0013).
+1. **The four recordings are removed** from the Metronome group. The group keeps its five
+   self-made sounds, numbered 000 to 004: Knock, which goes first, Woodblock, Marimba, Beep and
+   Ping. The Drum kit stays as it is, as the owner chose; its origin is still to be recorded
+   before release (ADR-0013).
 
 2. **One built-in set per Metronome sound**, in the group's order: Knock, Woodblock, Marimba, Beep
    and Ping, with the ids `knock`, `woodblock`, `marimba`, `beep` and `ping`. **Knock is the
@@ -68,7 +66,7 @@ sound at three pitches, which tickwave already does for Custom sound (ADR-0030).
    untouched, and ADR-0038 keeps the result between launches.
 
 5. **Custom sound's defaults are Knock in all three roles**, at C4 and uncut, as the owner chose,
-   in place of Woodblock, Wittner and Hi-Hat Closed.
+   in place of the defaults before.
 
 ## Consequences
 
@@ -78,8 +76,7 @@ sound at three pitches, which tickwave already does for Custom sound (ADR-0030).
   ADR-0038 keeps the prepared sound between launches.
 - At its defaults, Custom sound's three roles sound alike: Knock at C4 in each. They are told apart
   once a pitch is moved or another sound chosen.
-- A saved preference naming a removed sound (`metronome.clave`, `metronome.wittner`,
-  `metronome.cow_bell`, `metronome.templeblock_hi`) falls back to its role's default, as
+- A saved preference naming a removed sound falls back to its role's default, as
   DATA-FORMAT §3 says for any unknown id. No published version has them, so nothing else is needed.
 - Documents changed with this ADR: REQUIREMENTS (`SN-1` and the Sound assets row), PREFERENCES
   (Sound set, Custom sound), DATA-FORMAT §1, §3 and §3.2, ENGINE §5, TESTING §3, ADR-0013, ADR-0026,

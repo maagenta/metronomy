@@ -684,9 +684,9 @@ its control and its edge cases are defined there; names, types and defaults in
   not what is inside the screens they open (views 5.2, 5.2.12).
 - In the Sound group, Sound set, Custom sound and My sounds open their own screens (4.4), and
   Latency offset opens Audio latency (4.5). **Audio buffer** is a row of its own: Minimum, Low
-  latency, Balanced or Stable, in a single-choice dialog, Minimum only where the app can count
-  dropouts, with one line saying that a larger buffer delays the start, never the spacing of the
-  clicks (PREFERENCES *Audio buffer*, view 5.2.8). Vibration stays in the group itself, because
+  latency, Balanced or Stable, in a single-choice dialog, with one line saying that Minimum can
+  cut out on some devices and that a larger buffer delays the start, never the spacing of the
+  clicks (PREFERENCES *Audio buffer*, view 5.2.8, [ADR-0048](../adr/0048-no-dropout-warning-minimum-buffer-everywhere.md)). Vibration stays in the group itself, because
   Vibration only hides the sound rows.
 - Tempo percentages and Key mapping open as sub-screens (screens 20 and 21).
 - **MIDI** is one row of the Controls group, split as Android's Wi-Fi row: its switch turns MIDI on

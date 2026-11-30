@@ -245,8 +245,8 @@ it the no-allocation rule decays within a month.
 |---|---|
 | Oboe stream | `getXRunCount()` stays 0 over 5 min at the Balanced buffer on the reference device |
 | Timestamp | `getTimestamp()` jitter < 5 ms; visuals derived from it stay within one frame of audio |
-| Buffer profiles | all four profiles start, play and stop cleanly (Minimum where it is offered); on the reference device `getXRunCount()` stays 0 over 5 min at Minimum too |
-| Android 8.0 | on API 26, where Oboe uses OpenSL ES, Minimum is not offered, the other three play and stop cleanly, a stored Minimum plays as Low latency, and no larger buffer is ever suggested (no underrun count there, [ADR-0024](adr/0024-android-output-oboe-callback.md)) |
+| Buffer profiles | all four profiles start, play and stop cleanly; on the reference device `getXRunCount()` stays 0 over 5 min at Minimum too |
+| Android 8.0 | on API 26, where Oboe uses OpenSL ES, all four profiles, Minimum included, play and stop cleanly at the size the stream takes (no underrun count there, [ADR-0024](adr/0024-android-output-oboe-callback.md), [ADR-0048](adr/0048-no-dropout-warning-minimum-buffer-everywhere.md)) |
 | Sample rates | 44.1 / 48 / 96 kHz devices all produce correct onsets |
 | Service | playback survives backgrounding, screen off, and 10 min idle |
 | Service | playback **stops** when the task is removed or the process is killed |

@@ -149,7 +149,6 @@ sound.
 | [`midi_mapping`](PREFERENCES.md#midi-control) | map | action → MIDI inputs (§3.1) | empty |
 | **Internal** — never shown in Preferences | | | |
 | [`onboarding_completed`](PREFERENCES.md#7-internal-keys) | bool | | false |
-| [`buffer_hint_shown`](PREFERENCES.md#7-internal-keys) | bool | | false |
 
 Plus the live playback state blob (§1).
 

@@ -20,7 +20,7 @@ the development Mac, Release build, for the three sounds together:
 | Each sound lasts | `setSound()` takes |
 |---|---|
 | 30 ms (today's synthesised click) | 0.6 ms |
-| 362 ms (the Clave) | 13.5 ms |
+| 362 ms (a recorded sound) | 13.5 ms |
 | 1 s | 38 ms |
 | 2 s (the longest of My sounds) | 78 ms |
 
@@ -28,9 +28,9 @@ A slow phone can take 3 to 5 times as long: up to about 0.4 s with three sounds 
 that preparation ends, a `Metronome` holds only its default sound, so a Play pressed in that time
 plays the synthesised click instead of the user's sound.
 
-Decoding is not the slow part: the 53 built-in Ogg files decode in 50 ms all together, the Clave
-in 0.7 ms. Keeping the sounds decoded on disk would save little and take 11 times the space
-(408 KB as Ogg, 4.7 MB as floats). The owner asked to keep the result of the preparation instead:
+Decoding is not the slow part: the 50 built-in Ogg files decode in 38 ms all together, Knock in
+0.5 ms. Keeping the sounds decoded on disk would save little and take 12 times the space
+(390 KB as Ogg, 4.6 MB as floats). The owner asked to keep the result of the preparation instead:
 made on the first launch, kept in the app's cache, and replaced when the sound changes.
 
 ## Decision
@@ -133,7 +133,7 @@ made on the first launch, kept in the app's cache, and replaced when the sound c
 | Option | Rejected because |
 |---|---|
 | Prepare at every launch and keep nothing (ADR-0037 item 6) | Up to about 0.4 s on a slow phone before the user's sound is ready, and a Play pressed meanwhile plays the default click |
-| Keep the sounds decoded, not prepared | Decoding is not the slow part (0.7 ms for the Clave, against 13.5 ms to prepare it), and floats take 11 times the space of Ogg |
+| Keep the sounds decoded, not prepared | Decoding is not the slow part (0.7 ms for the 362 ms sound, against 13.5 ms to prepare it), and floats take 12 times the space of Ogg |
 | A key made by the app from the sounds' ids and settings | A built-in sound re-rendered in an update keeps its id, and the app cannot know when tickwave prepares differently: an old sound would play |
 | `filesDir` (Android) instead of the cache | It can always be made again, so it belongs where *Clear cache* frees it |
 | One file for every sound set used | The space grows with every set tried, and only the one in use is needed at launch |

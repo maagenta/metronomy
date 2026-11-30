@@ -59,23 +59,11 @@ is. Most percussion has no clear note at all.
    (ADR-0026); the Metronome group is made by `tickwave/sounds/generar.py`. The default is Knock,
    from Metronome, in all three roles.
 
-   *Changed on 2026-11-29: the groups had 9 and 44 sounds. The owner took Std Snr 1, Std Kick,
-   Hi-Hat Closed, Hi-Hat Foot and Hi-Hat Half-Open out of Metronome, as drum sounds. The Drum kit
-   already had its own recording of each but Hi-Hat Foot, which moved to it as 034, after the
-   808 hats. The default subdivision is now the Drum kit's Hi-Hat Closed. Clave ff
-   was renamed Clave, with the id `metronome.clave`.*
-
-   *Changed again on 2026-11-29: Metronome had 4 sounds. The owner added five made from scratch
-   by `tickwave/sounds/generar.py`, with no recording: Woodblock, which goes first, then the
-   four before (Clave, Wittner, Cow Bell, Templeblock hi), then Marimba, Beep, Ping and Knock.
-   They are tuned to C4 like the rest. The ids do not change with the order, which is only the
-   files' number. Woodblock is also the accent's default now, in place of Clave.*
-
-   *Changed by [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md) on 2026-11-29: Metronome had 9 sounds. The four recordings,
-   Clave, Wittner, Cow Bell and Templeblock hi, are removed, as they appear to come from another
-   app. Metronome keeps the five made by `generar.py`, numbered 000 to 004: Knock, Woodblock,
-   Marimba, Beep and Ping. The defaults are Knock in all three roles, in place of Woodblock,
-   Wittner and Hi-Hat Closed.*
+   *Changed on 2026-11-29, and by
+   [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md): the Metronome
+   group's first recordings are gone. Its drum sounds went to the Drum kit, which now has Hi-Hat
+   Foot as 034, and the rest appear to come from another app. Metronome is now the five sounds
+   made by `generar.py`, numbered 000 to 004, and Knock is the default in all three roles.*
 
 5. **Choosing a sound.** A tap on a role's sound opens a sheet with the three groups. A tap on a
    sound chooses it and plays it with that role's pitch and the length, as the run will play it.
@@ -118,8 +106,7 @@ is. Most percussion has no clear note at all.
 - The built-in sounds are third-party audio unless they were made by the project. Each needs its
   row in `ASSETS.md` with source, licence and author before release (`DI-5`, a release blocker),
   and none may come from another app (`DI-6`). ADR-0013 §4's "no third-party audio at all" holds
-  only if they are self-made or CC0. **Their origin is not recorded yet.** One of them is named
-  after a metronome brand (Wittner).
+  only if they are self-made or CC0. **Their origin is not recorded yet.**
 - The sounds the user adds are not bundled, so `DI-5` does not apply to them.
 - With the default pitches, the accent plays its sound 7.6 times faster than recorded (about three
   octaves up), the beat 3.8 times and the subdivision 2.9 times. The defaults were chosen for the

@@ -38,10 +38,10 @@ The owner also asked when the sounds are processed. Preparing them takes a few m
 
    ```cpp
    met.setSound({
-       .sampleRate  = 48000,                                                        // the output's rate
-       .accent      = { .sample = tickwave::load("clave.ogg"), .hz = 523.25f },     // an octave up, uncut
-       .beat        = { .sample = tickwave::load("wittner.ogg"), .lengthMs = 60 },  // as recorded, cut at 60 ms
-       .subdivision = { .sample = tickwave::load("hihat.ogg") },                    // as recorded and whole
+       .sampleRate  = 48000,                                                          // the output's rate
+       .accent      = { .sample = tickwave::load("knock.ogg"), .hz = 523.25f },       // an octave up, uncut
+       .beat        = { .sample = tickwave::load("woodblock.ogg"), .lengthMs = 60 },  // as recorded, cut at 60 ms
+       .subdivision = { .sample = tickwave::load("beep.ogg") },                       // as recorded and whole
    });
    ```
 
@@ -84,7 +84,7 @@ Example, as the app does it when the beat's pitch is let go at 800 Hz:
 
 ```cpp
 // IO thread
-auto beat = cache.get("metronome.wittner");                  // load(bytes, size) the first time
+auto beat = cache.get("metronome.woodblock");                // load(bytes, size) the first time
 met.setSound({
     .sampleRate  = outputRate,
     .accent      = { .sample = accent },

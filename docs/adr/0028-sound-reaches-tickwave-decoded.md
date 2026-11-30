@@ -149,14 +149,14 @@ Examples:
 
 ```cpp
 // IO thread: decode once, keep in the app's cache by id
-auto clave = std::make_shared<const tickwave::DecodedSound>(tickwave::decodeOgg(b.data(), b.size()));
+auto knock = std::make_shared<const tickwave::DecodedSound>(tickwave::decodeOgg(b.data(), b.size()));
 
 // Custom sound, from the preferences
 tickwave::SoundSet custom;
 custom.sampleRate  = 48000;                    // the output's rate
-custom.accent      = { clave, 2000.0f };       // sound + pitch; 261.63 would play it as recorded
-custom.beat        = { wittner, 1000.0f };
-custom.subdivision = { hihat, 750.0f };
+custom.accent      = { knock, 2000.0f };       // sound + pitch; 261.63 would play it as recorded
+custom.beat        = { woodblock, 1000.0f };
+custom.subdivision = { beep, 750.0f };
 custom.lengthMs    = 30.0f;
 met.setSound(custom);                          // prepared now, heard at the next play()
 

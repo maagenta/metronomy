@@ -72,7 +72,7 @@ public:
     // Best-effort mapping of a stream frame to a presentation time: which frame is being heard (§7).
     // False if unavailable.
     virtual bool getTimestamp(AudioTimestamp& out) const = 0;
-    // -1 if the backend cannot count them (§6).
+    // For the tests only: the app does not watch it (§6). -1 if the backend cannot count them.
     virtual int getUnderrunCount() const = 0;
 };
 ```
@@ -214,8 +214,7 @@ the click, which writes its own mark when it sounds
 - **A preview writes none.** It is not a run (§8,
   [ADR-0023](adr/0023-previews-only-while-stopped.md)).
 
-The other half comes from the output, not from tickwave: the frame being heard (§7) and the
-underrun count (§6).
+The other half comes from the output, not from tickwave: the frame being heard (§7).
 
 ---
 
@@ -479,16 +478,15 @@ The stream reports the device burst, `getFramesPerBurst()` (commonly 96–256 fr
 
 | Preference | Buffer | Typical latency | For |
 |---|---|---|---|
-| Minimum | 2 bursts | ~8–12 ms | capable devices, only where underruns are counted |
+| Minimum | 2 bursts | ~8–12 ms | capable devices; can cut out on others |
 | Low latency | 4 bursts | ~15–20 ms | capable devices |
 | **Balanced (default)** | 8 bursts | ~30–40 ms | everything |
 | Stable | 16 bursts | ~60–80 ms | devices that glitch |
 
-The profile sets the buffer size when the stream opens; Oboe still calls once per burst. Minimum
-is offered only where the stream counts underruns (`isXRunCountSupported()`): it can drop out on
-slow devices, and only there can the app notice and suggest a larger buffer. Today that leaves it
-out on Android 8.0 (OpenSL ES). A stored Minimum on a stream that cannot count them (a backup
-restored on another device) plays as Low latency ([ADR-0024](adr/0024-android-output-oboe-callback.md)).
+The profile sets the buffer size when the stream opens; Oboe still calls once per burst, and the
+stream takes the size it can (`setBufferSizeInFrames` returns the size it set). Minimum is
+offered on every device, Android 8.0 (OpenSL ES) included; it can drop out on slow devices, and
+its dialog says so ([ADR-0024](adr/0024-android-output-oboe-callback.md), [ADR-0048](adr/0048-no-dropout-warning-minimum-buffer-everywhere.md)).
 
 > **Latency is not accuracy.** The buffer delays when the first click is *heard* after Play is
 > pressed. It has no effect whatsoever on the spacing between clicks. A user on Bluetooth
@@ -501,10 +499,11 @@ straight to the hardware, where the device has it.
 
 ### Underruns
 
-Poll `stream->getXRunCount()` once per second, where `isXRunCountSupported()` says the backend
-counts them (AAudio does; OpenSL ES, on Android 8.0, does not, and there no suggestion is ever made).
-On a sustained rise: surface a one-time suggestion to raise the buffer preference, and record it
-in diagnostics. Never auto-switch mid-playback. What counts as a sustained rise is not defined yet.
+The app does not watch for them, on any platform, and never suggests a larger buffer: the buffer
+changes only when the user changes Audio buffer ([ADR-0048](adr/0048-no-dropout-warning-minimum-buffer-everywhere.md)). Only the tests count
+them, with `getUnderrunCount()`, which reads `stream->getXRunCount()` where
+`isXRunCountSupported()` says the backend counts them (AAudio does; OpenSL ES, on Android 8.0,
+does not) (TESTING §4, §8).
 
 ---
 

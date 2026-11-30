@@ -1,6 +1,8 @@
 # ADR-0024 — Android output through Oboe, with a data callback
 
-- **Status:** Accepted
+- **Status:** Accepted; items 4 (Minimum only where underruns are counted) and 6 (underruns read
+  to suggest a larger buffer) superseded by [ADR-0048](0048-no-dropout-warning-minimum-buffer-everywhere.md): no warning, and Minimum on
+  every device
 - **Date:** 2026-11-13
 - **Platform:** Android
 - **Resolves:** PROPERTIES-1 C12 (the Android output backend), left open by
@@ -59,7 +61,8 @@ allows. Oboe recommends the callback for low latency.
    use 2 bursts). It can drop out on slow devices, so it is offered only where the app can count
    underruns (`isXRunCountSupported()`, item 6) and suggest a larger buffer when they rise. Today
    that leaves it out on Android 8.0, where Oboe uses OpenSL ES; a stored Minimum there (a backup
-   restored on another device) plays as Low latency.
+   restored on another device) plays as Low latency. *Superseded by [ADR-0048](0048-no-dropout-warning-minimum-buffer-everywhere.md):
+   Minimum is offered on every device, with a line that says it can cut out.*
 
 5. **The frame being heard** comes from `getTimestamp(CLOCK_MONOTONIC)`: the frame that was
    presented and when, in the same clock as the frame times Compose draws with (ENGINE §7). When no
@@ -67,7 +70,8 @@ allows. Oboe recommends the callback for low latency.
 
 6. **Underruns** come from `getXRunCount()`, read once per second, where `isXRunCountSupported()`
    says the backend counts them (AAudio does; OpenSL ES does not). Where it does not, no larger
-   buffer is ever suggested.
+   buffer is ever suggested. *Superseded by [ADR-0048](0048-no-dropout-warning-minimum-buffer-everywhere.md): the app does not read them
+   while playing; only the tests count them.*
 
 7. **A disconnected stream is reopened at the run's sample rate.** AAudio does not reroute a stream
    when the device changes (headphones unplugged, a Bluetooth device connected): it disconnects it,

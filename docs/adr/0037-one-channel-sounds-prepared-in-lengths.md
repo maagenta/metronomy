@@ -24,7 +24,7 @@ The owner asked for one channel instead: a click never sounds over the next. Cut
 where the next click comes would end it on a hard edge, so the owner asked for the sound to be
 prepared ahead in a shorter version, worked with Signalsmith so it keeps its quality, and for
 versions in between, so a tempo just over the sound's length does not jump to the shortest one.
-A test on the Clave (362 ms) at 900 BPM compared three ways of making it 66.7 ms long: cut with
+A test on a recorded sound of 362 ms at 900 BPM compared three ways of making it 66.7 ms long: cut with
 a fade, squeezed whole, and the attack kept with the rest squeezed. The last kept the attack as
 recorded and the decay natural.
 
@@ -45,12 +45,12 @@ recorded and the decay natural.
    - where that is too short for Signalsmith's blocks (under 32 ms), **cut** instead;
    - a fade of at most 4 ms at the end, so it ends on 0.
 
-   Example, the Clave of 362 ms: 362, 181, 91, 45, 23, 11, 6 and 3 ms.
+   Example, Knock, 180 ms: 180, 90, 45, 23, 11, 6 and 3 ms.
 
 3. **Each click plays the longest version that fits.** When a click is scheduled, tickwave looks
    at the next click that has a sound, at the tempo and pattern held for it, and plays each sound
    of the click in its longest version that ends before then; if none does, the shortest. At
-   120 BPM the Clave plays whole, at 250 BPM its 181 ms version, at 900 BPM its 45 ms one.
+   120 BPM Knock plays whole, at 400 BPM its 90 ms version, at 900 BPM its 45 ms one.
 
 4. **What tickwave cannot know yet cuts, with a fade.** A tempo or a pattern set after a click
    started can bring the next click sooner; a preset started with `At::Now` too. Then the next
@@ -80,7 +80,7 @@ recorded and the decay natural.
 - A sound longer than the gap is no longer heard whole: its tail is squeezed. A long ring,
   such as an open hi-hat, at a fast tempo sounds like a shorter instrument, not a cut one.
 - From just over the sound's length down, the version heard can be up to half the gap shorter
-  than the gap: at 200 BPM (300 ms) the Clave plays its 181 ms version.
+  than the gap: at 340 BPM (176 ms) Knock plays its 90 ms version.
 - `render()` still allocates nothing and locks nothing (R2): the versions are plain float arrays
   made before the run; choosing one is a loop over at most a dozen lengths.
 - `fitLength()` is in `tickwave` (`include/tickwave/FitLength.hpp`), next to `shiftPitch`.
@@ -96,7 +96,7 @@ recorded and the decay natural.
 | Option | Rejected because |
 |---|---|
 | Keep the voice pool, 16 or 64 voices | Clicks pile up at fast tempos, and stealing can drop an accent (PROPERTIES-1 C4) |
-| One channel, cutting each sound where the next click comes | Ends the sound on an edge: the Clave is still at about −30 dB at 66 ms |
-| Only two lengths: the whole sound and one for 900 BPM | From the sound's length to 900 BPM everything plays the 900 BPM one: the Clave at 170 BPM would last 66 ms of the 350 it has room for |
+| One channel, cutting each sound where the next click comes | Ends the sound on an edge: the 362 ms sound of the test is still at about −30 dB at 66 ms |
+| Only two lengths: the whole sound and one for 900 BPM | From the sound's length to 900 BPM everything plays the 900 BPM one: Knock at 340 BPM would last 66 ms of the 176 it has room for |
 | A version for every tempo, or made while playing | Many more versions, or Signalsmith on the audio thread (R2) |
 | Squeeze the whole sound, attack included | The attack loses its edge; it is what makes a click a click |
