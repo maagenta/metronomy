@@ -63,7 +63,8 @@ too. `web-test/bridge.cpp` is the first draft of these functions.
    │   └── vendor/lit/   Lit, copied and pinned, with its licence (ADR-0040 item 2)
    └── shared/           what two or three platforms use
        ├── tickwave-c/   the C functions over tickwave, for iOS and the web
-       └── test-cases/   the rules' test cases as data, read by the three test suites
+       ├── test-cases/   the rules' test cases as data, read by the three test suites
+       └── strings/      the texts of the three apps (since ADR-0050)
    ```
 
    `apps`, in the plural: Android's module of the screens is `app` by convention, and three apps

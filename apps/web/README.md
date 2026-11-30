@@ -7,7 +7,7 @@ Its screens are drawn in [`docs/UI/views/web-tablet/`](../../docs/UI/views/web-t
 
 | Folder | What goes in it |
 |---|---|
-| `src/` | The TypeScript of the three pieces: the page (the screens, in Lit), the Web Worker (prepares the sound, the database, the files) and the AudioWorklet (plays) |
+| `src/` | The TypeScript of the three pieces: the page (the screens, in Lit), the Web Worker (prepares the sound, the database, the files) and the AudioWorklet (plays). `strings.ts` gives the screens their texts, from `../shared/strings/en.json` ([ADR-0050](../../docs/adr/0050-one-source-of-strings-for-the-three-apps.md)) |
 | `public/` | What is served as it is: `index.html`, the icons, the manifest of the installable app |
 | `vendor/lit/` | Lit, copied and pinned, with its licence, its version and its SHA-256 |
 

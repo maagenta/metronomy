@@ -9,7 +9,7 @@ The three apps of Metronomy, one folder per platform, and what they share
 | [`android/`](android/) | The Android app: Kotlin, Compose, Room, DataStore, and the Oboe output | Android Studio |
 | [`ios/`](ios/) | The iOS app: Swift and SwiftUI, all native | Xcode |
 | [`web/`](web/) | The web app: Lit and TypeScript, tickwave in WebAssembly | Any editor; built with esbuild |
-| [`shared/`](shared/) | What two or three apps use: the C functions over tickwave, the rules' test cases | — |
+| [`shared/`](shared/) | What two or three apps use: the C functions over tickwave, the rules' test cases, the texts | — |
 
 The engine, tickwave, is not here: it is its own repository, in `../tickwave/`. The docs of the
 whole product are in `../docs/`.

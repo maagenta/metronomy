@@ -666,7 +666,7 @@ Android draws these. Only the notification has content of ours to design.
 | 8.3 | Split screen | Layout | — | `BG-8` · P3 | A half-height window. 1.5 is close to what fits. |
 | 8.4 | ~~Light theme~~ | — | — | `VI-6` | Dropped: the app is dark only, now and later; no Theme preference and no dynamic colour (ADR-0035, N9). |
 | 8.5 | Largest font, 200 % display | Accessibility | — | `VI-7` · P2 | The main screen first: the readout, ±1 / ±5 and the stats row must not clip. |
-| 8.6 | Long translations | Localisation | — | `NF-7` · P2 | German and Russian labels on the stats row, the sheets and the preference rows. |
+| 8.6 | ~~Long translations~~ | Localisation | — | `NF-7` | For a later version: this one is English only (`NF-7`). When the other languages come, German and Russian labels on the stats row, the sheets and the preference rows. |
 
 No landscape or tablet layout of the apps ships in this version ([ADR-0036](../../adr/0036-portrait-only-centred-column-on-large-screens.md)); tablets use the web app ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
 These layouts are of the mobile views. The web app's wide window is not one of them: it has views

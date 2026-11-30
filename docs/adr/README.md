@@ -60,6 +60,7 @@ is listed once: the common ones, also those with a part for one platform, under 
 | [0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md) | The built-in sound sets are the five Metronome sounds, one set each (Knock, the default, Woodblock, Marimba, Beep, Ping), at three pitches: the accent a fifth up (G4), the beat as it is (C4), the subdivision a fourth down (G3); a set has no files of its own. The four recordings that appear to come from another app are removed; Custom sound's default is Knock in all three roles. Supersedes 0026 item 1 | Accepted; not implemented |
 | [0048](0048-no-dropout-warning-minimum-buffer-everywhere.md) | The app does not watch for dropouts on any platform and never suggests a larger buffer (no snackbar, no `buffer_hint_shown`); Minimum is offered on every device, Android 8.0 included, and its dialog says it can cut out; only the tests count underruns. Supersedes 0024 items 4 and 6 | Accepted; not implemented |
 | [0049](0049-background-playback-on-ios-and-the-web.md) | What BG-1 to BG-8 mean on iOS and the web: Now Playing and the Media Session with the tempo, Stop and next and previous; rows that do not apply hidden (Media buttons on both, and on the web Stop on screen lock, Keep screen awake, Ignore audio focus); the web keeps playing with the page hidden, through an `<audio>` element where a browser suspends Web Audio, with a hint to use split screen only where nothing keeps the sound; device tests for BG-1 on tablets and BG-3 on the iPhone. Completes 0040 item 8 and 0041 items 4 and 5 | Accepted; not implemented |
+| [0050](0050-one-source-of-strings-for-the-three-apps.md) | One source of strings for the three apps: a JSON file per language in `apps/shared/strings/` (English only now), `{n}` and plural forms as objects; `generate.py` writes Android's `strings.xml` and iOS's `Localizable.xcstrings`, committed and checked in CI; the web imports the JSON and asks `t()`; no screen writes a text of its own | Accepted; implemented |
 
 ## Android
 
@@ -72,7 +73,7 @@ is listed once: the common ones, also those with a part for one platform, under 
 | [0012](0012-minsdk-26.md) | minSdk 26 | Accepted |
 | [0024](0024-android-output-oboe-callback.md) | The Android output is Oboe with a data callback: the engine has no thread of its own and `render()` runs in Oboe's callback, so R2 says it never blocks; a disconnected stream is reopened at the run's rate; a fourth buffer profile, Minimum, only where underruns are counted (everywhere since 0048); resolves PROPERTIES-1 C12 and supersedes the `AudioTrack` output of ENGINE §5 and §6 | Accepted; items 4 and 6 superseded by 0048 |
 
-With a part for Android, listed under Common: [0016](0016-cpp-audio-engine.md), [0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), [0028](0028-sound-reaches-tickwave-decoded.md), [0031](0031-sound-loaded-and-prepared-ahead.md), [0032](0032-custom-sound-saved-as-sets.md), [0036](0036-portrait-only-centred-column-on-large-screens.md), [0038](0038-prepared-sound-kept-between-launches.md), [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md), [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md), [0048](0048-no-dropout-warning-minimum-buffer-everywhere.md).
+With a part for Android, listed under Common: [0016](0016-cpp-audio-engine.md), [0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), [0028](0028-sound-reaches-tickwave-decoded.md), [0031](0031-sound-loaded-and-prepared-ahead.md), [0032](0032-custom-sound-saved-as-sets.md), [0036](0036-portrait-only-centred-column-on-large-screens.md), [0038](0038-prepared-sound-kept-between-launches.md), [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md), [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md), [0048](0048-no-dropout-warning-minimum-buffer-everywhere.md), [0050](0050-one-source-of-strings-for-the-three-apps.md).
 
 ## iOS
 
@@ -80,7 +81,7 @@ With a part for Android, listed under Common: [0016](0016-cpp-audio-engine.md), 
 |---|---|---|
 | [0041](0041-ios-app-swiftui-all-native.md) | The iOS app: Swift and SwiftUI, all native, no Kotlin or Compose Multiplatform; tickwave through the C functions the web uses too; the output a RemoteIO audio unit with a render callback in C++; audio session `.playback`, Now Playing and remote commands; the system's SQLite with Room's schema, a JSON file for preferences, My sounds in `Application Support`, the prepared sound in `Library/Caches`; iOS 17 or later | Accepted; not implemented; items 2, 8 and 10 amended by 0045; items 4 and 5 completed by 0049 |
 
-With a part for iOS, listed under Common: [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md), [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md), [0049](0049-background-playback-on-ios-and-the-web.md).
+With a part for iOS, listed under Common: [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md), [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md), [0049](0049-background-playback-on-ios-and-the-web.md), [0050](0050-one-source-of-strings-for-the-three-apps.md).
 
 ## Web
 
@@ -88,6 +89,6 @@ With a part for iOS, listed under Common: [0042](0042-tablets-use-the-web-app-na
 |---|---|---|
 | [0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md) | The web app: screens in Lit and TypeScript, custom elements as in the mockups, Lit copied and pinned in the repository; tickwave in WebAssembly, unchanged, in an AudioWorklet that only renders; a Web Worker prepares the sound and sends the bytes of `savePrepared()`, and holds SQLite (`opfs-sahpool`, Room's schema) and the files in OPFS; messages, no `SharedArrayBuffer`; an installable PWA with the Media Session API; computers and tablets (ADR-0042), in the browsers with what it needs, and a phone sent to the phone app | Accepted; not implemented; item 9 amended by 0042, item 5 by 0045; open point 4 settled by item 10 (one latency offset on the web); item 8 completed by 0049 |
 
-With a part for the web, listed under Common: [0038](0038-prepared-sound-kept-between-launches.md), [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md), [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md), [0049](0049-background-playback-on-ios-and-the-web.md).
+With a part for the web, listed under Common: [0038](0038-prepared-sound-kept-between-launches.md), [0042](0042-tablets-use-the-web-app-native-apps-for-phones.md), [0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md), [0049](0049-background-playback-on-ios-and-the-web.md), [0050](0050-one-source-of-strings-for-the-three-apps.md).
 
 Template: Context → Decision → Consequences → Alternatives considered.

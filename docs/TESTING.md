@@ -363,6 +363,7 @@ cases available — someone has already proven each one is reachable.
 | Stage | Runs | Gate |
 |---|---|---|
 | Every push | L0 + L1 + lint + the allocation test | must pass |
+| Every push | `apps/shared/strings/generate.py --check`: Android's and iOS's string files match the shared strings ([ADR-0050](adr/0050-one-source-of-strings-for-the-three-apps.md)) | must pass |
 | Every push | Compose screenshot tests | diffs reviewed |
 | Every PR to main | L2 + L3 on an emulator | must pass |
 | Nightly | L3 on physical devices; 1-hour soak with underrun count | reported |

@@ -1,8 +1,8 @@
 # Metronomy — Requirements
 
 Requirements for a metronome app on Android, iOS and the web ([ADR-0039](adr/0039-android-ios-and-web-on-one-engine.md)).
-Some are still written for Android only (background playback, sharing, compatibility,
-accessibility, languages, distribution); their iOS and web counterparts are still to be written.
+Some are still written for Android only (sharing, compatibility, accessibility, distribution);
+their iOS and web counterparts are still to be written.
 
 
 **Companion documents**
@@ -215,7 +215,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 | NF-4 | Stability | Crash-free session rate > 99.5%. Known fragile areas: 1 beat/bar, extreme typed numbers, rotation inside editors, Android-version-specific dialog dismissal. | P0 |
 | NF-5 | Compatibility | Target the current API level, **min API 26** (needed unconditionally for `NotificationChannel` — [ADR-0012](adr/0012-minsdk-26.md); the low-latency output is Oboe, which runs on every level, [ADR-0024](adr/0024-android-output-oboe-callback.md)). Verified on Android 12–16. | P1 |
 | NF-6 | Accessibility | TalkBack labels on every control, 48 dp touch targets, no colour-only state (accent/mute must also differ in shape or icon). | P1 |
-| NF-7 | Localisation | Eight languages: English (`en`, default and fallback), Spanish (`es`), German (`de`), French (`fr`), Portuguese — Brazil (`pt-BR`), Japanese (`ja`), Italian (`it`), Russian (`ru`). All eight are declared in the app's locale config so they appear in the Android 13+ per-app language setting. The app follows the system language; there is no in-app language picker and no preference key for it. | P2 |
+| NF-7 | Localisation | **English only in this version**, whatever the system language. More languages come in a later version; the ones planned are Spanish (`es`), German (`de`), French (`fr`), Portuguese — Brazil (`pt-BR`), Japanese (`ja`), Italian (`it`) and Russian (`ru`). There is no in-app language picker and no preference key for it. The texts of the three apps are written once, in `apps/shared/strings/`, and no screen writes a text of its own ([ADR-0050](adr/0050-one-source-of-strings-for-the-three-apps.md)). | P2 |
 | NF-8 | Privacy | **No analytics, no trackers, no third-party SDKs, and no network requests at all.** No account, ever, for any feature that ships. A crash reporter, if added, is opt-in and self-hosted. Published privacy policy saying exactly this. | P0 |
 | NF-9 | Offline | Full functionality with no network. There is nothing to sync (`DP-5` was dropped) and nothing to buy ([ADR-0011](adr/0011-no-paid-tier.md)). | P0 |
 
@@ -279,6 +279,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Counters and elapsed time after a stop | **Reset by default**; a preference keeps their final values until the next Play. One switch for the three. | [PREFERENCES.md](PREFERENCES.md#keep-after-stop) |
 | Who works out what is seen while playing | **The app's visual render, not the engine.** tickwave makes sound only and marks the frame from which each change holds; the output says which frame is being heard; `tickwave_sync`, a library beside tickwave, says where the music is at that frame; lights, counters, times and the count-in on screen are worked out from that position. | [ADR-0021](adr/0021-sound-only-engine.md), [ADR-0045](adr/0045-tickwave-sync-says-where-the-music-is.md), [ENGINE.md §7](ENGINE.md) |
 | Sound previews | **tickwave plays them, only while stopped**, with `preview(sound, type)`, so they are mixed and panned like the metronome. Opening Preferences or Sound settings stops playback, and so does switching between the Metronome and Pattern tabs; the mixer auditions only while stopped. | [ADR-0023](adr/0023-previews-only-while-stopped.md) |
+| Languages | **English only in this version**, on the three platforms. The other seven planned languages come in a later version. The texts are written once for the three apps, in `apps/shared/strings/`, and `generate.py` writes Android's and iOS's files from them. | [NF-7](#15-non-functional), [ADR-0050](adr/0050-one-source-of-strings-for-the-three-apps.md) |
 
 ## Open questions
 

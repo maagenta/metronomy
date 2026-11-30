@@ -1,0 +1,21 @@
+{
+  "play": "Play",
+  "pause": "Pause",
+  "stop": "Stop",
+  "undo": "Undo",
+  "muted": "Muted",
+  "tap_tempo": "Tap tempo",
+  "beats_per_bar_label": "Beats/bar",
+  "clicks_per_beat_label": "Clicks/beat",
+  "tempo_bpm": "{n} BPM",
+  "beats_per_bar": {
+    "one": "{n} beat per bar",
+    "other": "{n} beats per bar"
+  },
+  "next_item_in": {
+    "one": "Next item in {n} second",
+    "other": "Next item in {n} seconds"
+  },
+  "item_of": "Item {position} of {count}",
+  "pattern_reset": "Pattern reset"
+}
