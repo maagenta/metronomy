@@ -37,8 +37,8 @@ This is the one item here that is cheap to change now and expensive later: befor
 outside contribution it is a one-file edit; afterwards it needs every contributor's
 agreement. Two alternatives, if the default is not wanted:
 
-- **GPL-3.0** — prevents anyone shipping a closed, ad-supported fork on Play. The strongest
-  argument for it is precisely the thing ADR-0011 is about. F-Droid-friendly.
+- **GPL-3.0** — prevents anyone shipping a closed, ad-supported fork. The strongest
+  argument for it is precisely the thing ADR-0011 is about.
 - **Apache-2.0 for the engine library `tickwave` (C++), GPL-3.0 for the app** — the engine is genuinely reusable
   on its own (a C++, drift-free metronome engine is a decent library in its own
   right), while the app itself stays copyleft. More administrative work; a real option.
@@ -59,13 +59,13 @@ Not to be used, under any circumstances:
 | Another app's name, icon or marks, or a confusingly similar one | Trademark |
 
 Practical note on our own name: **"Metronomy" is also a well-known British band.** It is fine
-as a working repository name, but check it before any public store listing — a name collision
+as a working repository name, but check it before the app is published — a name collision
 with an active music act is a predictable and avoidable problem for a *music* app.
 
 ### 3. Dependencies
 
 No proprietary dependencies, no trackers, no analytics, no ad SDKs, no attribution libraries.
-This is `DI-3`/`DI-4`, and it is what keeps F-Droid distribution open. Crash reporting, if it
+This is `DI-3`/`DI-4`: the whole app builds from free software. Crash reporting, if it
 is ever wanted, is opt-in and self-hosted.
 
 A dependency is added only if it is open source, licence-compatible, and actually load-bearing.
@@ -128,4 +128,4 @@ conduct, and CI that runs L0/L1 tests plus the allocation test on every push (TE
 | MIT | Simpler, but no patent grant; Apache-2.0 costs nothing extra |
 | GPL-3.0 everywhere | A legitimate choice, documented above; rejected as the default only because it also blocks benign reuse of the engine |
 | Unlicense / public domain | No patent or trademark clarity; poor fit for a project with bundled assets |
-| Source-available, not open source | Contradicts ADR-0011 and blocks F-Droid |
+| Source-available, not open source | Contradicts ADR-0011 and `DI-4` |

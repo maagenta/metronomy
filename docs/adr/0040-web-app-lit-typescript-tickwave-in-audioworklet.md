@@ -84,7 +84,7 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
 
 9. **Computers only, in any browser that has what the app needs.** *Amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md):*
    computers and tablets, not phones; a screen whose short side is 720 px or more opens the web
-   app, a shorter one the page of the store. The web's screens are made
+   app, a shorter one the page to get the phone app. The web's screens are made
    for a wide window (the mockups are 1440 × 900); on a phone they would have to be made again,
    and the phone has the app. So:
    - **Supported:** the browsers of a computer that have AudioWorklet, WebAssembly and OPFS with
@@ -92,8 +92,8 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
      108, Firefox 111, Safari 16.4 and later. The app is tested in the latest version of each.
    - **An older browser** gets a page that says it cannot run Metronomy and why, checked before
      anything loads, instead of an app that fails halfway.
-   - **On a phone** the site opens a page to get the app: Google Play on Android, the App Store
-     on an iPhone, each a link to the store's page.
+   - **On a phone** the site opens a page to get the phone app: the Android app on Android, the
+     iOS app on an iPhone.
 
 10. **One latency offset on the web, for every output** (2026-11-29). The browser does not tell
     the page which output is playing, so it cannot keep a value per output as Android does
@@ -131,7 +131,7 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
    *Settled by [ADR-0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md): `apps/web/`, built with esbuild.*
 4. How the latency offset (PREFERENCES) is kept per output on the web, where the page is not told
    which output is in use. *Settled: item 10, one value for every output.*
-5. Tablets: whether the site offers them the web's screens, the store's page, or both; and how a
+5. Tablets: whether the site offers them the web's screens, the page to get the phone app, or both; and how a
    phone is told from a tablet. *Settled by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): the web app, told by the screen's short side.*
 
 ## Alternatives considered

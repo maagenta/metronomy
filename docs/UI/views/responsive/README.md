@@ -40,7 +40,7 @@ view loads with the others. The view's outer box, `#bmiyk`, is the size of the w
 | Windows (0.9.2) and the Library column (`#lbcol`) | As drawn | Never closer than 24 px to the sides |
 
 Computers and tablets open the web views; phones do not: a screen whose short side is under
-720 px gets the page of the app's store ([ADR-0042](../../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). So a 7" tablet, 600 px
+720 px gets the page to get the phone app ([ADR-0042](../../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). So a 7" tablet, 600 px
 on its short side, gets that page too; its sizes stay in the tables to show why.
 
 ## The tablet sizes

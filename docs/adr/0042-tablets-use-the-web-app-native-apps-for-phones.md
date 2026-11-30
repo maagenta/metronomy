@@ -30,7 +30,7 @@ only a 7" tablet, 600 px on its short side, does not.
 
 1. **The web app is for computers and tablets, not for phones.** The site looks at the screen,
    not at the window: if the short side of the screen is 720 px or more, it opens the web app;
-   if it is shorter, it opens the page that offers the app's store page (ADR-0040 item 9). So a
+   if it is shorter, it opens the page to get the phone app (ADR-0040 item 9). So a
    7" tablet gets that page too. Which browsers, and the page for an older one, stay as ADR-0040
    item 9 says.
 
@@ -45,11 +45,9 @@ only a 7" tablet, 600 px on its short side, does not.
    and computers. A screen that goes dark can stop a page's audio.
 
 4. **The native apps are for phones in this version.**
-   - **Android:** the app is not offered to tablets in Google Play, by excluding them in the
-     device catalog. A phone can still have a large window, a foldable opened or split screen,
+   - **Android:** the app is not offered to tablets. A phone can still have a large window, a foldable opened or split screen,
      and there ADR-0036's centred column stays.
-   - **iOS:** the app is for iPhone only. An iPad can still install it from the App Store, among
-     the iPhone apps, and iPadOS shows it in a window of a phone's size; the iPad's way to
+   - **iOS:** the app is for iPhone only. An iPad can still install it, among the iPhone apps, and iPadOS shows it in a window of a phone's size; the iPad's way to
      Metronomy is the web app.
 
 5. **On a tablet the apps will draw the web's views**, after each app's MVP. The views of the web
@@ -70,15 +68,15 @@ only a 7" tablet, 600 px on its short side, does not.
 - The web app is tested on real tablets before it is offered to them: Safari on an iPad and
   Chrome on an Android tablet, upright and on their side, by touch. Audio latency is higher on
   Safari; the latency offset (PREFERENCES) is there for it.
-- Google Play shows the app only to phones, and the App Store lists it as an iPhone app. The
-  store pages say that tablets use the web app.
+- The native apps are offered to phones only, the iOS one as an iPhone app, and their
+  descriptions say that tablets use the web app.
 - The Android app's test tablet (TESTING §6) is replaced by an opened foldable, the large window
   a phone can have.
 - One design for large screens on three platforms: a change to a view in `web-tablet/` is the
   web's change now and the tablet apps' later. Each app will have two layouts in code, the phone's
   and the tablet's.
-- When the tablet apps come, the apps are offered to tablets again in Google Play and the App
-  Store, with an ADR of their own that says when.
+- When the tablet apps come, the apps are offered to tablets again, with an ADR of their own
+  that says when.
 - Documents changed with this ADR: REQUIREMENTS (`BG-9`, decisions table), UI-SPEC §2.4, TESTING
   §6, views.md (the folders, 8.2, §15), the web views' README, the responsive README, the ADR
   index, and notes in ADR-0036, ADR-0040 and ADR-0041. With item 6: the folder `UI/views/web/`
@@ -90,7 +88,7 @@ only a 7" tablet, 600 px on its short side, does not.
 1. On an opened foldable, the centred column (ADR-0036) or the portrait layout stretched to the
    width; the column stays until this is decided.
 2. Whether a 7" tablet, short of the 720 px minimum, should get the web app with smaller
-   minimums, or keep getting the store page.
+   minimums, or keep getting the page to get the phone app.
 
 ## Alternatives considered
 

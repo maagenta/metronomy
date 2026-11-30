@@ -40,7 +40,7 @@ made for the three.
 5. **Built in this order: Android, then the web, then iOS.** Android is the platform the
    documents describe most. The web follows: `web-test/` already plays tickwave in a browser,
    and the C functions written for it are the ones iOS calls (ADR-0041). iOS comes last; it
-   needs a Mac and a paid Apple developer account to be published. A platform starts when the
+   needs a Mac and a paid Apple developer account. A platform starts when the
    one before it has the MVP (REQUIREMENTS); the screens and rules it shares follow the common
    documents, not the code of the one before.
 

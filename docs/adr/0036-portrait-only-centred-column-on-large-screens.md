@@ -19,8 +19,8 @@ A metronome is used upright: in the hand, or standing on a music stand. Every vi
 for a 390 × 844 portrait screen, and the one-handed layout of the main screen (UI-SPEC §2.2)
 depends on it.
 
-Android 16 changes what an app can ask for. An app that targets API 36 (`NF-5`, which Google Play
-requires from August 2026) cannot lock its orientation on a screen whose smallest width is 600 dp
+Android 16 changes what an app can ask for. An app that targets API 36 (`NF-5`, required from August
+2026) cannot lock its orientation on a screen whose smallest width is 600 dp
 or more, tablets and unfolded foldables: the system ignores `screenOrientation`,
 `setRequestedOrientation()`, `resizeableActivity` and the aspect ratio limits there, and fills the
 window without black bars. The opt-out, `PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY`, is gone

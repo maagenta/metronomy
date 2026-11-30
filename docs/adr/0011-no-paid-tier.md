@@ -30,7 +30,7 @@ unused code.
 **Removed from scope outright**
 
 - `MN-1`–`MN-4` (ads, IAP, entitlement restore, gating) are deleted from REQUIREMENTS.md.
-- Google Play Billing, any ad SDK, and the advertising-consent flow are never added as
+- A billing library, any ad SDK, and the advertising-consent flow are never added as
   dependencies.
 - No "Pro" build variant, no feature flags for tier, no upsell screens, no locked rows.
 - Entitlement bugs (lost purchase records, store mismatches, licence confusion) are unreachable by construction.
@@ -40,8 +40,7 @@ unused code.
 - Presets, setlists and live mode move from "Pro, P1" to simply "P1". They are the
   features a regularly-playing musician actually needs, and the reason to use this over the
   stock metronome in a tuner app.
-- No proprietary dependencies, which makes F-Droid distribution viable alongside Play
-  (`DI-4`).
+- No proprietary dependencies, so the whole app builds from free software (`DI-4`).
 - An ad-free app that is left running on a music stand for an hour is a materially better
   product than the thing it clones. This was the decisive argument against the ads-only
   option.
