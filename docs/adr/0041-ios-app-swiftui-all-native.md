@@ -1,6 +1,6 @@
 # ADR-0041 — The iOS app: Swift and SwiftUI, all native; tickwave through C, its output a C++ render callback
 
-- **Status:** Accepted; not implemented; items 2, 8 and 10 amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): `tickwave_sync` beside tickwave
+- **Status:** Accepted; not implemented; items 2, 8 and 10 amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): `tickwave_sync` beside tickwave; items 4 and 5 completed by [ADR-0049](0049-background-playback-on-ios-and-the-web.md): what each BG requirement does on iOS
 - **Date:** 2026-11-27
 - **Platform:** iOS
 - **Settles:** open point 2 of [ADR-0039](0039-android-ios-and-web-on-one-engine.md), the
@@ -43,7 +43,9 @@ calls through a generated layer.
 5. **Lock screen and control centre:** Now Playing and the remote commands
    (`MPNowPlayingInfoCenter`, `MPRemoteCommandCenter`) for Play and Pause, the counterpart of
    Android's MediaSession ([ADR-0008](0008-foreground-service-playback.md)). iOS needs no
-   foreground service: the audio session keeps the app playing.
+   foreground service: the audio session keeps the app playing. *Completed by [ADR-0049](0049-background-playback-on-ios-and-the-web.md): the
+   tempo and the pattern in Now Playing, Stop and next and previous track as well, and what
+   BG-1 to BG-8 do on iOS.*
 
 6. **The sound is prepared off the audio and the main threads,** on a background queue
    (ADR-0031). The built-in sounds are `.ogg` files in the app bundle, which have a path, so

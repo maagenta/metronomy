@@ -699,7 +699,9 @@ its control and its edge cases are defined there; names, types and defaults in
   Elapsed time and Keep after stop. Reset bar counter shows its value — "Never" for 0 — and opens
   a number dialog.
 - A row that does not apply to the device is hidden, not disabled — vibration on a device without
-  a vibration motor.
+  a vibration motor. iOS hides Media buttons, and Stop on screen lock if a lock cannot be told
+  apart from leaving the app; the web hides Stop on screen lock, Keep screen awake, Ignore audio
+  focus and Media buttons ([ADR-0049](../adr/0049-background-playback-on-ios-and-the-web.md)).
 - Long-press on any row explains it (`SE-3`).
 
 ---

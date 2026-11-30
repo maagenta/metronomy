@@ -458,6 +458,9 @@ group of Preferences, after Elapsed time.
 - Off: playback continues through the lock and is controlled from the notification (`BG-2`).
 - With it on, reading music in another app works only while that app keeps the screen awake.
   Keep screen awake cannot do that for another app.
+- **iOS:** only if a lock can be told apart from another app coming in front; otherwise the row
+  is hidden and a lock does not stop the metronome. **Web:** hidden; a page cannot tell a lock from
+  being hidden, so a lock does not stop the metronome ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)).
 - **Why this default:** a metronome clicking away in a pocket or a bag is the worse failure.
   People who play through a locked screen turn it off once.
 
@@ -468,6 +471,9 @@ group of Preferences, after Elapsed time.
 - On: the screen does not time out while Metronomy is visible and the metronome is counting in,
   playing or paused. Once stopped, the normal timeout applies.
 - Works only while Metronomy is the visible app; it does not hold the screen on for other apps.
+- **iOS:** the same, with `isIdleTimerDisabled`. **Web:** no row; the screen always stays on while
+  the metronome counts in, plays or is paused, as a screen that goes dark can stop a page's sound
+  ([ADR-0042](adr/0042-tablets-use-the-web-app-native-apps-for-phones.md), [ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)).
 - **Why this default:** battery. The system timeout is the user's own choice until they ask
   otherwise.
 
@@ -485,6 +491,9 @@ the caveat below.
 - Caveat: some manufacturers stop background apps aggressively. If the click stops while another
   app plays, Metronomy has to be allowed to run in the background in the phone's battery
   settings. The row's help text says so (`BG-5`).
+- **iOS:** On mixes Metronomy with other apps' sound (`mixWithOthers`); Off stops it and lets it
+  pause the metronome. A call always pauses it, either way, and the help text says so in place
+  of the caveat above. **Web:** hidden; a page has no audio focus ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)).
 - **Why this default:** pausing for a phone call is what people expect from any app that makes
   sound.
 
@@ -495,6 +504,8 @@ the caveat below.
 - On: the playback notification shows the current tempo and updates as it changes
   (UI-SPEC.md §7).
 - Off: the notification shows fixed text; its buttons keep working.
+- **iOS and the web:** the same, on Now Playing and on the Media Session's controls, where the
+  browser shows them ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)).
 - **Why this default:** changing tempo from the lock screen needs the tempo on screen. Off exists
   for devices where frequent notification updates glitch.
 
@@ -507,6 +518,9 @@ the caveat below.
   previous item in live mode, ±5 BPM elsewhere.
 - Off: those buttons are ignored. The notification's own buttons keep working.
 - A pedal that sends media keys counts as a media button, not as a pedal (§5).
+- **iOS and the web:** no row; the buttons always work. There the lock screen's controls and the
+  headphones' buttons are the same commands, so turning the buttons off would take the lock
+  screen's controls too ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)).
 - **Why this default:** a play button on a headset is expected to work.
 
 ---
@@ -615,6 +629,7 @@ Stored with the preferences, never shown in the Preferences screen.
 | Key | Meaning |
 |---|---|
 | `onboarding_completed` | Set when the first-run flow (`SE-4`) is finished or skipped. While it is false, the app opens on onboarding. |
+| `split_screen_hint_shown` | Web only: set once the hint to use split screen has been shown, at the first Play on a tablet whose browser stops the sound of a hidden page (`BG-1`, [ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)). |
 
 ---
 

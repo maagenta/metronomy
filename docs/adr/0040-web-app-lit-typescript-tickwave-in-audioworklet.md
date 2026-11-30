@@ -78,7 +78,9 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
    days without a visit.
 
 8. **Playing in the background.** The Media Session API puts Play and Pause in the system's media
-   controls and on the lock screen where the browser offers them.
+   controls and on the lock screen where the browser offers them. *Completed by [ADR-0049](0049-background-playback-on-ios-and-the-web.md): what
+   BG-1 to BG-8 do on the web, the hint to use split screen on a tablet, and the tests on
+   devices.*
 
 9. **Computers only, in any browser that has what the app needs.** *Amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md):*
    computers and tablets, not phones; a screen whose short side is 720 px or more opens the web

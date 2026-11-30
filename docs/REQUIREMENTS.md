@@ -151,6 +151,19 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 | BG-8 | Split-screen | Works in multi-window. | P3 |
 | BG-9 | Orientation | Phones portrait only. Large screens (smallest width ≥ 600 dp) turn freely and show the portrait layout in a centred column; no landscape or tablet layout of its own and no orientation preference ([ADR-0036](adr/0036-portrait-only-centred-column-on-large-screens.md)). In this version the app is not offered to tablets, which use the web app; the column is for a phone's large windows, a foldable opened or split screen ([ADR-0042](adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). State (incl. BPM multiplier) must survive rotation, resizing and lock/unlock. | P1 |
 
+**On iOS and the web** ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)). The table above is Android's. The other two apps:
+
+| ID | iOS | Web (tablets and computers) |
+|---|---|---|
+| BG-1 | The `audio` background mode keeps it playing | Keeps playing with the page hidden or the screen locked: Web Audio where the browser keeps it, an `<audio>` element where it does not (the iPad, to be tested). Only where neither works, a one-time hint to use split screen |
+| BG-2 | Now Playing: the tempo, the pattern, Play, Pause, Stop, next and previous | The Media Session, the same, where the browser shows media controls |
+| BG-3 | Only if a lock can be told apart from leaving the app (to be tested); otherwise hidden | Hidden: a page cannot tell a lock from being hidden, so a lock does not stop it |
+| BG-4 | As on Android | No preference: the screen stays on while the metronome plays |
+| BG-5 | Mixing with other apps' sound; a call always pauses | Hidden: a page has no audio focus |
+| BG-6 | Does not apply | Does not apply |
+| BG-7 | Always on, through Now Playing's commands; no preference | Where the browser passes media keys to the Media Session; no preference |
+| BG-8 | Does not apply: no split screen on the iPhone | Works: the page is a window |
+
 ## 11. External control
 
 | ID | Requirement | Details / acceptance criteria | Pri |
