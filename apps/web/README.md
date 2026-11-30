@@ -17,4 +17,6 @@ With esbuild, one entry point for each of the three pieces, and `tsc --noEmit` t
 types; tickwave and the C functions of [`../shared/tickwave-c/`](../shared/tickwave-c/) are
 compiled to WebAssembly by Emscripten, as in `web-test/`
 ([ADR-0046](../../docs/adr/0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md)). The
-output goes to `dist/`, which git ignores.
+output goes to `dist/`, which git ignores. The build script also copies the built-in sounds,
+`metronome/` and `drums/` from `tickwave/sounds/`, to `dist/sounds/`; they are not copied into
+this folder (ADR-0046 item 5).

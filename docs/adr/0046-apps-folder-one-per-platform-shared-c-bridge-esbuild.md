@@ -85,6 +85,23 @@ too. `web-test/bridge.cpp` is the first draft of these functions.
    a small build script runs the three. esbuild is a single program with no plugins behind it,
    in keeping with an app that copies its one library (Lit) rather than depending on a registry.
 
+5. **The built-in sounds live in `tickwave/sounds/`, one copy for the three apps** (2026-11-29).
+   The Metronome group in `metronome/`, the Drum kit in `drums/`, named and numbered as
+   `tickwave/sounds/README.md` says; `generar.py`, which makes the Metronome sounds, beside them.
+   No app keeps a copy in its own folder: each build takes the `.ogg` files from there, and
+   nothing else of that folder.
+
+   | App | How the sounds reach it |
+   |---|---|
+   | Android | Gradle adds `tickwave/sounds/` to the app's assets, so the APK carries `metronome/` and `drums/`; the app reads their bytes with `AAssetManager` and passes them to `load()` (ADR-0031) |
+   | iOS | The Xcode project adds `tickwave/sounds/` as a folder of resources, so the app's bundle carries `metronome/` and `drums/`; the app reads them from the bundle |
+   | Web | The build script, after esbuild, copies `metronome/` and `drums/` to `dist/sounds/`; the Worker fetches them, and the service worker keeps them for offline use (ADR-0040 item 7) |
+
+   Every app already needs tickwave to build its engine, so this adds no dependency, and
+   `tickwave-cli`, which embeds every built-in sound by its id, reads them from the same place.
+   Example: Knock is made again with `generar.py` and committed to tickwave; the next build of
+   each app, and of the CLI, carries the new Knock, with nothing else to change.
+
 ## Consequences
 
 - A newcomer finds each app under `apps/`, and what they share in `apps/shared/`.
@@ -95,12 +112,16 @@ too. `web-test/bridge.cpp` is the first draft of these functions.
   folder only with a file in it.
 - Documents changed with this ADR: ENGINE §2 (where the modules live), REQUIREMENTS (decisions
   table), the ADR index, notes in ADR-0040 and ADR-0041, and `.gitignore`.
+- Since item 5, tickwave's repository carries the Drum kit, whose origin is still to be recorded
+  (ADR-0013, ADR-0047): it has to be settled before tickwave is published, not only before the
+  apps are.
 
 ## Open points
 
 1. Whether Android's JNI bridge calls these same C functions, so that the three platforms share
    one bridge, or keeps its own functions written for JNI.
 2. Where the built-in sounds live for the three apps: in tickwave, as now, or in `apps/shared/`.
+   *Settled: item 5, in `tickwave/sounds/`.*
 
 ## Alternatives considered
 

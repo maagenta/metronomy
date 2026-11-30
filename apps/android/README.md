@@ -16,5 +16,8 @@ Its modules, as [ENGINE §2](../../docs/ENGINE.md) lays them out:
 | `core/audio/` | `:core:audio` | The Oboe output, the frame being heard, audio focus, the service, and the JNI bridge to tickwave |
 | `core/data/` | `:core:data` | Room and DataStore ([DATA-FORMAT.md](../../docs/DATA-FORMAT.md)) |
 
+The built-in sounds are not copied here: Gradle adds `tickwave/sounds/` to the app's assets
+([ADR-0046](../../docs/adr/0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md) item 5).
+
 The Gradle files (`settings.gradle.kts`, `build.gradle.kts`, the wrapper) go in this folder when
 the code starts.
