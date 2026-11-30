@@ -325,8 +325,9 @@ The grid scrolls sideways when the bar does not fit, with the A/B/C labels pinne
   leaves the screen. When the playhead reaches the last beat that is fully visible, the grid
   scrolls so that beat becomes the first one shown; it moves a beat group at a time, so a beat's
   cells are never split across the edge. When the bar starts again it scrolls back to beat 1.
-  The scroll is animated, follows the system animation scale (§8, Motion) and is driven by the
-  same clock as the playhead ([ENGINE.md §7](../ENGINE.md)).
+  The scroll is animated and driven by the same clock as the playhead
+  ([ENGINE.md §7](../ENGINE.md)); like the playhead, it stays animated when the system reduces
+  motion (§8, Motion).
 - If the user scrolls by hand while playing, to edit another part of the bar, following stops.
   It starts again when the playhead comes back into view, or on the next play.
 - The mini-grid of the Pattern view always fits the screen width and never scrolls.
@@ -656,15 +657,24 @@ for the dark theme; colour is never the only signal.
 
 ### Accessibility
 - Minimum touch target 48 dp — including beat lights from 8 beats per bar, which is why the
-  row turns compact and then wraps rather than shrinking below that (§2.2).
-- Content descriptions announce state, not just identity: "Beat 1, accented".
-- Layout survives the largest system font and 200 % display size.
-- Full TalkBack traversal of the main screen in a sensible order: tempo → metre → transport →
-  actions. The bottom bar comes after the screen content.
+  row turns compact and then wraps rather than shrinking below that (§2.2). On iOS 48 pt, not
+  Apple's 44: the iPhone uses the same views.
+- Content descriptions announce state, not just identity: "Beat 1, accented". TalkBack on
+  Android and VoiceOver on iOS read the same words.
+- The text keeps the app's own sizes: the system's text size is not followed, on any platform
+  ([ADR-0051](../adr/0051-text-keeps-its-own-sizes.md)). The layout survives 200 % display size,
+  which enlarges the whole screen.
+- Full TalkBack and VoiceOver traversal of the main screen in a sensible order: tempo → metre →
+  transport → actions. The bottom bar comes after the screen content.
 
 ### Motion
-Respect `Settings.Global.ANIMATOR_DURATION_SCALE`. The beat animation is the product and
-stays, but screen flash is opt-in, never the default, and turning it on always shows a
+Respect the system's reduced motion: Android's animation scale
+(`Settings.Global.ANIMATOR_DURATION_SCALE`, "Remove animations" included) and iOS's Reduce
+Motion. It applies to the app's own movements: sheets and screens coming in, the tempo slider
+going to a new position. It does not apply to what shows the music, which is the product and
+stays as it is: the beat lights, the beat animation, and the pattern's animations, the playhead
+of the mini-grid and of the rhythm editor and the grid following it (§2.2, §4.1). Those are
+drawn from the playback position, not run as system animations. Screen flash is opt-in, never the default, and turning it on always shows a
 photosensitivity warning first ([PREFERENCES.md](../PREFERENCES.md#screen-flash)).
 
 ### Errors

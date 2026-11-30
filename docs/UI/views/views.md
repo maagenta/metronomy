@@ -312,7 +312,7 @@ Views
 ├── 7  System
 │   ├── 7.1  notification ....................... ✓ — 7.1-System-notification.html (#paused, #live, #off, #lock)
 │   └── share sheet · file picker · MIDI picker · permission · icon
-└── 8  Layouts: wide window · split screen · large font · long text
+└── 8  Layouts: wide window · split screen · display size · long text
 ```
 
 ---
@@ -665,7 +665,7 @@ Android draws these. Only the notification has content of ours to design.
 | 8.2 | Wide window | Layout | — | `BG-9`, `PR-5` · P1 | No view of its own: a phone's large window (a foldable opened, split screen) shows the portrait layout in a centred column, at most 480 dp wide, bottom bar, sheets and dialogs included, with the background colour on each side; no setlist panel (ADR-0036, UI-SPEC §2.4). Checked on an opened foldable, not drawn. Tablets use the web app (ADR-0042). |
 | 8.3 | Split screen | Layout | — | `BG-8` · P3 | A half-height window. 1.5 is close to what fits. |
 | 8.4 | ~~Light theme~~ | — | — | `VI-6` | Dropped: the app is dark only, now and later; no Theme preference and no dynamic colour (ADR-0035, N9). |
-| 8.5 | Largest font, 200 % display | Accessibility | — | `VI-7` · P2 | The main screen first: the readout, ±1 / ±5 and the stats row must not clip. |
+| 8.5 | 200 % display size | Accessibility | — | P2 | The main screen first: the readout, ±1 / ±5 and the stats row must not clip. The system's text size is not followed, so there is no large font to draw (`VI-7` dropped, ADR-0051). |
 | 8.6 | ~~Long translations~~ | Localisation | — | `NF-7` | For a later version: this one is English only (`NF-7`). When the other languages come, German and Russian labels on the stats row, the sheets and the preference rows. |
 
 No landscape or tablet layout of the apps ships in this version ([ADR-0036](../../adr/0036-portrait-only-centred-column-on-large-screens.md)); tablets use the web app ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
@@ -686,7 +686,7 @@ Worth a mockup, or at least a check, wherever they apply:
 - A 120-character name in Library rows, the editors and the Live mode header.
 - A 500-item setlist in Live mode.
 - The tempo trainer on, the timer armed and a count-in running, all at once.
-- Bar, Beat and an elapsed time past one hour (h:mm:ss) in one counters row, at the largest font.
+- Bar, Beat and an elapsed time past one hour (h:mm:ss) in one counters row, at 200 % display size.
 
 ## 10. Building blocks
 

@@ -77,6 +77,12 @@ calls through a generated layer.
     brings SwiftUI's `@Observable`, so a screen reads the state it shows with no extra code.
     iOS is built last (ADR-0039 item 5); the minimum is looked at again when its code starts.
 
+12. **Accessibility as on Android** (2026-11-29; UI-SPEC §8, `NF-6`): VoiceOver reads the same
+    labels as TalkBack, in the same order; touch targets are 48 pt, not Apple's 44, as the iPhone
+    uses the same views; Reduce Motion applies to the app's own movements and leaves the beat
+    lights, the beat animation and the pattern's animations as they are. The text keeps the
+    app's own sizes ([ADR-0051](0051-text-keeps-its-own-sizes.md)).
+
 ## Consequences
 
 - Each rule is written in Kotlin for Android, in Swift for iOS and in TypeScript for the web. The
