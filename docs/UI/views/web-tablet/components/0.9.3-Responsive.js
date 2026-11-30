@@ -22,11 +22,28 @@
 //   80 % of its height. Upright, the beats are split over the number of lines that gives the
 //   largest cells, each line keeping the beat numbers of the bar.
 // - A window (0.9.2) and the Library column (#lbcol) leave 24 px at each side of a narrow view.
+// - A short window, as the browser's zoom makes it (ADR-0052): on the Metronome and Pattern tabs
+//   the tabs and the bar stay in place, and the middle (#wmain) holds the rest. Below 640 px high
+//   the stage first shrinks to the middle; what still does not fit scrolls in the middle. The
+//   middle keeps its foot clear for the chevron's tab, and the mini-grid drops its margins. Below
+//   380 px high the whole page scrolls. Other views keep 640 px.
+// - At any size, no light or cell of the rhythm editor gets smaller than the least target, 24 px,
+//   or 44 px on a touch screen (ADR-0042); at that size the editor's beats go over more lines
+//   rather than past the width.
 
 (() => {
   const UPRIGHT = "(orientation: portrait), (max-width: 1279px)";
   const css = `
 #bmiyk{min-width:1280px;min-height:640px}
+#bmiyk:has(#wmain){min-height:380px}
+@media (max-height: 639px){#wmain{padding-bottom:28px !important}#stage #grdpt{margin-block:0 !important}}
+#wmain.mt-scrolls{overflow-y:auto;padding-left:0 !important;padding-right:0 !important;padding-bottom:28px !important;justify-content:flex-start !important}
+#wmain.mt-scrolls[style*="flex-direction: column"]{align-items:flex-start !important}
+#wmain.mt-scrolls > *{margin-left:auto;margin-right:auto}
+#wmain:not([style*="flex-direction: column"]){align-items:flex-start !important}
+#wmain[style*="flex-direction: column"]{justify-content:flex-start !important}
+#wmain > :first-child{margin-top:auto}
+#wmain > :last-child{margin-bottom:auto}
 mt-window{max-width:calc(100% - 48px)}
 #lbcol{max-width:calc(100% - 48px)}
 @media (orientation: landscape) and (min-width: 1280px) and (max-width: 1439px){
@@ -63,6 +80,22 @@ mt-window{max-width:calc(100% - 48px)}
 
   const upright = () => matchMedia(UPRIGHT).matches;
 
+  // The least size of a light or a cell: 24 px, WCAG 2.2's AA minimum, or 44 px on a touch screen
+  // (ADR-0042 item 2). A light is 34 px and a cell 39 px at zoom 1.
+  const least = () => matchMedia("(pointer: coarse)").matches ? 44 : 24;
+  const LIGHT = 34, CELL = 39;
+
+  // The middle's height for the stage: below 640 px its foot is kept for the chevron's tab.
+  const inner = main => main.clientHeight - parseFloat(getComputedStyle(main).paddingBottom);
+
+  // The middle scrolls only when the stage does not fit (.mt-scrolls). It then keeps its foot for
+  // the chevron's tab, which sits over it, and drops its side padding, against which the rhythm
+  // grid's labels would stick.
+  function scrollIfNeeded(main) {
+    main.classList.remove("mt-scrolls");
+    if (main.scrollHeight > main.clientHeight + 1) main.classList.add("mt-scrolls");
+  }
+
   // The box around everything an element draws, at zoom 1, in px.
   function measure(el) {
     el.style.zoom = 1;
@@ -87,13 +120,23 @@ mt-window{max-width:calc(100% - 48px)}
     if (stage.querySelector("mt-mini-grid")) {
       const size = measure(stage);
       stage.style.width = `${size.width}px`;
-      stage.style.zoom = Math.min((main.clientWidth - 48) * 0.88 / size.width, main.clientHeight * 0.7 / size.height).toFixed(3);
+      stage.style.zoom = Math.min((main.clientWidth - 48) * 0.88 / size.width, Math.min(main.clientHeight * 0.7, inner(main)) / size.height).toFixed(3);
+      scrollIfNeeded(main);
       return;
     }
     const w = Math.max(innerWidth, upright() ? 720 : 1280), h = Math.max(innerHeight, 640);
-    stage.style.zoom = (upright()
+    let zoom = upright()
       ? Math.min(stageZoom * w / 1280, stageZoom * h / 900)
-      : stageZoom * Math.min(w / 1440, h / 900)).toFixed(3);
+      : stageZoom * Math.min(w / 1440, h / 900);
+    // No light below the least target, at any size; shorter than the stage, it shrinks to the
+    // middle, down to that least size.
+    const floor = least() / LIGHT;
+    zoom = Math.max(zoom, floor);
+    stage.style.zoom = 1;
+    const tall = stage.getBoundingClientRect().height, room = inner(main);
+    if (tall * zoom > room) zoom = Math.max(room / tall, floor);
+    stage.style.zoom = zoom.toFixed(3);
+    scrollIfNeeded(main);
   }
 
   // Full screen: the lights or the mini-grid in the middle of the window, as large as it allows.
@@ -148,16 +191,31 @@ mt-window{max-width:calc(100% - 48px)}
     if (!original) return;
     const main = box.parentElement;
     const n = Number(original.getAttribute("beats-per-bar"));
-    let best = null;
+    const floor = least() / CELL, across = (main.clientWidth - 48) * 0.94;
+    let best = null, narrow = null;
     for (let k = 1; k <= (upright() ? n : 1); k++) {
       lines(box, k);
       const size = measure(box);
-      const zoom = Math.min((main.clientWidth - 48) * 0.94 / size.width, main.clientHeight * 0.8 / size.height);
+      const zoom = Math.min(across / size.width, Math.min(main.clientHeight * 0.8, inner(main)) / size.height);
       if (!best || zoom > best.zoom + 0.001) best = { k, zoom, width: size.width };
+      if (!narrow && size.width * floor <= across) narrow = { k, zoom, width: size.width };
     }
+    // No cell below the least target. When the largest cells are smaller than that, the fewest
+    // lines that fit the width at the least size, and what then does not fit scrolls down.
+    if (best.zoom < floor && narrow) best = narrow;
     lines(box, best.k);
     box.style.width = `${best.width}px`;
-    box.style.zoom = best.zoom.toFixed(3);
+    // The beat numbers sit above the grid's box: what they need, at zoom 1.
+    box.style.marginTop = "";
+    let above = 0;
+    for (const el of box.querySelectorAll("*")) {
+      const b = el.getBoundingClientRect();
+      if (b.height) above = Math.max(above, box.getBoundingClientRect().top - b.top);
+    }
+    box.style.zoom = Math.max(best.zoom, floor).toFixed(3);
+    scrollIfNeeded(main);
+    // Scrolled from its top, the middle would cut them: room above the grid.
+    if (main.classList.contains("mt-scrolls") && above > 0) box.style.marginTop = `${above}px`;
   }
 
   function fit() { fitStage(); fitFullScreen(); fitEditor(); }

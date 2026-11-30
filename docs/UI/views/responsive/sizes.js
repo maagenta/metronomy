@@ -11,6 +11,7 @@
 window.RESPONSIVE_SIZES = [
   { w: 1280, h: 640, device: "computer", note: "The smallest wide window" },
   { w: 1440, h: 789, device: "computer", note: "13\" MacBook Air" },
+  { w: 720, h: 394, device: "computer", note: "13\" MacBook Air at 200 % zoom (ADR-0052)" },
   { w: 1920, h: 969, device: "computer", note: "Full HD monitor" },
   { w: 2560, h: 1271, device: "computer", note: "1440p monitor" },
   { w: 720, h: 900, device: "computer", note: "The narrowest upright window" },

@@ -666,6 +666,11 @@ for the dark theme; colour is never the only signal.
   which enlarges the whole screen.
 - Full TalkBack and VoiceOver traversal of the main screen in a sensible order: tempo → metre →
   transport → actions. The bottom bar comes after the screen content.
+- The web meets WCAG 2.2 AA, with the browser's zoom up to 200 %. On a short window the Metronome
+  and Pattern tabs keep the tabs and the bar in place: the stage shrinks to the middle, no light
+  or cell below 24 px (44 px by touch), and what still does not fit scrolls in the middle, so
+  Play and the tempo stay in sight. 1.4.10 Reflow, at 400 %, is a known exception
+  ([ADR-0052](../adr/0052-web-wcag-aa-zoom-to-200-middle-scrolls.md)).
 
 ### Motion
 Respect the system's reduced motion: Android's animation scale

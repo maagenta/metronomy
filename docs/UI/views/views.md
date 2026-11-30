@@ -34,7 +34,9 @@ The views are drawn twice, once per kind of window, from one tree of views:
 - [`web-tablet/`](web-tablet/): the web app in the browser of a computer or a tablet, with mouse
   and keyboard or by touch, and, later, the native apps on a tablet, which draw these same views
   ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). Each view fills the window: drawn at 1440 × 900, it grows and shrinks with
-  it down to 1280 × 640 when wide, and to 720 px wide when upright (0.9.3 Responsive). Phones do
+  it down to 1280 × 640 when wide, and to 720 px wide when upright (0.9.3 Responsive). On the
+  Metronome and Pattern tabs a shorter window, as the browser's zoom makes it, keeps the tabs and
+  the bar, and the middle shrinks, then scrolls ([ADR-0052](../../adr/0052-web-wcag-aa-zoom-to-200-middle-scrolls.md)). Phones do
   not open them. How they differ from the phone's views is in §15 and in
   [its README](web-tablet/README.md). The platform's mark and the components' IDs still say
   "web".
@@ -489,7 +491,7 @@ of the bottom bar and of the bottom sheet, which only the mobile views draw (§1
 |---|---|---|---|---|---|
 | 0.9.1 | Top nav | ✓ `0.9.1-Top.nav.js` | every web file but Live mode (4.5) | `MO-1`, `PR-5` | The bar across the top of the web view: the app's name at the left, Metronome · Pattern · Library in the middle, the `active` one in blue and underlined, and Menu at the right, which opens the Menu window; `active="menu"` while it is open. The keys 1, 2 and 3 open the tabs. |
 | 0.9.2 | Window | ✓ `0.9.2-Window.js` | web 2.2, 3.1–3.3, 4.3–4.4.1, 4.5.6, 4.5.6.1, 5.1–5.4 | UI-SPEC §4.2, §9, §10 | What opens over a web view in place of a sheet or a screen: a card in the middle over a scrim, the `heading` at the top left, ← before it with `back`, an `action-text` button and the close button (0.0.19) at the top right. Esc and a click on the scrim close it. Its content is a column, as the mobile screen it replaces, and scrolls under the title. `width` and `height` set its size: the Menu keeps 640 × 804 for every screen under it. Dialogs (0.6.5) open over it. |
-| 0.9.3 | Responsive | ✓ `0.9.3-Responsive.js` | every web file | ADR-0040 item 9 | Nothing it draws: the stylesheet and the script that make a web view fill the browser window. Wide (landscape, 1280 px or more), at least 1280 × 640, the bar in one row; upright (portrait, or narrower), at least 720 px wide, the bars in two rows. The lights grow and shrink with the window; the mini-grid and the rhythm editor's grid fill the space, the editor's beats over several lines when upright. The rules, and a table of every view at every size, are in [responsive/](responsive/). |
+| 0.9.3 | Responsive | ✓ `0.9.3-Responsive.js` | every web file | ADR-0040 item 9, ADR-0052 | Nothing it draws: the stylesheet and the script that make a web view fill the browser window. Wide (landscape, 1280 px or more), at least 1280 × 640, the bar in one row; upright (portrait, or narrower), at least 720 px wide, the bars in two rows. The lights grow and shrink with the window; the mini-grid and the rhythm editor's grid fill the space, the editor's beats over several lines when upright. Under 640 px high, as the zoom makes it, the Metronome and Pattern tabs keep the tabs and the bar, and the middle shrinks, then scrolls. The rules, and a table of every view at every size, are in [responsive/](responsive/). |
 
 ## 1. Metronome tab
 

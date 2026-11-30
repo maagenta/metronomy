@@ -9,7 +9,7 @@ shows here as soon as the page is reloaded; nothing is copied. A click on a cell
 full size, and *Fit to screen* scales it down when it is larger than the screen. The address keeps
 what is chosen: `index.html#pattern/tablet/20` is the Pattern table, tablet sizes only, at 20 %.
 
-- [`sizes.js`](sizes.js): the window sizes, one line each: 7 of computers and 10 of tablets, each
+- [`sizes.js`](sizes.js): the window sizes, one line each: 8 of computers, one of them a laptop at 200 % zoom, and 10 of tablets, each
   tablet upright and on its side.
 - [`views.js`](views.js): the views of each table, one line each.
 
@@ -30,7 +30,7 @@ view loads with the others. The view's outer box, `#bmiyk`, is the size of the w
 | | Wide | Upright |
 |---|---|---|
 | When | Landscape and at least 1280 px wide | Portrait, or narrower than 1280 px |
-| Smallest size | 1280 × 640; below it, the page scrolls | 720 px wide; below it, the page scrolls |
+| Smallest size | 1280 × 640, and 380 px high on the Metronome and Pattern tabs (a short window, below); below it, the page scrolls | 720 px wide, and the same heights; below them, the page scrolls |
 | The bar of the Metronome and Pattern tabs (`#mnbar`) | One row. From 1440 px, Play in the middle of the view; below 1440 px it joins the row, between the trainer and the timer, as it would cover Beats/bar there | Two rows. Above, centred: Beats/bar, Clicks/beat, the tempo, Tap tempo. Below: Save, Reset and Volume at the left, the trainer and the timer at the right, Play in the middle under the tab. Below 900 px the gaps of the top row narrow so Tap tempo stays in it |
 | The rhythm editor's bar (`#rgctl`) | One row, as drawn | Two rows. Above: Beats/bar, Play, Clicks/beat. Below: Mixer and Reset at the left, the tempo at the right |
 | The lights (`#stage`) | Their size at 1440 × 900, grown or shrunk with the window | Their size against a window 1280 wide, grown or shrunk with the width |
@@ -38,6 +38,7 @@ view loads with the others. The view's outer box, `#bmiyk`, is the size of the w
 | The rhythm editor's grid (`#pgrid`) | Fills the space above the bar: up to 94 % of its width or 80 % of its height | The same, with the beats split over the number of lines that gives the largest cells: 7 beats as 4 + 3. Each line keeps the beat numbers of the bar |
 | Full screen (`#fsstg`) | The lights (1.15) or the mini-grid (2.4) alone, always in the middle of the window, as large as 92 % of its width (84 % for the lights, as the one sounding grows) or 80 % of its height allow. The lights keep the rows they are drawn in: up to 8 a row | The same |
 | Windows (0.9.2) and the Library column (`#lbcol`) | As drawn | Never closer than 24 px to the sides |
+| A short window, as the browser's zoom makes it (`#wmain`) | On the Metronome and Pattern tabs, under 640 px high, the tabs and the bar stay in place and the middle holds the rest. The stage shrinks to the middle; what still does not fit scrolls in the middle, which only then becomes scrollable. Its foot stays clear for the chevron's tab, and the mini-grid drops its margins. At any size, no light or cell of the rhythm editor gets smaller than 24 px, or 44 px by touch; at that size the editor's beats go over more lines rather than past the width. Under 380 px the whole page scrolls ([ADR-0052](../../../adr/0052-web-wcag-aa-zoom-to-200-middle-scrolls.md)) | The same |
 
 Computers and tablets open the web views; phones do not: a screen whose short side is under
 720 px gets the page to get the phone app ([ADR-0042](../../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). So a 7" tablet, 600 px
