@@ -217,6 +217,13 @@ can vary its strength.
   Mute bars/beats silences does not pulse either (`ST-7` to `ST-9`).
 - A pulse never lasts more than half a beat, so consecutive beats stay distinct at high tempos.
   Length, not strength, marks the accent, because every motor can vary its length.
+- **The beat pulses for 15 ms and the accent for 30 ms**, at every tempo. Both fit under half a
+  beat up to 900 BPM, where a beat is 66.7 ms: the beat leaves 52 ms still, the accent 37 ms. So
+  the accent feels the same at 60 BPM as at 900, twice as long as the beat, and is never cut by
+  the half-beat rule. Below about 10 ms many motors do not start; longer pulses would be cut at
+  high tempos and change how the accent feels. On phones with a slow motor (ERM), which keeps
+  spinning after the pulse, pulses can blur into a hum above about 600 BPM; no length fixes that.
+  Strength (Light, Medium, Strong) changes the amplitude, never the length.
 - **With sound**: the click and the pulse together. Mute (`SN-5`) silences the click, not the
   pulse.
 - **Vibration only**: no sound at all. The other sound rows of Preferences, the volume & mixer sheet
@@ -648,8 +655,6 @@ Stored with the preferences, never shown in the Preferences screen.
 
 ## 8. Not covered yet
 
-- The length of the vibration pulses. *Vibration* (§2) sets only the rules: the accent longer than
-  the beat, and no pulse longer than half a beat.
 - Wearable pulse hardware, the second half of `SN-8`, is P3 and not designed. Dedicated pulse
   bands speak their makers' own protocols, usually through an SDK, which `NF-8` rules out; a
   Wear OS watch would need a companion app. Once designed, it will add its entry to this document
