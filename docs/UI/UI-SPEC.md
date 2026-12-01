@@ -691,8 +691,9 @@ for the dark theme; colour is never the only signal.
 
 ### Motion
 Respect the system's reduced motion: Android's animation scale
-(`Settings.Global.ANIMATOR_DURATION_SCALE`, "Remove animations" included) and iOS's Reduce
-Motion. It applies to the app's own movements: sheets and screens coming in, the tempo slider
+(`Settings.Global.ANIMATOR_DURATION_SCALE`, "Remove animations" included), iOS's Reduce
+Motion, and on the web the browser's `prefers-reduced-motion: reduce`, which follows the
+system's setting. The rule is the same on the three platforms. It applies to the app's own movements: sheets and screens coming in, the tempo slider
 going to a new position. It does not apply to what shows the music, which is the product and
 stays as it is: the beat lights, the beat animation, and the pattern's animations, the playhead
 of the mini-grid and of the rhythm editor and the grid following it (§2.2, §4.1). Those are

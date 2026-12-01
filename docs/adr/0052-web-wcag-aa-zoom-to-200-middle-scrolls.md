@@ -80,7 +80,10 @@ be ignored: the browser always offers it, and blocking it fails 1.4.4.
 - In the app, the middle scrolls from the keyboard too: the lights and the cells are controls
   that Tab reaches, and the browser brings into view the one that takes the focus.
 - The web's other accessibility points (screen reader, keyboard, reduced motion, what is
-  announced while playing, contrast) are decided apart, under `NF-6`.
+  announced while playing, contrast) are decided apart, under `NF-6`. Reduced motion was
+  decided on 2026-11-30: the web follows `prefers-reduced-motion` with the apps' rule (UI-SPEC
+  §8, Motion); the screen reader and the keyboard are
+  [ADR-0053](0053-screen-readers-and-the-keyboard.md).
 - Documents changed with this ADR: REQUIREMENTS (`NF-6`, the decisions table), UI-SPEC §8, the
   views' 0.9.3 Responsive, `responsive/README.md` and `sizes.js`, views.md (the web views and
   0.9.3), and the ADR index.
