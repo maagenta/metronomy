@@ -542,16 +542,17 @@ which input triggers which action; the stored action names are in
 Previous/next and the tempo actions split by live mode the way the notification's skip buttons do
 (`BG-2`): in live mode they step through the setlist, elsewhere they change the tempo.
 
-### Bluetooth pedals
+### Keyboard and pedals
 
-**Keys** `bluetooth_pedal_controls` · **Requirement** `EX-1` · **Control** switch.
+**Keys** `bluetooth_pedal_controls` · **Requirement** `EX-1` · **Control** a split row, as MIDI's:
+the switch turns the keys on or off, and the text opens Key mapping (below).
 
 - When on, keys from a pedal or a keyboard trigger the actions above, as set in Key mapping. Out
   of the box that is the `EX-1` set: the arrows, Page Up, Page Down and the D-pad step through the
   setlist; Space and D-pad centre play and stop; Shift with → and ← changes the tempo by 1,
   and with ↑ and ↓ by 5. The same keys on Android and the web
-  ([ADR-0053](adr/0053-screen-readers-and-the-keyboard.md)); the web lists them in a window opened
-  with `?`.
+  ([ADR-0053](adr/0053-screen-readers-and-the-keyboard.md)). Menu › General › Keyboard shortcuts
+  lists the keys in use, and on the web `?` opens it too.
 - Keys act only on the main screen and in live mode, and only while Metronomy is on screen:
   Android delivers key presses to the visible app alone. MIDI does not have that limit.
 - Keys are never taken from a text field that has focus (UI-SPEC.md §6).
@@ -565,17 +566,17 @@ Previous/next and the tempo actions split by live mode the way the notification'
 - A pedal that sends media keys counts as a media button, not as a pedal (§4).
 - **Why this default:** with a physical keyboard attached — a tablet case, a Chromebook — the
   space bar and the arrows would otherwise start and skip things unexpectedly.
-- **Web:** shown as *Keyboard shortcuts*, and **on by default**: a computer always has a keyboard,
-  and the keys are how it plays; whoever does not want them turns it off. The row opens the
-  *Keyboard shortcuts* view, which lists the keys; `?` and the Menu open it too.
+- **Web:** **on by default**: a computer always has a keyboard, and the keys are how it plays;
+  whoever does not want them turns it off.
 
 ### Key mapping
 
-**Keys** `key_mapping` · **Requirement** `EX-2` · **Control** a sub-screen (UI-SPEC.md screen 21)
-listing the actions, each with its keys. Add key waits for a key press; × removes a key; Reset
+**Keys** `key_mapping` · **Requirement** `EX-2` · **Control** the screen the text of the Keyboard and
+pedals row opens, titled *Keyboard and pedals* (UI-SPEC.md screen 21), listing every action, each
+with its keys. Add key waits for a key press; × removes a key; Reset
 restores the default.
 
-- Sets which keys trigger which action while Bluetooth pedals is on. An action can have several
+- Sets which keys trigger which action while Keyboard and pedals is on. An action can have several
   keys, or none.
 - A key belongs to one action at most. Assigning a key already in use moves it and says so —
   "Page Down moved from Next item".
@@ -588,7 +589,7 @@ restores the default.
 - A key can be assigned with Shift, which makes it another key: Shift + ↑ is not ↑.
 - **Web:** the keys are the browser's (`KeyboardEvent.code`), and are stored with its names
   (DATA-FORMAT §3.1). Preferences are not exported, so the web's names never meet Android's.
-- **Why this default:** the `EX-1` keys, so that turning on Bluetooth pedals works with most page
+- **Why this default:** the `EX-1` keys, so that turning on Keyboard and pedals works with most page
   turners without opening this screen.
 
 ### MIDI control

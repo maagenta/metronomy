@@ -21,6 +21,7 @@ button{font-family:inherit;cursor:pointer}
 #mnbar #oxetz{order:1;width:96px;margin-left:11px;padding-left:20px;border-left:1px solid #3a3936}
 </style>
 <style>
+[hidden]{display:none !important}
 /* A key as printed on a keyboard: a small raised cap. */
 .kc{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:32px;padding:0 9px;box-sizing:border-box;border:1px solid #55524d;border-bottom-width:3px;border-radius:7px;background:#3a3936;color:#f2f2f2;font-family:inherit;font-size:15px;font-weight:500;white-space:nowrap}
 .ks{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -33,7 +34,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 5.2.14 web: Keyboard shortcuts, in the Menu window, with ← back to Preferences: the switch, on by default on the web, and the default keys, grouped. ?, the Menu and the switch's row in Preferences open it; Change keys opens Key mapping (5.2.6). Web only; ADR-0053, PREFERENCES Bluetooth pedals. -->
+<!-- 5.1.6 web: Keyboard shortcuts, in the Menu window, opened by its row in General, by ? and from Preferences: the keys in use now, grouped, as keycaps, the window as tall as its content. #off: Keyboard and pedals is off, so only the keys that always work are listed (Everywhere, where Space presses the focused control), and a small line at the foot offers Turn on. Change keys, small at the foot, opens the Keyboard and pedals screen of Preferences (5.2.6). ADR-0053. -->
 <div id='bmiyk' style="position: relative; width: 100vw; height: 100vh; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-full-screen-button style="top: 80px; right: 24px"></mt-full-screen-button>
 <mt-top-nav active="menu"></mt-top-nav>
@@ -62,9 +63,9 @@ button{font-family:inherit;cursor:pointer}
 <mt-tempo-marking bpm="74" style="margin-top: 6px"></mt-tempo-marking>
 </div>
 </div>
-<mt-window heading="Keyboard shortcuts" back width="640" height="calc(100% - 96px)">
+<mt-window heading="Keyboard shortcuts" back width="640">
 <div id='ksl' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 24px">
-<mt-preference-row label="Keyboard shortcuts" detail="On by default. Turn it off to keep every key for moving around." switch="on"></mt-preference-row>
+<div data-state="on">
 <mt-group-header label="Playback"></mt-group-header>
 <div class="kr"><div><b>Play / stop</b></div><div class="ks" aria-label="Space"><kbd class="kc">Space</kbd></div></div>
 <mt-group-header label="Tempo"></mt-group-header>
@@ -75,19 +76,28 @@ button{font-family:inherit;cursor:pointer}
 <mt-group-header label="Live mode"></mt-group-header>
 <div class="kr"><div><b>Previous item</b></div><div class="ks" aria-label="← or ↑ or Page Up"><kbd class="kc">←</kbd><i>or</i><kbd class="kc">↑</kbd><i>or</i><kbd class="kc">Page Up</kbd></div></div>
 <div class="kr"><div><b>Next item</b></div><div class="ks" aria-label="→ or ↓ or Page Down"><kbd class="kc">→</kbd><i>or</i><kbd class="kc">↓</kbd><i>or</i><kbd class="kc">Page Down</kbd></div></div>
+</div>
 <mt-group-header label="Everywhere"></mt-group-header>
-<div class="kr"><div><b>Move between controls</b><small>Always, with the shortcuts on or off</small></div><div class="ks" aria-label="Tab or Shift plus Tab"><kbd class="kc">Tab</kbd><i>or</i><kbd class="kc">Shift</kbd><i>+</i><kbd class="kc">Tab</kbd></div></div>
-<div class="kr"><div><b>Press the focused control</b><small>Never a shortcut</small></div><div class="ks" aria-label="Enter"><kbd class="kc">Enter</kbd></div></div>
+<div class="kr"><div><b>Move between controls</b></div><div class="ks" aria-label="Tab or Shift plus Tab"><kbd class="kc">Tab</kbd><i>or</i><kbd class="kc">Shift</kbd><i>+</i><kbd class="kc">Tab</kbd></div></div>
+<div class="kr" data-state="on"><div><b>Press the focused control</b></div><div class="ks" aria-label="Enter"><kbd class="kc">Enter</kbd></div></div>
+<div class="kr" data-state="off"><div><b>Press the focused control</b></div><div class="ks" aria-label="Enter or Space"><kbd class="kc">Enter</kbd><i>or</i><kbd class="kc">Space</kbd></div></div>
 <div class="kr"><div><b>Close a window</b></div><div class="ks" aria-label="Esc"><kbd class="kc">Esc</kbd></div></div>
 <div class="kr"><div><b>Show this list</b></div><div class="ks" aria-label="?"><kbd class="kc">?</kbd></div></div>
-<div style="height:8px"></div>
-<mt-preference-row label="Change keys" detail="Key mapping" link></mt-preference-row>
+<div style="padding:14px 20px 0;text-align:right;font-size:14px;color:#9a9a9a;display:flex;flex-direction:column;gap:8px">
+<div data-state="off">More shortcuts for playing and the tempo are off. <button style="padding:0;border:0;background:none;font:inherit;font-weight:500;color:#6bb7d9;text-decoration:underline;text-underline-offset:3px">Turn on</button></div>
+<div><button style="padding:0;border:0;background:none;font:inherit;font-weight:500;color:#6bb7d9;text-decoration:underline;text-underline-offset:3px">Change keys</button></div>
+</div>
 </div>
 </mt-window>
 </div>
 <script>
 document.querySelector("#mnbar mt-bpm-strip")?.addEventListener("change", e =>
   document.querySelectorAll("#tmpop mt-tempo-slider, #tmpop mt-tempo-marking").forEach(el => el.setAttribute("bpm", e.detail.bpm)));
+</script>
+<script>
+// #off: Keyboard and pedals is off, so only the keys that always work are listed.
+const off = location.hash === "#off";
+document.querySelectorAll("[data-state]").forEach(e => e.hidden = (e.dataset.state === "off") !== off);
 </script>
 </body>
 </html>

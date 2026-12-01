@@ -1,6 +1,6 @@
 # ADR-0053 — Screen readers and the keyboard: the same words and order everywhere, and the same keys on Android and the web
 
-- **Status:** Accepted; not implemented; items 8 and 9 amended on 2026-11-30: the web's switch, on by default, the focused control first, and Enter left out of the default keys
+- **Status:** Accepted; not implemented; items 8 and 9 amended on 2026-11-30: one switch, *Keyboard and pedals*, on by default on the web; the focused control first; Enter left out of the default keys; the keys listed in Menu › General
 - **Date:** 2026-11-30
 - **Platform:** Common, Android, iOS, Web
 
@@ -74,11 +74,15 @@ on, off by default, so that a keyboard keeps moving the focus.
    move from cell to cell and Enter switches a cell on or off.
 8. **The keys of the actions are the same on Android and the web**, and act only while a switch
    is on, on the main screens and in live mode, never in a text field:
-   - **Android:** *Bluetooth pedals*, off by default, as before: a keyboard on a phone is rare,
-     and a tablet case's would start and skip things unexpectedly.
-   - **Web:** the switch is shown too, as *Keyboard shortcuts*, and is **on by default**: a
-     computer always has a keyboard, and the keys are how it plays. Whoever does not want them
-     turns it off.
+   The switch is *Keyboard and pedals* on both, as a Bluetooth pedal sends keys too:
+   - **Android:** off by default, as before: a keyboard on a phone is rare, and a tablet case's
+     would start and skip things unexpectedly.
+   - **Web:** **on by default**: a computer always has a keyboard, and the keys are how it plays.
+     Whoever does not want them turns it off.
+
+   Its row in Preferences is split, as MIDI's: the switch turns the keys on or off, and the text
+   opens the screen that assigns them (Key mapping, titled *Keyboard and pedals*), every action
+   with its keys, assigned or not.
 
    **The focused control comes first:** the arrows go to the control that has the focus when it
    uses them (a list, the tempo, the rhythm grid); Space always plays and stops. A key whose
@@ -102,9 +106,13 @@ on, off by default, so that a keyboard keeps moving the focus.
    The arrows alone stay with the setlist, as a pedal sends them; with Shift they change the
    tempo, the same on every keyboard layout, unlike `+`, which needs Shift on some layouts and
    sits elsewhere on others.
-9. **The web shows its keys** in a view of its own, *Keyboard shortcuts*: the switch at the top,
-   then the default keys grouped (Playback, Tempo, Live mode), and the way to Key mapping. `?`,
-   the Menu and the switch's row in Preferences open it.
+9. **The keys in use are listed in Menu › General › *Keyboard shortcuts***, on every platform, and
+   on the web also by `?`: a sheet to read, apart from the screen that assigns them. It shows only
+   the keys that work now, as keycaps, grouped (Playback, Tempo, Live mode, Everywhere), with the
+   person's own keys, not the defaults. With the switch off it lists only the keys that always
+   work, the system's (Tab, Enter and Space on the focused control, Esc), and a small line at the
+   foot offers *Turn on*; *Change keys*, small at the foot, opens the screen that assigns them.
+   On the web its window is as tall as its content.
 10. **On the web the keys are stored with the browser's names** (`KeyboardEvent.code`:
     `ArrowLeft`, `Space`, `PageUp`), not Android's codes. Preferences are not exported
     (PREFERENCES), so each platform keeps its own names and nothing has to translate between
@@ -116,11 +124,11 @@ on, off by default, so that a keyboard keeps moving the focus.
   switch; Shift with an arrow is not a single key anyway.
 - The views do not yet follow this: the lights, the chevron, the dropdowns' values, the web's
   reading order, the mini-grid, the rhythm grid and the web's windows are brought to it in their
-  own change. The window of keys (item 9) is a view still to draw.
+  own change. The list of keys (item 9) is drawn: views 5.1.6, with `#off`.
 - `en.json` grows with the screen reader's words as the screens are built, as ADR-0050 says.
 - A key in the mapping is now a key with or without Shift (DATA-FORMAT §3.1).
 - Documents changed with this ADR: REQUIREMENTS (`NF-6`, the decisions table), UI-SPEC §6 and
-  §8, PREFERENCES (*Bluetooth pedals*, *Key mapping*), DATA-FORMAT §3.1, and the ADR index.
+  §8, PREFERENCES (*Keyboard and pedals*, formerly *Bluetooth pedals*, and *Key mapping*), DATA-FORMAT §3.1, and the ADR index.
 
 ## Alternatives considered
 

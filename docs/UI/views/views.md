@@ -287,6 +287,7 @@ Views
 │   │   ├── 5.1.3 duplicate ids ................. ✓ ✓ 5.1.3-Menu-general-duplicates.html
 │   │   ├── 5.1.4 import result ................. ✓ ✓ 5.1.4-Menu-general-result.html (#clean, #newer)
 │   │   ├── 5.1.5 import error .................. ✓ ✓ 5.1.5-Menu-general-error.html (#size, #reference, #limit)
+│   │   ├── 5.1.6 keyboard shortcuts ............ ✓ ✓ 5.1.6-Menu-general-keyboard.shortcuts.html (#off)
 │   │   ├── 5.3 help ............................ ✓ ✓ 5.3-Menu-general-help.html
 │   │   └── 5.4 about ........................... ✓ ✓ 5.4-Menu-general-about.html
 │   ├── 5.2  Preferences ........................ ✓ ✓ 5.2-Menu-Preferences.html
@@ -309,8 +310,7 @@ Views
 │   │   ├── 5.2.10 number ....................... ✓ ✓ 5.2.10-Menu-Preferences-number.html (#error)
 │   │   ├── 5.2.11 flash warning ................ ✓ ✓ 5.2.11-Menu-Preferences-flash.warning.html
 │   │   ├── 5.2.12 search results ............... ✓ ✓ 5.2.12-Menu-Preferences-search.html (#none)
-│   │   ├── 5.2.13 my sounds .................... ✓ ✓ 5.2.13-Menu-Preferences-my.sounds.html
-│   │   └── 5.2.14 keyboard shortcuts ............ · ✓ 5.2.14-Menu-Preferences-keyboard.shortcuts.html
+│   │   └── 5.2.13 my sounds .................... ✓ ✓ 5.2.13-Menu-Preferences-my.sounds.html
 ├── 6  Onboarding ............................... ✓ ✓ 6-Onboarding-1.html to 6-Onboarding-4.html
 ├── 7  System
 │   ├── 7.1  notification ....................... ✓ — 7.1-System-notification.html (#paused, #live, #off, #lock)
@@ -617,6 +617,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.1.3 | Duplicate ids | Dialog | ✓ `5.1.3-Menu-general-duplicates.html` | `DP-2` · P2 | How many presets and setlists of the file are already in the library (same id); Add copies, the default, or Merge, which replaces them (METRONOMY-FILE §7), with a line that says what each does. Cancel · Import. A copy, or any imported name already taken, gets " (2)" (ADR-0034). |
 | 5.1.4 | Import result | Dialog | ✓ `5.1.4-Menu-general-result.html` | `DP-2` · P2 | "Imported 12 presets and 2 setlists.", then "2 values were out of range and were adjusted." when there were any (METRONOMY-FILE §6; #clean, none), or that a file from a newer version had parts skipped (METRONOMY-FILE §5, #newer); and how many names were taken and got " (2)" (ADR-0034). Close · Show in Library. |
 | 5.1.5 | Import error | Inline | ✓ `5.1.5-Menu-general-error.html` | `DP-3` · P1 | The inline error (0.6.3) under the Import row: the file's name, why, and "Nothing was imported." Not a Metronomy file or damaged; over 5 MB (#size); a broken reference (#reference); over the limits of presets or items (#limit). |
+| 5.1.6 | Keyboard shortcuts | Screen | ✓ `5.1.6-Menu-general-keyboard.shortcuts.html` | `EX-1`, `NF-6` · P1 | Opened by its row in General, and on the web by ?. The keys in use, as keycaps, grouped: Playback, Tempo, Live mode, Everywhere; on the web the window is as tall as its content. #off: Keyboard and pedals is off, so only Everywhere, the keys that always work, and a small line at the foot with Turn on. Change keys, small at the foot, opens 5.2.6 ([ADR-0053](../../adr/0053-screen-readers-and-the-keyboard.md)). |
 | 5.2 | Preferences | Top tab | ✓ `5.2-Menu-Preferences.html` | `SE-1`, `SE-2` · P1 | Search; the groups Sound, Visuals, Playback and Controls; rows that show a value, a switch or ›. Rows that do not apply are hidden: vibration without a motor, the sound rows in Vibration only. |
 | 5.2.1 | Sound set | Screen | ✓ `5.2.1-Menu-Preferences-sound.set.html` | `SN-1` · P0 | A single choice; a tap on a row plays it. Two groups (ADR-0032): Built in, one set per Metronome sound (Knock, the default, Woodblock, Marimba, Beep, Ping; ADR-0047), and My sets, the ones saved from Custom sound, each with ⋮ (0.5.9): Rename, Copy to Custom, Delete with Undo (#menu, #deleted); the list ends with Custom. With no sets saved, My sets holds only Custom and says how to add one (#empty). |
 | 5.2.1.1 | Rename set | Dialog | ✓ `5.2.1.1-Menu-Preferences-sound.set-rename.html` | `SN-1` · P2 | The name, selected; Cancel · Rename. An empty name or one another set has greys out Rename and says why (#taken). |
@@ -626,7 +627,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.2.4 | Sound colours | Screen | ✓ `5.2.4-Menu-Preferences-sound.colours.html` | `VI-4`, `ME-5` · P2 | Accent, beat and subdivision rows with their colour. A preview of the lights and the grid would help. |
 | 5.2.4.1 | Palette | Dialog | ✓ `5.2.4.1-Menu-Preferences-sound.colours-palette.html` | `VI-4` · P2 | Seven named colours: red, orange, yellow, green, blue, purple, white. |
 | 5.2.5 | Tempo percentages | Screen | ✓ `5.2.5-Menu-Preferences-tempo.percentages.html` | `TP-10` · P2 | Four number fields and a fixed 100 %. A rejected value (outside 10–200, repeated, or 100) says why and keeps the old one. |
-| 5.2.6 | Key mapping | Screen | ✓ `5.2.6-Menu-Preferences-key.mapping.html` | `EX-2` · P3 | The nine actions, each with its keys as chips with ×, and Add key; Reset. |
+| 5.2.6 | Key mapping | Screen | ✓ `5.2.6-Menu-Preferences-key.mapping.html` | `EX-2` · P3 | Titled Keyboard and pedals, opened by the text of that row. The nine actions, each with its keys as chips with ×, and Add key; Reset. |
 | 5.2.6.1 | Press a key | Dialog | ✓ `5.2.6.1-Menu-Preferences-key.mapping-listen.html` | `EX-2` · P3 | Waits for a key. Back, Home, Power, the app switcher and media keys are refused, with the reason. |
 | 5.2.7 | MIDI | Screen | ✓ `5.2.7-Menu-Preferences-midi.html` | `EX-3` · P3 | Everything about MIDI, opened by the MIDI row of Preferences, whose own switch turns it on or off. Use MIDI at the top (0.5.11); Channel (5.2.7.2); the connected devices and Add Bluetooth device (7.4); the actions with their Note or CC inputs and a Learn button. |
 | 5.2.7.1 | Learn | State | ✓ `5.2.7.1-Menu-Preferences-midi-learn.html` | `EX-3` · P3 | Waiting for the next Note On or CC. |
@@ -638,7 +639,6 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.2.11 | Flash warning | Dialog | ✓ `5.2.11-Menu-Preferences-flash.warning.html` | `VI-4` · P2 | The photosensitivity warning, every time the flash is turned on. Cancel leaves it off. |
 | 5.2.12 | Search results | State | ✓ `5.2.12-Menu-Preferences-search.html` | not in the docs · P2 | "flash" typed: the rows whose title or subtitle hold it, under their group header, the rest gone; × clears. Nothing inside a sub-screen is searched. #none: the empty state (0.5.10), with words to try. |
 | 5.2.13 | My sounds | Screen | ✓ `5.2.13-Menu-Preferences-my.sounds.html` | `SN-9` · P2 | A line saying the app treats each sound as C4 (261.6 Hz), and the limits: Ogg Vorbis, up to 2 seconds. The user's sounds, each with its name, its length, a ▶ that plays it as recorded and a delete button; + (0.5.5) opens the file picker (7.3). States in the mock: `#empty`, with no sounds, and `#error`, a refused file with its reason inline. Deleting offers Undo in a snackbar (0.6.2, not drawn) ([ADR-0027](../../adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). |
-| 5.2.14 | Keyboard shortcuts | Screen | ✓ `5.2.14-Menu-Preferences-keyboard.shortcuts.html` (web only) | `EX-1`, `NF-6` · P1 | The switch, on by default on the web, and the default keys as keycaps, grouped: Playback, Tempo, Live mode and Everywhere (Tab, Enter, Esc, ?); Change keys opens Key mapping (5.2.6). Opened by ?, the Menu and the switch's row in Preferences ([ADR-0053](../../adr/0053-screen-readers-and-the-keyboard.md)). |
 | 5.3 | Help | Screen | ✓ `5.3-Menu-general-help.html` | `SE-5`, `ME-4` · P2 | Time signatures first: why the app asks three numbers, a table of written metres with their BPM, Beats/bar and Clicks/beat (DOMAIN §2), and that Beats/bar alone changes nothing audible (ME-6). A tip for long-press help. User guide (↗, the browser) and Show the introduction again (6). |
 | 5.4 | About | Screen | ✓ `5.4-Menu-general-about.html` | `SE-5` · P2 | Icon, name and version; free, open source, no ads, accounts or network. Send feedback (email, the address not chosen yet), Privacy policy, Source code (Apache-2.0), all ↗; Open-source licences, Android's standard list, not drawn. |
 
@@ -841,7 +841,7 @@ changes is where things sit and how they are reached:
   Page Down move it by 1 and 5. So there is no BPM entry (1.9) on the web (web 1, `#typing`).
 - **What the browser cannot do** is left out: vibration (1.8), the notification and the other
   system surfaces (7), and the preferences Vibration, Vibration strength, Stop on screen lock,
-  Ignore audio focus, BPM in notification and Bluetooth pedals (5.2). Import and My sounds use
+  Ignore audio focus, BPM in notification (5.2); Keyboard and pedals is on by default there. Import and My sounds use
   the browser's file chooser; Export downloads the file.
 - **Onboarding** (6): the four pages in a card over the Metronome tab.
 - **On a tablet** ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)): the same views, by touch. A long press on a row of Library

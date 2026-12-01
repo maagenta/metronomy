@@ -168,7 +168,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| EX-1 | Bluetooth pedals | Accept arrow-key, space, d-pad and page-up/down events to start/stop and step through setlist items in live mode. Toggle in Preferences. | P2 |
+| EX-1 | Keyboard and pedals | Accept arrow-key, space, d-pad and page-up/down events from a keyboard or a Bluetooth pedal to start/stop and step through setlist items in live mode, and Shift with the arrows to change the tempo. Toggle in Preferences, Keyboard and pedals ([ADR-0053](adr/0053-screen-readers-and-the-keyboard.md)). | P2 |
 | EX-2 | Custom key mapping | User-definable mapping from key events to actions. | P3 |
 | EX-3 | MIDI control | Control the metronome from a MIDI device. | P3 |
 
@@ -281,7 +281,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Sound previews | **tickwave plays them, only while stopped**, with `preview(sound, type)`, so they are mixed and panned like the metronome. Opening Preferences or Sound settings stops playback, and so does switching between the Metronome and Pattern tabs; the mixer auditions only while stopped. | [ADR-0023](adr/0023-previews-only-while-stopped.md) |
 | Text size | **The app's own sizes, on every platform.** The system's and the browser's text size is not followed; the display size and the browser's zoom, which enlarge the whole screen, still work. | [ADR-0051](adr/0051-text-keeps-its-own-sizes.md) |
 | Browser zoom | **Up to 200 %, WCAG 2.2 AA, on the web.** On a short window the Metronome and Pattern tabs keep the tabs and the bar in place: the stage shrinks to the middle, no light or cell below 24 px (44 px by touch), and what still does not fit scrolls in the middle. 1.4.10 Reflow (400 %, 320 px wide) is a known exception. | [ADR-0052](adr/0052-web-wcag-aa-zoom-to-200-middle-scrolls.md) |
-| Screen readers and the keyboard | **The same words and order on the three platforms**, the words in `en.json`; every control reached with Tab and a visible focus; the same keys on Android and the web, under the Bluetooth pedals switch, Shift and the arrows for the tempo; the web lists its keys with `?`. | [ADR-0053](adr/0053-screen-readers-and-the-keyboard.md) |
+| Screen readers and the keyboard | **The same words and order on the three platforms**, the words in `en.json`; every control reached with Tab and a visible focus; the same keys on Android and the web, under one switch, Keyboard and pedals, on by default on the web; Shift and the arrows for the tempo; Menu › General lists the keys in use, and `?` on the web. | [ADR-0053](adr/0053-screen-readers-and-the-keyboard.md) |
 | Languages | **English only in this version**, on the three platforms. The other seven planned languages come in a later version. The texts are written once for the three apps, in `apps/shared/strings/`, and `generate.py` writes Android's and iOS's files from them. | [NF-7](#15-non-functional), [ADR-0050](adr/0050-one-source-of-strings-for-the-three-apps.md) |
 
 ## Open questions

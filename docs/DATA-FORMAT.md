@@ -143,7 +143,7 @@ sound.
 | [`show_bpm_in_notification`](PREFERENCES.md#bpm-in-notification) | bool | | true |
 | [`hardware_media_controls`](PREFERENCES.md#media-buttons) | bool | | true |
 | **Controls** | | | |
-| [`bluetooth_pedal_controls`](PREFERENCES.md#bluetooth-pedals) | bool | | false; on the web true |
+| [`bluetooth_pedal_controls`](PREFERENCES.md#keyboard-and-pedals) | bool | | false; on the web true |
 | [`key_mapping`](PREFERENCES.md#key-mapping) | map | action → keys (§3.1) | the `EX-1` keys and the tempo's (§3.1) |
 | [`midi_control`](PREFERENCES.md#midi-control) | bool | | false |
 | [`midi_channel`](PREFERENCES.md#midi-control) | int | 0 – 16; 0 = every channel | 0 |
