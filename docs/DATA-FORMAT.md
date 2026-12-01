@@ -143,7 +143,7 @@ sound.
 | [`show_bpm_in_notification`](PREFERENCES.md#bpm-in-notification) | bool | | true |
 | [`hardware_media_controls`](PREFERENCES.md#media-buttons) | bool | | true |
 | **Controls** | | | |
-| [`bluetooth_pedal_controls`](PREFERENCES.md#bluetooth-pedals) | bool | | false |
+| [`bluetooth_pedal_controls`](PREFERENCES.md#bluetooth-pedals) | bool | | false; on the web true |
 | [`key_mapping`](PREFERENCES.md#key-mapping) | map | action → keys (§3.1) | the `EX-1` keys and the tempo's (§3.1) |
 | [`midi_control`](PREFERENCES.md#midi-control) | bool | | false |
 | [`midi_channel`](PREFERENCES.md#midi-control) | int | 0 – 16; 0 = every channel | 0 |
@@ -179,7 +179,7 @@ same keys on both:
 |---|---|---|
 | `PREVIOUS_ITEM` | `DPAD_LEFT` · `DPAD_UP` · `PAGE_UP` | `ArrowLeft` · `ArrowUp` · `PageUp` |
 | `NEXT_ITEM` | `DPAD_RIGHT` · `DPAD_DOWN` · `PAGE_DOWN` | `ArrowRight` · `ArrowDown` · `PageDown` |
-| `PLAY_STOP` | `SPACE` · `ENTER` · `DPAD_CENTER` | `Space` · `Enter` |
+| `PLAY_STOP` | `SPACE` · `DPAD_CENTER` | `Space` |
 | `TEMPO_UP_1` | Shift + `DPAD_RIGHT` | Shift + `ArrowRight` |
 | `TEMPO_DOWN_1` | Shift + `DPAD_LEFT` | Shift + `ArrowLeft` |
 | `TEMPO_UP_5` | Shift + `DPAD_UP` | Shift + `ArrowUp` |

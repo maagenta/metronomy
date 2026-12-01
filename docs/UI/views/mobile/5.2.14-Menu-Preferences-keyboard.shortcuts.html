@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+/* A key as printed on a keyboard: a small raised cap. */
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;box-sizing:border-box;border:1px solid #55524d;border-bottom-width:3px;border-radius:7px;background:#3a3936;color:#f2f2f2;font-family:inherit;font-size:14px;font-weight:500;white-space:nowrap}
+.ks{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:190px}
+.ks i{font-style:normal;color:#9a9a9a;font-size:13px}
+.kr{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 20px;box-sizing:border-box}
+.kr > div:first-child{flex:1;min-width:0}
+.kr b{display:block;font-size:17px;font-weight:400;color:#f2f2f2}
+.kr small{display:block;margin-top:2px;font-size:13px;color:#9a9a9a}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 5.2.14 Keyboard shortcuts on a phone: opened by the Bluetooth pedals row of Preferences. The switch, off by
+     default on Android, and the default keys, the same as the web's (DATA-FORMAT §3.1), as keycaps, grouped;
+     D-pad centre also plays and stops, and Esc goes back. No ? key: a phone seldom has a keyboard. Change keys
+     opens Key mapping (5.2.6). ADR-0053. -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-screen-header heading="Keyboard shortcuts"></mt-screen-header>
+<div id='ksl' style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 24px">
+<mt-preference-row label="Bluetooth pedals" detail="Off by default. Turn it on to play with a pedal or a keyboard." switch="off"></mt-preference-row>
+<mt-group-header label="Playback"></mt-group-header>
+<div class="kr"><div><b>Play / stop</b></div><div class="ks" aria-label="Space or D-pad centre"><kbd class="kc">Space</kbd><i>or</i><kbd class="kc">D-pad centre</kbd></div></div>
+<mt-group-header label="Tempo"></mt-group-header>
+<div class="kr"><div><b>Tempo +1</b></div><div class="ks" aria-label="Shift plus →"><kbd class="kc">Shift</kbd><i>+</i><kbd class="kc">→</kbd></div></div>
+<div class="kr"><div><b>Tempo −1</b></div><div class="ks" aria-label="Shift plus ←"><kbd class="kc">Shift</kbd><i>+</i><kbd class="kc">←</kbd></div></div>
+<div class="kr"><div><b>Tempo +5</b></div><div class="ks" aria-label="Shift plus ↑"><kbd class="kc">Shift</kbd><i>+</i><kbd class="kc">↑</kbd></div></div>
+<div class="kr"><div><b>Tempo −5</b></div><div class="ks" aria-label="Shift plus ↓"><kbd class="kc">Shift</kbd><i>+</i><kbd class="kc">↓</kbd></div></div>
+<mt-group-header label="Live mode"></mt-group-header>
+<div class="kr"><div><b>Previous item</b></div><div class="ks" aria-label="← or ↑ or Page Up"><kbd class="kc">←</kbd><i>or</i><kbd class="kc">↑</kbd><i>or</i><kbd class="kc">Page Up</kbd></div></div>
+<div class="kr"><div><b>Next item</b></div><div class="ks" aria-label="→ or ↓ or Page Down"><kbd class="kc">→</kbd><i>or</i><kbd class="kc">↓</kbd><i>or</i><kbd class="kc">Page Down</kbd></div></div>
+<mt-group-header label="Everywhere"></mt-group-header>
+<div class="kr"><div><b>Move between controls</b><small>Always, with the switch on or off</small></div><div class="ks" aria-label="Tab or Shift plus Tab"><kbd class="kc">Tab</kbd><i>or</i><kbd class="kc">Shift</kbd><i>+</i><kbd class="kc">Tab</kbd></div></div>
+<div class="kr"><div><b>Press the focused control</b><small>Never a shortcut</small></div><div class="ks" aria-label="Enter"><kbd class="kc">Enter</kbd></div></div>
+<div class="kr"><div><b>Go back</b></div><div class="ks" aria-label="Esc"><kbd class="kc">Esc</kbd></div></div>
+<div style="height:8px"></div>
+<mt-preference-row label="Change keys" detail="Key mapping" link></mt-preference-row>
+</div>
+</div>
+</body>
+</html>

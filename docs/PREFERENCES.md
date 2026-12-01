@@ -548,7 +548,7 @@ Previous/next and the tempo actions split by live mode the way the notification'
 
 - When on, keys from a pedal or a keyboard trigger the actions above, as set in Key mapping. Out
   of the box that is the `EX-1` set: the arrows, Page Up, Page Down and the D-pad step through the
-  setlist; Space, Enter and D-pad centre play and stop; Shift with → and ← changes the tempo by 1,
+  setlist; Space and D-pad centre play and stop; Shift with → and ← changes the tempo by 1,
   and with ↑ and ↓ by 5. The same keys on Android and the web
   ([ADR-0053](adr/0053-screen-readers-and-the-keyboard.md)); the web lists them in a window opened
   with `?`.
@@ -557,11 +557,17 @@ Previous/next and the tempo actions split by live mode the way the notification'
 - Keys are never taken from a text field that has focus (UI-SPEC.md §6).
 - Holding a key triggers its action once. Key repeat is ignored, so a held pedal does not run
   through the setlist.
-- While on, assigned keys no longer move the focus or press the focused button on those two
-  screens. People who navigate by keyboard leave it off, or assign other keys.
+- The focused control comes first: the arrows go to the control that has the focus when it uses
+  them; Space always plays and stops. Enter is not a shortcut by default: it always presses the
+  focused control. A key whose action does not apply where it is
+  pressed (the arrows alone outside live mode) keeps its usual job
+  ([ADR-0053](adr/0053-screen-readers-and-the-keyboard.md)).
 - A pedal that sends media keys counts as a media button, not as a pedal (§4).
 - **Why this default:** with a physical keyboard attached — a tablet case, a Chromebook — the
   space bar and the arrows would otherwise start and skip things unexpectedly.
+- **Web:** shown as *Keyboard shortcuts*, and **on by default**: a computer always has a keyboard,
+  and the keys are how it plays; whoever does not want them turns it off. The row opens the
+  *Keyboard shortcuts* view, which lists the keys; `?` and the Menu open it too.
 
 ### Key mapping
 

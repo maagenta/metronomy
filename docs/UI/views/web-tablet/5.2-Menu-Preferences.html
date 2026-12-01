@@ -23,7 +23,7 @@ button{font-family:inherit;cursor:pointer}
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 5.2 web: Preferences, the second tab of the Menu window. The same groups and rows as on a phone, but for those a browser cannot honour: Vibration and Vibration strength, Stop on screen lock, Ignore audio focus, BPM in notification and Bluetooth pedals, which a computer sees as keys, set in Key mapping. Same view as mobile/5.2-Menu-Preferences.html; UI-SPEC §9, §10, PREFERENCES. -->
+<!-- 5.2 web: Preferences, the second tab of the Menu window. The same groups and rows as on a phone, but for those a browser cannot honour: Vibration and Vibration strength, Stop on screen lock, Ignore audio focus, and BPM in notification. Bluetooth pedals is Keyboard shortcuts here, on by default, and opens the view of the keys (ADR-0053). Same view as mobile/5.2-Menu-Preferences.html; UI-SPEC §9, §10, PREFERENCES. -->
 <div id='bmiyk' style="position: relative; width: 100vw; height: 100vh; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-full-screen-button style="top: 80px; right: 24px"></mt-full-screen-button>
 <mt-top-nav active="menu"></mt-top-nav>
@@ -83,7 +83,7 @@ button{font-family:inherit;cursor:pointer}
 <mt-preference-row label="Keep screen awake" switch="off"></mt-preference-row>
 <mt-preference-row label="Media buttons" switch="on"></mt-preference-row>
 <mt-group-header label="Controls"></mt-group-header>
-<mt-preference-row label="Key mapping" detail="Previous · Next · Play/Stop" link></mt-preference-row>
+<mt-preference-row label="Keyboard shortcuts" detail="Space · Shift + arrows · ?" switch="on" link></mt-preference-row>
 <mt-preference-row label="MIDI" detail="Off · Keyboards and pedals" switch="off" link></mt-preference-row>
 </div>
 </mt-window>

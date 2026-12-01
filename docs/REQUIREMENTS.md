@@ -168,7 +168,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
-| EX-1 | Bluetooth pedals | Accept arrow-key, space/enter, d-pad and page-up/down events to start/stop and step through setlist items in live mode. Toggle in Preferences. | P2 |
+| EX-1 | Bluetooth pedals | Accept arrow-key, space, d-pad and page-up/down events to start/stop and step through setlist items in live mode. Toggle in Preferences. | P2 |
 | EX-2 | Custom key mapping | User-definable mapping from key events to actions. | P3 |
 | EX-3 | MIDI control | Control the metronome from a MIDI device. | P3 |
 

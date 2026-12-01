@@ -309,7 +309,8 @@ Views
 │   │   ├── 5.2.10 number ....................... ✓ ✓ 5.2.10-Menu-Preferences-number.html (#error)
 │   │   ├── 5.2.11 flash warning ................ ✓ ✓ 5.2.11-Menu-Preferences-flash.warning.html
 │   │   ├── 5.2.12 search results ............... ✓ ✓ 5.2.12-Menu-Preferences-search.html (#none)
-│   │   └── 5.2.13 my sounds .................... ✓ ✓ 5.2.13-Menu-Preferences-my.sounds.html
+│   │   ├── 5.2.13 my sounds .................... ✓ ✓ 5.2.13-Menu-Preferences-my.sounds.html
+│   │   └── 5.2.14 keyboard shortcuts ............ · ✓ 5.2.14-Menu-Preferences-keyboard.shortcuts.html
 ├── 6  Onboarding ............................... ✓ ✓ 6-Onboarding-1.html to 6-Onboarding-4.html
 ├── 7  System
 │   ├── 7.1  notification ....................... ✓ — 7.1-System-notification.html (#paused, #live, #off, #lock)
@@ -637,6 +638,7 @@ Preferences; the other four are rows of General, under the Lobster group headers
 | 5.2.11 | Flash warning | Dialog | ✓ `5.2.11-Menu-Preferences-flash.warning.html` | `VI-4` · P2 | The photosensitivity warning, every time the flash is turned on. Cancel leaves it off. |
 | 5.2.12 | Search results | State | ✓ `5.2.12-Menu-Preferences-search.html` | not in the docs · P2 | "flash" typed: the rows whose title or subtitle hold it, under their group header, the rest gone; × clears. Nothing inside a sub-screen is searched. #none: the empty state (0.5.10), with words to try. |
 | 5.2.13 | My sounds | Screen | ✓ `5.2.13-Menu-Preferences-my.sounds.html` | `SN-9` · P2 | A line saying the app treats each sound as C4 (261.6 Hz), and the limits: Ogg Vorbis, up to 2 seconds. The user's sounds, each with its name, its length, a ▶ that plays it as recorded and a delete button; + (0.5.5) opens the file picker (7.3). States in the mock: `#empty`, with no sounds, and `#error`, a refused file with its reason inline. Deleting offers Undo in a snackbar (0.6.2, not drawn) ([ADR-0027](../../adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)). |
+| 5.2.14 | Keyboard shortcuts | Screen | ✓ `5.2.14-Menu-Preferences-keyboard.shortcuts.html` (web only) | `EX-1`, `NF-6` · P1 | The switch, on by default on the web, and the default keys as keycaps, grouped: Playback, Tempo, Live mode and Everywhere (Tab, Enter, Esc, ?); Change keys opens Key mapping (5.2.6). Opened by ?, the Menu and the switch's row in Preferences ([ADR-0053](../../adr/0053-screen-readers-and-the-keyboard.md)). |
 | 5.3 | Help | Screen | ✓ `5.3-Menu-general-help.html` | `SE-5`, `ME-4` · P2 | Time signatures first: why the app asks three numbers, a table of written metres with their BPM, Beats/bar and Clicks/beat (DOMAIN §2), and that Beats/bar alone changes nothing audible (ME-6). A tip for long-press help. User guide (↗, the browser) and Show the introduction again (6). |
 | 5.4 | About | Screen | ✓ `5.4-Menu-general-about.html` | `SE-5` · P2 | Icon, name and version; free, open source, no ads, accounts or network. Send feedback (email, the address not chosen yet), Privacy policy, Source code (Apache-2.0), all ↗; Open-source licences, Android's standard list, not drawn. |
 
