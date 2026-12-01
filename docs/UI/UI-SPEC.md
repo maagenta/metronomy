@@ -676,6 +676,12 @@ for the dark theme; colour is never the only signal.
   beat"), and each cell of the rhythm editor a switch ("Beat 2, click 1, accent, on") in a grid
   moved through by rows and columns. Windows and sheets say their title as they open
   ([ADR-0053](../adr/0053-screen-readers-and-the-keyboard.md)).
+- While playing, the reader announces what changes and never the beat: what the person changes
+  away from the focused control ("Tempo 125", "Beats per bar, 3"), and what the app changes by
+  itself: the tempo trainer ("Tempo 130, trainer"), live mode's next item ("Item 3, Blues in
+  A"), the timer ending ("Timer done, stopped"). Not the count-in's numbers. Changes close
+  together announce only the last, politely, without cutting the reader
+  ([ADR-0053](../adr/0053-screen-readers-and-the-keyboard.md) item 11).
 - Keyboard: Tab reaches every control in that order, with a focus ring always seen; Enter
   activates; the arrows belong to the focused control when it uses them, and the rhythm grid is
   one stop of Tab; Esc closes a window and the focus goes back to what opened it. The keys of the

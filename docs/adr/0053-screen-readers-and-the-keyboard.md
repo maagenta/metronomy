@@ -1,6 +1,6 @@
 # ADR-0053 — Screen readers and the keyboard: the same words and order everywhere, and the same keys on Android and the web
 
-- **Status:** Accepted; not implemented; items 8 and 9 amended on 2026-11-30: one switch, *Keyboard and pedals*, on by default on the web; the focused control first; Enter left out of the default keys; the keys listed in Menu › General
+- **Status:** Accepted; not implemented; items 8 and 9 amended on 2026-11-30: one switch, *Keyboard and pedals*, on by default on the web; the focused control first; Enter left out of the default keys; the keys listed in Menu › General; item 11 added on 2026-11-30: what is announced while playing
 - **Date:** 2026-11-30
 - **Platform:** Common, Android, iOS, Web
 
@@ -60,7 +60,7 @@ on, off by default, so that a keyboard keeps moving the focus.
    - colours say their name, never the colour alone.
 5. **What is not read:** the neighbouring BPM values, the tempo marking on its own (it goes with
    the tempo), icons beside a name, the beat animation's line, the screen flash. What is announced
-   while playing is decided apart.
+   while playing is item 11.
 
 ### Keyboard
 
@@ -118,6 +118,25 @@ on, off by default, so that a keyboard keeps moving the focus.
     (PREFERENCES), so each platform keeps its own names and nothing has to translate between
     them.
 
+### While playing
+
+11. **The reader announces what changes, never the beat.** Each beat would cover everything else
+    the reader says, and the beat is heard anyway. What is announced:
+    - **what the person changes** when the control is not the one with the focus: the tempo % buttons,
+      +5 and −5, Shift with the arrows, a pedal, beats per bar, clicks per beat. "Tempo 125",
+      "Beats per bar, 3". When the change comes from the focused control, the system already
+      says the new value (item 4) and nothing is added;
+    - **what the app changes by itself**, rare events that someone who cannot see has no other
+      way to learn: the tempo trainer raising or lowering the tempo, "Tempo 130, trainer"; live
+      mode moving to the next item, "Item 3, Blues in A"; the timer ending and stopping the
+      metronome, "Timer done, stopped".
+
+    Not announced: the beats, the count-in's numbers (they are heard), the bars of the timer
+    counting down. Several changes close together, such as three taps on +5, announce only the
+    last. Announcements are polite: they wait for what the reader is saying and never cut it,
+    with each platform's own way: TalkBack's live region, VoiceOver's announcement,
+    `aria-live="polite"` on the web. The words are in `en.json`, like the labels.
+
 ## Consequences
 
 - WCAG 2.2 AA's rule on single-key shortcuts (2.1.4) holds: the keys can be turned off, with the
@@ -128,7 +147,7 @@ on, off by default, so that a keyboard keeps moving the focus.
 - `en.json` grows with the screen reader's words as the screens are built, as ADR-0050 says.
 - A key in the mapping is now a key with or without Shift (DATA-FORMAT §3.1).
 - Documents changed with this ADR: REQUIREMENTS (`NF-6`, the decisions table), UI-SPEC §6 and
-  §8, PREFERENCES (*Keyboard and pedals*, formerly *Bluetooth pedals*, and *Key mapping*), DATA-FORMAT §3.1, and the ADR index.
+  §8 (item 11: §8), PREFERENCES (*Keyboard and pedals*, formerly *Bluetooth pedals*, and *Key mapping*), DATA-FORMAT §3.1, and the ADR index.
 
 ## Alternatives considered
 
@@ -139,3 +158,5 @@ on, off by default, so that a keyboard keeps moving the focus.
 | `+` and `−` for the tempo | `+` needs Shift on an English keyboard and sits elsewhere on others; one key also falls under 2.1.4 |
 | Space always plays and stops, even with the switch off | A keyboard user expects Space to press the focused button; the switch already keeps the two apart |
 | The rhythm grid as one image with a summary | Someone who cannot see could not write a rhythm |
+| Announce every beat, or every bar, while playing | It covers everything else the reader says, and the beat is already heard |
+| Announce only what the person changes | The tempo trainer, live mode and the timer change things by themselves, and someone who cannot see would not know |
