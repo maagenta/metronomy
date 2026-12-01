@@ -19,6 +19,7 @@ window.mt || document.write(`<script src="${new URL("subcomponents/subcomponents
 (() => {
   const css = `
 mt-text-field{display:contents !important}
+mt-text-field input::placeholder{color:#9a9a9a;opacity:1}
 `;
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-text-field">${css}</style>`);
 

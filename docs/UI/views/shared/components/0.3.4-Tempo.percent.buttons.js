@@ -26,7 +26,7 @@ mt-tempo-percent-buttons{display:contents !important}
       const buttons = values.map(v => {
         const on = v === percent;
         return `
-<button role="radio" aria-checked="${String(on)}" style="height: 52px; padding: 0; border: 0; background: ${on ? '#78bcd6' : 'transparent'}; color: ${on ? '#fff' : '#e6e6e6'}; font-size: 15px">${v}%</button>`;
+<button role="radio" aria-checked="${String(on)}" style="height: 52px; padding: 0; border: 0; background: ${on ? '#78bcd6' : 'transparent'}; color: ${on ? '#282725' : '#e6e6e6'}; font-size: 15px">${v}%</button>`;
       }).join("");
       this.innerHTML = `<div id='ahugx' role="radiogroup" aria-label="Tempo percentage" style="display: grid; grid-template-columns: repeat(${values.length}, 1fr); margin: 10px 12px 0 24px; border-top: 1px solid #444442; border-bottom: 1px solid #444442; flex-shrink: 0${more}">${buttons}
 </div>`;

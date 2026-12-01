@@ -29,9 +29,9 @@ mt-bpm-readout{display:contents !important}
       this.innerHTML = `<div id='kzkwk' style="display: grid; grid-template-columns: 60px 1fr 60px; column-gap: 40px; row-gap: 40px; align-items: center; width: 280px; margin: 24px auto 0; flex-shrink: 0${more}">
 ${mt.stepButton({ label: "-1" })}
 <div id='zjiwk' style="grid-row: span 2; text-align: center; display: flex; flex-direction: column; align-items: center; line-height: 1">
-<div id='tbpka' style="font-size: ${small}; color: #5e5d5a; font-weight: 300">${bpm - 1}</div>
+<div id='tbpka' style="font-size: ${small}; color: #787875; font-weight: 300">${bpm - 1}</div>
 <div id='loyhq' style="font-size: ${big}; font-weight: 300; margin: ${gap} 0">${bpm}</div>
-<div id='uhdsb' style="font-size: ${small}; color: #5e5d5a; font-weight: 300">${bpm + 1}</div>
+<div id='uhdsb' style="font-size: ${small}; color: #787875; font-weight: 300">${bpm + 1}</div>
 </div>
 ${mt.stepButton({ label: "+1" })}
 ${mt.stepButton({ label: "-5" })}

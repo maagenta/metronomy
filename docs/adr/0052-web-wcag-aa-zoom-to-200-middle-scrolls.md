@@ -83,7 +83,8 @@ be ignored: the browser always offers it, and blocking it fails 1.4.4.
   announced while playing, contrast) are decided apart, under `NF-6`. Reduced motion was
   decided on 2026-11-30: the web follows `prefers-reduced-motion` with the apps' rule (UI-SPEC
   §8, Motion); the screen reader and the keyboard are
-  [ADR-0053](0053-screen-readers-and-the-keyboard.md).
+  [ADR-0053](0053-screen-readers-and-the-keyboard.md). Contrast was decided on 2026-11-30 too:
+  4.5:1 for text, 3:1 when large, on the three platforms (UI-SPEC §8).
 - Documents changed with this ADR: REQUIREMENTS (`NF-6`, the decisions table), UI-SPEC §8, the
   views' 0.9.3 Responsive, `responsive/README.md` and `sizes.js`, views.md (the web views and
   0.9.3), and the ADR index.

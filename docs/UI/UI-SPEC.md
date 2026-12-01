@@ -694,6 +694,14 @@ for the dark theme; colour is never the only signal.
   or cell below 24 px (44 px by touch), and what still does not fit scrolls in the middle, so
   Play and the tempo stay in sight. 1.4.10 Reflow, at 400 %, is a known exception
   ([ADR-0052](../adr/0052-web-wcag-aa-zoom-to-200-middle-scrolls.md)).
+- Contrast, on the three platforms: text reaches 4.5:1 against what is behind it, and 3:1 when
+  large (24 px or more, or 18.66 px bold), as WCAG 1.4.3 and Android's and iOS's guides ask.
+  Only disabled controls are dimmed below it, such as MIDI's settings while Use MIDI is off; a
+  fixed value that cannot be changed, such as the 100 % of Tempo percentages, is information
+  and keeps the normal colour. Greys that hold it on the dark ground: `#787875` for the
+  neighbouring tempos (large text), `#9a9a9a` for secondary text and placeholders; text on the
+  blue of a selected tempo % button is dark (`#282725`). Measured on every view mock on
+  2026-11-30.
 
 ### Motion
 Respect the system's reduced motion: Android's animation scale

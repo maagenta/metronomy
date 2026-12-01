@@ -11,6 +11,7 @@ window.mt || document.write(`<script src="${new URL("subcomponents/subcomponents
 (() => {
   const css = `
 mt-search-field{display:contents !important}
+mt-search-field input::placeholder{color:#9a9a9a;opacity:1}
 `;
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-search-field">${css}</style>`);
 

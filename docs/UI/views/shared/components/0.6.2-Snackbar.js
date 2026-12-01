@@ -25,7 +25,7 @@ mt-snackbar{display:contents !important}
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
       this.innerHTML = `<div role="status" style="position: absolute; left: 8px; right: 8px; bottom: 92px; z-index: 5; min-height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 4px 0 16px; border-radius: 6px; background: #e6e3de; color: #1c1b1a; box-shadow: 0 4px 12px rgba(0,0,0,.45)${more}">
 <span style="flex: 1; min-width: 0; font-size: 15px">${this.getAttribute("message") ?? ""}</span>
-${action ? `<button style="flex-shrink: 0; min-width: 48px; height: 48px; padding: 0 12px; background: none; border: 0; font-size: 15px; font-weight: 600; color: #1d6f96">${action}</button>` : ""}
+${action ? `<button style="flex-shrink: 0; min-width: 48px; height: 48px; padding: 0 12px; background: none; border: 0; font-size: 15px; font-weight: 600; color: #1c6c91">${action}</button>` : ""}
 </div>`;
     }
   });

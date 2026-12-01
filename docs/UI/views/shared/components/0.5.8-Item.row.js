@@ -35,7 +35,7 @@ mt-item-row{display:contents !important}
       const grip = handle ? `<span role="img" aria-label="Drag to reorder" style="width: 48px; height: 48px; margin-right: -12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #9a9a9a"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 12h16M4 16h16"></path></svg></span>` : "";
       this.innerHTML = `<div id='irow${index}'${current ? ' aria-current="true"' : ""} style="display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 20px; box-sizing: border-box${current ? "; background: #3a3a38" : ""}${more}">
 ${handle ? "" : `<span style="width: 14px; flex-shrink: 0; display: flex">${marker}</span>`}
-<span style="width: 24px; flex-shrink: 0; text-align: center; font-size: 16px; color: #9a9a9a; font-variant-numeric: tabular-nums; border-radius: 6px${ring}">${position}</span>
+<span style="width: 24px; flex-shrink: 0; text-align: center; font-size: 16px; color: ${current ? "#a4a4a4" : "#9a9a9a"}; font-variant-numeric: tabular-nums; border-radius: 6px${ring}">${position}</span>
 <span style="flex: 1; min-width: 0; font-size: 20px; color: #f2f2f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">${this.getAttribute("name") ?? ""}</span>
 <span style="flex-shrink: 0; font-size: 16px; color: #bdbdbd; font-variant-numeric: tabular-nums">${this.getAttribute("bpm") ?? 74}</span>
 ${grip}</div>`;

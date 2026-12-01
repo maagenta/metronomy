@@ -140,7 +140,7 @@ button{font-family:inherit;cursor:pointer}
       <span style="color: #c8c6c2">${name}</span><span data-value style="color: #6bb7d9">${value}</span>
     </div>
     <div style="position: relative${notch == null ? "" : "; touch-action: none"}">${notch == null ? "" : `<div aria-hidden="true" style="position: absolute; left: ${notch}%; top: 12px; width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: #9a9a9a"></div>`}${slider}</div>
-    <div style="position: relative; display: flex; justify-content: space-between; margin-top: -6px; font-size: 12px; color: #7a7874">
+    <div style="position: relative; display: flex; justify-content: space-between; margin-top: -6px; font-size: 12px; color: #9a9a9a">
       <span>${from}</span>${mid ? `<span style="position: absolute; left: ${notch}%; transform: translateX(-50%)">${mid}</span>` : ""}<span>${to}</span>
     </div>`;
 
