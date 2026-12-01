@@ -37,7 +37,7 @@ There is no paid tier. Every requirement below ships to every user — see [ADR-
 | TP-3 | Slider input | Horizontal slider for coarse sweeps across the range. | P1 |
 | TP-4 | Nudge buttons | −1 / +1 and −5 / +5 buttons flanking the BPM readout, readable at a glance, one-handed reach. These are the primary tempo input. | P0 |
 | TP-5 | Numeric entry | Long-press the BPM readout to open a sheet and type an exact BPM. Must not crash on absurd input. | P1 |
-| TP-6 | Tap tempo | A Tap tempo button in the main screen's stats row averages recent taps into a BPM. | P0 |
+| TP-6 | Tap tempo | A Tap tempo button in the main screen's stats row averages recent taps into a BPM: the last 5 taps, starting over after 2 s without a tap, and setting aside a tap more than 25 % out of time (UI-SPEC §2.2). | P0 |
 | TP-7 | Tap-to-start | Tapping tempo while stopped starts the metronome at the second tap, at the tempo of the taps; preference to disable this. | P2 |
 | TP-9 | Tempo % buttons | While playing, the stats row (Beats/bar, Clicks/beat, Tap tempo) is replaced by five percentage buttons — four editable, plus a fixed 100 % — that scale the tempo for slow practice; stopping brings the stats row back. A tap on a button changes the tempo at the next click ([ADR-0043](adr/0043-tempo-changes-at-next-click-from-last-click.md)), and the tempo slider animates to the new position. There is no swipe between the two rows. | P1 |
 | TP-10 | Editable % values | The user can change the four editable percentages; 100 % is always there. | P2 |

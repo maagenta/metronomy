@@ -150,6 +150,18 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   stopped: while playing, the tempo % buttons take its place, so tap tempo while playing is
   reached through a pedal, key or MIDI input mapped to Tap tempo
   ([PREFERENCES.md §5](../PREFERENCES.md#5-controls)).
+  - **How taps make a tempo** (`TP-6`). The tempo is the average of the intervals between the
+    last 5 taps, 4 intervals; with fewer taps, of those there are. One tap makes no tempo: it
+    waits for the next. The second tap gives the first tempo, so tap-to-start starts there.
+  - **Starting over.** A tap more than 2 s after the last one starts a new count: the taps before
+    it are forgotten and the tempo stays as it was. So the slowest tempo that can be tapped is
+    30 BPM; slower ones are set with the slider or typed.
+  - **A tap out of time.** From the third tap, an interval more than 25 % away from the average of
+    the ones before it is set aside and changes nothing. If the next interval is also more than
+    25 % away and within 25 % of the one set aside, the tempo was changed on purpose: the count
+    starts over from those two. For example, tapping at 120 BPM (500 ms), one tap at 700 ms is
+    set aside and the tempo stays 120; two more at 400 ms make it 150.
+  - The result is rounded to a whole BPM and kept within the tempo range, 1 to Maximum BPM (PREFERENCES).
 - **Tempo % buttons** (`TP-9`). While playing — count-in, playing and paused — five buttons take
   the place of the stats row: the four values of the Tempo percentages preference and 100 %, in
   ascending order. Stopping brings the stats row back. There is no swipe between the two rows.
