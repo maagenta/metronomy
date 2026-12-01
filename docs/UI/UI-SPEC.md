@@ -615,7 +615,8 @@ The only screen designed to be read at two metres under stage lighting.
 - Bottom bar: previous, play/pause, stop and next, four equal keys, play/pause in the accent
   colour.
 - Pedals, keyboards and MIDI devices drive ⏮ / ⏭ / play-stop: by default the arrows, D-pad,
-  Page Up/Down and Space/Enter (`EX-1`); keys can be remapped (`EX-2`) and MIDI inputs assigned
+  Page Up/Down and Space/Enter (`EX-1`), and Shift with the arrows changes the tempo
+  ([ADR-0053](../adr/0053-screen-readers-and-the-keyboard.md)); keys can be remapped (`EX-2`) and MIDI inputs assigned
   (`EX-3`) in Preferences (section 9). Key handling must not leak into text fields.
 - Screen flash works here, in the colours chosen in Preferences (`VI-4`).
 
@@ -666,6 +667,20 @@ for the dark theme; colour is never the only signal.
   which enlarges the whole screen.
 - Full TalkBack and VoiceOver traversal of the main screen in a sensible order: tempo → metre →
   transport → actions. The bottom bar comes after the screen content.
+- Every control says its name, what it is, and its state or value, in the same words on the three
+  platforms, kept in `en.json`; a control that shows a value says it ("Beats per bar, 4"). The
+  same order everywhere: the lights or the mini-grid, the tempo, the metre, the transport, the
+  actions, the view's options; the tabs where they are seen, first on the web and last on the
+  phone. The lights are buttons ("Beat 1, accented"), the tempo is adjustable ("Tempo, 74 BPM,
+  Adagio"), the mini-grid a button that opens the editor ("Pattern, 7 beats, 3 clicks per
+  beat"), and each cell of the rhythm editor a switch ("Beat 2, click 1, accent, on") in a grid
+  moved through by rows and columns. Windows and sheets say their title as they open
+  ([ADR-0053](../adr/0053-screen-readers-and-the-keyboard.md)).
+- Keyboard: Tab reaches every control in that order, with a focus ring always seen; Enter
+  activates; the arrows belong to the focused control when it uses them, and the rhythm grid is
+  one stop of Tab; Esc closes a window and the focus goes back to what opened it. The keys of the
+  actions are the same on Android and the web (PREFERENCES *Bluetooth pedals*), and the web lists
+  them in a window opened with `?` ([ADR-0053](../adr/0053-screen-readers-and-the-keyboard.md)).
 - The web meets WCAG 2.2 AA, with the browser's zoom up to 200 %. On a short window the Metronome
   and Pattern tabs keep the tabs and the bar in place: the stage shrinks to the middle, no light
   or cell below 24 px (44 px by touch), and what still does not fit scrolls in the middle, so

@@ -144,7 +144,7 @@ sound.
 | [`hardware_media_controls`](PREFERENCES.md#media-buttons) | bool | | true |
 | **Controls** | | | |
 | [`bluetooth_pedal_controls`](PREFERENCES.md#bluetooth-pedals) | bool | | false |
-| [`key_mapping`](PREFERENCES.md#key-mapping) | map | action → key codes (§3.1) | the `EX-1` keys (§3.1) |
+| [`key_mapping`](PREFERENCES.md#key-mapping) | map | action → keys (§3.1) | the `EX-1` keys and the tempo's (§3.1) |
 | [`midi_control`](PREFERENCES.md#midi-control) | bool | | false |
 | [`midi_channel`](PREFERENCES.md#midi-control) | int | 0 – 16; 0 = every channel | 0 |
 | [`midi_mapping`](PREFERENCES.md#midi-control) | map | action → MIDI inputs (§3.1) | empty |
@@ -166,16 +166,24 @@ does: [PREFERENCES.md §5](PREFERENCES.md#5-controls).
 - On read, an unknown action is dropped with its inputs, and an input listed under two actions
   stays with the first.
 
-**`key_mapping`**: inputs are Android `KeyEvent` key codes, stored as integers and named here
+**`key_mapping`**: on Android, inputs are `KeyEvent` key codes, stored as integers and named here
 without the `KEYCODE_` prefix. A keyboard's arrow keys send the `DPAD_*` codes. `BACK`, `HOME`,
-`POWER`, `APP_SWITCH` and the `MEDIA_*` keys are refused when assigning and dropped on read.
-Default:
+`POWER`, `APP_SWITCH` and the `MEDIA_*` keys are refused when assigning and dropped on read. A key
+pressed with Shift is stored as `{ "key": <code>, "shift": true }`; a bare code is the key without
+Shift. On the web, inputs are the browser's `KeyboardEvent.code` names, as strings (`ArrowLeft`,
+`Space`, `PageUp`), with the same `{ "key", "shift" }` form for Shift; the web refuses nothing but
+what the browser keeps ([ADR-0053](adr/0053-screen-readers-and-the-keyboard.md)). Default, the
+same keys on both:
 
-| Action | Keys |
-|---|---|
-| `PREVIOUS_ITEM` | `DPAD_LEFT` · `DPAD_UP` · `PAGE_UP` |
-| `NEXT_ITEM` | `DPAD_RIGHT` · `DPAD_DOWN` · `PAGE_DOWN` |
-| `PLAY_STOP` | `SPACE` · `ENTER` · `DPAD_CENTER` |
+| Action | Android | Web |
+|---|---|---|
+| `PREVIOUS_ITEM` | `DPAD_LEFT` · `DPAD_UP` · `PAGE_UP` | `ArrowLeft` · `ArrowUp` · `PageUp` |
+| `NEXT_ITEM` | `DPAD_RIGHT` · `DPAD_DOWN` · `PAGE_DOWN` | `ArrowRight` · `ArrowDown` · `PageDown` |
+| `PLAY_STOP` | `SPACE` · `ENTER` · `DPAD_CENTER` | `Space` · `Enter` |
+| `TEMPO_UP_1` | Shift + `DPAD_RIGHT` | Shift + `ArrowRight` |
+| `TEMPO_DOWN_1` | Shift + `DPAD_LEFT` | Shift + `ArrowLeft` |
+| `TEMPO_UP_5` | Shift + `DPAD_UP` | Shift + `ArrowUp` |
+| `TEMPO_DOWN_5` | Shift + `DPAD_DOWN` | Shift + `ArrowDown` |
 
 Every other action has no key.
 

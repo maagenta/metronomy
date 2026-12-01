@@ -548,7 +548,10 @@ Previous/next and the tempo actions split by live mode the way the notification'
 
 - When on, keys from a pedal or a keyboard trigger the actions above, as set in Key mapping. Out
   of the box that is the `EX-1` set: the arrows, Page Up, Page Down and the D-pad step through the
-  setlist; Space, Enter and D-pad centre play and stop.
+  setlist; Space, Enter and D-pad centre play and stop; Shift with → and ← changes the tempo by 1,
+  and with ↑ and ↓ by 5. The same keys on Android and the web
+  ([ADR-0053](adr/0053-screen-readers-and-the-keyboard.md)); the web lists them in a window opened
+  with `?`.
 - Keys act only on the main screen and in live mode, and only while Metronomy is on screen:
   Android delivers key presses to the visible app alone. MIDI does not have that limit.
 - Keys are never taken from a text field that has focus (UI-SPEC.md §6).
@@ -576,6 +579,9 @@ restores the default.
   volume on the main screen and in live mode, the phone's own volume buttons included.
 - One mapping covers every pedal and keyboard: a key counts whatever device it comes from. A
   mapping per device is a possible refinement, not a requirement.
+- A key can be assigned with Shift, which makes it another key: Shift + ↑ is not ↑.
+- **Web:** the keys are the browser's (`KeyboardEvent.code`), and are stored with its names
+  (DATA-FORMAT §3.1). Preferences are not exported, so the web's names never meet Android's.
 - **Why this default:** the `EX-1` keys, so that turning on Bluetooth pedals works with most page
   turners without opening this screen.
 

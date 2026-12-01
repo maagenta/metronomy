@@ -1,0 +1,119 @@
+# ADR-0053 — Screen readers and the keyboard: the same words and order everywhere, and the same keys on Android and the web
+
+- **Status:** Accepted; not implemented
+- **Date:** 2026-11-30
+- **Platform:** Common, Android, iOS, Web
+
+## Context
+
+`NF-6` asked for screen reader labels on every control, with the same words on TalkBack and
+VoiceOver, and UI-SPEC §8 gave one example ("Beat 1, accented") and the phone's order: tempo →
+metre → transport → actions. Nothing said what each control says, nor what the web does, nor how
+the keyboard is used.
+
+A reading of the views on 2026-11-30, with WebKit, of what each control exposes on the
+Metronome screen (`web-tablet/1-Main.html`, `mobile/1-Main.html`) found:
+
+- the beat lights are not buttons: only the muted one says anything ("Muted", from its icon), and
+  none can be changed with a screen reader;
+- the chevron ∨ cannot be reached: its checkbox is hidden from the reader and takes no focus;
+- Beats per bar and Clicks per beat do not say their value: the name hides the 4 that is seen;
+- on the web the tempo is read last, after the actions, and Full screen first;
+- on the phone the BPM readout and the tempo slider are not read, and the step buttons say
+  "minus 1";
+- the mini-grid and the rhythm editor's grid are images: a rhythm cannot be written with a
+  screen reader.
+
+The keys were already set for pedals (`EX-1`, PREFERENCES *Bluetooth pedals*): the arrows and
+Page Up/Down step through the setlist, Space and Enter play and stop, only while that switch is
+on, off by default, so that a keyboard keeps moving the focus.
+
+## Decision
+
+### Screen readers
+
+1. **Every control says its name, what it is, and its state or value**, and the three apps say
+   the same words. The words are texts like any other, in `apps/shared/strings/en.json`
+   ([ADR-0050](0050-one-source-of-strings-for-the-three-apps.md)), so they are written and
+   translated once: for example `"beat_light": "Beat {n}, {state}"`. What it is (button, tab,
+   adjustable) is the system's own word on each platform.
+2. **A control that shows a value says it:** "Beats per bar, 4", "Timer, 1:30 left", "Sound set,
+   Knock".
+3. **The same order on the three platforms, fixed:** the beat lights (or the mini-grid), the
+   tempo, the metre, the transport, the actions, then the view's options (hide the controls, full
+   screen). On the web the order does not change when the bar changes shape with the window
+   (ADR-0052). The tabs are read where they are seen: first on the web, at the top, and last on
+   the phone, at the bottom.
+4. **The hard controls:**
+   - each beat light is a button with its number and state, "Beat 1, accented"; a tap moves it
+     on, and the reader says the new state;
+   - the tempo is adjustable, "Tempo, 74 BPM, Adagio", one BPM per swipe up or down, or per arrow
+     key while it has the focus;
+   - the mini-grid is a button that opens the rhythm editor and sums up the pattern: "Pattern, 7
+     beats, 3 clicks per beat";
+   - in the rhythm editor each cell is a switch that says where it is and whether it sounds,
+     "Beat 2, click 1, accent, on", and the grid is moved through by rows and columns: TalkBack's
+     and VoiceOver's table gestures, the arrow keys on the web. The A, B and C labels are buttons:
+     "Play the accent sound";
+   - windows and sheets say their title as they open, "Tempo trainer, dialog", and hold the
+     reader until they close;
+   - colours say their name, never the colour alone.
+5. **What is not read:** the neighbouring BPM values, the tempo marking on its own (it goes with
+   the tempo), icons beside a name, the beat animation's line, the screen flash. What is announced
+   while playing is decided apart.
+
+### Keyboard
+
+6. **Everything is reached with Tab, in the order of item 3, and the focus is always seen:** a
+   clear ring around the control that has it, never covered by the tabs or the bar. Enter
+   activates the focused control, Space too unless a key mapping takes it (item 8). A window or a
+   sheet keeps the focus inside while open; Esc closes it, and the focus goes back to the control
+   that opened it.
+7. **The arrows belong to the focused control when it uses them:** the tempo, a list, the tabs,
+   an open dropdown, the rhythm grid. The rhythm grid is one stop of Tab; inside it the arrows
+   move from cell to cell and Enter switches a cell on or off.
+8. **The keys of the actions are the same on Android and the web**, and act as PREFERENCES
+   *Bluetooth pedals* says: only while that switch is on (off by default), on the main screens
+   and in live mode, never in a text field. The default mapping gains the tempo:
+
+   | Keys | Action |
+   |---|---|
+   | ← ↑ Page Up | Previous item |
+   | → ↓ Page Down | Next item |
+   | Space, Enter | Play / stop |
+   | Shift + → | Tempo +1 |
+   | Shift + ← | Tempo −1 |
+   | Shift + ↑ | Tempo +5 |
+   | Shift + ↓ | Tempo −5 |
+
+   The arrows alone stay with the setlist, as a pedal sends them; with Shift they change the
+   tempo, the same on every keyboard layout, unlike `+`, which needs Shift on some layouts and
+   sits elsewhere on others.
+9. **The web shows its keys:** `?` and an item in the Menu open a window listing the keys and
+   what they do, with the switch and the way to Key mapping.
+10. **On the web the keys are stored with the browser's names** (`KeyboardEvent.code`:
+    `ArrowLeft`, `Space`, `PageUp`), not Android's codes. Preferences are not exported
+    (PREFERENCES), so each platform keeps its own names and nothing has to translate between
+    them.
+
+## Consequences
+
+- WCAG 2.2 AA's rule on single-key shortcuts (2.1.4) holds: the keys can be turned off, and are
+  off by default; Shift with an arrow is not a single key anyway.
+- The views do not yet follow this: the lights, the chevron, the dropdowns' values, the web's
+  reading order, the mini-grid, the rhythm grid and the web's windows are brought to it in their
+  own change. The window of keys (item 9) is a view still to draw.
+- `en.json` grows with the screen reader's words as the screens are built, as ADR-0050 says.
+- A key in the mapping is now a key with or without Shift (DATA-FORMAT §3.1).
+- Documents changed with this ADR: REQUIREMENTS (`NF-6`, the decisions table), UI-SPEC §6 and
+  §8, PREFERENCES (*Bluetooth pedals*, *Key mapping*), DATA-FORMAT §3.1, and the ADR index.
+
+## Alternatives considered
+
+| Option | Rejected because |
+|---|---|
+| The web follows its own visual order | The bar changes shape with the window, so the order would change with it; the same order everywhere is easier to learn and to test |
+| The arrows alone change the tempo on the main screens | They step through the setlist, and a pedal sends them: a pedal would change the tempo |
+| `+` and `−` for the tempo | `+` needs Shift on an English keyboard and sits elsewhere on others; one key also falls under 2.1.4 |
+| Space always plays and stops, even with the switch off | A keyboard user expects Space to press the focused button; the switch already keeps the two apart |
+| The rhythm grid as one image with a summary | Someone who cannot see could not write a rhythm |
