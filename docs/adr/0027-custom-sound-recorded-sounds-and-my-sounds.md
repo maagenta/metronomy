@@ -56,14 +56,14 @@ is. Most percussion has no clear note at all.
 4. **The list has three groups**, in this order: **My sounds** (the user's own), **Metronome** and
    **Drum kit** (built in). The built-in sounds, 5 and 45, are the ones the owner listed and
    views 5.2.2 shows. They ship as mono Ogg Vorbis in the app's assets
-   (ADR-0026); the Metronome group is made by `tickwave/sounds/generar.py`. The default is Knock,
+   (ADR-0026); the Metronome group is made by `tickwave/sounds/generate.py`. The default is Knock,
    from Metronome, in all three roles.
 
    *Changed on 2026-11-29, and by
    [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md): the Metronome
    group's first recordings are gone. Its drum sounds went to the Drum kit, which now has Hi-Hat
    Foot as 034, and the rest appear to come from another app. Metronome is now the five sounds
-   made by `generar.py`, numbered 000 to 004, and Knock is the default in all three roles.*
+   made by `generate.py`, numbered 000 to 004, and Knock is the default in all three roles.*
 
 5. **Choosing a sound.** A tap on a role's sound opens a sheet with the three groups. A tap on a
    sound chooses it and plays it with that role's pitch and the length, as the run will play it.

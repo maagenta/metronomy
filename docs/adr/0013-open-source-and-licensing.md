@@ -96,7 +96,7 @@ This is `DI-5` and it is the main thing standing between the project and a publi
   third-party audio at all. *Since ADR-0027, this holds only if Custom sound's built-in sounds
   are self-made or CC0; their origin is still to be recorded.* *Since [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md), the
   built-in sets have no files of their own: each is one of the five Metronome sounds, made by
-  `tickwave/sounds/generar.py`, so they stay self-made. The Metronome recordings of unknown origin
+  `tickwave/sounds/generate.py`, so they stay self-made. The Metronome recordings of unknown origin
   are removed; the Drum kit's origin is still to be recorded.*
 - Anything that does get bundled is self-recorded or CC0, with a row in `ASSETS.md`. "Free to
   download" is not a licence.

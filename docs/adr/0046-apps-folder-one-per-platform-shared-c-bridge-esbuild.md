@@ -88,7 +88,7 @@ too. `web-test/bridge.cpp` is the first draft of these functions.
 
 5. **The built-in sounds live in `tickwave/sounds/`, one copy for the three apps** (2026-11-29).
    The Metronome group in `metronome/`, the Drum kit in `drums/`, named and numbered as
-   `tickwave/sounds/README.md` says; `generar.py`, which makes the Metronome sounds, beside them.
+   `tickwave/sounds/README.md` says; `generate.py`, which makes the Metronome sounds, beside them.
    No app keeps a copy in its own folder: each build takes the `.ogg` files from there, and
    nothing else of that folder.
 
@@ -100,7 +100,7 @@ too. `web-test/bridge.cpp` is the first draft of these functions.
 
    Every app already needs tickwave to build its engine, so this adds no dependency, and
    `tickwave-cli`, which embeds every built-in sound by its id, reads them from the same place.
-   Example: Knock is made again with `generar.py` and committed to tickwave; the next build of
+   Example: Knock is made again with `generate.py` and committed to tickwave; the next build of
    each app, and of the CLI, carries the new Knock, with nothing else to change.
 
 ## Consequences

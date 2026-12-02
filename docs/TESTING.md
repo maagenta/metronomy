@@ -163,7 +163,7 @@ Also at this level:
   frame 0
 - **Sound assets**: every Metronome sound, which the built-in sound sets also use (ADR-0047),
   decoded with `decodeOgg` as the app does (ADR-0026), is mono, at 44.1 kHz, exactly as long as
-  `tickwave/sounds/generar.py` made it, starts on its first sample with no leading silence, ends
+  `tickwave/sounds/generate.py` made it, starts on its first sample with no leading silence, ends
   near zero and peaks within the agreed range — so a regenerated, re-encoded or cut file cannot
   shift the timing unnoticed. The test checks the
   decoded sound, not the file, because lossy coding can move what plays

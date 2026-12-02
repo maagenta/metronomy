@@ -28,7 +28,7 @@ not fixed. Neither the script nor any file existed.
 Custom sound's Metronome group had nine sounds. Four of them were recordings that appear to come
 from another metronome app: their originals sit in a folder unpacked from that app's package, and
 nothing says they may be shipped (`DI-5`, ADR-0013). The other five, Knock, Woodblock, Marimba, Beep and Ping, were made from scratch on
-2026-11-29 by `tickwave/sounds/generar.py`, with no recording.
+2026-11-29 by `tickwave/sounds/generate.py`, with no recording.
 
 The owner wants one built-in set per Metronome sound. Each set's three roles can then be the same
 sound at three pitches, which tickwave already does for Custom sound (ADR-0030).
