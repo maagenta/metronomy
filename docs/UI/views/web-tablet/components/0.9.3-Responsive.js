@@ -4,13 +4,17 @@
 //
 // - The view (#bmiyk) fills the window. A window is "wide" when it is landscape and at least
 //   1280 px wide; then the view is at least 1280 × 640. Otherwise it is "upright" (portrait, or
-//   narrower than 1280), and the view is at least 720 px wide. Below those sizes the page scrolls.
+//   narrower than 1280), and the view is at least 600 px wide: the 7" tablet upright. Below those sizes
+//   the page scrolls.
 // - The bar of the Metronome and Pattern tabs (#mnbar): one row when wide, with Play in the middle
 //   of the view from 1440 px up and in the row, between the trainer and the timer, below that.
 //   Upright, two rows: Beats/bar, Clicks/beat, the tempo and Tap tempo centred above; Save, Reset
 //   and Volume at the left, the trainer and the timer at the right, and Play in the middle, below.
 // - The rhythm editor's bar (#rgctl): upright, two rows: Beats/bar, Play and Clicks/beat above;
 //   Mixer and Reset at the left and the tempo at the right, below.
+// - Under 720 px wide (the 7" tablet upright, 600 px): the logo loses its name, the tempo takes a
+//   row of its own above Beats/bar, Clicks/beat and Tap tempo, Play joins the row between the
+//   trainer and the timer, and the rhythm editor's tempo is smaller.
 // - The stage (#stage): the lights keep the size they have at 1440 × 900 against the window, and
 //   grow and shrink with it; the mini-grid fills the stage, up to 88 % of its width or 70 % of
 //   its height, whichever comes first.
@@ -50,7 +54,7 @@ mt-window{max-width:calc(100% - 48px)}
 #mnbar #zayxs > :nth-child(2){position:static !important;transform:none !important;margin-left:16px}
 }
 @media ${UPRIGHT}{
-#bmiyk{min-width:720px}
+#bmiyk{min-width:600px}
 #mnbar{height:auto !important;flex-wrap:wrap;row-gap:12px;padding:14px 32px 22px !important}
 #mnbar > span[style*="flex: 1"]{display:none}
 #mnbar #olkmq{order:1;margin-left:auto !important}
@@ -67,6 +71,14 @@ mt-window{max-width:calc(100% - 48px)}
 #rgctl > div:nth-of-type(3){grid-area:mid;justify-self:center}
 #rgctl > div:nth-of-type(4){grid-area:right}
 #rgctl::after{content:"";grid-row:1;grid-column:1/3;align-self:end;height:1px;margin:0 -24px -7px;background:#3a3936}
+}
+@media (max-width: 719px){
+#tpnav span[style*="Lobster"]{display:none}
+#mnbar #mntmp{order:0;flex-basis:100%;justify-content:center !important}
+#mnbar #olkmq{margin-left:auto !important}
+#mnbar #zayxs > :nth-child(2){position:static !important;transform:none !important}
+#mnbar #zayxs{gap:4px}
+#rgctl > div:nth-of-type(4){zoom:.78;justify-self:end}
 }
 @media (max-width: 899px){
 #mnbar{padding-left:20px !important;padding-right:20px !important}
@@ -124,7 +136,7 @@ mt-window{max-width:calc(100% - 48px)}
       scrollIfNeeded(main);
       return;
     }
-    const w = Math.max(innerWidth, upright() ? 720 : 1280), h = Math.max(innerHeight, 640);
+    const w = Math.max(innerWidth, upright() ? 600 : 1280), h = Math.max(innerHeight, 640);
     let zoom = upright()
       ? Math.min(stageZoom * w / 1280, stageZoom * h / 900)
       : stageZoom * Math.min(w / 1440, h / 900);

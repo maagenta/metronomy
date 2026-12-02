@@ -2,7 +2,7 @@
 // screen's pixels. A new size is one line here.
 //   w, h      the window's inner size.
 //   device    "computer" or "tablet". The web app is for both, a tablet by touch (ADR-0042); a 7"
-//             tablet, under 720 px on its short side, gets the page to get the phone app. A tablet's size is its whole
+//             tablet, 600 px on its short side, is the smallest that opens it. A tablet's size is its whole
 //             screen, as the web app installed on it shows; in a browser tab its bar takes about
 //             70 px from the height.
 //   note      where a window of that size is found.

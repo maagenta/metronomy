@@ -1,6 +1,6 @@
 # ADR-0042 — Tablets use the web app in this version; the native apps are for phones; tablet designs come later
 
-- **Status:** Accepted; not implemented
+- **Status:** Accepted; not implemented. Amended 2026-12-01: the minimum is 600 px, so a 7" tablet is in (item 1, open point 2)
 - **Date:** 2026-11-28
 - **Platform:** Common, Android, iOS, Web
 - **Supersedes:** in [ADR-0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md) item 9,
@@ -21,18 +21,19 @@ that layout in a centred column, at most 480 dp wide, with the background on eac
 that looks made for another device, as phone apps on tablets often do. A layout of its own for
 tablets would be a second set of screens to draw and keep in step.
 
-The web views now fill any window from 720 px wide upright and 1280 × 640 wide (0.9.3
-Responsive). The responsive table shows them at the sizes of the common tablets: the 8.3" iPad
-mini, the 11" iPad, an 11" Android tablet and the 13" iPad Pro fit, upright and on their side;
-only a 7" tablet, 600 px on its short side, does not.
+The web views fill any window from 600 px wide upright and 1280 × 640 wide (0.9.3
+Responsive). The responsive table shows them at the sizes of the common tablets: the 7" Fire 7,
+the 8.3" iPad mini, the 11" iPad, an 11" Android tablet and the 13" iPad Pro fit, upright and on
+their side. The minimum was 720 px at first, which left out a 7" tablet, 600 px on its short side;
+four small adjustments of the bars below 720 px wide (0.9.3) bring it in.
 
 ## Decision
 
 1. **The web app is for computers and tablets, not for phones.** The site looks at the screen,
-   not at the window: if the short side of the screen is 720 px or more, it opens the web app;
-   if it is shorter, it opens the page to get the phone app (ADR-0040 item 9). So a
-   7" tablet gets that page too. Which browsers, and the page for an older one, stay as ADR-0040
-   item 9 says.
+   not at the window: if the short side of the screen is 600 px or more, it opens the web app;
+   if it is shorter, it opens the page to get the phone app (ADR-0040 item 9). A phone is 390 to
+   412 px on its short side and a 7" tablet is 600, so the line falls between them. Which
+   browsers, and the page for an older one, stay as ADR-0040 item 9 says.
 
 2. **On a tablet the web app works by touch**, besides the mouse and the keyboard it was drawn
    for. On a touch screen (`pointer: coarse`):
@@ -87,8 +88,11 @@ only a 7" tablet, 600 px on its short side, does not.
 
 1. On an opened foldable, the centred column (ADR-0036) or the portrait layout stretched to the
    width; the column stays until this is decided.
-2. Whether a 7" tablet, short of the 720 px minimum, should get the web app with smaller
-   minimums, or keep getting the page to get the phone app.
+2. ~~Whether a 7" tablet should get the web app~~ *Settled 2026-12-01: yes, from 600 px.* Below
+   720 px wide the top bar loses the logo's name, the tempo of the bottom bar takes a row of its
+   own with Play between the trainer and the timer, and the tempo of the rhythm editor's bar is
+   smaller (0.9.3 Responsive). On its side a 7" tablet, 1024 × 600, needs nothing. Library and
+   Live mode on a wide window are not part of this.
 
 ## Alternatives considered
 

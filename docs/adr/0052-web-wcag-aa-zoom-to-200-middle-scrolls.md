@@ -15,7 +15,7 @@ browser's zoom:
 - **1.4.10 Reflow:** at 400 %, a window 320 px wide, everything fits the width and the page only
   scrolls down, never sideways.
 
-The web's views need 720 px of width when upright and 640 px of height; below that, the whole
+The web's views need 600 px of width when upright (720 when this was written) and 640 px of height; below that, the whole
 page scrolls. A test on 2026-11-30, with WebKit, in the window of a 13" laptop (1440 × 789):
 
 - At 200 % the page gets 720 × 394. The whole width fits, and Play, the tempo and the actions are
@@ -51,7 +51,7 @@ be ignored: the browser always offers it, and blocking it fails 1.4.4.
    Below 380 px high, the tabs, the bar and about 130 px of middle, there is no room left: the
    whole page scrolls, as before.
 
-3. **The width does not change:** the wide layout from 1280 px, the upright one from 720 px;
+3. **The width does not change:** the wide layout from 1280 px, the upright one from 600 px (720 px when this was decided);
    narrower, the page scrolls sideways. At 200 % a window narrower than 1440 px scrolls sideways
    a little (a window of 1280 px leaves 640); 1.4.4 allows it.
 
@@ -69,7 +69,7 @@ be ignored: the browser always offers it, and blocking it fails 1.4.4.
   captures, the same byte for byte. The rule only acts below 640 px of height, where the page used
   to scroll.
 - On tablets, at their own sizes, nothing scrolls and almost nothing changes: they are all 640 px
-  high or more, except the 7" on its side, which gets the page to get the phone app. Measured as a
+  high or more, except the 7" on its side (600 px high, which ADR-0042 later admitted). Measured as a
   touch screen at the eight tablet sizes that open the web app, the lights and the cells are all
   44 px or more. The iPad mini had them just under (lights 43.5 px upright, cells 43.6 px on its
   side and 39.7 px in a browser tab), and they now reach the 44 px ADR-0042 asks. With the

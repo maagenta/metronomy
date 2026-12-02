@@ -83,7 +83,7 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
    devices.*
 
 9. **Computers only, in any browser that has what the app needs.** *Amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md):*
-   computers and tablets, not phones; a screen whose short side is 720 px or more opens the web
+   computers and tablets, not phones; a screen whose short side is 600 px or more opens the web
    app, a shorter one the page to get the phone app. The web's screens are made
    for a wide window (the mockups are 1440 × 900); on a phone they would have to be made again,
    and the phone has the app. So:
