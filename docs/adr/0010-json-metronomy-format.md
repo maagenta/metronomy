@@ -3,6 +3,10 @@
 - **Status:** Accepted
 - **Date:** 2026-10-13
 - **Platform:** Common
+- **Amended:** 2026-12-02 — the preset of the file is the database's, with the same names and shape, and
+  the database decides ([ADR-0055](0055-one-preset-shape-in-tickwave-the-app-the-database-and-the-file.md));
+  `tickwave-cli` reads the same fields from a `.tickwave` file
+  ([TICKWAVE-FILE.md](../../tickwave/docs/TICKWAVE-FILE.md)). Nothing in the format changes.
 
 ## Context
 
@@ -44,7 +48,7 @@ Its fields take the names, units and values of tickwave ([PROPERTIES.md](../../t
 - Closed polymorphism — no reflective or open deserialisation.
 - Parse → validate → write in **one Room transaction**. A failed import leaves the database
   untouched.
-- Every numeric field is validated against the table in METRONOMY-FILE.md §6, and clamping is
+- Every numeric field is validated against the ranges of TICKWAVE-FILE §4 and the reactions of METRONOMY-FILE.md §6, and clamping is
   **reported to the user**, not silent.
 - Fuzz-tested: 10 000 mutated inputs must never throw anything but the declared
   `ImportException` (TESTING.md §2.4).

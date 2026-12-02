@@ -421,7 +421,7 @@ group of Preferences, after Elapsed time.
   so — "Saved at 420 BPM, playing at 300. Raise Maximum BPM in Preferences." The preset is not
   changed.
 - Imported files keep tempos up to 900 BPM whatever this is set to
-  ([METRONOMY-FILE.md §6](METRONOMY-FILE.md#6-validation)).
+  ([TICKWAVE-FILE.md §4](../tickwave/docs/TICKWAVE-FILE.md#4-validation)).
 - **Why this default:** almost all music sits below it, and it keeps the slider fine-grained.
 
 ### Start on tap tempo

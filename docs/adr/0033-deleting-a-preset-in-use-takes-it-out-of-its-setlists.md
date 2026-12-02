@@ -30,7 +30,7 @@ deletes at once with Undo.
    of those with its setlists; Delete removes every ticked preset, used or not, with one Undo.
 5. **A setlist left with no items stays**, empty (view 4.5.5): it is not deleted with its last preset.
 6. **A preset in no setlist deletes at once**, with Undo, as before.
-7. **The database keeps `ON DELETE RESTRICT`** on `setlist_item.preset_id`. The app deletes the items
+7. **The database keeps `ON DELETE RESTRICT`** on `setlistItem.presetId`. The app deletes the items
    first, in the same transaction; a delete that forgets them fails instead of leaving a setlist with
    a hole.
 

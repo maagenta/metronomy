@@ -77,7 +77,7 @@ too. `web-test/bridge.cpp` is the first draft of these functions.
    (ADR-0045). `web-test/bridge.cpp` moves here when the web's code starts, and `web-test/` goes.
 
 3. **The rules' test cases live in `apps/shared/test-cases/`**, as data files the Kotlin, Swift
-   and TypeScript test suites read (ADR-0041): the validation table of METRONOMY-FILE, the unique
+   and TypeScript test suites read (ADR-0041): the validation of a preset (the ranges of TICKWAVE-FILE §4, the reactions of METRONOMY-FILE §6), the unique
    names of ADR-0034, the transaction of ADR-0033.
 
 4. **The web app is built with esbuild**, and its types checked with `tsc --noEmit`. It has three

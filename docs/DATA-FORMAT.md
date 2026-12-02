@@ -24,41 +24,54 @@ The *current state* is deliberately not a Room row. Settings must never be lost 
 
 ## 2. Room schema (version 1)
 
+The columns are named as Room names them, by the field's own name, in camelCase. Every column of a
+preset that tickwave or the file has is written with the name it has there ([ADR-0055](adr/0055-one-preset-shape-in-tickwave-the-app-the-database-and-the-file.md)).
+
 ```sql
 preset(
   id            TEXT PRIMARY KEY,         -- UUID
   name          TEXT NOT NULL,
-  created_at    INTEGER NOT NULL,
-  updated_at    INTEGER NOT NULL,
-  sort_index    INTEGER NOT NULL,
-  mode          TEXT NOT NULL,            -- STANDARD | ADVANCED
-  micro_bpm     INTEGER NOT NULL,         -- BPM * 1e6
-  beats_per_bar INTEGER NOT NULL,         -- 1..16; the number of beats, for listing
-  pattern_json  TEXT NOT NULL,            -- the whole pattern: every beat and its cells, see 2.1
+  createdAt     INTEGER NOT NULL,         -- the database's own: not in the file
+  updatedAt     INTEGER NOT NULL,         -- the database's own: not in the file
+  sortIndex     INTEGER NOT NULL,         -- the database's own: not in the file
+  beatsPerBar   INTEGER NOT NULL,         -- 1..16; derived from pattern, for listing; not in the file
+  mode          TEXT NOT NULL,            -- Standard | Advanced
+  tempo         INTEGER NOT NULL,         -- micro-BPM, as tickwave and the file
+  pattern       TEXT NOT NULL,            -- tickwave's notation, as the file (PROPERTIES §4.1), see 2.1
   -- no sound, volume, mixer or pan columns: those are global (§1, §3)
-  count_in_json TEXT NOT NULL,            -- on or off, unit and length; off keeps the values
-  timer_json    TEXT NOT NULL,            -- on or off, unit, bars and seconds; off keeps the values
-  tempo_trainer_json TEXT NOT NULL        -- speed trainer and Mute bars/beats, inline; off keeps the values
+  countIn       TEXT NOT NULL,            -- JSON, the file's object; off keeps the values
+  timer         TEXT NOT NULL,            -- JSON, the file's object; off keeps the values
+  mute          TEXT NOT NULL,            -- JSON, the file's object: the three modes, each with its switch
+  speedTrainer  TEXT NOT NULL             -- JSON, the file's object; off keeps the values
 )
 
-setlist(id TEXT PRIMARY KEY, name TEXT NOT NULL, created_at INTEGER, updated_at INTEGER,
-        sort_index INTEGER NOT NULL,
-        pause_between_items_seconds INTEGER NOT NULL DEFAULT 0)   -- 0..3599 (59:59), 0 is none (TM-10)
+setlist(id TEXT PRIMARY KEY, name TEXT NOT NULL, createdAt INTEGER, updatedAt INTEGER,
+        sortIndex INTEGER NOT NULL,
+        pauseBetweenItemsSeconds INTEGER NOT NULL DEFAULT 0)   -- 0..3599 (59:59), 0 is none (TM-10)
 
-setlist_item(
+setlistItem(
   id TEXT PRIMARY KEY,
-  setlist_id TEXT NOT NULL REFERENCES setlist(id) ON DELETE CASCADE,
+  setlistId TEXT NOT NULL REFERENCES setlist(id) ON DELETE CASCADE,
   position INTEGER NOT NULL,
-  preset_id TEXT NOT NULL REFERENCES preset(id) ON DELETE RESTRICT,
-  UNIQUE(setlist_id, position)
+  presetId TEXT NOT NULL REFERENCES preset(id) ON DELETE RESTRICT,
+  UNIQUE(setlistId, position)
 )
 ```
 
-### 2.1 Why `pattern_json` and not more tables
+### 2.1 Why `pattern` is text, and the rest of the practice settings JSON, and not more tables
 
-An advanced-mode bar is up to 16 × 16 = 256 cells. Normalising those into rows buys nothing — they are never queried by cell, only loaded whole — and costs
-a join per preset on every list render. They are stored as a `kotlinx.serialization` JSON blob
-with its own `v` field, validated on read.
+An advanced-mode bar is up to 16 × 16 = 256 cells. Normalising those into rows buys nothing — they
+are never queried by cell, only loaded whole — and costs a join per preset on every list render.
+
+`pattern` is stored as tickwave's own notation, `[a, [b,c,c], b, b]` (PROPERTIES §4.1). It says all
+that `Pattern` says (DOMAIN §3): the beats, the cells of each and the sounds of every cell; the
+number of beats and of clicks are its shape. It is read with `Pattern::parse`. The app writes it in
+one form, so that two equal patterns are the same string: lower case, the letters of a cell in the
+order a, b, c, a comma and one space between beats, a comma and no space inside a sublist. Text
+that comes from a file is read and written again in that form.
+
+`countIn`, `timer`, `mute` and `speedTrainer` are JSON objects, the same ones the file has, written
+by `kotlinx.serialization`; they are small and are never queried.
 
 ### 2.2 Referential rules
 
@@ -75,12 +88,30 @@ with its own `v` field, validated on read.
 ### 2.3 Migrations
 
 - Room auto-migrations where the change is additive; hand-written `Migration` otherwise.
-  `setlist.pause_between_items_seconds` is additive, with default 0 (TM-10): an auto-migration,
+  `setlist.pauseBetweenItemsSeconds` is additive, with default 0 (TM-10): an auto-migration,
   and a setlist from before it plays as it always did.
 - `fallbackToDestructiveMigration` is **forbidden** in release builds. A user's setlist is
   the output of hours of work.
 - Every migration gets a test that opens a v(N−1) fixture database and asserts the result
   (TESTING.md §4).
+
+### 2.4 One shape with the file
+
+The preset of the database and the preset of the `.metronomy` file are the same
+([ADR-0055](adr/0055-one-preset-shape-in-tickwave-the-app-the-database-and-the-file.md)): the same
+names, and the same JSON in `countIn`, `timer`, `mute` and `speedTrainer`. The file leaves out what
+only the database has (`createdAt`, `updatedAt`, `sortIndex`, `beatsPerBar`).
+
+- **The database decides.** A change to the shape of a preset is a Room migration first, with its
+  test (§2.3); the file follows, with its `formatVersion` raised and its fixture
+  ([METRONOMY-FILE §5](METRONOMY-FILE.md#5-versioning)). A file of an older version is still
+  imported: its reader brings it to the current shape.
+- **The rules are written once, the reaction twice.** The ranges are those of PROPERTIES §1 and
+  [TICKWAVE-FILE §4](../tickwave/docs/TICKWAVE-FILE.md#4-validation), the reactions those of
+  [METRONOMY-FILE §6](METRONOMY-FILE.md#6-validation), and one function applies the ranges,
+  `validatePreset`, that returns what is wrong and decides nothing. An import clamps or refuses and
+  reports. Reading the database never clamps: a preset that fails is marked unreadable and
+  reported, the rest of the library loads, and the app does not crash.
 
 ---
 

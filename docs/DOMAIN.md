@@ -243,17 +243,13 @@ in a `SoundSet`, decoded and prepared ahead ([ADR-0028](adr/0028-sound-reaches-t
 engine writes mono, and the output pans when it duplicates it (ENGINE.md §6).
 
 ```kotlin
-/** Practice settings. Saved with a preset. They change what sounds — the count-in's clicks, the
- *  stop, the tempo steps, the silenced bars. The engine needs the count-in, the timer and Mute
- *  bars/beats (ENGINE.md §9). They reach it through its setters, and a whole preset through
- *  `startPreset` (ADR-0020).
- *  The speed trainer stays in the app, which sends the engine one scheduled step at a time
- *  (`setTempoAt`, ADR-0022). */
-data class SessionConfig(
-    val countIn: CountIn,
-    val timer: TimerSpec,
-    val tempoTrainer: TempoTrainerSpec,
-)
+// The practice settings, saved with a preset as `countIn`, `timer`, `mute` and `speedTrainer`, flat
+// in `Preset` (§7), as they are in tickwave's `Preset`, in a row of the preset table and in the
+// file (ADR-0055). They change what sounds — the count-in's clicks, the stop, the tempo steps, the
+// silenced bars. The engine needs the count-in, the timer and Mute bars/beats (ENGINE.md §9). They
+// reach it through its setters, and a whole preset through `startPreset` (ADR-0020). The speed
+// trainer stays in the app, which sends the engine one scheduled step at a time (`setTempoAt`,
+// ADR-0022).
 
 /** Off keeps the values, so turning the switch back on restores them. */
 data class CountIn(
@@ -270,14 +266,9 @@ data class TimerSpec(
     val armed get() = enabled && (unit == TimerUnit.BARS || seconds > 0)
 }
 
-/** The speed trainer plus Mute bars/beats. Each has its own switch; off keeps the values.
- *  Not applied in live mode (ADR-0020): the app sends Mute bars/beats off and plans no steps. */
-data class TempoTrainerSpec(
-    val speed: SpeedTrainerSpec,
-    val mute: MuteSpec,
-) {
-    val active get() = speed.enabled || mute.enabled
-}
+// The speed trainer and Mute bars/beats are two settings, each with its own switch; off keeps the
+// values. The Tempo trainer sheet (view 3.1) holds both, and its button is lit when either is on.
+// Neither applies in live mode (ADR-0020): the app sends Mute bars/beats off and plans no steps.
 
 /** Planned by the app, which schedules one step ahead in the engine (ADR-0022). The start is the
  *  tempo when the speed trainer is switched on; switched off, the tempo stays where it is. */
@@ -344,7 +335,10 @@ data class CurrentState(
     val advanced: Pattern?,                // null until advanced mode is first opened
     val tempo: Tempo,
     val tempoPercent: Int,
-    val session: SessionConfig,
+    val countIn: CountIn,
+    val timer: TimerSpec,
+    val mute: MuteSpec,
+    val speedTrainer: SpeedTrainerSpec,
     val masterVolume: Int,                 // 0..150 %, starts at 100 %, SN-4
     val muted: Boolean,
     val mixer: MixerSettings,
@@ -353,18 +347,24 @@ data class CurrentState(
 
 Both patterns are kept at once: switching modes changes `mode` and stops playback
 ([ADR-0023](adr/0023-previews-only-while-stopped.md)), and neither pattern is lost. The first time advanced mode is opened, its grid starts as a copy of the standard pattern (§5.2).
-Each pattern keeps its own beats and cells; tempo and the session settings are
-shared by both modes.
+Each pattern keeps its own beats and cells; tempo and the practice settings (`countIn`,
+`timer`, `mute` and `speedTrainer`) are shared by both modes.
 
 ---
 
 ## 7. Library entities
 
 ```kotlin
-/** The music and the practice settings. Sound, volume, mixer and pan are global (PREFERENCES.md). */
+/** The music and the practice settings. Sound, volume, mixer and pan are global (PREFERENCES.md).
+ *  Every field has the same name and shape in a row of the preset table (DATA-FORMAT §2) and in an
+ *  entry of `presets` in the file (METRONOMY-FILE §3), and, but `id`, `name`, `mode` and
+ *  `speedTrainer`, in tickwave's `Preset`: ADR-0055. The app runs the speed trainer; tickwave has
+ *  none. */
 data class Preset(
-    val id: Uuid, val name: String,
-    val tempo: Tempo, val pattern: Pattern, val session: SessionConfig,
+    val id: Uuid, val name: String, val mode: Mode,
+    val tempo: Tempo, val pattern: Pattern,
+    val countIn: CountIn, val timer: TimerSpec,
+    val mute: MuteSpec, val speedTrainer: SpeedTrainerSpec,
 )
 
 data class Setlist(

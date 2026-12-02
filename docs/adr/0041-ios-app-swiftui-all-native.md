@@ -86,7 +86,7 @@ calls through a generated layer.
 ## Consequences
 
 - Each rule is written in Kotlin for Android, in Swift for iOS and in TypeScript for the web. The
-  test cases that state a rule (the validation table of METRONOMY-FILE, the unique names of
+  test cases that state a rule (the validation of a preset, whose ranges are in TICKWAVE-FILE §4 and reactions in METRONOMY-FILE §6, the unique names of
   ADR-0034, the transaction of ADR-0033) are kept as data files that the three test suites read,
   so the three cannot differ without a test failing. They live in `apps/shared/test-cases/`
   ([ADR-0046](0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md)).

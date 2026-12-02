@@ -115,7 +115,7 @@ by the engine with a sound one frame long, so every click leaves one frame that 
 | Tempo % | `90 % of 137` stays 123.3 in micro-BPM; round-trips; applies in every mode |
 | Tap tempo | the average of the last 5 taps, the first tempo at the second tap; a new count after 2 s without a tap; a tap more than 25 % out of time set aside, and two that agree on a new tempo starting a new count; rounding and the tempo range; tap-to-start at the second tap (`TP-7`); while playing, a tap changes only the tempo, at the next click, and moves no click (`TP-8` was dropped) |
 | My sounds ([ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md), DATA-FORMAT §3.2) | a valid mono and a valid stereo file are added, the stereo one as one channel; a file that is not Ogg Vorbis, is cut inside its headers, is over 1 MB or decodes to more than 2 s is refused with its own reason and leaves no file and no entry; a name already taken gets " (2)"; no path is made from the file's name (a name with `../` is only shown); deleting a sound sends every role that used it to its default in one write, and Undo puts both back; an unknown or missing sound id loads as the role's default; the same fuzzer as `.metronomy` never makes adding throw anything but the declared error |
-| `.metronomy` | round-trip every fixture; validation table (METRONOMY-FILE.md §6) exhaustively; **fuzz**: 10 000 mutated inputs must never throw anything but the declared `ImportException` |
+| `.metronomy` | round-trip every fixture; validation (the ranges of TICKWAVE-FILE §4 and the reactions of METRONOMY-FILE.md §6) exhaustively; **fuzz**: 10 000 mutated inputs must never throw anything but the declared `ImportException` |
 
 ### 2.5 The visual render
 
