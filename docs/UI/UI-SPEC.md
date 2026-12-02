@@ -231,6 +231,19 @@ each app's MVP, the apps on a tablet draw the web's views natively, in
 [`views/web-tablet/`](views/web-tablet/)
 ([ADR-0042](../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
 
+**Library and Live mode on a wide window.** The web's views, and with them the tablet apps, use
+the room of a wide window in two places ([ADR-0054](../adr/0054-live-mode-and-library-use-a-wide-window.md)):
+- **Library, Setlists tab:** from 720 px (dp) wide, two panes. At the left the list, a third of
+  the width, 320 to 480; at the right the chosen setlist, with its name, its number of items, its
+  pause, Edit and Start live, and its items. A tap on a row **chooses** it, and Start live opens
+  Live mode; narrower than 720, the list is alone and a tap opens Live mode, as on a phone. The
+  Presets tab is not split.
+- **Live mode:** the setlist is a panel, with the pause between items and every item, the
+  current one highlighted. Landscape and 1000 px wide or more: at the right of the stage, 28 % of
+  the width, 300 to 420. Upright: under the stage, a third of the height at most, scrolling so the
+  current item stays in view. Landscape and narrower than 1000: no panel, the Setlist button of
+  the header opens the sheet, as on a phone. With the panel shown, the Setlist button is not.
+
 ---
 
 ## 3. Transport state machine
@@ -540,6 +553,7 @@ Presets and setlists are the two tabs of Library (§2.2; screens 10 and 11). Sha
 - Search when adding items.
 - Create a preset inline while editing a setlist.
 - Scroll position survives app switching.
+- On a wide window the Setlists tab has two panes: the list and the chosen setlist (§2.4).
 - A designed empty state, consistent across both lists.
 - Deleting a preset that setlists use asks first, naming them; Delete takes it out of them and
   deletes it, with Undo (DOMAIN.md §7, 4.1.4,

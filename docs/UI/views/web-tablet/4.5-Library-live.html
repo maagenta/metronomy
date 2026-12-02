@@ -14,7 +14,8 @@ button{font-family:inherit;cursor:pointer}
 <!-- 4.5 web: Live mode in a wide window: like on a phone it takes the whole view, with no top nav: the screen header, ← Back and Setlist, at the top; the current item, the lights and the counters in the middle at 140 %; and the five keys across the foot, 760 px wide, large enough to hit with the mouse from a distance. The keys of Key mapping (5.2.6) and MIDI (5.2.7) work as on a phone. Mock only: the transport works (../shared/assets/live.mode.js). Same view as mobile/4.5-Library-live.html; UI-SPEC §6. -->
 <div id='bmiyk' style="position: relative; width: 100vw; height: 100vh; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-screen-header heading="With the band" action="setlist" style="height: 64px; padding: 4px 16px 0; background: #232221"></mt-screen-header>
-<main id='lvmain' style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 0 0 24px">
+<div id='lvbody' style="flex: 1; min-height: 0; display: flex">
+<main id='lvmain' style="flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; padding: 0 0 24px">
 <div id='lvstg' style="width: 480px; zoom: 1.4; flex: 1; min-height: 0; display: flex; flex-direction: column">
 <mt-now-playing position="2" count="5" name="Slow blues" bpm="74" beats-per-bar="4"></mt-now-playing>
 <mt-beat-lights beats-per-bar="4" muted="3" bpm="74"></mt-beat-lights>
@@ -27,6 +28,15 @@ button{font-family:inherit;cursor:pointer}
 <mt-live-transport></mt-live-transport>
 </div>
 </main>
+<aside id='lvpnl' aria-label="Setlist">
+<mt-preference-row icon="rest" label="Pause between items" value="0:05" style="position: sticky; top: 0; z-index: 2; background: #2f2e2c; border-bottom: 1px solid #3a3a38"></mt-preference-row>
+<mt-item-row position="1" name="Waltz practice" bpm="120"></mt-item-row>
+<mt-item-row position="2" name="Slow blues" bpm="74" current></mt-item-row>
+<mt-item-row position="3" name="Funk groove" bpm="96"></mt-item-row>
+<mt-item-row position="4" name="50 bpm, 4 beats per bar" bpm="50"></mt-item-row>
+<mt-item-row position="5" name="Encore" bpm="140"></mt-item-row>
+</aside>
+</div>
 </div>
 <!-- Mock only: the transport works (../shared/assets/live.mode.js). -->
 <script src="../shared/assets/live.mode.js"></script>

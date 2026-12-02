@@ -26,6 +26,13 @@
 //   80 % of its height. Upright, the beats are split over the number of lines that gives the
 //   largest cells, each line keeping the beat numbers of the bar.
 // - A window (0.9.2) and the Library column (#lbcol) leave 24 px at each side of a narrow view.
+// - Live mode (4.5): the setlist is a panel at the right of the stage, landscape from 1000 px
+//   wide, or under it, a third of the view at most, when upright; the stage and the keys fit the
+//   room left, and the panel keeps the current item in view. Landscape and narrower, the Setlist
+//   button opens the window, as drawn.
+// - Library, the Setlists tab (4.2): from 720 px wide, the list at the left (a third of the width,
+//   320 to 480 px) and the chosen setlist at the right, with Edit and Start live; narrower, the
+//   list alone, a tap on a row opening Live mode.
 // - A short window, as the browser's zoom makes it (ADR-0052): on the Metronome and Pattern tabs
 //   the tabs and the bar stay in place, and the middle (#wmain) holds the rest. Below 640 px high
 //   the stage first shrinks to the middle; what still does not fit scrolls in the middle. The
@@ -52,6 +59,34 @@ mt-window{max-width:calc(100% - 48px)}
 #lbcol{max-width:calc(100% - 48px)}
 @media (orientation: landscape) and (min-width: 1280px) and (max-width: 1439px){
 #mnbar #zayxs > :nth-child(2){position:static !important;transform:none !important;margin-left:16px}
+}
+/* Live mode (4.5): the setlist is a panel, #lvpnl. Landscape from 1000 px wide: at the right of the stage. Upright: under it, a third of the view at most. Landscape and narrower: the window of Setlist, as drawn. */
+#lvpnl{display:none;position:relative;box-sizing:border-box;background:#2f2e2c;overflow-y:auto;scrollbar-width:none}
+@media (orientation: landscape) and (min-width: 1000px){
+#lvpnl{display:block;flex:none;width:clamp(300px,28vw,420px);margin:12px 16px 16px 0;border-radius:14px}
+#lvbody ~ mt-window{display:none !important}
+#schdr button[aria-label="Setlist"]{display:none}
+}
+@media (orientation: portrait){
+#lvbody{flex-direction:column !important}
+#lvpnl{display:block;flex:none;max-height:33%;border-top:1px solid #3a3936}
+#lvbody ~ mt-window{display:none !important}
+#schdr button[aria-label="Setlist"]{display:none}
+}
+/* Library (4.2): from 720 px wide, the setlists at the left and the chosen one at the right. */
+#lbdet{display:none}
+@media (min-width: 720px){
+#lbmain[data-split]{justify-content:flex-start !important;gap:20px;padding:8px 24px 24px !important}
+#lbmain[data-split] #lbcol{width:clamp(320px,36vw,480px) !important;max-width:none;flex:none}
+#lbmain[data-split] mt-setlist-row[data-selected] > div{background:#3a3a38 !important}
+#lbdet{display:block;flex:1;min-width:0;overflow-y:auto;scrollbar-width:none;background:#2f2e2c;border-radius:14px;padding-top:20px}
+#lbdhd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 22px 16px}
+#lbdtt{margin:0;font-size:26px;font-weight:600}
+#lbdsb{margin-top:4px;font-size:15px;color:#bdbdbd}
+#lbdbt{display:flex;gap:10px;margin-left:auto}
+#lbdbt button{height:48px;min-width:48px;padding:0 20px;border:0;border-radius:10px;font:600 16px Rubik,system-ui,sans-serif;white-space:nowrap}
+#lbded{background:#3a3936;color:#f2f2f2}
+#lbdgo{background:#ff5a1f;color:#1e1d1b}
 }
 @media ${UPRIGHT}{
 #bmiyk{min-width:600px}
@@ -230,7 +265,24 @@ mt-window{max-width:calc(100% - 48px)}
     if (main.classList.contains("mt-scrolls") && above > 0) box.style.marginTop = `${above}px`;
   }
 
-  function fit() { fitStage(); fitFullScreen(); fitEditor(); }
+
+  // Live mode: the stage fits the width it has, and the panel shows the current item.
+  function fitLive() {
+    const stage = document.getElementById("lvstg");
+    if (!stage) return;
+    const main = document.getElementById("lvmain"), keys = document.getElementById("lvkey");
+    stage.style.zoom = 1;
+    stage.style.flex = "none";
+    const natural = stage.getBoundingClientRect().height + 24;
+    const room = main.clientHeight - keys.getBoundingClientRect().height - 40;
+    const zoom = Math.min(1.4, (main.clientWidth - 32) / 480, room / natural);
+    stage.style.flex = "";
+    stage.style.zoom = Math.max(zoom, 0.6).toFixed(3);
+    keys.style.width = `${Math.min(760, main.clientWidth - 32)}px`;
+    const panel = document.getElementById("lvpnl"), current = panel?.querySelector("[aria-current]");
+    panel.scrollTop = current && current.offsetTop + current.offsetHeight > panel.clientHeight ? current.offsetTop - panel.clientHeight / 3 : 0;
+  }
+  function fit() { fitStage(); fitFullScreen(); fitEditor(); fitLive(); }
   addEventListener("load", fit);
   addEventListener("resize", fit);
 })();

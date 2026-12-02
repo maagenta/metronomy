@@ -37,6 +37,8 @@ view loads with the others. The view's outer box, `#bmiyk`, is the size of the w
 | The mini-grid (`#stage`) | Fills the stage: up to 88 % of its width or 70 % of its height, whichever comes first | The same |
 | The rhythm editor's grid (`#pgrid`) | Fills the space above the bar: up to 94 % of its width or 80 % of its height | The same, with the beats split over the number of lines that gives the largest cells: 7 beats as 4 + 3. Each line keeps the beat numbers of the bar |
 | Full screen (`#fsstg`) | The lights (1.15) or the mini-grid (2.4) alone, always in the middle of the window, as large as 92 % of its width (84 % for the lights, as the one sounding grows) or 80 % of its height allow. The lights keep the rows they are drawn in: up to 8 a row | The same |
+| Live mode, the setlist (`#lvpnl`, 4.5) | A panel at the right of the stage, 28 % of the width, 300 to 420 px, from 1000 px wide; narrower, the Setlist button opens the window | A panel under the stage, a third of the height at most, scrolling to keep the current item in view; the stage and the keys fit the room left |
+| Library, the Setlists tab (`#lbdet`, 4.2) | From 720 px wide: the list at the left (a third of the width, 320 to 480 px) and the chosen setlist at the right, with Edit and Start live | The same from 720 px; narrower, the list alone |
 | Windows (0.9.2) and the Library column (`#lbcol`) | As drawn | Never closer than 24 px to the sides |
 | A short window, as the browser's zoom makes it (`#wmain`) | On the Metronome and Pattern tabs, under 640 px high, the tabs and the bar stay in place and the middle holds the rest. The stage shrinks to the middle; what still does not fit scrolls in the middle, which only then becomes scrollable. Its foot stays clear for the chevron's tab, and the mini-grid drops its margins. At any size, no light or cell of the rhythm editor gets smaller than 24 px, or 44 px by touch; at that size the editor's beats go over more lines rather than past the width. Under 380 px the whole page scrolls ([ADR-0052](../../../adr/0052-web-wcag-aa-zoom-to-200-middle-scrolls.md)) | The same |
 
@@ -64,8 +66,6 @@ bar takes about 70 px from the height):
 Seen in the tables, not yet fixed:
 
 - The onboarding card is 880 × 560, wider than an upright window of 600.
-- Live mode (4.5) keeps its stage at 140 % at every size: on a large or tall window it stays
-  small in the middle.
 - On a large monitor, the cells of the mini-grid and the rhythm editor grow without limit; a
   largest cell size is not chosen yet.
 - With 7 beats over 3 lines the split is 3 + 3 + 1; an even split (3 + 2 + 2) is not done yet.
