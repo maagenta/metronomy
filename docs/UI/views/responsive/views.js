@@ -22,6 +22,8 @@ window.RESPONSIVE_VIEWS = [
       { id: "2.1", file: "2.1-Patterns-maximized.html", name: "Rhythm editor" },
       { id: "2.1.2", file: "2.1.2-Patterns-maximized-counters.html", name: "Rhythm editor with counters" },
       { id: "2.4", file: "2.4-Patterns-full.screen.html", name: "Full screen" },
+      { id: "2.5", file: "2.5-Patterns-long.bar.html", name: "A long bar" },
+      { id: "2.5.1", file: "2.5.1-Patterns-long.bar-counters.html", name: "A long bar with counters" },
     ],
   },
   {

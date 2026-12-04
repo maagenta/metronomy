@@ -67,6 +67,7 @@ is listed once: the common ones, also those with a part for one platform, under 
 | [0055](0055-one-preset-shape-in-tickwave-the-app-the-database-and-the-file.md) | The preset has one shape in tickwave, the app's model, the database and the `.metronomy` file: the same names, `pattern` stored as tickwave's text, `Preset` flat (`SessionConfig` and `TempoTrainerSpec` go, `mode` joins it), the database decides, and the validation rules written once with a different reaction on import and on reading the database. Amends 0010 | Accepted; not implemented |
 | [0056](0056-accented-and-normal-lights-differ-by-colour-alone.md) | Accented and normal beat lights differ by colour alone, every light a filled circle; muted keeps its icon. An exception to `NF-6` and, on the web, to WCAG 1.4.1 | Accepted |
 | [0058](0058-long-bar-editor-one-line-mini-grid-blocks.md) | The rhythm editor is one line that scrolls sideways, its cells sized by the window and not by the bar; the mini-grid goes in blocks of up to 32 columns, cut between beats, with lower rows when there is no room | Accepted; not implemented |
+| [0059](0059-phone-beat-display-centred-controls-do-not-move.md) | On a phone, the counters, the lights or the mini-grid are centred between the full-screen button and the tempo, which, with the controls, is at the same place in every state; with the counters the mini-grid is 136 px at most; on a shorter phone the display shrinks. Amends 0058 | Accepted; not implemented |
 
 ## Android
 

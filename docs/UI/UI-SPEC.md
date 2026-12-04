@@ -106,6 +106,15 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 - **Shared layout.** Metronome and Pattern share one layout, one tempo, one volume and one action
   row. They differ in two places only: the beat lights (standard) or the mini-grid (advanced), and
   the polyrhythm button, which appears in advanced mode only. There is no drum mode.
+- **Display area** (phone). The counters, the lights or the mini-grid and the animation share one
+  area above the tempo, and the tempo and the controls are at the same place whatever it holds, in
+  both tabs. Without counters, what it holds is centred between the drawing of the full-screen
+  button and the tempo's numbers; with counters, they take the button's line and the rest is centred
+  between them and the numbers, the mini-grid 136 px high at most. On a shorter phone the controls
+  keep their size and place and the area shrinks: the mini-grid's rows get lower; the lights keep
+  their size and their rows come closer
+  ([ADR-0059](../adr/0059-phone-beat-display-centred-controls-do-not-move.md)). The web's
+  tabs have their own stage and bar.
 - **Counters row** (`TM-8`, `TM-4`). Above the beat lights, or the mini-grid, and only when at
   least one of its items is on in Preferences: Time (the elapsed time), Bar and Beat, left to
   right ([PREFERENCES.md](../PREFERENCES.md#bar-and-beat-counters)). Whichever are on share the

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 2.5 Pattern tab, a long bar: 16 beats of 9 clicks, 144 columns, so the mini-grid goes in six blocks, the tallest it gets,
+     150 px (ADR-0058). It is centred between the full-screen button and the tempo's numbers, and the tempo and the controls
+     are where they are in every other view (0.2.7, ADR-0059). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-full-screen-button></mt-full-screen-button>
+<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start">
+<mt-display-area>
+<mt-mini-grid beats-per-bar="16" clicks-per-beat="9" row-a="1 37 73 109" row-b="19 55 91 127" row-c="13 16 49 52 85 88 121 124"></mt-mini-grid>
+</mt-display-area>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="16" clicks-per-beat="9"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row polyrhythm></mt-action-row>
+</div>
+<mt-bottom-bar active="pattern"></mt-bottom-bar>
+</div>
+</body>
+</html>

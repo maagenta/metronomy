@@ -17,8 +17,10 @@ button{font-family:inherit;cursor:pointer}
      here, so nothing is under ▶; with one: 1.2.1 (N1). -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-full-screen-button></mt-full-screen-button>
-<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center">
+<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start">
+<mt-display-area>
 <mt-beat-lights beats-per-bar="4" muted="3" bpm="74" current="2"></mt-beat-lights>
+</mt-display-area>
 <mt-bpm-readout bpm="74"></mt-bpm-readout>
 <mt-tempo-slider bpm="74"></mt-tempo-slider>
 <mt-tempo-marking bpm="74"></mt-tempo-marking>

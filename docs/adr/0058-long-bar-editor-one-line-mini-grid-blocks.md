@@ -5,6 +5,9 @@
 - **Platform:** Common
 - **Amends:** [ADR-0052](0052-web-wcag-aa-zoom-to-200-middle-scrolls.md) item 2: the rhythm editor
   no longer splits its beats over more lines
+- **Amended:** 2026-12-04, in item 5, with the counters the blocks take 136 px at most, and the
+  full-screen button no longer covers the grid
+  ([ADR-0059](0059-phone-beat-display-centred-controls-do-not-move.md))
 
 ## Context
 
@@ -44,7 +47,9 @@ The mockups' grids stopped at 8 beats and 8 clicks, which hid both.
 - On a large screen the editor's cells grow with the window, to be read from further away.
 - On the phone, a mini-grid of two blocks or more reaches the height of the full-screen button,
   whose touch target covers the grid's top right corner. Left open, to be solved later; the one
-  fix tried, moving the mini-grid down, was not applied.
+  fix tried, moving the mini-grid down, was not applied. *Settled on 2026-12-04 by
+  [ADR-0059](0059-phone-beat-display-centred-controls-do-not-move.md): the whole display area was
+  rearranged.*
 - Documents changed with this ADR: UI-SPEC §2.2 and §4.1, views.md, responsive/README.md,
   REQUIREMENTS (the decisions table), ADR-0052 and the ADR index.
 

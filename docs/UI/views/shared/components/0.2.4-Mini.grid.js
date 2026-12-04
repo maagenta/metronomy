@@ -10,7 +10,8 @@
 //   beats-per-bar, clicks-per-beat  1 to 16 each (default 4 and 1).
 //   row-a, row-b, row-c             the slots that sound, by number from 1.
 //   playhead                        the slot being played: outlined, 3px outside the cells.
-//   max-height                      the height the rows shrink to fit, in px (default 150).
+//   max-height                      the height the rows shrink to fit, in px (default 150, or the
+//                                   --grid-max of what holds it: 0.2.7 with counters).
 //   style                           added to the grid's own style.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
@@ -37,7 +38,7 @@ mt-mini-grid{display:contents !important}
       // The blocks: whole beats, up to 32 columns each.
       const per = gridCols <= 32 ? gridCols : Math.floor(32 / clicksPerBeat) * clicksPerBeat;
       const lines = Math.ceil(gridCols / per);
-      const max = Number(this.getAttribute("max-height") ?? 150);
+      const max = Number(this.getAttribute("max-height") ?? (parseInt(getComputedStyle(this).getPropertyValue("--grid-max"), 10) || 150));
       const low = lines * 49 + (lines - 1) * 10 > max;
       const between = low ? 6 : 10, rowGap = low ? 1 : 2;
       const rowH = low ? Math.max(3, Math.floor(((max - (lines - 1) * between) / lines - 2 * rowGap) / 3)) : 15;
