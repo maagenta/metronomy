@@ -117,6 +117,8 @@ converted (C). The owner chose A.
    30 ms with a 1 ms attack, at gains 1.0, 0.7 and 0.45 — played as recorded. The host tests and
    the README example keep working. Synthesis survives only for this; the app always calls
    `setSound()` before its first `play()`.
+   *Changed on 2026-12-04:* `defaultSoundSet()` is no longer part of the API. It is an emergency
+   sound, in `tickwave::detail` (`tickwave/detail/DefaultSound.hpp`), for tickwave and its tests.
 
 6. **`setSound()` throws `std::invalid_argument`**, and `preview()` and `previewSet()` return
    `false`, when: the output rate is not between 1 and 192 000 Hz; a `sample` is null, empty or has
