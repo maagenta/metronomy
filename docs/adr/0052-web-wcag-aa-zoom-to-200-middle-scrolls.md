@@ -3,6 +3,8 @@
 - **Status:** Accepted; not implemented (the views' 0.9.3 Responsive applies it)
 - **Date:** 2026-11-30
 - **Platform:** Web
+- **Amended:** 2026-12-04, a second known exception, 1.4.1 Use of Color for the beat lights
+  ([ADR-0056](0056-accented-and-normal-lights-differ-by-colour-alone.md))
 
 ## Context
 

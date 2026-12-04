@@ -724,9 +724,9 @@ To settle one way or the other before building:
 8. **Create buttons.** Settled: both lists have a + button, Presets opening New preset (4.3.3),
    instead of a "Create new…" row (UI-SPEC §5, N6).
 9. **Preferences search.** Settled: in UI-SPEC §9 and REQUIREMENTS `SE-6` (5.2.12).
-10. **Beat lights.** Accented and normal lights differ only in colour, orange and yellow, by the
-    beat's state (beat 1 accented by default). UI-SPEC §2.2 and `NF-6`
-    also want a difference in shape: filled, outlined or hollow.
+10. **Beat lights.** Settled: accented and normal lights differ only in colour, orange and
+    yellow, by the beat's state (beat 1 accented by default), as drawn
+    ([ADR-0056](../../adr/0056-accented-and-normal-lights-differ-by-colour-alone.md)).
 11. **Pause.** Settled: it takes the timer button's place while playing, ▶ there while paused, and
     the stop-after countdown sits under it (UI-SPEC §2.2, N1, N10).
 12. **Volume button.** Fixed: its label is Volume.

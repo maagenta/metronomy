@@ -288,13 +288,12 @@ switches, each opening a palette.
   normal beats), rows A, B and C of the advanced grid, and the screen flash.
 - The palette is a fixed set of named colours ([DATA-FORMAT.md §3](DATA-FORMAT.md#3-preferences-datastore-proto)).
   Names are stored, not raw colour values, so TalkBack can announce them and each colour can be
-  tuned for the dark theme, the only one ([ADR-0035](adr/0035-dark-theme-only.md)). Two sounds may share a colour; the beat lights still
-  differ in shape (`NF-6`).
+  tuned for the dark theme, the only one ([ADR-0035](adr/0035-dark-theme-only.md)). Two sounds may share a colour; accented and normal
+  beat lights then look the same ([ADR-0056](adr/0056-accented-and-normal-lights-differ-by-colour-alone.md)).
 - **Why these defaults:** orange and yellow are the colours the screens are drawn in, so an accented
   beat looks the same in the lights, in row A of the grid and in the flash; green sets the
   subdivision apart from both, and from the blue of the app's buttons and links, which a blue
-  subdivision would be confused with. Orange and yellow are close, so the lights also differ in shape
-  (`NF-6`).
+  subdivision would be confused with.
 
 ### Screen flash
 

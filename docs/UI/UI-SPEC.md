@@ -113,10 +113,10 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   hour ([PREFERENCES.md](../PREFERENCES.md#elapsed-time)). The countdown is never here: it stays
   on the timer button (`TM-3`).
 - **Beat lights** (`VI-1`, `ME-5`): one per beat, up to 16. Tap cycles
-  `ACCENT → NORMAL → MUTED → ACCENT`. State must be distinguishable **without colour**: filled,
-  outlined or hollow, with a mute icon on muted beats. Each light has a content description
-  (`NF-6`). Accent and normal beats use the accent and beat colours
-  ([PREFERENCES.md](../PREFERENCES.md#sound-colours)).
+  `ACCENT → NORMAL → MUTED → ACCENT`. Every light is a filled circle. Accent and normal beats
+  differ only in colour, the accent and beat colours
+  ([PREFERENCES.md](../PREFERENCES.md#sound-colours), [ADR-0056](../adr/0056-accented-and-normal-lights-differ-by-colour-alone.md)); muted beats have
+  a mute icon. Each light has a content description (`NF-6`).
   - **Layout.** A row holds at most 8 lights, and lights are never less than 48 dp apart, centre
     to centre, because they are tapped (§8, Accessibility). From 1 to 7 beats: one row with the
     screen's usual side margins; a single light is centred. From 8 beats the row becomes
@@ -680,7 +680,8 @@ state bugs are "a second copy of the truth went stale".
 Material 3, dark only, with the app's own palette and no dynamic colour (`VI-6`,
 [ADR-0035](../adr/0035-dark-theme-only.md)). The three sound colours — accent, beat,
 subdivision — are the user's choice ([PREFERENCES.md](../PREFERENCES.md#sound-colours)), tuned
-for the dark theme; colour is never the only signal.
+for the dark theme; colour is never the only signal, except between accented and normal beat
+lights ([ADR-0056](../adr/0056-accented-and-normal-lights-differ-by-colour-alone.md)).
 
 ### Accessibility
 - Minimum touch target 48 dp — including beat lights from 8 beats per bar, which is why the
