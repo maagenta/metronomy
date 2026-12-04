@@ -4,10 +4,12 @@
 // Rows A/B/C are the accent, beat and subdivision sounds; a sounding cell is
 // filled in its colour. Slot s is click (s - 1) % clicks of its beat; the first
 // click is the beat itself, so row C only uses the other slots (DOMAIN.md §5.1).
-//   beats-per-bar, clicks-per-beat  1 to 8 each (default 4 and 1).
+//   beats-per-bar, clicks-per-beat  1 to 16 each (default 4 and 1).
 //   row-a, row-b, row-c             the slots that sound, by number from 1.
 //   playhead                        the slot being played: outlined, 3px outside the cells.
 //   style                           added to the grid's own style.
+//   --grid-surface                  CSS, set by what holds the grid when its background is not
+//                                   the screen's (a window, a card): the pinned A, B and C take it.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
 window.mt || document.write(`<script src="${new URL("subcomponents/subcomponents.js", document.currentScript.src).href}"><\/script>`);
@@ -23,8 +25,8 @@ mt-rhythm-grid{display:contents !important}
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
-      const n = Math.max(1, Math.min(8, Math.floor(Number(this.getAttribute("beats-per-bar") ?? 4))));
-      const clicksPerBeat = Math.max(1, Math.min(8, Math.floor(Number(this.getAttribute("clicks-per-beat") ?? 1))));
+      const n = Math.max(1, Math.min(16, Math.floor(Number(this.getAttribute("beats-per-bar") ?? 4))));
+      const clicksPerBeat = Math.max(1, Math.min(16, Math.floor(Number(this.getAttribute("clicks-per-beat") ?? 1))));
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
       const gridCols = n * clicksPerBeat;
       const rowColors = ['#f07a12', '#e3cf1a', '#4cc38a'];
@@ -61,7 +63,7 @@ mt-rhythm-grid{display:contents !important}
       }
       this.innerHTML = `<div id='gscrl' role="img" aria-label="Pattern grid" style="position: relative; width: 390px; flex-shrink: 0; scrollbar-width: none${more}">
 <div id='grdpt' style="display: grid; grid-template-columns: 27px ${colTemplate}; grid-template-rows: 30px 39px 39px 39px; gap: 4px; width: max-content; padding: 0 16px 0 1.5px">
-<div id='glbls' style="grid-column: 1; grid-row: 1 / 5; display: grid; grid-template-rows: subgrid; position: sticky; left: 0; z-index: 2; background: #282725; box-shadow: 4px 0 0 #282725">
+<div id='glbls' style="grid-column: 1; grid-row: 1 / 5; display: grid; grid-template-rows: subgrid; position: sticky; left: 0; z-index: 2; background: var(--grid-surface, #282725); box-shadow: 4px 0 0 var(--grid-surface, #282725)">
 <div id='glbla' style="grid-row: 2; align-self: center; justify-self: center; position: relative; left: -1.5px; font-size: 22px; color: #e8e8e8; text-box: trim-both cap alphabetic">A</div>
 <div id='glblb' style="grid-row: 3; align-self: center; justify-self: center; position: relative; left: -1.5px; font-size: 22px; color: #e8e8e8; text-box: trim-both cap alphabetic">B</div>
 <div id='glblc' style="grid-row: 4; align-self: center; justify-self: center; position: relative; left: -1.5px; font-size: 22px; color: #e8e8e8; text-box: trim-both cap alphabetic">C</div>

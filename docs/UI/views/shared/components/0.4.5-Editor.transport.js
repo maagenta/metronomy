@@ -1,7 +1,7 @@
 // 0.4.5 Editor transport: <mt-editor-transport beats-per-bar="7" clicks-per-beat="3" playing></mt-editor-transport>
 // Beats/bar · Play (0.0.7) · Clicks/beat, under the grid in the rhythm editor (views.md 2.1).
-//   beats-per-bar    1 to 8 (default 4).
-//   clicks-per-beat  1 to 8 (default 1).
+//   beats-per-bar    1 to 16 (default 4).
+//   clicks-per-beat  1 to 16 (default 1).
 //   playing          Stop in place of Play.
 //   accent           colour of the Play / Stop button (default #ff5722).
 //   style            added to the row's own style.
@@ -20,8 +20,8 @@ mt-editor-transport{display:contents !important}
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
-      const beatsPerBar = Math.max(1, Math.min(8, Math.floor(Number(this.getAttribute("beats-per-bar") ?? 4))));
-      const clicksPerBeat = Math.max(1, Math.min(8, Math.floor(Number(this.getAttribute("clicks-per-beat") ?? 1))));
+      const beatsPerBar = Math.max(1, Math.min(16, Math.floor(Number(this.getAttribute("beats-per-bar") ?? 4))));
+      const clicksPerBeat = Math.max(1, Math.min(16, Math.floor(Number(this.getAttribute("clicks-per-beat") ?? 1))));
       const playing = this.hasAttribute("playing");
       const accent = this.getAttribute("accent") ?? '#ff5722';
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";

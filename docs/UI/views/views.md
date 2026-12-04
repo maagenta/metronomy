@@ -401,8 +401,8 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.2.1 | Counters row | ✓ `0.2.1-Counters.row.js` | 1.4–1.5.1, 1.7.2.1, 2.1.2, 4.5, 4.5.7, 4.5.8 | `TM-8`, `TM-4`, `TM-7`, `TM-5`, `TM-10` | Time · Bar · Beat, whichever are in `show`, in equal columns; one alone is centred. `time-row` gives Time a row of its own, as in 1.5.1; `value-size` sets the size of the values. In Live mode, `time-label` names Time Song, and `setlist` puts the setlist time beside it, its value in grey (4.5); `count-in` puts what is left of the count-in in place of Beat's value, in yellow, under the label Count-in, the type smaller as it grows longer (4.5.7); `next-in` puts what is left of the pause between items there instead, always as mm:ss, in blue and in a smaller type, under the label Next in (4.5.8). |
 | 0.2.2 | Beat lights | ✓ `0.2.2-Beat.lights.js` | every Metronome file, 4.5, 4.5.7; later 4.3, 6 | `VI-1`, `ME-5`, `ME-1` | One light per beat, 1 to 16: one row up to 7, a single light centred, compact from 8 and on two rows from 9 (UI-SPEC §2.2). `muted` beats in grey with the mute icon. `playing` lights the current beat at `bpm`. `current` draws a still frame: that beat as the one being played, with no animation (1.14). `columns` sets the most lights a row, all of one size, the last row starting at the left: 4 on the phone and 8 on the web, in full screen (1.15). Each light is coloured by its beat's state, from `accents` (default beat 1) and `muted`: accent orange, normal yellow, muted grey. |
 | 0.2.3 | Animation track | ✓ `0.2.3-Animation.track.js` | 1.4–1.4.2, 1.5, 1.5.1, 1.7.2.1 | `VI-2`, `VI-3` | The line under the lights; `playing` adds the ball, one crossing per beat. Shown only with Beat animation on, off by default, in the Metronome tab. |
-| 0.2.4 | Mini-grid | ✓ `0.2.4-Mini.grid.js` | 2, 2.3, 4.5 (a pattern item, from its mock script); later 4.3.1, 4.5.3 | `MO-3` | The pattern in place of the lights: rows A/B/C (`row-a`, `row-b`, `row-c`) in the sound colours, one column per slot, and the `playhead`. |
-| 0.2.5 | Rhythm grid | ✓ `0.2.5-Rhythm.grid.js` | 2.1, 2.1.2 | `MO-3` | The grid maximized: the A/B/C labels, beat numbers and separators, 39 px cells, and the `playhead`. |
+| 0.2.4 | Mini-grid | ✓ `0.2.4-Mini.grid.js` | 2, 2.3, 4.5 (a pattern item, from its mock script); later 4.3.1, 4.5.3 | `MO-3` | The pattern in place of the lights: rows A/B/C (`row-a`, `row-b`, `row-c`) in the sound colours, one column per slot, and the `playhead`. Beats and clicks 1 to 16: over 32 columns, blocks of whole beats, their rows shrinking to `max-height` (150 px; the phone's full screen gives more) (ADR-0058). |
+| 0.2.5 | Rhythm grid | ✓ `0.2.5-Rhythm.grid.js` | 2.1, 2.1.2 | `MO-3` | The grid maximized: the A/B/C labels, beat numbers and separators, 39 px cells, and the `playhead`; beats and clicks 1 to 16, in one line that scrolls sideways. The pinned A, B and C take the colour of what is behind the grid (`--grid-surface`). |
 | 0.2.6 | Now playing | ✓ `0.2.6-Now.playing.js` | 4.5, 4.5.7; later 4.5.3 | `PR-4` | Live mode's current item, over the beat display: its place in the setlist (`position` / `count`), its `name`, large, and "74 bpm, 4 beats per bar", worded as the preset row words it (0.5.3). The longer the name, the smaller the type, from 32 down to 22 px, then it is cut with …; the line keeps its height, so the lights never move from item to item. |
 
 ### 0.3 Tempo
@@ -492,7 +492,7 @@ of the bottom bar and of the bottom sheet, which only the mobile views draw (§1
 |---|---|---|---|---|---|
 | 0.9.1 | Top nav | ✓ `0.9.1-Top.nav.js` | every web file but Live mode (4.5) | `MO-1`, `PR-5` | The bar across the top of the web view: the app's name at the left, Metronome · Pattern · Library in the middle, the `active` one in blue and underlined, and Menu at the right, which opens the Menu window; `active="menu"` while it is open. The keys 1, 2 and 3 open the tabs. |
 | 0.9.2 | Window | ✓ `0.9.2-Window.js` | web 2.2, 3.1–3.3, 4.3–4.4.1, 4.5.6, 4.5.6.1, 5.1–5.4 | UI-SPEC §4.2, §9, §10 | What opens over a web view in place of a sheet or a screen: a card in the middle over a scrim, the `heading` at the top left, ← before it with `back`, an `action-text` button and the close button (0.0.19) at the top right. Esc and a click on the scrim close it. Its content is a column, as the mobile screen it replaces, and scrolls under the title. `width` and `height` set its size: the Menu keeps 640 × 804 for every screen under it. Dialogs (0.6.5) open over it. |
-| 0.9.3 | Responsive | ✓ `0.9.3-Responsive.js` | every web file | ADR-0040 item 9, ADR-0052 | Nothing it draws: the stylesheet and the script that make a web view fill the browser window. Wide (landscape, 1280 px or more), at least 1280 × 640, the bar in one row; upright (portrait, or narrower), at least 600 px wide, the bars in two rows. Below 720 px wide the logo loses its name and the bars regroup for a 7" tablet. The lights grow and shrink with the window; the mini-grid and the rhythm editor's grid fill the space, the editor's beats over several lines when upright. Under 640 px high, as the zoom makes it, the Metronome and Pattern tabs keep the tabs and the bar, and the middle shrinks, then scrolls. The rules, and a table of every view at every size, are in [responsive/](responsive/). |
+| 0.9.3 | Responsive | ✓ `0.9.3-Responsive.js` | every web file | ADR-0040 item 9, ADR-0052 | Nothing it draws: the stylesheet and the script that make a web view fill the browser window. Wide (landscape, 1280 px or more), at least 1280 × 640, the bar in one row; upright (portrait, or narrower), at least 600 px wide, the bars in two rows. Below 720 px wide the logo loses its name and the bars regroup for a 7" tablet. The lights grow and shrink with the window; the mini-grid fills the space; the rhythm editor's grid is one line that scrolls sideways, its cells sized by the window (ADR-0058). Under 640 px high, as the zoom makes it, the Metronome and Pattern tabs keep the tabs and the bar, and the middle shrinks, then scrolls. The rules, and a table of every view at every size, are in [responsive/](responsive/). |
 
 ## 1. Metronome tab
 
@@ -685,8 +685,8 @@ Worth a mockup, or at least a check, wherever they apply:
 - 8 beats per bar, where the row first turns compact, and 9, where the second row starts
   (UI-SPEC §2.2). 1 and 16 are 1.7.1 and 1.7.2; any playing file shows 8 or 9 with
   `beats-per-bar="8"` or `"9"`.
-- A 16 × 16 grid, both maximized and as the mini-grid, which then has 256 columns across the
-  screen. The grid components (0.2.4, 0.2.5) cap beats and clicks per beat at 8.
+- A 16 × 16 grid, maximized and as the mini-grid, which then has 8 blocks of 32 columns; any
+  grid file shows it with `beats-per-bar="16" clicks-per-beat="16"`.
 - A 120-character name in Library rows, the editors and the Live mode header.
 - A 500-item setlist in Live mode.
 - The tempo trainer on, the timer armed and a count-in running, all at once.
@@ -820,7 +820,8 @@ changes is where things sit and how they are reached:
   in full screen the lights, or the mini-grid, fill the whole window, with no top nav and no bar,
   and the browser goes full screen too. The lights go up to 8 a row, as the window is wide, so 9 to
   16 beats take two rows (1.15.1). The same button, in its corner, and Esc go back.
-- **Rhythm editor** (2.1): the grid across the view and its own bar across the foot: Mixer and
+- **Rhythm editor** (2.1): the grid in one line across the view, scrolling sideways when the bar
+  does not fit, and its own bar across the foot: Mixer and
   Reset at the left, Beats/bar · Play · Clicks/beat in the middle, the tempo at the right, and ∧ on
   a tab in the middle of the bar's top edge, right over Play.
 - **Windows** (0.9.2): the Menu, with General and Preferences and every screen under them, the

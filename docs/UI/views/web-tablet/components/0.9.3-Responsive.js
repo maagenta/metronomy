@@ -22,9 +22,10 @@
 //   as large as 92 % of the window's width (84 % for the lights, as the one sounding grows) or
 //   80 % of its height allow, whichever comes first. The lights keep the width they are drawn at,
 //   which sets how they sit in their rows.
-// - The rhythm editor's grid (#pgrid) fills the space above the bar, up to 94 % of its width or
-//   80 % of its height. Upright, the beats are split over the number of lines that gives the
-//   largest cells, each line keeping the beat numbers of the bar.
+// - The rhythm editor's grid (#pgrid, in 2.1 and in the preset editor) is always one line, and
+//   scrolls sideways when the bar does not fit, A/B/C staying at the left; the mouse wheel moves
+//   it too. A cell is 6 % of the window's shorter side, never under the least target, whatever
+//   the number of beats and clicks (ADR-0058).
 // - A window (0.9.2) and the Library column (#lbcol) leave 24 px at each side of a narrow view.
 // - Live mode (4.5): the setlist is a panel at the right of the stage, landscape from 1000 px
 //   wide, or under it, a third of the view at most, when upright; the stage and the keys fit the
@@ -42,8 +43,7 @@
 //   middle keeps its foot clear for the chevron's tab, and the mini-grid drops its margins. Below
 //   380 px high the whole page scrolls. Other views keep 640 px.
 // - At any size, no light or cell of the rhythm editor gets smaller than the least target, 24 px,
-//   or 44 px on a touch screen (ADR-0042); at that size the editor's beats go over more lines
-//   rather than past the width.
+//   or 44 px on a touch screen (ADR-0042).
 
 (() => {
   const UPRIGHT = "(orientation: portrait), (max-width: 1279px)";
@@ -212,66 +212,29 @@ mt-window{max-width:calc(100% - 48px)}
     stage.style.zoom = Math.min(innerWidth * wide / size.width, innerHeight * 0.8 / size.height).toFixed(3);
   }
 
-  // The rhythm editor: the grid fills the space; upright, the beats go over several lines.
-  let original = null;
-  const slots = s => (s ?? "").trim() ? s.trim().split(/\s+/).map(Number) : [];
-  function lines(box, k) {
-    box.innerHTML = "";
-    const n = Number(original.getAttribute("beats-per-bar")), c = Number(original.getAttribute("clicks-per-beat"));
-    const per = Math.ceil(n / k);
-    for (let b0 = 0; b0 < n; b0 += per) {
-      const b1 = Math.min(n, b0 + per);
-      const grid = document.createElement("mt-rhythm-grid");
-      grid.setAttribute("beats-per-bar", b1 - b0);
-      grid.setAttribute("clicks-per-beat", c);
-      for (const row of ["row-a", "row-b", "row-c"]) {
-        grid.setAttribute(row, slots(original.getAttribute(row)).filter(i => i > b0 * c && i <= b1 * c).map(i => i - b0 * c).join(" "));
-      }
-      const playhead = Number(original.getAttribute("playhead"));
-      if (playhead > b0 * c && playhead <= b1 * c) grid.setAttribute("playhead", playhead - b0 * c);
-      grid.setAttribute("style", k > 1 ? "width: max-content; margin: 0 0 18px 0" : original.getAttribute("style") ?? "");
-      box.appendChild(grid);
-      if (b0 > 0) {
-        // Each line keeps the bar's beat numbers: the second line of 7 beats reads 5, 6, 7.
-        const walk = document.createTreeWalker(grid, NodeFilter.SHOW_TEXT);
-        for (let t; (t = walk.nextNode());) {
-          if (/^\s*\d+\s*$/.test(t.nodeValue) && Number(t.nodeValue) <= b1 - b0) t.nodeValue = String(Number(t.nodeValue) + b0);
-        }
-      }
-    }
-  }
+  // The rhythm editor: one line of cells of one size, scrolling sideways (ADR-0058).
+  const EDITOR_CELL = 0.06;   // of the window's shorter side
   function fitEditor() {
     const box = document.getElementById("pgrid");
-    if (!box) return;
-    original ??= box.querySelector("mt-rhythm-grid")?.cloneNode(true);
-    if (!original) return;
+    const grid = box?.querySelector("#gscrl");
+    if (!grid) return;
     const main = box.parentElement;
-    const n = Number(original.getAttribute("beats-per-bar"));
-    const floor = least() / CELL, across = (main.clientWidth - 48) * 0.94;
-    let best = null, narrow = null;
-    for (let k = 1; k <= (upright() ? n : 1); k++) {
-      lines(box, k);
-      const size = measure(box);
-      const zoom = Math.min(across / size.width, Math.min(main.clientHeight * 0.8, inner(main)) / size.height);
-      if (!best || zoom > best.zoom + 0.001) best = { k, zoom, width: size.width };
-      if (!narrow && size.width * floor <= across) narrow = { k, zoom, width: size.width };
+    const zoom = Math.max(least(), Math.round(Math.min(innerWidth, innerHeight) * EDITOR_CELL)) / CELL;
+    box.style.zoom = zoom;
+    box.style.width = `${(main.clientWidth - 32) / zoom}px`;
+    box.style.flexShrink = 0;
+    // The room above and below is for the beat numbers and the scrollbar.
+    Object.assign(grid.style, { width: "max-content", maxWidth: "100%", margin: "0 auto", overflowX: "auto", overflowY: "hidden", scrollbarWidth: "thin", scrollbarColor: "#6b6964 transparent", padding: "6px 0 10px" });
+    // A mouse wheel moves the grid sideways, unless the view itself has to scroll down.
+    if (!grid.dataset.wheel) {
+      grid.dataset.wheel = "1";
+      grid.addEventListener("wheel", e => {
+        if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || grid.scrollWidth <= grid.clientWidth || main.scrollHeight > main.clientHeight + 1) return;
+        grid.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }, { passive: false });
     }
-    // No cell below the least target. When the largest cells are smaller than that, the fewest
-    // lines that fit the width at the least size, and what then does not fit scrolls down.
-    if (best.zoom < floor && narrow) best = narrow;
-    lines(box, best.k);
-    box.style.width = `${best.width}px`;
-    // The beat numbers sit above the grid's box: what they need, at zoom 1.
-    box.style.marginTop = "";
-    let above = 0;
-    for (const el of box.querySelectorAll("*")) {
-      const b = el.getBoundingClientRect();
-      if (b.height) above = Math.max(above, box.getBoundingClientRect().top - b.top);
-    }
-    box.style.zoom = Math.max(best.zoom, floor).toFixed(3);
-    scrollIfNeeded(main);
-    // Scrolled from its top, the middle would cut them: room above the grid.
-    if (main.classList.contains("mt-scrolls") && above > 0) box.style.marginTop = `${above}px`;
+    if (main.id === "wmain") scrollIfNeeded(main);
   }
 
 

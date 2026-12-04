@@ -4,7 +4,9 @@
 - **Date:** 2026-11-30
 - **Platform:** Web
 - **Amended:** 2026-12-04, a second known exception, 1.4.1 Use of Color for the beat lights
-  ([ADR-0056](0056-accented-and-normal-lights-differ-by-colour-alone.md))
+  ([ADR-0056](0056-accented-and-normal-lights-differ-by-colour-alone.md)); in item 2, the rhythm
+  editor's grid is one line that scrolls sideways, no longer split over more lines
+  ([ADR-0058](0058-long-bar-editor-one-line-mini-grid-blocks.md))
 
 ## Context
 

@@ -24,7 +24,7 @@ window.mt || document.write(`<script src="${new URL("../../shared/components/sub
 
 (() => {
   const css = `
-mt-window{position:absolute;left:50%;top:50%;z-index:11;display:flex;flex-direction:column;box-sizing:border-box;max-height:calc(100% - 96px);overflow-y:auto;scrollbar-width:none;border-radius:28px;background:#2f2e2c;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax rgba(0,0,0,.5),0 24px 64px rgba(0,0,0,.45)}
+mt-window{position:absolute;left:50%;top:50%;z-index:11;display:flex;flex-direction:column;box-sizing:border-box;max-height:calc(100% - 96px);overflow-y:auto;scrollbar-width:none;border-radius:28px;background:#2f2e2c;--grid-surface:#2f2e2c;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax rgba(0,0,0,.5),0 24px 64px rgba(0,0,0,.45)}
 mt-window > header[data-window-header] + *{margin-top:0}
 `;
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-window">${css}</style>`);

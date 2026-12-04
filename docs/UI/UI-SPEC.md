@@ -128,7 +128,10 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
     ring, so it neither overlaps the next light or row nor is cut off at the screen edge. With
     one beat per bar the light is lit for the first half of each beat, so it visibly pulses.
 - **Advanced view.** The mini-grid replaces the beat lights: three rows in the three sound colours,
-  one column per slot, and a playhead on the current column. Tapping it opens the rhythm editor
+  one column per slot, and a playhead on the current column. A bar of more than 32 columns goes in
+  blocks of up to 32, one under another, cut between beats, each with its three rows; when the
+  blocks do not fit, their rows shrink
+  ([ADR-0058](../adr/0058-long-bar-editor-one-line-mini-grid-blocks.md)). Tapping it opens the rhythm editor
   (4.1). The polyrhythm button appears here and only here, in the action row (below; 4.2).
 - **Animation** (`VI-2`, `VI-3`). With the Beat animation preference on (off by default), a line
   under the beat lights with a ball that crosses it once per beat (views 1.4, 1.4.1). The Metronome
@@ -345,7 +348,13 @@ bar; the grid is saved with the preset's Save (views 2.1, 4.3.1.1). Across the t
 at the left and **Mixer** at the right, which opens the Volume & mixer sheet (4.2) over the editor.
 Polyrhythm is not repeated here: it stays in the Pattern view's action row. Three rows — A accent, B beat,
 C subdivision, each in its sound colour — and one column per subdivision slot, grouped by beat.
-The grid scrolls sideways when the bar does not fit, with the A/B/C labels pinned on the left.
+The grid is always one line: it scrolls sideways when the bar does not fit, with the A/B/C labels
+pinned on the left, and a cell's size does not depend on the number of beats or clicks. The pinned
+column takes the colour of what is behind the grid (the screen, a window or a card), so it is not
+seen as a strip, on the three platforms. On the web
+a cell is 6 % of the window's shorter side, never under 24 px, or 44 px by touch, and the mouse
+wheel moves the grid sideways
+([ADR-0058](../adr/0058-long-bar-editor-one-line-mini-grid-blocks.md)).
 
 - **Following the playhead.** While playing, the grid scrolls by itself so the playhead never
   leaves the screen. When the playhead reaches the last beat that is fully visible, the grid
@@ -356,7 +365,8 @@ The grid scrolls sideways when the bar does not fit, with the A/B/C labels pinne
   motion (§8, Motion).
 - If the user scrolls by hand while playing, to edit another part of the bar, following stops.
   It starts again when the playhead comes back into view, or on the next play.
-- The mini-grid of the Pattern view always fits the screen width and never scrolls.
+- The mini-grid of the Pattern view always fits the screen width and never scrolls: a long bar goes
+  in blocks (§2.2).
 
 - Tapping a cell turns that row's sound on or off in that slot. A slot can hold any
   combination, all three included, or nothing.
