@@ -31,7 +31,7 @@ window.RESPONSIVE_VIEWS = [
       { id: "5.2", file: "5.2-Menu-Preferences.html", name: "Preferences: the Menu window" },
       { id: "5.2.2", file: "5.2.2-Menu-Preferences-custom.sound.html", name: "Custom sound" },
       { id: "5.2.6", file: "5.2.6-Menu-Preferences-key.mapping.html", name: "Key mapping: a wide table" },
-      { id: "6", file: "6-Onboarding-1.html", name: "Onboarding: a card 880 × 560" },
+      { id: "6", file: "6-Onboarding-1.html", name: "Onboarding: a card, stacked under 928 px" },
     ],
   },
   {

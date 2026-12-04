@@ -237,7 +237,8 @@ the room of a wide window in two places ([ADR-0054](../adr/0054-live-mode-and-li
   the width, 320 to 480; at the right the chosen setlist, with its name, its number of items, its
   pause, Edit and Start live, and its items. A tap on a row **chooses** it, and Start live opens
   Live mode; narrower than 720, the list is alone and a tap opens Live mode, as on a phone. The
-  Presets tab is not split.
+  Presets tab is not split. With no setlist, or in multi-select, the list is alone and centred at
+  any width.
 - **Live mode:** the setlist is a panel, with the pause between items and every item, the
   current one highlighted. Landscape and 1000 px wide or more: at the right of the stage, 28 % of
   the width, 300 to 420. Upright: under the stage, a third of the height at most, scrolling so the

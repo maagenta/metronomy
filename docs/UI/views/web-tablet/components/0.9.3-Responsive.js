@@ -32,7 +32,10 @@
 //   button opens the window, as drawn.
 // - Library, the Setlists tab (4.2): from 720 px wide, the list at the left (a third of the width,
 //   320 to 480 px) and the chosen setlist at the right, with Edit and Start live; narrower, the
-//   list alone, a tap on a row opening Live mode.
+//   list alone, a tap on a row opening Live mode. With no setlist, or in multi-select, the list
+//   is alone and centred at any width.
+// - Onboarding (6): under 928 px wide, where the card of 880 would not keep 24 px at each side,
+//   it is 468 px wide and stacked: the picture above, the text below.
 // - A short window, as the browser's zoom makes it (ADR-0052): on the Metronome and Pattern tabs
 //   the tabs and the bar stay in place, and the middle (#wmain) holds the rest. Below 640 px high
 //   the stage first shrinks to the middle; what still does not fit scrolls in the middle. The
@@ -114,6 +117,12 @@ mt-window{max-width:calc(100% - 48px)}
 #mnbar #zayxs > :nth-child(2){position:static !important;transform:none !important}
 #mnbar #zayxs{gap:4px}
 #rgctl > div:nth-of-type(4){zoom:.78;justify-self:end}
+}
+/* Onboarding (6): under 928 px the card is stacked, the picture above and the text below. */
+@media (max-width: 927px){
+#obcrd{width:468px !important;height:min(660px, 100% - 16px) !important}
+#obart{right:24px;width:auto !important;bottom:auto !important;height:min(260px, 40%)}
+#obtxt{left:24px !important;right:24px !important;top:calc(min(260px, 40%) + 44px) !important;bottom:96px;overflow-y:auto}
 }
 @media (max-width: 899px){
 #mnbar{padding-left:20px !important;padding-right:20px !important}

@@ -47,7 +47,8 @@ upright and on their side.
 1. The third of the height for a long setlist (a panel of 20 items scrolls) is a starting value;
    to be tried on a real 7" tablet upright.
 2. The Setlists tab with nothing chosen (an empty setlist, a new one) and the two panes in
-   multi-select (4.2.2): the views draw the list alone there; to be decided.
+   multi-select (4.2.2). *Settled on 2026-12-04: the list alone and centred, as the views draw
+   it.*
 
 ## Alternatives considered
 

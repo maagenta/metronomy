@@ -843,7 +843,8 @@ changes is where things sit and how they are reached:
   system surfaces (7), and the preferences Vibration, Vibration strength, Stop on screen lock,
   Ignore audio focus, BPM in notification (5.2); Keyboard and pedals is on by default there. Import and My sounds use
   the browser's file chooser; Export downloads the file.
-- **Onboarding** (6): the four pages in a card over the Metronome tab.
+- **Onboarding** (6): the four pages in a card over the Metronome tab; under 928 px wide the card is
+  stacked, the picture above and the text below.
 - **On a tablet** ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)): the same views, by touch. A long press on a row of Library
   starts multi-select or opens its menu, as on a phone; every control takes a finger, at least
   44 × 44 px; the help of a control shows while it is held down (1.13). The screen stays on while
