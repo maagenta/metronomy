@@ -1,6 +1,6 @@
 # ADR-0040 — The web app: Lit and TypeScript for the screens, tickwave in WebAssembly in an AudioWorklet
 
-- **Status:** Accepted; not implemented (`web-test/` proves the engine part); item 9 amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): tablets too; item 5 amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): the page asks `tickwave_sync` where the music is
+- **Status:** Accepted; not implemented (`web-test/` proves the engine part); item 9 amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): tablets too; item 5 amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): the page asks `tickwave_sync` where the music is; item 4 and the first consequence amended by [ADR-0057](0057-web-worklet-takes-prepared-sound-with-what-tickwave-has.md): no new method in tickwave, and the worklet may prepare while stopped
 - **Date:** 2026-11-27
 - **Platform:** Web
 - **Settles:** open point 1 of [ADR-0039](0039-android-ios-and-web-on-one-engine.md), the
@@ -111,7 +111,8 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
 - tickwave needs one more method before the web is built: one that puts in use the bytes the
   Worker prepared without the `SoundSet`, since computing the fingerprint of ADR-0038 in the
   worklet would cost it the time of several blocks. The Worker checks the fingerprint; the worklet
-  checks only that the bytes are whole.
+  checks only that the bytes are whole. *Dropped by [ADR-0057](0057-web-worklet-takes-prepared-sound-with-what-tickwave-has.md): the worklet takes them with
+  `setSound(set, saved)`, only while stopped.*
 - The first visit downloads the app, tickwave, SQLite (about 1 MB, 400 KB compressed) and the
   built-in sounds; later visits and the installed app load them from the device.
 - Lit is the one library the screens depend on; it is about 5 KB.
