@@ -13,9 +13,9 @@ view does is defined in [UI-SPEC.md](../UI-SPEC.md), what each preference does i
 - **Type**: *Tab* (bottom bar), *Top tab*, *Screen* (opens on top, full screen), *Sheet* (modal
   bottom sheet), *Dialog*, *Menu*, *Snackbar*, *Overlay*, *Inline* (a message inside its view),
   *State* (the same view in another condition), *System* (drawn by Android, not mocked).
-- **File**: ✓ marks a file that exists, a view, a component or a subcomponent; any other name is a
-  proposal. In the tables a view's file is its mobile one; its web one has the same name.
-  *prop* means a state of the parent's file, reached by changing an attribute of one of its
+- **File**: ✓ marks a file that exists, a view, a component, a subcomponent or a rule; any other
+  name is a proposal. In the tables a view's file is its mobile one; its web one has the same
+  name. *prop* means a state of the parent's file, reached by changing an attribute of one of its
   components instead of drawing a new file.
 - **Platform marks**: in the tree of views, two marks before the file, **mobile first and web
   second**: ✓ drawn, · not drawn yet, — not on that platform. `✓ ✓ 1-Main.html` is drawn for
@@ -42,7 +42,8 @@ The views are drawn twice, once per kind of window, from one tree of views:
   "web".
 - [`responsive/`](responsive/): no views of its own: a page that shows the web views at every
   window size, and the rules of how they fill it ([its README](responsive/README.md)).
-- [`shared/`](shared/): what both draw with: the components, the subcomponents and the assets.
+- [`shared/`](shared/): what both draw with: the components, the subcomponents and the assets;
+  and the rules both use (§16).
 
 The same view has **the same ID and file name in both folders**: `mobile/1.4-Main-counters.html`
 and `web-tablet/1.4-Main-counters.html` are view 1.4, the Metronome tab with its counters, drawn for each
@@ -54,8 +55,8 @@ Components and subcomponents go where they are used:
 - In `shared/components/` (and `shared/components/subcomponents/`) while both platforms draw
   them. Every shared component is used by at least one view of each platform.
 - In `mobile/components/` when only the mobile views draw them: the bottom bar (0.1.1), the
-  display area (0.2.7), the short screen's steps (0.2.8) and the bottom sheet (0.7.1), in whose places the web has its top nav
-  (0.9.1), its stage (0.9.3) and its window (0.9.2).
+  display area (0.2.7) and the bottom sheet (0.7.1), in whose places the web has its top nav
+  (0.9.1), its stage (laid out by 0.9.3) and its window (0.9.2).
 - In `web-tablet/components/` (and `web-tablet/components/subcomponents/`) when only the web views draw them:
   the top nav, the window and the close button (0.0.19).
 - In both, a file each with the same row and name, when the web draws it differently: the BPM
@@ -66,12 +67,13 @@ the same row and name, and the mobile one moves to `mobile/components/`, as the 
 platform stops using moves to the other platform's folder.
 
 Each platform's folder has its own `components/components.js`, the only script its views load:
-it loads the shared components first, then the platform's own.
+it loads the shared components first, then the platform's own. It loads the rules (§16) too.
 
 **Screen readers and the keyboard** (ADR-0053): the components say their names, states and values,
-and `shared/assets/reading.order.js`, loaded with them, puts the Metronome and Pattern tabs in its
-order. A view writes its elements as they are seen, so whoever copies one takes the order from the
-script. A mockup does not show what is announced while playing, nor the keys of the actions.
+and `shared/rules/reading.order.js` (a rule, §16), loaded with them, puts the Metronome and
+Pattern tabs in its order. A view writes its elements as they are seen, so whoever copies one
+takes the order from the script. A mockup does not show what is announced while playing, nor the
+keys of the actions.
 
 ## Naming
 
@@ -103,8 +105,9 @@ at 1440 × 900 and fills the browser window of a computer or a tablet (0.9.3,
 
 ## Map
 
-Three trees: the subcomponents, which the components are built from (§0.0); the components, which
-every view is built from (§0); and the views themselves.
+Four trees: the subcomponents, which the components are built from (§0.0); the components, which
+every view is built from (§0); the rules, which draw nothing and act on a whole view (§16); and
+the views themselves.
 
 ### Subcomponents
 
@@ -154,8 +157,7 @@ Components (Shared Pieces)
 │   ├── 0.2.4 Mini-grid ......................... ✓ 0.2.4-Mini.grid.js
 │   ├── 0.2.5 Rhythm grid ....................... ✓ 0.2.5-Rhythm.grid.js
 │   ├── 0.2.6 Now playing ....................... ✓ 0.2.6-Now.playing.js
-│   ├── 0.2.7 Display area ...................... ✓ 0.2.7-Display.area.js (mobile only)
-│   └── 0.2.8 Short screen ...................... ✓ 0.2.8-Short.screen.js (mobile only)
+│   └── 0.2.7 Display area ...................... ✓ 0.2.7-Display.area.js (mobile only)
 ├── 0.3  Tempo
 │   ├── 0.3.1 BPM readout ....................... ✓ 0.3.1-BPM.readout.js
 │   ├── 0.3.2 Tempo slider ...................... ✓ 0.3.2-Tempo.slider.js
@@ -210,8 +212,16 @@ Components (Shared Pieces)
 │   └── 0.8.7 Input row ......................... ✓ 0.8.7-Input.row.js
 └── 0.9  Web only, in web-tablet/components/
     ├── 0.9.1 Top nav ........................... ✓ 0.9.1-Top.nav.js
-    ├── 0.9.2 Window ............................ ✓ 0.9.2-Window.js
-    └── 0.9.3 Responsive ........................ ✓ 0.9.3-Responsive.js
+    └── 0.9.2 Window ............................ ✓ 0.9.2-Window.js
+```
+
+### Rules
+
+```
+Rules (draw nothing)
+├── 0.2.8 Short screen .......................... ✓ 0.2.8-Short.screen.js (mobile only)
+├── 0.9.3 Responsive ............................ ✓ 0.9.3-Responsive.js (web only)
+└── Reading order ............................... ✓ reading.order.js
 ```
 
 ### Views
@@ -339,9 +349,10 @@ reused wherever the tables below say, so it looks and behaves the same in every 
 reference file is named after its row, and the values to replicate are in its inline styles. How
 the reference files are built and loaded is in [the mockups' README](shared/assets/README.md).
 The file is in [`shared/components/`](shared/components/), but for the bottom bar (0.1.1), the
-display area (0.2.7), the short screen's steps (0.2.8) and the bottom sheet (0.7.1), in [`mobile/components/`](mobile/components/); the web's own (§0.9), in
-[`web-tablet/components/`](web-tablet/components/); and the BPM strip (0.3.5), which has one in each
-(*Platforms and folders*).
+display area (0.2.7) and the bottom sheet (0.7.1), in [`mobile/components/`](mobile/components/);
+the web's own (§0.9), in [`web-tablet/components/`](web-tablet/components/); and the BPM strip
+(0.3.5), which has one in each (*Platforms and folders*). What draws nothing is not a component
+but a rule (§16).
 
 What more than one component draws inside itself, such as the Play button or ⋮, is a
 subcomponent (§0.0). The words in backticks in the tables, such as `playing` or `collapsed`, are a
@@ -417,7 +428,6 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.2.5 | Rhythm grid | ✓ `0.2.5-Rhythm.grid.js` | 2.1, 2.1.2 | `MO-3` | The grid maximized: the A/B/C labels, beat numbers and separators, 39 px cells, and the `playhead`; beats and clicks 1 to 16, in one line that scrolls sideways. The pinned A, B and C take the colour of what is behind the grid (`--grid-surface`). Each cell is a switch, in a grid of three rows that is one stop of Tab, moved with the arrows; A, B and C are buttons (ADR-0053). |
 | 0.2.6 | Now playing | ✓ `0.2.6-Now.playing.js` | 4.5, 4.5.7; later 4.5.3 | `PR-4` | Live mode's current item, over the beat display: its place in the setlist (`position` / `count`), its `name`, large, and "74 bpm, 4 beats per bar", worded as the preset row words it (0.5.3). The longer the name, the smaller the type, from 32 down to 22 px, then it is cut with …; the line keeps its height, so the lights never move from item to item. |
 | 0.2.7 | Display area | ✓ `0.2.7-Display.area.js` (mobile only) | every phone file of the Metronome and Pattern tabs but the rhythm editor's (2.1), the controls hidden (1.5, 1.5.1) and full screen, and the sheets over them (3) | `VI-9`, `VI-1`, `MO-3` | The top of the tab, one height whatever it holds: the counters, the lights or the mini-grid and the animation, written inside it. It centres them between the full-screen button and the tempo, so the tempo and the controls never move; with counters, they take the button's line and the mini-grid is 136 px at most; the animation's line sits just above the tempo (ADR-0059). |
-| 0.2.8 | Short screen | ✓ `0.2.8-Short.screen.js` (mobile only) | 1.16, 1.16.1 | `NF-6`, `MO-2` | Nothing of its own: on a view smaller than 390 × 844 it takes the steps of ADR-0061, one at a time and only as far as 16 lights need, with the counters and the animation the view has: gaps, tempo numbers, icons, the whole screen down to 44 dp targets, and scrolling above the bottom bar. The display area keeps that height. The steps taken are `data-short` on the view's outer box. |
 
 ### 0.3 Tempo
 
@@ -506,7 +516,6 @@ of the bottom bar and of the bottom sheet, which only the mobile views draw (§1
 |---|---|---|---|---|---|
 | 0.9.1 | Top nav | ✓ `0.9.1-Top.nav.js` | every web file but Live mode (4.5) | `MO-1`, `PR-5` | The bar across the top of the web view: the app's name at the left, Metronome · Pattern · Library in the middle, the `active` one in blue and underlined, and Menu at the right, which opens the Menu window; `active="menu"` while it is open. The keys 1, 2 and 3 open the tabs. |
 | 0.9.2 | Window | ✓ `0.9.2-Window.js` | web 2.2, 3.1–3.3, 4.3–4.4.1, 4.5.6, 4.5.6.1, 5.1–5.4 | UI-SPEC §4.2, §9, §10 | What opens over a web view in place of a sheet or a screen: a card in the middle over a scrim, the `heading` at the top left, ← before it with `back`, an `action-text` button and the close button (0.0.19) at the top right. Esc and a click on the scrim close it. Its content is a column, as the mobile screen it replaces, and scrolls under the title. `width` and `height` set its size: the Menu keeps 640 × 804 for every screen under it. Dialogs (0.6.5) open over it. It holds the keyboard and the screen reader while open, and Esc closes it (ADR-0053). |
-| 0.9.3 | Responsive | ✓ `0.9.3-Responsive.js` | every web file | ADR-0040 item 9, ADR-0052 | Nothing it draws: the stylesheet and the script that make a web view fill the browser window. Wide (landscape, 1280 px or more), at least 1280 × 640, the bar in one row; upright (portrait, or narrower), at least 600 px wide, the bars in two rows. Below 720 px wide the logo loses its name and the bars regroup for a 7" tablet. The lights grow and shrink with the window; the mini-grid fills the space; the rhythm editor's grid is one line that scrolls sideways, its cells sized by the window (ADR-0058). Under 640 px high, as the zoom makes it, the Metronome and Pattern tabs keep the tabs and the bar, and the middle shrinks, then scrolls. The rules, and a table of every view at every size, are in [responsive/](responsive/). |
 
 ## 1. Metronome tab
 
@@ -873,3 +882,23 @@ How tickwave plays in the browser is settled by
 [ADR-0040](../../adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md). How a view fills
 the window is in [responsive/](responsive/), with the gaps still seen there. Still open: whether a
 wide window should use the space differently in Library and Live mode.
+
+## 16. Rules
+
+A rule draws nothing: no view writes a tag for it, and it acts on a whole view, on its layout or
+on its order. The app has to do the same, in its own code. What only makes a mockup work, such as
+the page in [responsive/](responsive/) or Live mode's script
+(`shared/assets/live.mode.js`), is not a rule.
+
+0.2.8 is in [`mobile/rules/`](mobile/rules/), 0.9.3 in
+[`web-tablet/rules/`](web-tablet/rules/) and the reading order in
+[`shared/rules/`](shared/rules/). 0.2.8 and 0.9.3 keep the numbers they had among the components,
+and the numbers are not used for anything else. A new rule has no number and goes in the `rules/`
+folder of its platform, or in `shared/rules/` when both use it; the `components.js` of that
+platform, or the shared one, loads it.
+
+| ID | Rule | File | Used in | Req | What it does |
+|---|---|---|---|---|---|
+| 0.2.8 | Short screen | ✓ `0.2.8-Short.screen.js` (mobile only) | 1.16, 1.16.1 | `NF-6`, `MO-2` | On a view smaller than 390 × 844 it takes the steps of ADR-0061, one at a time and only as far as 16 lights need, with the counters and the animation the view has: gaps, tempo numbers, icons, the whole screen down to 44 dp targets, and scrolling above the bottom bar. The display area keeps that height. The steps taken are `data-short` on the view's outer box. |
+| 0.9.3 | Responsive | ✓ `0.9.3-Responsive.js` | every web file | ADR-0040 item 9, ADR-0052 | The stylesheet and the script that make a web view fill the browser window. Wide (landscape, 1280 px or more), at least 1280 × 640, the bar in one row; upright (portrait, or narrower), at least 600 px wide, the bars in two rows. Below 720 px wide the logo loses its name and the bars regroup for a 7" tablet. The lights grow and shrink with the window; the mini-grid fills the space; the rhythm editor's grid is one line that scrolls sideways, its cells sized by the window (ADR-0058). Under 640 px high, as the zoom makes it, the Metronome and Pattern tabs keep the tabs and the bar, and the middle shrinks, then scrolls. The rules, and a table of every view at every size, are in [responsive/](responsive/). |
+| — | Reading order | ✓ `reading.order.js` | the Metronome and Pattern tabs of both platforms | ADR-0053, `NF-6` | The order in which a screen reader and Tab go through the tab: the lights or the mini-grid, the tempo, the metre, the transport, the actions, then the view's options (hide the controls, full screen). The three tabs of the app are read where they are seen: first on the web, last on the phone. Each element stays where it is seen. |

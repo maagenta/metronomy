@@ -4,9 +4,9 @@ How the web views fill a browser window of any size, and a page that shows them 
 
 Open [`index.html`](index.html) from disk. It has one table per tab (Metronome, Pattern, Windows,
 Library). Each row is a view and each column is a window size. Each cell is the view itself, from
-[`../web-tablet/`](../web-tablet/), in a frame of that size, scaled down. A change to a view or to a component
-shows here as soon as the page is reloaded; nothing is copied. A click on a cell opens the view at
-full size, and *Fit to screen* scales it down when it is larger than the screen. The address keeps
+[`../web-tablet/`](../web-tablet/), in a frame of that size, scaled down. A change to a view, a
+component or a rule shows here as soon as the page is reloaded; nothing is copied. A click on a
+cell opens the view at full size, and *Fit to screen* scales it down when it is larger than the screen. The address keeps
 what is chosen: `index.html#pattern/tablet/20` is the Pattern table, tablet sizes only, at 20 %.
 
 - [`sizes.js`](sizes.js): the window sizes, one line each: 8 of computers, one of them a laptop at 200 % zoom, and 10 of tablets, each
@@ -23,9 +23,10 @@ the layout gets its line in `views.js`.
 
 ## The rules
 
-The CSS and the script that apply them are one component, 0.9.3 Responsive
-([`../web-tablet/components/0.9.3-Responsive.js`](../web-tablet/components/0.9.3-Responsive.js)), which every web
-view loads with the others. The view's outer box, `#bmiyk`, is the size of the window.
+The CSS and the script that apply them are one rule, 0.9.3 Responsive
+([`../web-tablet/rules/0.9.3-Responsive.js`](../web-tablet/rules/0.9.3-Responsive.js);
+[views.md](../views.md) §16), which every web view loads with its components. The view's outer
+box, `#bmiyk`, is the size of the window.
 
 | | Wide | Upright |
 |---|---|---|

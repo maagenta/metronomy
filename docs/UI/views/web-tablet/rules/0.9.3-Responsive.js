@@ -1,6 +1,7 @@
-// 0.9.3 Responsive: what makes a web view fill the browser window, whatever its size. It draws
-// nothing: it adds a stylesheet and a script to every web view, which loads it with the other
-// components (components.js). The rules, and the table that shows them, are in ../../responsive/.
+// 0.9.3 Responsive, a rule (views.md §16): what makes a web view fill the browser window, whatever
+// its size. It draws nothing: it adds a stylesheet and a script to every web view, which loads it
+// with its components (../components/components.js). How it lays them out, and the table that shows
+// it, are in ../../responsive/.
 //
 // - The view (#bmiyk) fills the window. A window is "wide" when it is landscape and at least
 //   1280 px wide; then the view is at least 1280 × 640. Otherwise it is "upright" (portrait, or

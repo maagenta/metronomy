@@ -146,7 +146,7 @@ on, off by default, so that a keyboard keeps moving the focus.
   own change. The list of keys (item 9) is drawn: views 5.1.6, with `#off`. *Done on 2026-12-05:
   each of them is in its component, with the tempo's adjustable controls, and the reading order of
   both platforms, the phone's too, is put by one script,
-  `UI/views/shared/assets/reading.order.js`, loaded by every view, which moves what a view writes
+  `UI/views/shared/rules/reading.order.js`, loaded by every view, which moves what a view writes
   as it is seen. A mockup does not show what is announced while playing (item 11) nor the keys of
   the actions (item 8). Not tried with TalkBack or VoiceOver.*
 - `en.json` grows with the screen reader's words as the screens are built, as ADR-0050 says.

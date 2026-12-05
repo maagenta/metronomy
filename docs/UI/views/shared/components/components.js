@@ -1,16 +1,18 @@
-// Loads every shared component: the ones both the mobile and the web views draw. A view does not
-// load this file itself but its platform's loader, which loads this one first and then its own
-// components: mobile/components/components.js or web-tablet/components/components.js.
+// Loads every shared component, the ones both the mobile and the web views draw, and the rules both
+// use (../rules/, views.md §16). A view does not load this file itself but its platform's loader,
+// which loads this one first and then its own files: mobile/components/components.js or
+// web-tablet/components/components.js.
 // document.write() adds one <script src> per file right after this one, so every
 // component is defined before the browser reads the body. That works when the
 // page is opened straight from disk (file://): no fetch() and no ES modules.
 // Each component imports the subcomponents itself (subcomponents/subcomponents.js,
-// views.md §0.0), so this list has only the components.
-// A new shared component gets its line here, in the order of the map in views.md.
+// views.md §0.0), so this list has only the components and the shared rules.
+// A new shared component or rule gets its line here, a component in the order of the map in
+// views.md.
 (() => {
   const files = [
-    // Not a component: the order a screen reader and Tab follow (ADR-0053).
-    "../assets/reading.order.js",
+    // A rule, not a component: the order a screen reader and Tab follow (ADR-0053).
+    "../rules/reading.order.js",
     "0.1.2-Top.tabs.js",
     "0.1.3-Screen.header.js",
     "0.1.4-Selection.bar.js",

@@ -54,9 +54,14 @@ In [`components/`](components/), numbered in views.md §0.3, §0.9 and §0.0:
   mobile one, which is not, is in `../mobile/components/`.
 - `0.9.1-Top.nav.js`: the top nav.
 - `0.9.2-Window.js`: the window, with its title, ← back, an action and ×.
-- `0.9.3-Responsive.js`: no drawing: what makes a view fill the window, the bars in two rows when
-  it is upright, and the beat display and the rhythm editor's grid fit to the space.
 - `subcomponents/0.0.19-Close.button.js`: the × of the window.
+
+## Rules of the web only
+
+In [`rules/`](rules/), listed in views.md §16:
+
+- `0.9.3-Responsive.js`: draws nothing: what makes a view fill the window, the bars in two rows
+  when it is upright, and the beat display and the rhythm editor's grid fit to the space.
 
 ## Still to decide, in the web app's ADR
 

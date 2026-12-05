@@ -1,6 +1,6 @@
-// 0.2.8 Short screen: nothing to write in a view. It draws nothing of its own: on a Metronome or
-// Pattern view smaller than the mockups' 390 × 844, it makes it fit as the app does (ADR-0061), one
-// step at a time and only as far as needed:
+// 0.2.8 Short screen, a rule (views.md §16): nothing to write in a view. It draws nothing of its
+// own: on a Metronome or Pattern view smaller than the mockups' 390 × 844, it makes it fit as the
+// app does (ADR-0061), one step at a time and only as far as needed:
 //   spaces   the gaps between the pieces;
 //   numbers  the tempo's numbers, 64 to 48, those beside it 40 to 26, and the counters';
 //   icons    the icons of the transport, the actions and the bottom bar; the buttons 48 high, Play
@@ -13,7 +13,7 @@
 // A view that fits keeps its sizes. The steps taken are on the view's outer box, as data-short. The
 // view says its size in the style of that box; it holds a display area (0.2.7).
 
-// Imports the subcomponents (views.md §0.0), as every component does, used or not.
+// Imports the subcomponents (views.md §0.0), as the components do, used or not.
 window.mt || document.write(`<script src="${new URL("../../shared/components/subcomponents/subcomponents.js", document.currentScript.src).href}"><\/script>`);
 
 (() => {

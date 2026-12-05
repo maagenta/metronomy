@@ -31,15 +31,17 @@ changed.
   draws (views.md, Platforms and folders), and each platform's `components.js`, the only script
   its pages need: it loads the shared components, then its own. The web's own subcomponents are
   in `../../web-tablet/components/subcomponents/`.
+- `../rules/`, `../../mobile/rules/` and `../../web-tablet/rules/` — the rules (views.md §16):
+  scripts that draw nothing and act on a whole view. A page writes no tag for them; its loader
+  brings them in with the components. `../rules/reading.order.js`, in every view, puts what a screen
+  reader and Tab meet on the Metronome and Pattern tabs in the order of ADR-0053, leaving each
+  thing where it is seen. A view's file keeps the order it is seen in: a change in the layout of
+  those tabs is made in this script too.
 - `assets/*.ttf`, `assets/*.otf` — the font files. Subcomponents 0.0.9 and 0.0.10 declare them;
   a page only names Rubik, with `font-family: 'Rubik'` on its outer box.
 - `assets/live.mode.js` — mock only: makes the Live mode pages (views.md 4.5 and its states)
   work, through a sample setlist. Those pages draw their view with the reference values and
   include it last in the body; with `data-play` on its tag, the page starts playing as it opens.
-- `assets/reading.order.js` — the shared loader loads it into every view: it puts what a screen
-  reader and Tab meet on the Metronome and Pattern tabs in the order of ADR-0053, leaving each
-  thing where it is seen. A view's file keeps the order it is seen in: a change in the layout of
-  those tabs is made in this script too.
 - `assets/support.js`, `assets/vendor/` — the runtime of the design tool the pages were exported
   from. No page uses it any more.
 
@@ -50,8 +52,9 @@ with plain `<script src>` tags, so no server is needed.
 
 ## Components
 
-A page loads every component with one script in its `<head>`, its platform's loader, then places
-the tags and sets each one with the attributes that the comment at the top of its file lists:
+A page loads every component, and its rules, with one script in its `<head>`, its platform's
+loader, then places the tags and sets each one with the attributes that the comment at the top of
+its file lists:
 
 ```html
 <script src="components/components.js"></script>
