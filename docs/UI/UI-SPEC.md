@@ -110,14 +110,17 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   area above the tempo, and the tempo and the controls are at the same place whatever it holds, in
   both tabs. Without counters, what it holds is centred between the drawing of the full-screen
   button and the tempo's numbers; with counters, they take the button's line and the rest is centred
-  between them and the numbers, the mini-grid 136 px high at most. On a shorter phone the area
-  shrinks first: the mini-grid's rows get lower; the lights keep their size and their rows come
+  between them and the numbers, the mini-grid 136 px high at most. With the animation, its line
+  sits just above the numbers, and the lights are centred in what is left over it. On a shorter
+  phone the area shrinks first: the mini-grid's rows get lower; the lights keep their size and their rows come
   closer ([ADR-0059](../adr/0059-phone-beat-display-centred-controls-do-not-move.md)). The web's
   tabs have their own stage and bar.
 - **Short screen** (phone). Where the Metronome or Pattern tab still does not fit, it shrinks in
   steps, only as far as needed: the gaps; the tempo's numbers; the icons, with 48 high buttons;
   the whole screen, until a 48 target is 44; and then what is above the bottom bar scrolls. A screen
-  where it fits keeps every size. No landscape layout
+  where it fits keeps every size. The step is the one 16 beat lights need on that screen, with the
+  counters and the animation when they are on, and the display area keeps that height: nothing moves
+  with the beats per bar, the pattern, the tab or playing. No landscape layout
   ([ADR-0061](../adr/0061-short-phone-screens-shrink-in-steps-down-to-44.md)).
 - **Snackbar.** It keeps the same room inside with one line of text or two, and never has more:
   when a name the user wrote, as a preset's, does not fit, the name is cut with … and what happened
@@ -141,7 +144,10 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
     screen's usual side margins; a single light is centred. From 8 beats the row becomes
     **compact**: it spans the full width, with 3 px side margins, so 8 lights get 48 dp each. From
     9 to 16 beats the lights wrap onto a second row on the same 8 columns, 24 px below the first,
-    so the first row always holds beats 1 to 8. The lights never scroll.
+    so the first row always holds beats 1 to 8. The lights never scroll. On a screen narrower than
+    390 dp the 8 columns stay, so side to side they are closer: 46 at 375, 44 at 360, 39 at 320.
+    Their rows stay 48 apart, 44 on a short screen that is reduced (§8,
+    [ADR-0061](../adr/0061-short-phone-screens-shrink-in-steps-down-to-44.md)).
   - **Current beat.** While playing, the light of the current beat grows and gets a white ring
     outside its own: +20 % and a 3 px ring with up to 7 beats; in a compact row +15 % and a 2 px
     ring, so it neither overlaps the next light or row nor is cut off at the screen edge. With
@@ -715,7 +721,8 @@ lights ([ADR-0056](../adr/0056-accented-and-normal-lights-differ-by-colour-alone
 
 ### Accessibility
 - Minimum touch target 48 dp — including beat lights from 8 beats per bar, which is why the
-  row turns compact and then wraps rather than shrinking below that (§2.2). On iOS 48 pt, not
+  row turns compact and then wraps rather than shrinking below that (§2.2; a screen narrower than
+  390 dp is the exception). On iOS 48 pt, not
   Apple's 44: the iPhone uses the same views. On a phone screen too short for the main tabs,
   targets go down to 44 dp or pt
   ([ADR-0061](../adr/0061-short-phone-screens-shrink-in-steps-down-to-44.md)).

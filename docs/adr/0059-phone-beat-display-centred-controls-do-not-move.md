@@ -6,7 +6,8 @@
 - **Amends:** [ADR-0058](0058-long-bar-editor-one-line-mini-grid-blocks.md): the mini-grid is 136 px
   high at most with the counters, and the point it left open about the full-screen button is settled
 - **Amended:** 2026-12-05, item 5: on a screen too short the controls shrink too, in steps, down to
-  44 dp targets ([ADR-0061](0061-short-phone-screens-shrink-in-steps-down-to-44.md))
+  44 dp targets ([ADR-0061](0061-short-phone-screens-shrink-in-steps-down-to-44.md)); and
+  items 3 and 4: the animation's line sits just above the numbers
 
 ## Context
 
@@ -32,6 +33,9 @@ does not have either problem.
    tempo's numbers: the same room above as below, as the eye sees it, not as their boxes measure.
 4. **With counters, they take the button's line**, and the rest is centred between them and the
    numbers. The mini-grid is then **136 px high at most**; 150 px without.
+
+   *Since 2026-12-05, with the animation its line sits just above the numbers, and the lights are
+   centred in what is left over it: with one row of lights the line was far from the tempo.*
 5. **On a shorter phone**, or with a larger display size:
    - the controls keep their size, and their place at the foot;
    - the display area is what shrinks;
@@ -71,5 +75,6 @@ does not have either problem.
 |---|---|
 | The whole column centred, as before | The tempo moves with the display, and a tall grid reaches the button |
 | Only the mini-grid moved down | The tempo would still move between the tabs and with the bar |
+| The lights and the animation's line moved down together (2026-12-05) | A wide empty band over the lights, most on a short screen |
 | Centred between the button's touch target and the numbers | The display looks nearer the numbers than the button |
 | Centred from the top margin of the screen | The room seen above and below differs |

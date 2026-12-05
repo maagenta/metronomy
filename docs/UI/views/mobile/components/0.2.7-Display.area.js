@@ -6,6 +6,8 @@
 //     (45 px from the top) and the tempo's numbers: as much room above as below.
 //   - With counters, they take the button's line, and the rest is centred between them and the
 //     numbers. The mini-grid is then 136 px high at most, not 150 (--grid-max, read by 0.2.4).
+//   - With the animation, its line sits just above the numbers, and the lights are centred in what
+//     is left over it.
 // The rule sets the margins of what it holds and of the tempo readout after it, over their own: the
 // views give them none.
 // The mockups are 390 × 844, where the area is 221 px high.
@@ -20,13 +22,12 @@ window.mt || document.write(`<script src="${new URL("../../shared/components/sub
 mt-display-area{display:flex;flex-direction:column;justify-content:center;height:221px;flex-shrink:0;box-sizing:border-box;padding-top:49.5px}
 mt-display-area > mt-beat-lights > *{margin:0 !important}
 mt-display-area > mt-mini-grid > *{margin:0 auto !important}
-mt-display-area > mt-animation-track > *{margin:20px 32px 0 !important}
+mt-display-area > mt-animation-track > *{margin:0 32px 6px !important}
+mt-display-area:has(> mt-animation-track) > mt-beat-lights > *{margin:auto 0 !important}
 mt-display-area:has(> mt-counters-row){justify-content:flex-start;padding-top:12px;--grid-max:136}
 mt-display-area > mt-counters-row > *{margin:0 32px !important}
 mt-display-area:has(> mt-counters-row) > mt-beat-lights > *{margin:auto 0 !important}
 mt-display-area:has(> mt-counters-row) > mt-mini-grid > *{margin:auto !important}
-mt-display-area:has(> mt-counters-row):has(> mt-animation-track) > mt-beat-lights > *{margin:auto 0 0 !important}
-mt-display-area:has(> mt-counters-row) > mt-animation-track > *{margin:12px 32px auto !important}
 mt-display-area + mt-bpm-readout > *{margin-top:0 !important}
 `;
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-display-area">${css}</style>`);
