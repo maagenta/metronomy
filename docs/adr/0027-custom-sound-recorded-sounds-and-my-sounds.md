@@ -108,7 +108,7 @@ is. Most percussion has no clear note at all.
   row in `ASSETS.md` with source, licence and author before release (`DI-5`, a release blocker),
   and none may come from another app (`DI-6`). ADR-0013 §4's "no third-party audio at all" holds
   only if they are self-made or CC0. **Their origin is not recorded yet.** *Recorded since
-  2026-12-05, in [`ASSETS.md`](../../ASSETS.md) ([ADR-0060](0060-drum-kit-from-fluid-r3-mit.md)).*
+  2026-12-05, beside the files, with no `ASSETS.md` ([ADR-0060](0060-drum-kit-from-fluid-r3-mit.md)).*
 - The sounds the user adds are not bundled, so `DI-5` does not apply to them.
 - With the default pitches, the accent plays its sound 7.6 times faster than recorded (about three
   octaves up), the beat 3.8 times and the subdivision 2.9 times. The defaults were chosen for the

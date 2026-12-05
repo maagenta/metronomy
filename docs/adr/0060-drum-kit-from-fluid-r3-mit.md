@@ -4,7 +4,8 @@
 - **Date:** 2026-12-05
 - **Platform:** Common
 - **Amends:** [ADR-0013](0013-open-source-and-licensing.md) §4: a bundled sound may also be under a
-  permissive licence compatible with Apache-2.0, as MIT is, besides self-made or CC0
+  permissive licence compatible with Apache-2.0, as MIT is, besides self-made or CC0, and its
+  origin is written beside it, not in an `ASSETS.md`
 - **Settles:** open point 2 of [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), the
   origin of the built-in sounds
 
@@ -31,7 +32,9 @@ Drum kit's sounds.
 3. **The GPL-2 renders and their licence are removed.** The MIT notice is in
    `tickwave/sounds/drums/LICENSE-MIT.txt`, the origin in `CREDITS.txt` beside it.
 4. **The apps show the MIT notice** among their open-source licences (view 5.4).
-5. **Every bundled sound and font has its row in [`ASSETS.md`](../../ASSETS.md)** (`DI-5`).
+5. **The origin of a bundled sound or image is written beside it** (`DI-5`), with its licence and
+   author: for the sounds, in `tickwave/sounds/README.md` and `drums/CREDITS.txt`. There is no
+   `ASSETS.md`.
 
 ## Consequences
 
@@ -43,8 +46,8 @@ Drum kit's sounds.
   one.
 - The files removed, these and the ones of unknown origin before them, stay in tickwave's git
   history. Whether to rewrite it before the repository is public is left open.
-- Documents changed with this ADR: ASSETS.md (new), ADR-0013, ADR-0027, ADR-0046, ADR-0047, the ADR
-  index, REQUIREMENTS (*Sound assets*), UI-SPEC (About), views.md 5.4 and
+- Documents changed with this ADR: ADR-0013, ADR-0027, ADR-0046, ADR-0047, the ADR index,
+  REQUIREMENTS (`DI-5`, *Sound assets*), DATA-FORMAT §1, UI-SPEC (About), views.md 5.4 and
   `tickwave/sounds/README.md`.
 
 ## Alternatives considered
@@ -54,4 +57,5 @@ Drum kit's sounds.
 | Keep the GPL-2 renders, as an exception to ADR-0013 | The doubt with Apple's store stays, and the rule needs an exception |
 | Ask TimGM6mb's authors for another licence | It depends on their answer |
 | Collections under CC0 | None found that clearly covers both the acoustic kits and the 808 sounds |
+| One `ASSETS.md` for every asset | It repeats what is written beside the files; the owner chose not to keep it |
 | The samples at their own pitch | The pitch of every sound starts from C4 ([ADR-0030](0030-pitch-keeps-length-signalsmith-stretch.md)) |
