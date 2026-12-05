@@ -728,9 +728,10 @@ Drawn with the editors (4.3 to 4.4.1): the dialog (0.6.5) and the text field (0.
 
 Drawn with My sets (5.2.1): the row menu (0.5.9), which 4.1.1 and 4.2.1 can use.
 
-Not drawn yet, and needed by most of the views above:
-tooltip (0.6.1), stepper. Drawn with Import and Export (5.1.1 to 5.1.5): the progress bar (0.6.6) and the inline error (0.6.3, in its view); the checkbox row is the check row (0.7.5). Each becomes a component in §0 when it is drawn, or a subcomponent
-(§0.0) if only components draw it.
+Drawn with Import and Export (5.1.1 to 5.1.5): the progress bar (0.6.6) and the inline error (0.6.3, in its view); the
+checkbox row is the check row (0.7.5).
+
+A new block becomes a component in §0 when it is drawn, or a subcomponent (§0.0) if only components draw it.
 
 ## 11. Where the mockups and the docs disagree
 
