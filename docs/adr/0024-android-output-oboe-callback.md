@@ -128,6 +128,7 @@ oboe::DataCallbackResult OboeSink::onAudioReady(oboe::AudioStream*, void* data, 
   duty it did not have: open a new stream, at the run's rate (item 7).
 - A new dependency: Oboe, Apache-2.0, which fits the licences of
   [ADR-0013](0013-open-source-and-licensing.md) (Apache-2.0 for tickwave, GPL-3.0 for the app).
+  *Since 2026-11-26 the whole repository is Apache-2.0 (ADR-0013 §1).*
 - Documents changed with this ADR: ENGINE §1 (R2), §2 (layout and `AudioSink`), §3 (the audio
   thread), §5 (the render callback), §6 (the Oboe output), §7 (the timestamp) and §10 (the stream's
   lifecycle); REQUIREMENTS `EN-2`, `EN-3` and `NF-5`; TESTING §3 and §4; PREFERENCES *Audio buffer*,

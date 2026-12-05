@@ -51,7 +51,8 @@ takes time, so it can only happen while loading, never on the audio thread (ENGI
 
 3. **The decoder is stb_vorbis**, copied into `tickwave/third_party/stb_vorbis/` and pinned:
    v1.24, commit `9600522`, with its SHA-256 in that folder's README. It is one C file under MIT or
-   public domain, which fits Apache-2.0 for tickwave and GPL-3.0 for the app (ADR-0013). The file is
+   public domain, which fits Apache-2.0 for tickwave and GPL-3.0 for the app (ADR-0013).
+   *Since 2026-11-26 the whole repository is Apache-2.0 (ADR-0013 §1).* The file is
    not edited. It is built as its own target, with only what is needed: input from memory, float
    output, whole files.
 

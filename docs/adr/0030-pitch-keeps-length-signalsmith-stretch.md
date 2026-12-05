@@ -55,7 +55,8 @@ Rubber Band is GPL, or paid: tickwave or the app would have to be GPL. Signalsmi
    includes them.
 
 3. **It goes in the core.** `setSound()` needs it, and its MIT licence fits Apache-2.0 and either
-   licence ADR-0013 §1 leaves open for the app, so nothing has to be kept apart. The core now has
+   licence ADR-0013 §1 leaves open for the app, so nothing has to be kept apart.
+   *Settled since: Apache-2.0 for the whole repository, on 2026-11-26.* The core now has
    one dependency, header-only and copied. Decoding stays in the optional `tickwave_ogg`
    (ADR-0026 item 4).
 
