@@ -1,7 +1,8 @@
 # ADR-0027 — Custom sound plays a recorded sound per role, treated as C4, and the user can add their own
 
 - **Status:** Accepted; open point 1 settled by [ADR-0028](0028-sound-reaches-tickwave-decoded.md),
-  open point 2 listed below
+  open point 2 by
+  [ADR-0060](0060-drum-kit-from-fluid-r3-mit.md)
 - **Date:** 2026-11-13
 - **Platform:** Common, Android
 - **Supersedes:** the synthesised tone of Custom sound in [PREFERENCES](../PREFERENCES.md#custom-sound)
@@ -106,7 +107,8 @@ is. Most percussion has no clear note at all.
 - The built-in sounds are third-party audio unless they were made by the project. Each needs its
   row in `ASSETS.md` with source, licence and author before release (`DI-5`, a release blocker),
   and none may come from another app (`DI-6`). ADR-0013 §4's "no third-party audio at all" holds
-  only if they are self-made or CC0. **Their origin is not recorded yet.**
+  only if they are self-made or CC0. **Their origin is not recorded yet.** *Recorded since
+  2026-12-05, in [`ASSETS.md`](../../ASSETS.md) ([ADR-0060](0060-drum-kit-from-fluid-r3-mit.md)).*
 - The sounds the user adds are not bundled, so `DI-5` does not apply to them.
 - With the default pitches, the accent plays its sound 7.6 times faster than recorded (about three
   octaves up), the beat 3.8 times and the subdivision 2.9 times. The defaults were chosen for the
@@ -133,7 +135,8 @@ is. Most percussion has no clear note at all.
    length, or a sound already converted — and who does the conversion, the mix-down of a stereo
    file and the cut with its fade.~~ Settled by [ADR-0028](0028-sound-reaches-tickwave-decoded.md):
    the app gives the decoded sound with its pitch and length, and tickwave does the rest.
-2. **The origin of the built-in sounds**, for `ASSETS.md` (`DI-5`, `DI-6`).
+2. ~~**The origin of the built-in sounds**, for `ASSETS.md` (`DI-5`, `DI-6`).~~ Settled by
+   [ADR-0060](0060-drum-kit-from-fluid-r3-mit.md).
 
 ## Alternatives considered
 

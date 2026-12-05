@@ -115,7 +115,7 @@ too. `web-test/bridge.cpp` is the first draft of these functions.
   table), the ADR index, notes in ADR-0040 and ADR-0041, and `.gitignore`.
 - Since item 5, tickwave's repository carries the Drum kit, whose origin is still to be recorded
   (ADR-0013, ADR-0047): it has to be settled before tickwave is published, not only before the
-  apps are.
+  apps are. *Settled on 2026-12-05 by [ADR-0060](0060-drum-kit-from-fluid-r3-mit.md).*
 
 ## Open points
 

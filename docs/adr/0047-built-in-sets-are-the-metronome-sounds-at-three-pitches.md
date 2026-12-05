@@ -38,7 +38,8 @@ sound at three pitches, which tickwave already does for Custom sound (ADR-0030).
 1. **The four recordings are removed** from the Metronome group. The group keeps its five
    self-made sounds, numbered 000 to 004: Knock, which goes first, Woodblock, Marimba, Beep and
    Ping. The Drum kit stays as it is, as the owner chose; its origin is still to be recorded
-   before release (ADR-0013).
+   before release (ADR-0013). *Replaced and recorded
+   on 2026-12-05 by [ADR-0060](0060-drum-kit-from-fluid-r3-mit.md).*
 
 2. **One built-in set per Metronome sound**, in the group's order: Knock, Woodblock, Marimba, Beep
    and Ping, with the ids `knock`, `woodblock`, `marimba`, `beep` and `ping`. **Knock is the

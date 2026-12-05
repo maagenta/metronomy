@@ -68,6 +68,7 @@ is listed once: the common ones, also those with a part for one platform, under 
 | [0056](0056-accented-and-normal-lights-differ-by-colour-alone.md) | Accented and normal beat lights differ by colour alone, every light a filled circle; muted keeps its icon. An exception to `NF-6` and, on the web, to WCAG 1.4.1 | Accepted |
 | [0058](0058-long-bar-editor-one-line-mini-grid-blocks.md) | The rhythm editor is one line that scrolls sideways, its cells sized by the window and not by the bar; the mini-grid goes in blocks of up to 32 columns, cut between beats, with lower rows when there is no room | Accepted; not implemented |
 | [0059](0059-phone-beat-display-centred-controls-do-not-move.md) | On a phone, the counters, the lights or the mini-grid are centred between the full-screen button and the tempo, which, with the controls, is at the same place in every state; with the counters the mini-grid is 136 px at most; on a shorter phone the display shrinks. Amends 0058 | Accepted; not implemented |
+| [0060](0060-drum-kit-from-fluid-r3-mit.md) | The Drum kit is samples of Fluid (R3), under the MIT licence, moved to C4 as before; the GPL-2 renders are removed; the apps show the licence, and every bundled sound and font has its row in `ASSETS.md`. Amends 0013 | Accepted; not implemented |
 
 ## Android
 

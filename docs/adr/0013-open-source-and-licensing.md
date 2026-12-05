@@ -3,6 +3,9 @@
 - **Status:** Accepted; the licence, Apache-2.0, confirmed on 2026-11-26
 - **Date:** 2026-10-13
 - **Platform:** Common
+- **Amended:** 2026-12-05, §4: a bundled sound may also be under a permissive licence compatible
+  with Apache-2.0, as MIT is, and the Drum kit's origin is recorded
+  ([ADR-0060](0060-drum-kit-from-fluid-r3-mit.md))
 - **Amended:** 2026-11-13 — the built-in sound sets ship as Ogg Vorbis, not WAV, decoded at load
   with stb_vorbis ([ADR-0026](0026-sound-sets-ogg-vorbis.md)). They are still rendered by our own
   script, so §4 holds unchanged; stb_vorbis is the dependency §3 asks to justify.
@@ -97,9 +100,12 @@ This is `DI-5` and it is the main thing standing between the project and a publi
   are self-made or CC0; their origin is still to be recorded.* *Since [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md), the
   built-in sets have no files of their own: each is one of the five Metronome sounds, made by
   `tickwave/sounds/generate.py`, so they stay self-made. The Metronome recordings of unknown origin
-  are removed; the Drum kit's origin is still to be recorded.*
+  are removed; the Drum kit's origin is still to be recorded.* *Since
+  [ADR-0060](0060-drum-kit-from-fluid-r3-mit.md), the Drum kit is samples of Fluid (R3), under MIT,
+  and every bundled sound has its row in [`ASSETS.md`](../../ASSETS.md).*
 - Anything that does get bundled is self-recorded or CC0, with a row in `ASSETS.md`. "Free to
-  download" is not a licence.
+  download" is not a licence. *Amended by [ADR-0060](0060-drum-kit-from-fluid-r3-mit.md): or a
+  sound under a permissive licence compatible with Apache-2.0, as MIT is.*
 
 ### 5. Repository hygiene
 

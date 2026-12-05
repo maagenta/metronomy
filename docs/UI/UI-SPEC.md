@@ -843,7 +843,8 @@ its control and its edge cases are defined there; names, types and defaults in
   alone changes nothing audible (`ME-6`). Then a tip for long-press help, the user guide (in the
   browser) and a row that replays the onboarding ([views.md](views/views.md) 5.3).
 - **About**: the icon, name and version; Send feedback, which opens the email app; the privacy
-  policy and the source code, in the browser; and the open-source licences (5.4).
+  policy and the source code, in the browser; and the open-source licences (5.4), the Drum kit's
+  sounds among them ([ADR-0060](../adr/0060-drum-kit-from-fluid-r3-mit.md)).
 - **Onboarding** (`SE-4`): a first-run flow that introduces the two modes, the polyrhythm
   generator and the main controls. Four pages, each a still picture made of the app's own parts,
   a title and two or three sentences: the Metronome tab, the Pattern tab, polyrhythms, and
