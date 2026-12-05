@@ -39,7 +39,7 @@ button{font-family:inherit;cursor:pointer}
   if (hash === "#deleted") {
     document.getElementById("dudlg").remove();
     document.getElementById("dufnk").remove();
-    document.getElementById("bmiyk").insertAdjacentHTML("beforeend", `<mt-snackbar style="left: 50%; right: auto; width: 480px; margin-left: -240px; bottom: 32px" message="Funk groove deleted" action="Undo"></mt-snackbar>`);
+    document.getElementById("bmiyk").insertAdjacentHTML("beforeend", `<mt-snackbar style="left: 50%; right: auto; width: 480px; margin-left: -240px; bottom: 32px" message="{name} deleted" name="Funk groove" action="Undo"></mt-snackbar>`);
   }
   if (hash === "#several") {
     document.querySelector("mt-top-tabs").outerHTML = `<mt-selection-bar count="2" style="position: relative; width: 100%; flex-shrink: 0; border-radius: 12px"></mt-selection-bar>`;

@@ -274,7 +274,7 @@ button{font-family:inherit;cursor:pointer}
     if (field) open(field.dataset.role);
   });
   addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-  if (location.hash === "#saved") screen.insertAdjacentHTML("beforeend", `<mt-snackbar message="Saved in My sets as Set 1" style="left: 50%; right: auto; width: 480px; margin-left: -240px; bottom: 32px"></mt-snackbar>`);
+  if (location.hash === "#saved") screen.insertAdjacentHTML("beforeend", `<mt-snackbar message="Saved in My sets as {name}" name="Set 1" style="left: 50%; right: auto; width: 480px; margin-left: -240px; bottom: 32px"></mt-snackbar>`);
   const start = location.hash.slice(1);
   if (roles.some(r => r.key === start)) open(start);
 })();

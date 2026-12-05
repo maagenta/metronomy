@@ -45,7 +45,12 @@ does not have either problem.
 - On the mockups' 390 × 844 the area is 221 px high, and the tallest mini-grid starts where the
   button's touch target ends.
 - The snackbar, 92 px above the foot, now covers the action row (Save, Reset, Volume) while it
-  shows, in every state; before, only when the display was tall. Left open.
+  shows, in every state; before, only when the display was tall. Left open. *Settled on
+  2026-12-05: the snackbar is centred on the bottom bar, over its tabs, on every screen that has
+  one, and the tabs cannot be tapped while it shows. So that it never leaves the bar, and keeps
+  its room inside, it has two lines at most, 68 px: a name of up to 120 characters that does not
+  fit is cut with …, and what happened stays. With a sheet open, as after Restore mixer, it is
+  in the same place, over the foot of the sheet (not drawn).*
 - On a shorter phone, 16 lights with the counters and the animation may not fit even with their
   rows closer. What gives way then is left open, to be seen on a device.
 - The mockups draw no status bar: on a real phone there is less room than they show.

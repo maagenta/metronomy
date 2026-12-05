@@ -115,6 +115,11 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   their size and their rows come closer
   ([ADR-0059](../adr/0059-phone-beat-display-centred-controls-do-not-move.md)). The web's
   tabs have their own stage and bar.
+- **Snackbar.** It keeps the same room inside with one line of text or two, and never has more:
+  when a name the user wrote, as a preset's, does not fit, the name is cut with … and what happened
+  to it stays. On a phone's screen with the bottom bar it is centred on the bar, over the tabs, for
+  the few seconds it shows, so that it covers no control; the tabs cannot be tapped meanwhile.
+  Without a bar it is at the foot of the screen.
 - **Counters row** (`TM-8`, `TM-4`). Above the beat lights, or the mini-grid, and only when at
   least one of its items is on in Preferences: Time (the elapsed time), Bar and Beat, left to
   right ([PREFERENCES.md](../PREFERENCES.md#bar-and-beat-counters)). Whichever are on share the

@@ -37,7 +37,7 @@ button{font-family:inherit;cursor:pointer}
 // Mock only: #deleted, the row gone and the snackbar.
 if (location.hash === "#deleted") {
   document.getElementById("lbswp").remove();
-  document.getElementById("bmiyk").insertAdjacentHTML("beforeend", `<mt-snackbar message="Waltz practice deleted" action="Undo"></mt-snackbar>`);
+  document.getElementById("bmiyk").insertAdjacentHTML("beforeend", `<mt-snackbar message="{name} deleted" name="Waltz practice" action="Undo"></mt-snackbar>`);
 }
 </script>
 </body>

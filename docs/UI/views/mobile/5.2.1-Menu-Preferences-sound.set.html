@@ -53,7 +53,7 @@ button{font-family:inherit;cursor:pointer}
   if (hash === "#deleted") {
     mine.setAttribute("options", "Quiet practice, Custom");
     mine.setAttribute("more", "Quiet practice");
-    screen.insertAdjacentHTML("beforeend", `<mt-snackbar message="Rehearsal deleted" action="Undo" style="bottom: 16px"></mt-snackbar>`);
+    screen.insertAdjacentHTML("beforeend", `<mt-snackbar message="{name} deleted" name="Rehearsal" action="Undo" style="bottom: 16px"></mt-snackbar>`);
   }
   if (hash === "#menu") {
     const more = mine.querySelector('[aria-label="More options for Rehearsal"]');
