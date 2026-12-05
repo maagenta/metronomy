@@ -15,15 +15,19 @@ mt-tempo-marking{display:contents !important}
 
   const marks = [[20,'Larghissimo'],[40,'Grave'],[60,'Largo'],[66,'Larghetto'],[76,'Adagio'],[108,'Andante'],[120,'Moderato'],[156,'Allegro'],[176,'Vivace'],[200,'Presto'],[999,'Prestissimo']];
 
+  // The name of a tempo, also for the screen reader's words of what shows it.
+  mt.tempoMarking = bpm => (marks.find(m => bpm < m[0]) || marks[marks.length - 1])[1];
+
   customElements.define("mt-tempo-marking", class extends HTMLElement {
     static observedAttributes = ["bpm", "style"];
     connectedCallback() { this.render(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
       const bpm = Number(this.getAttribute("bpm") ?? 74);
-      const marking = (marks.find(m => bpm < m[0]) || marks[marks.length-1])[1];
+      const marking = mt.tempoMarking(bpm);
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
-      this.innerHTML = `<span id='mqyaa' style="display: block; text-align: right; padding: 0 16px; font-family: 'Lobster', cursive; -webkit-text-stroke: 0.6px #282725; font-size: 18px; margin-top: 0px; flex-shrink: 0${more}">${marking}</span>`;
+      // Not read on its own: it goes with the tempo (ADR-0053).
+      this.innerHTML = `<span id='mqyaa' aria-hidden="true" style="display: block; text-align: right; padding: 0 16px; font-family: 'Lobster', cursive; -webkit-text-stroke: 0.6px #282725; font-size: 18px; margin-top: 0px; flex-shrink: 0${more}">${marking}</span>`;
     }
   });
 })();

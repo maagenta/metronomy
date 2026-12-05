@@ -9,6 +9,8 @@
 // A new shared component gets its line here, in the order of the map in views.md.
 (() => {
   const files = [
+    // Not a component: the order a screen reader and Tab follow (ADR-0053).
+    "../assets/reading.order.js",
     "0.1.2-Top.tabs.js",
     "0.1.3-Screen.header.js",
     "0.1.4-Selection.bar.js",

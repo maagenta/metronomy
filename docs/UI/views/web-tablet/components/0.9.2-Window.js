@@ -18,6 +18,9 @@
 //   height           the card's height, any CSS length: the Menu keeps one size for all its screens.
 //                    Without it the card is as tall as its content, up to 48 px from the view's edges.
 //   style            added to the card's own style.
+// It holds the keyboard and the screen reader while it is open (ADR-0053): what is behind it is
+// inert, Tab goes round inside it, and Esc closes it, the focus going back where it was. A dialog
+// over it takes the keys.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
 window.mt || document.write(`<script src="${new URL("../../shared/components/subcomponents/subcomponents.js", document.currentScript.src).href}"><\/script>`);
@@ -26,6 +29,7 @@ window.mt || document.write(`<script src="${new URL("../../shared/components/sub
   const css = `
 mt-window{position:absolute;left:50%;top:50%;z-index:11;display:flex;flex-direction:column;box-sizing:border-box;max-height:calc(100% - 96px);overflow-y:auto;scrollbar-width:none;border-radius:28px;background:#2f2e2c;--grid-surface:#2f2e2c;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax rgba(0,0,0,.5),0 24px 64px rgba(0,0,0,.45)}
 mt-window > header[data-window-header] + *{margin-top:0}
+mt-window[hidden]{display:none}
 `;
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-window">${css}</style>`);
 
@@ -36,7 +40,34 @@ mt-window > header[data-window-header] + *{margin-top:0}
     static observedAttributes = ["heading", "back", "action-text", "action-disabled", "width", "height"];
     // The browser calls this at the opening tag, before it has read what the tag holds: the title
     // goes in first, and what the tag holds follows it, where it is.
-    connectedCallback() { this.render(); }
+    connectedCallback() {
+      this.render();
+      this.opener = document.activeElement;
+      // What is behind: what is written before the window, and the full-screen button, which the
+      // reading order puts last. Once the page is read, as the order is then in place.
+      const hold = () => {
+        if (!this.isConnected || this.hidden) return;
+        this.held = [...this.parentElement.children].filter(el => el !== this && !el.inert
+          && (this.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING || el.tagName === "MT-FULL-SCREEN-BUTTON"));
+        this.held.forEach(el => { el.inert = true; });
+      };
+      if (document.readyState === "loading") addEventListener("DOMContentLoaded", hold, { once: true }); else queueMicrotask(hold);
+      this.keys = e => {
+        const top = [...document.querySelectorAll("mt-window")].filter(w => !w.hidden).at(-1);
+        if (top !== this || document.querySelector("mt-dialog, mt-palette")) return;
+        if (e.key === "Escape" && !e.target.closest?.("[contenteditable=true]")) { this.close(); return; }
+        if (e.key !== "Tab") return;
+        const inside = [...this.querySelectorAll('button, [href], input, select, textarea, [tabindex], [contenteditable="true"]')]
+          .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+        if (!inside.length) return;
+        const first = inside[0], last = inside.at(-1), at = document.activeElement;
+        if (!this.contains(at) || at === (e.shiftKey ? first : last)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      };
+      document.addEventListener("keydown", this.keys);
+    }
+    disconnectedCallback() { this.release(); document.removeEventListener("keydown", this.keys); }
+    release() { this.held?.forEach(el => { el.inert = false; }); this.held = null; }
+    close() { this.hidden = true; this.release(); this.opener?.focus?.(); }
     attributeChangedCallback() { if (this.isConnected) this.render(); }
     render() {
       const heading = this.getAttribute("heading") ?? "";

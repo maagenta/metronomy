@@ -36,6 +36,10 @@ changed.
 - `assets/live.mode.js` — mock only: makes the Live mode pages (views.md 4.5 and its states)
   work, through a sample setlist. Those pages draw their view with the reference values and
   include it last in the body; with `data-play` on its tag, the page starts playing as it opens.
+- `assets/reading.order.js` — the shared loader loads it into every view: it puts what a screen
+  reader and Tab meet on the Metronome and Pattern tabs in the order of ADR-0053, leaving each
+  thing where it is seen. A view's file keeps the order it is seen in: a change in the layout of
+  those tabs is made in this script too.
 - `assets/support.js`, `assets/vendor/` — the runtime of the design tool the pages were exported
   from. No page uses it any more.
 

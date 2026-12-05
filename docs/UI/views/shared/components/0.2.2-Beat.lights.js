@@ -1,5 +1,7 @@
 // 0.2.2 Beat lights: <mt-beat-lights beats-per-bar="4" muted="3" playing bpm="74"></mt-beat-lights>
-// One light per beat (UI-SPEC §2.2).
+// One light per beat (UI-SPEC §2.2). Each is a button that says its number and state, "Beat 1,
+// accented" (ADR-0053); where the lights only show, as in Live mode, it is a picture with those
+// words, and in the onboarding's pictures nothing.
 //   beats-per-bar  1 to 16 (default 4). Up to 7 share one row; one light is centred.
 //                  From 8 the row is compact: 8 columns across the full width,
 //                  and 9 to 16 wrap to a second row 24 px below.
@@ -72,8 +74,12 @@ mt-beat-lights{display:contents !important}
           : current === i + 1
           ? `background: ${bg}; transform: scale(${n >= 8 ? 1.15 : 1.2}); box-shadow: 0 0 0 3px ${ring}, 0 0 0 ${n >= 8 ? 5 : 6}px #f2f2f2`
           : `background: ${bg}; box-shadow: 0 0 0 3px ${ring}`;
+        const said = `Beat ${i + 1}, ${m ? "muted" : a ? "accented" : "normal"}`;
+        const [tag, role, reset] = this.closest("#obart") ? ["div", "", ""]
+          : document.querySelector("mt-now-playing") ? ["div", ` role="img" aria-label="${said}"`, ""]
+          : ["button", ` type="button" aria-label="${said}"`, "padding: 0; border: 0; cursor: pointer; "];
         lights += `
-<div id='mdzia' style="width: 34px; height: 34px; border-radius: 50%; ${look}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Muted" style="display: ${m ? 'flex' : 'none'}"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg></div>`;
+<${tag} id='mdzia'${role} style="${reset}width: 34px; height: 34px; border-radius: 50%; ${look}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: ${m ? 'flex' : 'none'}"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg></${tag}>`;
       }
       const columns = Number(this.getAttribute("columns") ?? 0);
       const layout = columns > 0

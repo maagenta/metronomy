@@ -71,6 +71,7 @@ mt-bpm-strip #mnsgn:hover,mt-bpm-strip #plsgn:hover{color:#ffffff !important}
       if (document.activeElement === this.field) {
         this.field.textContent = bpm;
         this.field.setAttribute("aria-valuenow", bpm);
+        this.field.setAttribute("aria-valuetext", `${bpm} BPM, ${mt.tempoMarking(bpm)}`);
         getSelection().selectAllChildren(this.field);
       }
       const changed = bpm !== this.bpm;
@@ -86,7 +87,7 @@ mt-bpm-strip #mnsgn:hover,mt-bpm-strip #plsgn:hover{color:#ffffff !important}
       const caret = `<span aria-hidden="true" style="display: inline-block; width: 4px; height: 0.74em; margin-left: 4px; background: #6bb7d9; vertical-align: baseline"></span>`;
       this.innerHTML = `<div id='tmpbr' style="position: relative; flex-shrink: 0; width: 390px; height: 94.444px; margin-top: 18.365px; background: #373633; z-index: 3; display: flex; align-items: center; justify-content: center${more}">
 <button id='mnsgn' aria-label="Tempo down 1" style="${sign}; width: 126.404px">-</button>
-<div id='bpmlb' contenteditable="true" role="spinbutton" tabindex="0" inputmode="numeric" aria-label="Tempo, BPM" aria-valuemin="1" aria-valuemax="${this.max}" aria-valuenow="${bpm}"${typing != null ? " data-typing" : ""} style="${part}; width: 127.184px; padding: 14px 0; border-radius: 14px">${typing != null ? typing + caret : bpm}</div>
+<div id='bpmlb' contenteditable="true" role="spinbutton" tabindex="0" inputmode="numeric" aria-label="Tempo" aria-valuemin="1" aria-valuemax="${this.max}" aria-valuenow="${bpm}" aria-valuetext="${bpm} BPM, ${mt.tempoMarking(bpm)}"${typing != null ? " data-typing" : ""} style="${part}; width: 127.184px; padding: 14px 0; border-radius: 14px">${typing != null ? typing + caret : bpm}</div>
 <button id='plsgn' aria-label="Tempo up 1" style="${sign}; width: 110.824px">+</button>
 </div>`;
     }

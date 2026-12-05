@@ -1,5 +1,7 @@
 // 0.2.4 Mini-grid: <mt-mini-grid beats-per-bar="7" clicks-per-beat="3" row-a="1 7 13" row-b="4 10" row-c="17 18"></mt-mini-grid>
-// The pattern in place of the beat lights, in the Pattern tab (UI-SPEC §2.2).
+// The pattern in place of the beat lights, in the Pattern tab (UI-SPEC §2.2). It is a button that
+// opens the rhythm editor and sums up the pattern, "Pattern, 7 beats, 3 clicks per beat"
+// (ADR-0053); in full screen and in the onboarding's pictures, a picture with those words.
 // One column per slot = beats × clicks per beat. Rows A/B/C are the accent,
 // beat and subdivision sounds, in their colours. Slot s is click (s - 1) % clicks
 // of its beat; the first click is the beat itself, so row C (subdivision) only
@@ -68,7 +70,10 @@ mt-mini-grid{display:contents !important}
         blocks += `
 <div id='gblck' style="position: relative; display: grid; grid-template-columns: repeat(${per}, 1fr); grid-auto-rows: ${rowH}px; gap: ${rowGap}px 2px">${cells}</div>`;
       }
-      this.innerHTML = `<div id='grdpt' role="img" aria-label="Pattern grid" style="position: relative; display: flex; flex-direction: column; gap: ${between}px; width: 284px; margin: 30px auto; flex-shrink: 0${more}">${blocks}
+      const count = (k, word) => `${k} ${word}${k === 1 ? "" : "s"}`;
+      const said = `Pattern, ${count(n, "beat")}, ${count(clicksPerBeat, "click")} per beat`;
+      const opens = !document.querySelector("mt-full-screen-button[exit]") && !this.closest("#obart");
+      this.innerHTML = `<div id='grdpt' role="${opens ? "button" : "img"}"${opens ? ' tabindex="0"' : ""} aria-label="${said}" style="position: relative; display: flex; flex-direction: column; gap: ${between}px; width: 284px; margin: 30px auto; flex-shrink: 0${more}">${blocks}
 </div>`;
     }
   });

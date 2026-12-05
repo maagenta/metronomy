@@ -143,7 +143,12 @@ on, off by default, so that a keyboard keeps moving the focus.
   switch; Shift with an arrow is not a single key anyway.
 - The views do not yet follow this: the lights, the chevron, the dropdowns' values, the web's
   reading order, the mini-grid, the rhythm grid and the web's windows are brought to it in their
-  own change. The list of keys (item 9) is drawn: views 5.1.6, with `#off`.
+  own change. The list of keys (item 9) is drawn: views 5.1.6, with `#off`. *Done on 2026-12-05:
+  each of them is in its component, with the tempo's adjustable controls, and the reading order of
+  both platforms, the phone's too, is put by one script,
+  `UI/views/shared/assets/reading.order.js`, loaded by every view, which moves what a view writes
+  as it is seen. A mockup does not show what is announced while playing (item 11) nor the keys of
+  the actions (item 8). Not tried with TalkBack or VoiceOver.*
 - `en.json` grows with the screen reader's words as the screens are built, as ADR-0050 says.
 - A key in the mapping is now a key with or without Shift (DATA-FORMAT §3.1).
 - Documents changed with this ADR: REQUIREMENTS (`NF-6`, the decisions table), UI-SPEC §6 and
