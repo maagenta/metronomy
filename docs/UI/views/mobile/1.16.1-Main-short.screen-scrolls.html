@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0;background:#151514}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 1.16.1 The fullest tab on the smallest screen: 320 × 568 dp, 520 without the system's bars, with 16 lights, the
+     counters and the animation. Every step taken, the screen reduced until a 48 target is 44, it still does not fit, so
+     what is above the bottom bar scrolls (0.2.8, ADR-0061). -->
+<div id='bmiyk' style="position: relative; width: 320px; height: 520px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-full-screen-button></mt-full-screen-button>
+<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start">
+<mt-display-area>
+<mt-counters-row show="time bar beat" elapsed="0" bar="1" beat="1"></mt-counters-row>
+<mt-beat-lights beats-per-bar="16" muted="3" playing bpm="74"></mt-beat-lights>
+<mt-animation-track playing bpm="74"></mt-animation-track>
+</mt-display-area>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-tempo-percent-buttons percent="100"></mt-tempo-percent-buttons>
+<mt-transport-row playing></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+<mt-bottom-bar active="metronome"></mt-bottom-bar>
+</div>
+</body>
+</html>

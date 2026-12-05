@@ -5,6 +5,8 @@
 - **Platform:** Common
 - **Amends:** [ADR-0058](0058-long-bar-editor-one-line-mini-grid-blocks.md): the mini-grid is 136 px
   high at most with the counters, and the point it left open about the full-screen button is settled
+- **Amended:** 2026-12-05, item 5: on a screen too short the controls shrink too, in steps, down to
+  44 dp targets ([ADR-0061](0061-short-phone-screens-shrink-in-steps-down-to-44.md))
 
 ## Context
 
@@ -35,6 +37,9 @@ does not have either problem.
    - the display area is what shrinks;
    - the mini-grid's rows get lower;
    - the lights keep their size, as they are tapped, and only their rows come closer.
+
+   *Since 2026-12-05, when that is not enough the controls shrink too, in steps
+   ([ADR-0061](0061-short-phone-screens-shrink-in-steps-down-to-44.md)).*
 6. **Nothing changes** with the controls hidden (view 1.5), in full screen, in the rhythm editor,
    in Live mode or on the web.
 
@@ -52,7 +57,8 @@ does not have either problem.
   fit is cut with …, and what happened stays. With a sheet open, as after Restore mixer, it is
   in the same place, over the foot of the sheet (not drawn).*
 - On a shorter phone, 16 lights with the counters and the animation may not fit even with their
-  rows closer. What gives way then is left open, to be seen on a device.
+  rows closer. What gives way then is left open, to be seen on a device. *Settled on 2026-12-05 by
+  [ADR-0061](0061-short-phone-screens-shrink-in-steps-down-to-44.md).*
 - The mockups draw no status bar: on a real phone there is less room than they show.
 - In the mockups the rule is one component, the display area (0.2.7), and two views are new: 2.5,
   a long bar, and 2.5.1, the same with the counters.

@@ -54,7 +54,7 @@ Components and subcomponents go where they are used:
 - In `shared/components/` (and `shared/components/subcomponents/`) while both platforms draw
   them. Every shared component is used by at least one view of each platform.
 - In `mobile/components/` when only the mobile views draw them: the bottom bar (0.1.1), the
-  display area (0.2.7) and the bottom sheet (0.7.1), in whose places the web has its top nav
+  display area (0.2.7), the short screen's steps (0.2.8) and the bottom sheet (0.7.1), in whose places the web has its top nav
   (0.9.1), its stage (0.9.3) and its window (0.9.2).
 - In `web-tablet/components/` (and `web-tablet/components/subcomponents/`) when only the web views draw them:
   the top nav, the window and the close button (0.0.19).
@@ -154,7 +154,8 @@ Components (Shared Pieces)
 │   ├── 0.2.4 Mini-grid ......................... ✓ 0.2.4-Mini.grid.js
 │   ├── 0.2.5 Rhythm grid ....................... ✓ 0.2.5-Rhythm.grid.js
 │   ├── 0.2.6 Now playing ....................... ✓ 0.2.6-Now.playing.js
-│   └── 0.2.7 Display area ...................... ✓ 0.2.7-Display.area.js (mobile only)
+│   ├── 0.2.7 Display area ...................... ✓ 0.2.7-Display.area.js (mobile only)
+│   └── 0.2.8 Short screen ...................... ✓ 0.2.8-Short.screen.js (mobile only)
 ├── 0.3  Tempo
 │   ├── 0.3.1 BPM readout ....................... ✓ 0.3.1-BPM.readout.js
 │   ├── 0.3.2 Tempo slider ...................... ✓ 0.3.2-Tempo.slider.js
@@ -246,8 +247,10 @@ Views
 │   │   └── 1.12.2 pattern and tempo reset ...... ✓ ✓ 1.12.2-Main-reset-tempo.html
 │   ├── 1.13 long-press help .................... ✓ ✓ 1.13-Main-long.press.help.html (#light)
 │   ├── 1.14 screen flash ....................... ✓ ✓ 1.14-Main-screen.flash.html (#beat, #subdivision)
-│   └── 1.15 full screen ........................ ✓ ✓ 1.15-Main-full.screen.html
-│       └── 1.15.1 16 beats ..................... ✓ ✓ 1.15.1-Main-full.screen-16.html
+│   ├── 1.15 full screen ........................ ✓ ✓ 1.15-Main-full.screen.html
+│   │   └── 1.15.1 16 beats ..................... ✓ ✓ 1.15.1-Main-full.screen-16.html
+│   └── 1.16 short screen ....................... ✓ — 1.16-Main-short.screen.html
+│       └── 1.16.1 the fullest, scrolling ....... ✓ — 1.16.1-Main-short.screen-scrolls.html
 ├── 2  Pattern tab .............................. ✓ ✓ 2-Patterns.html
 │   ├── 2.1  rhythm editor (grid maximized) ..... ✓ ✓ 2.1-Patterns-maximized.html
 │   │   ├── 2.1.1 reset grid .................... ✓ ✓ 2.1.1-Patterns-maximized-reset.html
@@ -336,7 +339,7 @@ reused wherever the tables below say, so it looks and behaves the same in every 
 reference file is named after its row, and the values to replicate are in its inline styles. How
 the reference files are built and loaded is in [the mockups' README](shared/assets/README.md).
 The file is in [`shared/components/`](shared/components/), but for the bottom bar (0.1.1), the
-display area (0.2.7) and the bottom sheet (0.7.1), in [`mobile/components/`](mobile/components/); the web's own (§0.9), in
+display area (0.2.7), the short screen's steps (0.2.8) and the bottom sheet (0.7.1), in [`mobile/components/`](mobile/components/); the web's own (§0.9), in
 [`web-tablet/components/`](web-tablet/components/); and the BPM strip (0.3.5), which has one in each
 (*Platforms and folders*).
 
@@ -414,6 +417,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.2.5 | Rhythm grid | ✓ `0.2.5-Rhythm.grid.js` | 2.1, 2.1.2 | `MO-3` | The grid maximized: the A/B/C labels, beat numbers and separators, 39 px cells, and the `playhead`; beats and clicks 1 to 16, in one line that scrolls sideways. The pinned A, B and C take the colour of what is behind the grid (`--grid-surface`). Each cell is a switch, in a grid of three rows that is one stop of Tab, moved with the arrows; A, B and C are buttons (ADR-0053). |
 | 0.2.6 | Now playing | ✓ `0.2.6-Now.playing.js` | 4.5, 4.5.7; later 4.5.3 | `PR-4` | Live mode's current item, over the beat display: its place in the setlist (`position` / `count`), its `name`, large, and "74 bpm, 4 beats per bar", worded as the preset row words it (0.5.3). The longer the name, the smaller the type, from 32 down to 22 px, then it is cut with …; the line keeps its height, so the lights never move from item to item. |
 | 0.2.7 | Display area | ✓ `0.2.7-Display.area.js` (mobile only) | every phone file of the Metronome and Pattern tabs but the rhythm editor's (2.1), the controls hidden (1.5, 1.5.1) and full screen, and the sheets over them (3) | `VI-9`, `VI-1`, `MO-3` | The top of the tab, one height whatever it holds: the counters, the lights or the mini-grid and the animation, written inside it. It centres them between the full-screen button and the tempo, so the tempo and the controls never move; with counters, they take the button's line and the mini-grid is 136 px at most (ADR-0059). |
+| 0.2.8 | Short screen | ✓ `0.2.8-Short.screen.js` (mobile only) | 1.16, 1.16.1 | `NF-6`, `MO-2` | Nothing of its own: on a view smaller than 390 × 844 it takes the steps of ADR-0061, one at a time and only as far as needed: gaps, tempo numbers, icons, the whole screen down to 44 dp targets, and scrolling above the bottom bar. The steps taken are `data-short` on the view's outer box. |
 
 ### 0.3 Tempo
 
@@ -543,6 +547,8 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 | 1.14 | Screen flash | Overlay | ✓ `1.14-Main-screen.flash.html` | `VI-4` · P2 | A still frame while playing, at the moment beat 1 sounds: an accent, so the background is the accent's colour, orange, under the controls (0.6.4). The colour is the beat's state, wherever the beat is. #beat: beat 2, a normal beat, yellow. #subdivision: the second click of beat 2, with Flash on subdivision on: green, while the light of beat 2 stays lit. |
 | 1.15 | Full screen | State | ✓ `1.15-Main-full.screen.html` | `VI-9` · P2 | The Full-screen button (0.4.9) at the top right shows the lights alone, playing, as large as the width allows: no counters, no controls, no bottom bar. The lights stay across, at most 4 a row (`columns="4"`). The same button, its corners turned in, in the same place, goes back to the tab; Back does too. |
 | 1.15.1 | Full screen, 16 beats | State | ✓ `1.15.1-Main-full.screen-16.html` | `VI-9` · P2 | Four rows of four, every light the size of 1.15's, the last row starting at the left; 5 to 15 beats fill the rows the same way. |
+| 1.16 | Short screen | State | ✓ `1.16-Main-short.screen.html` | `NF-6`, `MO-2` · P2 | The Metronome tab on an Android phone of 360 × 640 dp, 592 without the system's bars: the gaps and the tempo's numbers smaller, every button 48 (ADR-0061). |
+| 1.16.1 | Short screen, scrolling | State | ✓ `1.16.1-Main-short.screen-scrolls.html` | `NF-6`, `ME-1` · P3 | 16 lights, the counters and the animation on 320 × 520: every step taken, targets of 44, and what is above the bottom bar scrolls (ADR-0061). |
 
 ## 2. Pattern tab
 

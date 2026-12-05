@@ -110,11 +110,15 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   area above the tempo, and the tempo and the controls are at the same place whatever it holds, in
   both tabs. Without counters, what it holds is centred between the drawing of the full-screen
   button and the tempo's numbers; with counters, they take the button's line and the rest is centred
-  between them and the numbers, the mini-grid 136 px high at most. On a shorter phone the controls
-  keep their size and place and the area shrinks: the mini-grid's rows get lower; the lights keep
-  their size and their rows come closer
-  ([ADR-0059](../adr/0059-phone-beat-display-centred-controls-do-not-move.md)). The web's
+  between them and the numbers, the mini-grid 136 px high at most. On a shorter phone the area
+  shrinks first: the mini-grid's rows get lower; the lights keep their size and their rows come
+  closer ([ADR-0059](../adr/0059-phone-beat-display-centred-controls-do-not-move.md)). The web's
   tabs have their own stage and bar.
+- **Short screen** (phone). Where the Metronome or Pattern tab still does not fit, it shrinks in
+  steps, only as far as needed: the gaps; the tempo's numbers; the icons, with 48 high buttons;
+  the whole screen, until a 48 target is 44; and then what is above the bottom bar scrolls. A screen
+  where it fits keeps every size. No landscape layout
+  ([ADR-0061](../adr/0061-short-phone-screens-shrink-in-steps-down-to-44.md)).
 - **Snackbar.** It keeps the same room inside with one line of text or two, and never has more:
   when a name the user wrote, as a preset's, does not fit, the name is cut with … and what happened
   to it stays. On a phone's screen with the bottom bar it is centred on the bar, over the tabs, for
@@ -712,7 +716,9 @@ lights ([ADR-0056](../adr/0056-accented-and-normal-lights-differ-by-colour-alone
 ### Accessibility
 - Minimum touch target 48 dp — including beat lights from 8 beats per bar, which is why the
   row turns compact and then wraps rather than shrinking below that (§2.2). On iOS 48 pt, not
-  Apple's 44: the iPhone uses the same views.
+  Apple's 44: the iPhone uses the same views. On a phone screen too short for the main tabs,
+  targets go down to 44 dp or pt
+  ([ADR-0061](../adr/0061-short-phone-screens-shrink-in-steps-down-to-44.md)).
 - Content descriptions announce state, not just identity: "Beat 1, accented". TalkBack on
   Android and VoiceOver on iOS read the same words.
 - The text keeps the app's own sizes: the system's text size is not followed, on any platform
