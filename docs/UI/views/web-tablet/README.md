@@ -39,7 +39,8 @@ Its outer box is the view, `#bmiyk`, the size of the window, with `position: rel
   - Live mode: the screen header, `#lvstg` at `zoom: 1.4`, and the keys, 760 px wide.
 - **What opens over it**: a window (`<mt-window heading="…">`, 0.9.2) for the Menu, the sheets and
   the editors, holding the same components as the mobile screen it replaces; dialogs (0.6.5),
-  snackbars (0.6.2) at the foot in the middle, and help cards (0.6.1).
+  snackbars (0.6.2) at the foot in the middle, just above the bar of controls where there is one, and
+  help cards (0.6.1).
 
 A shared component placed where the mobile view placed it differently gets the change in its
 `style` attribute, which is added to its own: the search field, for one, is drawn absolutely

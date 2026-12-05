@@ -10,7 +10,9 @@
 //            name is cut with … and the rest stays.
 //   action   the word on the right, in blue (default none).
 //   style    added to the snackbar's own style. With a `bottom` it sits there instead of on the bar:
-//            style="bottom: 16px" where there is none; the web places each of its own.
+//            style="bottom: 16px" where there is none; the web places each of its own, and where it has a
+//            bar of controls puts the snackbar inside it, with style="bottom: calc(100% + 41px)", so that
+//            it is above the bar whatever its height.
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
 window.mt || document.write(`<script src="${new URL("subcomponents/subcomponents.js", document.currentScript.src).href}"><\/script>`);

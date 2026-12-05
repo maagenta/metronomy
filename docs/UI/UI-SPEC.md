@@ -119,7 +119,8 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   when a name the user wrote, as a preset's, does not fit, the name is cut with … and what happened
   to it stays. On a phone's screen with the bottom bar it is centred on the bar, over the tabs, for
   the few seconds it shows, so that it covers no control; the tabs cannot be tapped meanwhile.
-  Without a bar it is at the foot of the screen.
+  Without a bar it is at the foot of the screen. On the web, on the Metronome and Pattern tabs and
+  in the rhythm editor, it is just above the bar of controls, wide or upright.
 - **Counters row** (`TM-8`, `TM-4`). Above the beat lights, or the mini-grid, and only when at
   least one of its items is on in Preferences: Time (the elapsed time), Bar and Beat, left to
   right ([PREFERENCES.md](../PREFERENCES.md#bar-and-beat-counters)). Whichever are on share the
