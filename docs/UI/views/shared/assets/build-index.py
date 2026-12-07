@@ -44,7 +44,18 @@ SECTIONS = {
     "5": "5 · Menu",
     "6": "6 · Onboarding",
     "7": "7 · System",
+    "8": "8 · Layouts",
 }
+
+# A view drawn at another size than its platform's says it in the style of its outer box, as the
+# short screens (1.16) and the wide windows (8.2) do; its cell takes that size.
+SIZE = re.compile(r"id='bmiyk' style=\"[^\"]*?width: (\d+)px; height: (\d+)px")
+
+
+def size_of(platform, src):
+    p = PLATFORMS[platform]
+    m = SIZE.search((VIEWS / src.split("#")[0]).read_text(encoding="utf-8"))
+    return (int(m.group(1)), int(m.group(2))) if m else (p["w"], p["h"])
 
 # "├── 1.4  counters and animation ..... ✓ · 1.4-Main-counters.html"
 MARKS = re.compile(r"^(?P<label>.*?)\s(?P<mobile>[✓·—])\s(?P<web>[✓·—])\s(?P<rest>.*)$")
@@ -97,23 +108,27 @@ def platform_block(platform):
         f"<a href='#{platform}{s}'>{html.escape(SECTIONS.get(s, s))}</a>" for s in by_section
     ) or "<span>none drawn yet</span>"
     nav = f"<div><b><a href='#{platform}'>{p['title']}</a></b> <span>{p['w']} × {p['h']}</span> {links}</div>"
-    cw, ch = round(p["w"] * p["scale"]), round(p["h"] * p["scale"])
     body = [f"<h1 id='{platform}'>{p['title']} <span>{total} views and variants, {p['w']} × {p['h']}</span></h1>"]
     if not by_section:
         body.append(f"<p class='none'>None drawn yet: the files go in <code>{p['folder']}/</code>.</p>")
     for s, items in by_section.items():
+        # A section with a view wider than the platform's artboard has fewer, wider columns.
+        widest = max(max(size_of(platform, src)[0] for _, src in items), p["w"])
+        cols = p["cols"] if widest == p["w"] else max(1, p["cols"] - 1)
+        cw = round(widest * p["scale"])
         body.append(
             f"<h2 id='{platform}{s}'>{html.escape(SECTIONS.get(s, s))} <span>{len(items)}</span></h2>"
-            f"<div class='grid' style='grid-template-columns:repeat({p['cols']},{cw}px)'>"
+            f"<div class='grid' style='grid-template-columns:repeat({cols},{cw}px)'>"
         )
         for label, src in items:
+            w, h = size_of(platform, src) if widest != p["w"] else (p["w"], p["h"])
             frame = (
-                f"<iframe src='{html.escape(src)}' width='{p['w']}' height='{p['h']}' loading='lazy' "
+                f"<iframe src='{html.escape(src)}' width='{w}' height='{h}' loading='lazy' "
                 f"title='{html.escape(src)}'"
             )
             if p["scale"] != 1:
                 frame = (
-                    f"<div class='scaled' style='width:{cw}px;height:{ch}px'>{frame} "
+                    f"<div class='scaled' style='width:{round(w * p['scale'])}px;height:{round(h * p['scale'])}px'>{frame} "
                     f"style='transform:scale({p['scale']});transform-origin:0 0'></iframe></div>"
                 )
             else:

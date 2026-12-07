@@ -177,7 +177,8 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   stopped, it starts playback if `start_on_tap_tempo` is on (`TP-7`). The row is shown only while
   stopped: while playing, the tempo % buttons take its place, so tap tempo while playing is
   reached through a pedal, key or MIDI input mapped to Tap tempo
-  ([PREFERENCES.md §5](../PREFERENCES.md#5-controls)).
+  ([PREFERENCES.md §5](../PREFERENCES.md#5-controls)). On a wide window the row stays while
+  playing, and Tap tempo with it (§2.4).
   - **How taps make a tempo** (`TP-6`). The tempo is the average of the intervals between the
     last 5 taps, 4 intervals; with fewer taps, of those there are. One tap makes no tempo: it
     waits for the next. The second tap gives the first tempo, so tap-to-start starts there.
@@ -193,6 +194,8 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
 - **Tempo % buttons** (`TP-9`). While playing — count-in, playing and paused — five buttons take
   the place of the stats row: the four values of the Tempo percentages preference and 100 %, in
   ascending order. Stopping brings the stats row back. There is no swipe between the two rows.
+  On a wide window they are a row of their own above the controls, and the stats row stays
+  (§2.4).
   The active button is filled; 100 % is active by default. A tap changes the tempo at the
   next click ([ADR-0043](../adr/0043-tempo-changes-at-next-click-from-last-click.md)), and the readout shows the tempo after the percentage (`tempoAfterPercent`). The
   tempo slider animates from the old position to the new one; the animation is visual only, the
@@ -245,12 +248,32 @@ None. Phones are portrait only and do not turn
 
 ### 2.4 Tablets and wide windows
 
-No layout of their own. From a smallest width of 600 dp the app turns freely, as Android 16
-requires, and on any window wider than the column, split screen included, it is the portrait
-layout in a **centred column, at most 480 dp wide**, with the background colour on each side.
-Every screen, the bottom bar, the sheets and the dialogs stay inside the column. Library keeps its
-two tabs; there is no setlist panel (`PR-5`). 480 dp is a starting value, to be checked on the test
-tablet ([ADR-0036](../adr/0036-portrait-only-centred-column-on-large-screens.md)).
+From a smallest width of 600 dp the app turns freely, as Android 16 requires, and on any window
+wider than the column, split screen included, it is the portrait layout in a **centred column, at
+most 480 dp wide**, with the background colour on each side. Library, Menu, the sheets and the
+dialogs stay inside the column. Library keeps its two tabs; there is no setlist panel (`PR-5`).
+480 dp is a starting value, to be checked on the test tablet
+([ADR-0036](../adr/0036-portrait-only-centred-column-on-large-screens.md)).
+
+**The Metronome and Pattern tabs on a window 600 dp wide or more** fill the width, and so does the
+bottom bar ([ADR-0062](../adr/0062-wide-window-main-tabs-fill-the-width-two-rows.md); views 8.2
+to 8.2.3). The display, the tempo and the slider are as on a phone, the beat display at its phone
+size. The stats, transport and action rows become two rows of five columns:
+
+| | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Above | Beats/bar | Clicks/beat | Play | Trainer | Volume |
+| Below | Tap tempo | Timer | Play | Save | Reset |
+
+- Play takes both rows of the middle column, at 115 %. On the Pattern tab Polyrhythm takes the
+  upper one and Play the lower one, at its phone size; every other button is where it is on the
+  Metronome tab.
+- **While playing nothing is hidden.** The tempo % buttons are a row across the width above the
+  two rows; Beats/bar, Clicks/beat and Tap tempo stay where they are. Pause, in the timer's place,
+  is on Stop's left.
+- **Stopped, the room of the tempo % buttons is kept empty**, so the rows do not move with Play.
+- Not drawn wide yet, and in the column until they are: the rhythm editor, full screen and the
+  hidden controls (1.5).
 
 In this version the apps are not offered to tablets: a tablet uses the web app, which fills its
 screen, upright or on its side, and works by touch. The column is for the large windows a phone can

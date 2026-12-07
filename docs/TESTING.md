@@ -281,7 +281,7 @@ it is measurable by eye.
 |---|---|---|
 | Reference | one current Pixel | baseline, low latency path |
 | Must pass | one mid-range Samsung, one budget device ≤ 4 GB RAM | the glitch cases |
-| Must pass | one foldable, opened | the centred column in both orientations, and its 480 dp width (`BG-9`); tablets use the web app, not this one (ADR-0042) |
+| Must pass | one foldable, opened | the centred column in both orientations, and its 480 dp width (`BG-9`); the Metronome and Pattern tabs across the width, their controls in two rows, and nothing moving with Play (ADR-0062); tablets use the web app, not this one (ADR-0042) |
 | Smoke | emulator, API 26 and current | min and max SDK |
 | Must pass (web) | one iPad with Safari, one Android tablet with Chrome, one 7" tablet (600 px, upright and on its side), one computer | whether the sound goes on in split screen, with another app in front, with the screen locked, in a hidden tab and a minimised window, with Web Audio alone and through the `<audio>` element (`BG-1`); the Media Session controls (`BG-2`, `BG-7`); [ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md) |
 | Must pass (iOS) | one current iPhone | whether a lock can be told apart from leaving the app (`BG-3`); Now Playing and its commands (`BG-2`, `BG-7`); [ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md) |

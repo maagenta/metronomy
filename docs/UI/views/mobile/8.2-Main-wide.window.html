@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0;background:#151514}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 8.2 A wide window: the Metronome tab on an opened foldable, upright, drawn at 673 × 841 (ADR-0062).
+     The tab and the bottom bar fill the width; Library, Menu, the sheets and the dialogs stay in the
+     centred column of 480 (ADR-0036). The rule wide.window.js (mobile/rules/) lays the stats,
+     transport and action rows out in two rows of five: Beats/bar, Clicks/beat, Play, Trainer and
+     Volume above; Tap tempo, Timer, Play, Save and Reset below, Play taking both rows of the middle.
+     Stopped, the room of the tempo % buttons is kept empty over the rows, so nothing moves with Play
+     (8.2.1). Below 600 wide, the phone's three rows (1). -->
+<div id='bmiyk' style="position: relative; width: 673px; height: 841px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-full-screen-button></mt-full-screen-button>
+<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start">
+<mt-display-area>
+<mt-beat-lights beats-per-bar="4" muted="3"></mt-beat-lights>
+</mt-display-area>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+<mt-bottom-bar active="metronome"></mt-bottom-bar>
+</div>
+</body>
+</html>

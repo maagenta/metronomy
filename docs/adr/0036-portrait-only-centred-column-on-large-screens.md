@@ -1,6 +1,6 @@
 # ADR-0036 — Portrait only on phones, the same layout in a centred column on large screens
 
-- **Status:** Accepted; not implemented; amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): the app is not offered to tablets in this version, and the centred column stays for a phone's large windows (a foldable opened, split screen)
+- **Status:** Accepted; not implemented; amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): the app is not offered to tablets in this version, and the centred column stays for a phone's large windows (a foldable opened, split screen); item 3 amended by [ADR-0062](0062-wide-window-main-tabs-fill-the-width-two-rows.md): from 600 dp wide the Metronome and Pattern tabs and the bottom bar fill the width
 - **Date:** 2026-11-26
 - **Platform:** Common, Android
 - **Resolves:** REQUIREMENTS open question 1, UI-SPEC §12 item 9
@@ -38,6 +38,10 @@ On phones, below 600 dp, the lock still works.
    with the background colour on each side. Every screen, the bottom bar, the sheets and the
    dialogs stay inside the column. The rule follows the window, not the device, so it also covers
    split screen (`BG-8`). 480 dp is a starting value, to be checked on the test tablet.
+
+   *Since 2026-12-07, from 600 dp wide the Metronome and Pattern tabs and the bottom bar fill the
+   width, with their controls in two rows
+   ([ADR-0062](0062-wide-window-main-tabs-fill-the-width-two-rows.md)).*
 4. **No layout of its own for tablets** in this version: no three panes and no permanent setlist
    panel. Library is the same two tabs as on a phone.
 5. **The *Tablet orientation* preference goes**, with its key `tablet_orientation`, and so does the

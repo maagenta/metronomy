@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0;background:#151514}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 8.2.1 A wide window, playing (ADR-0062). Nothing is hidden: the tempo % buttons are a row across the
+     width, in the room 8.2 keeps for them, and Beats/bar, Clicks/beat and Tap tempo stay where they
+     are, so on a wide window Tap tempo can be tapped while playing. Stop in the middle, Pause on its
+     left, in the timer's place. On a phone the tempo % buttons take the stats row's place (1.1). -->
+<div id='bmiyk' style="position: relative; width: 673px; height: 841px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-full-screen-button></mt-full-screen-button>
+<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start">
+<mt-display-area>
+<mt-beat-lights beats-per-bar="4" muted="3" playing bpm="74"></mt-beat-lights>
+</mt-display-area>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-tempo-percent-buttons percent="100"></mt-tempo-percent-buttons>
+<mt-stats-row beats-per-bar="4" clicks-per-beat="1"></mt-stats-row>
+<mt-transport-row playing></mt-transport-row>
+<mt-action-row></mt-action-row>
+</div>
+<mt-bottom-bar active="metronome"></mt-bottom-bar>
+</div>
+</body>
+</html>

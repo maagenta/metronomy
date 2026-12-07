@@ -18,6 +18,9 @@ addEventListener("DOMContentLoaded", () => {
    the rows it hides. */
 #vcntr:has(> mt-collapse-chevron) > mt-collapse-chevron > #mlvsi{order:1}
 #vcntr:has(> mt-collapse-chevron) > :is(mt-stats-row, mt-tempo-percent-buttons, mt-transport-row, mt-action-row) > *{order:2}
+/* Phone, a wide window: the two rows of the rule wide.window.js (mobile/rules/), read as the rows are
+   written, the tempo % buttons first while playing. */
+#vcntr:has(> mt-collapse-chevron) > #wdrws{order:2}
 /* Web, the bar in one row: the actions, the transport, the metre, the tempo, Tap tempo. Upright, 0.9.3
    places each of them itself. */
 @media (orientation: landscape) and (min-width: 1280px){

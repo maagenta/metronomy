@@ -15,6 +15,7 @@
     "0.1.1-Bottom.bar.js",
     "0.2.7-Display.area.js",
     "../rules/0.2.8-Short.screen.js",
+    "../rules/wide.window.js",
     "0.3.5-BPM.strip.js",
     "0.7.1-Bottom.sheet.js",
   ];

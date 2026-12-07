@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pattern</title>
+<style>
+body{margin:0;background:#151514}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 8.2.2 A wide window: the Pattern tab (ADR-0062). The two rows of 8.2, with Polyrhythm over Play in
+     the middle column, so Play takes only the lower row and every other button is where it is on
+     the Metronome tab. The mini-grid keeps its phone size. -->
+<div id='bmiyk' style="position: relative; width: 673px; height: 841px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-full-screen-button></mt-full-screen-button>
+<div id='vcntr' style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start">
+<mt-display-area>
+<mt-mini-grid beats-per-bar="7" clicks-per-beat="3" row-a="1 7 13 16 19" row-b="4 10" row-c="17 18"></mt-mini-grid>
+</mt-display-area>
+<mt-bpm-readout bpm="74"></mt-bpm-readout>
+<mt-tempo-slider bpm="74"></mt-tempo-slider>
+<mt-tempo-marking bpm="74"></mt-tempo-marking>
+<mt-collapse-chevron></mt-collapse-chevron>
+<mt-stats-row beats-per-bar="7" clicks-per-beat="3"></mt-stats-row>
+<mt-transport-row></mt-transport-row>
+<mt-action-row polyrhythm></mt-action-row>
+</div>
+<mt-bottom-bar active="pattern"></mt-bottom-bar>
+</div>
+</body>
+</html>
