@@ -1,11 +1,12 @@
 // 0.9.1 Top nav: <mt-top-nav active="metronome"></mt-top-nav>
 // The bar across the top of every web view but Live mode, in place of the mobile bottom bar (0.1.1):
-// the app's name at the left; Metronome · Pattern · Library in the middle, the active one in blue and
+// the app's logo and name at the left; Metronome · Pattern · Library in the middle, the active one in blue and
 // underlined; and Menu at the right, which opens the Menu window (5.1, 5.2) over the view. The
 // number keys 1, 2 and 3 open the three tabs, as a click does.
 //   active  metronome | pattern | library: the tab drawn in blue.
 //           menu: the Menu window is open over the view; Menu is drawn in blue, on a dark pill.
 //   style   added to the bar's own style.
+// The logo stands alone, 44 px high, with no tile behind it (design/logo, App icon).
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.
 window.mt || document.write(`<script src="${new URL("../../shared/components/subcomponents/subcomponents.js", document.currentScript.src).href}"><\/script>`);
@@ -26,6 +27,7 @@ mt-top-nav button[aria-label="Menu"]:not([aria-current]):hover{background:#2c2b2
     menu: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>`,
   };
   const names = { metronome: "Metronome", pattern: "Pattern", library: "Library" };
+  const logo = new URL("../../shared/assets/app-logo.svg", document.currentScript.src).href;
 
   customElements.define("mt-top-nav", class extends HTMLElement {
     static observedAttributes = ["active", "style"];
@@ -41,7 +43,7 @@ mt-top-nav button[aria-label="Menu"]:not([aria-current]):hover{background:#2c2b2
       const menuOn = active === "menu";
       this.innerHTML = `<header id='tpnav' style="position: relative; z-index: 2; height: 64px; flex-shrink: 0; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; padding: 0 20px 0 24px; background: #232221${more}">
 <div style="display: flex; align-items: center; gap: 12px">
-<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: #ff5722; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path><path d="M7.2 15h9.6"></path></svg></span>
+<img src="${logo}" alt="" style="display: block; height: 44px; width: auto">
 <span style="font-family: 'Lobster', cursive; font-size: 26px; color: #f2f2f2">Metronomy</span>
 </div>
 <nav aria-label="Tabs" style="display: flex; gap: 4px">${tab("metronome")}${tab("pattern")}${tab("library")}</nav>

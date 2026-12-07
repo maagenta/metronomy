@@ -532,7 +532,7 @@ of the bottom bar and of the bottom sheet, which only the mobile views draw (§1
 
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
-| 0.9.1 | Top nav | ✓ `0.9.1-Top.nav.js` | every web file but Live mode (4.5) | `MO-1`, `PR-5` | The bar across the top of the web view: the app's name at the left, Metronome · Pattern · Library in the middle, the `active` one in blue and underlined, and Menu at the right, which opens the Menu window; `active="menu"` while it is open. The keys 1, 2 and 3 open the tabs. |
+| 0.9.1 | Top nav | ✓ `0.9.1-Top.nav.js` | every web file but Live mode (4.5) | `MO-1`, `PR-5` | The bar across the top of the web view: the app's logo, alone with no tile, and its name at the left, Metronome · Pattern · Library in the middle, the `active` one in blue and underlined, and Menu at the right, which opens the Menu window; `active="menu"` while it is open. The keys 1, 2 and 3 open the tabs. |
 | 0.9.2 | Window | ✓ `0.9.2-Window.js` | web 2.2, 3.1–3.3, 4.3–4.4.1, 4.5.6, 4.5.6.1, 5.1–5.4 | UI-SPEC §4.2, §9, §10 | What opens over a web view in place of a sheet or a screen: a card in the middle over a scrim, the `heading` at the top left, ← before it with `back`, an `action-text` button and the close button (0.0.19) at the top right. Esc and a click on the scrim close it. Its content is a column, as the mobile screen it replaces, and scrolls under the title. `width` and `height` set its size: the Menu keeps 640 × 804 for every screen under it. Dialogs (0.6.5) open over it. It holds the keyboard and the screen reader while open, and Esc closes it (ADR-0053). |
 
 ## 1. Metronome tab
@@ -704,7 +704,7 @@ Android draws these. Only the notification has content of ours to design.
 | 7.3 | File picker | System | — | `DP-2`, `SN-9` | Import; adding a sound in My sounds (5.2.13). |
 | 7.4 | Bluetooth MIDI picker | System | — | `EX-3` | From 5.2.7. |
 | 7.5 | Notification permission | System | — | `BG-1` · P0 | Android 13 and later, asked at the right moment ([ADR-0008](../../adr/0008-foreground-service-playback.md)), most likely the first Play. |
-| 7.6 | Icon and splash | Asset | — | `DI-6` · P0 | Our own launcher icon, which Android 12 and later also shows on the splash screen. |
+| 7.6 | Icon and splash | Asset | — | `DI-6` · P0 | Our own launcher icon: the isometric logo on Ink `#282725`, in the shape the phone gives it (a circle or a rounded square; on iOS the rounded square). Android 12 and later also shows it on the splash screen, with no icon background, so the logo stands alone on the app's background. See the App icon section of `design/logo/index.html`. |
 
 ## 8. Layouts
 

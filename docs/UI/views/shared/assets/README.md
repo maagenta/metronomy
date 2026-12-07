@@ -39,6 +39,10 @@ changed.
   those tabs is made in this script too.
 - `assets/*.ttf`, `assets/*.otf` — the font files. Subcomponents 0.0.9 and 0.0.10 declare them;
   a page only names Rubik, with `font-family: 'Rubik'` on its outer box.
+- `assets/app-logo.svg` — the app's logo: `design/logo/metronome-isometric.svg` cut to the drawing.
+  The views show it alone, with no tile: in the web top nav (0.9.1) and on About (5.4).
+  `assets/app-logo-silhouette.svg` is its outline in white, with the pendulum's window cut out:
+  the one-colour icon in Android's notification (7.1).
 - `assets/live.mode.js` — mock only: makes the Live mode pages (views.md 4.5 and its states)
   work, through a sample setlist. Those pages draw their view with the reference values and
   include it last in the body; with `data-play` on its tag, the page starts playing as it opens.

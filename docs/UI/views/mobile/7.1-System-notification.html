@@ -14,6 +14,9 @@ button{font-family:inherit;cursor:pointer}
      BG-1, BG-2, ADR-0008), drawn in Android's notification shade. It is Android's media template: the app
      gives the text and the actions, Android draws them, so the look varies by phone and version; what is
      fixed is what it says and which buttons it has.
+     - Icon: the logo's silhouette in one colour (shared/assets/app-logo-silhouette.svg), which Android draws
+       in white in a circle of the colour the app gives it: Ink, #282725, the app's background (design/logo,
+       App icon).
      - Title: the tempo, "120 BPM", updated as it changes. Text: "4 beats per bar", and the mode, Metronome or
        Pattern. The app has no time signature (DOMAIN §2), so it never writes "4/4" as UI-SPEC §7 sketches.
      - Buttons: −5 · Pause · +5, then Stop. −5 and +5 change the tempo by 5, as the main screen's buttons do,
@@ -39,7 +42,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <section id='ntcrd' aria-label="Metronomy notification" style="margin: 12px 12px 0; padding: 16px 16px 14px; border-radius: 24px; background: #23292d">
 <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #b9c2c8">
-<span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: #ff5722; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M9 3h6l4 18H5z"></path><path d="M12 16l5-11"></path></svg></span>
+<span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: #282725; display: flex; align-items: center; justify-content: center"><img src="../shared/assets/app-logo-silhouette.svg" alt="" style="display: block; height: 16px; width: auto"></span>
 <span>Metronomy</span><span>·</span><span>now</span>
 </div>
 <div id='nttit' style="margin-top: 12px; font-size: 22px; font-weight: 500">120 BPM</div>
