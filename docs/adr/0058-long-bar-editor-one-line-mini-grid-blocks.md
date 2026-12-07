@@ -7,7 +7,9 @@
   no longer splits its beats over more lines
 - **Amended:** 2026-12-04, in item 5, with the counters the blocks take 136 px at most, and the
   full-screen button no longer covers the grid
-  ([ADR-0059](0059-phone-beat-display-centred-controls-do-not-move.md))
+  ([ADR-0059](0059-phone-beat-display-centred-controls-do-not-move.md)); 2026-12-07, in item 5,
+  the rows shrink down to 2 px and the blocks come to 4 px apart, so that 16 × 16 fits a short
+  phone screen ([ADR-0061](0061-short-phone-screens-shrink-in-steps-down-to-44.md))
 
 ## Context
 
@@ -36,12 +38,18 @@ The mockups' grids stopped at 8 beats and 8 clicks, which hid both.
 5. **Its rows shrink when there is no room.** A row is 15 px high; when the blocks are taller than
    150 px, the rows and the gaps shrink until they fit. In full screen on a phone there is room,
    and the rows stay at 15 px. The web scales the same drawing to its stage.
+
+   *Since 2026-12-07, a shrunk row is 2 px at the least, with 1 px between rows and 4 px between
+   blocks (6 px before), so that 16 × 16, 8 blocks, is 92 px at the least, 130 before: on a short
+   phone screen with the counters it ran over the tempo
+   ([ADR-0061](0061-short-phone-screens-shrink-in-steps-down-to-44.md)).*
 6. **The playhead** outlines its column in the block it is in.
 
 ## Consequences
 
 - The cells of a mini-grid are never narrower than about 7 px on a phone.
 - A bar of 7 or 8 blocks has rows of 3 px: it shows where there are sounds, and little more.
+  *Since 2026-12-07, 2 px on a short phone screen: little more than a line for each sound.*
 - On a laptop the editor shows about a third of a 16 × 4 bar at once, and an eleventh of a
   16 × 16 one.
 - On a large screen the editor's cells grow with the window, to be read from further away.

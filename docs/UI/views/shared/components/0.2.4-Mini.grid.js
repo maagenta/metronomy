@@ -8,7 +8,8 @@
 // uses the other slots (DOMAIN.md §5.1).
 // A bar of more than 32 columns goes in blocks of up to 32, one under another, cut between beats,
 // each with its rows A, B and C (ADR-0058). Rows are 15 px high; when the blocks do not fit in
-// max-height, the rows and the gaps shrink until they do.
+// max-height, the rows and the gaps shrink until they do: rows down to 2 px, 1 px between them and
+// 4 px between blocks, so that 16 × 16, 8 blocks, is 92 px at the least.
 //   beats-per-bar, clicks-per-beat  1 to 16 each (default 4 and 1).
 //   row-a, row-b, row-c             the slots that sound, by number from 1.
 //   playhead                        the slot being played: outlined, 3px outside the cells.
@@ -42,8 +43,8 @@ mt-mini-grid{display:contents !important}
       const lines = Math.ceil(gridCols / per);
       const max = Number(this.getAttribute("max-height") ?? (parseInt(getComputedStyle(this).getPropertyValue("--grid-max"), 10) || 150));
       const low = lines * 49 + (lines - 1) * 10 > max;
-      const between = low ? 6 : 10, rowGap = low ? 1 : 2;
-      const rowH = low ? Math.max(3, Math.floor(((max - (lines - 1) * between) / lines - 2 * rowGap) / 3)) : 15;
+      const between = low ? 4 : 10, rowGap = low ? 1 : 2;
+      const rowH = low ? Math.max(2, Math.floor(((max - (lines - 1) * between) / lines - 2 * rowGap) / 3)) : 15;
       const playhead = this.hasAttribute("playhead") ? Math.max(1, Math.min(gridCols, Math.floor(Number(this.getAttribute("playhead"))))) - 1 : -1;
       let blocks = "";
       for (let l = 0; l < lines; l++) {

@@ -7,6 +7,8 @@
   controls do not always keep their size; `NF-6` and UI-SPEC §8: 48 dp targets, down to 44 on a
   screen too short for them; UI-SPEC §2.2: beat lights closer than 48 dp side to side on a narrow
   screen
+- **Amended:** 2026-12-07, item 6: the mini-grid gets the room under the counters, and
+  [ADR-0058](0058-long-bar-editor-one-line-mini-grid-blocks.md) item 5 lets it shrink further
 
 ## Context
 
@@ -46,6 +48,13 @@ area and left the rest as it was.
    buttons of a playing metronome. The display area keeps the height it has then. So nothing moves
    with the beats per bar, the pattern, the tab or playing.
 
+   *Since 2026-12-07, the mini-grid gets that height less the counters' row, when it shows. On
+   2026-12-05 the mockups gave it the whole area, and on every short screen a long bar with the
+   counters ran over the tempo, by 22 to 53 px at 16 × 16. With that room alone, 16 × 16 still
+   did not fit on 360 × 720, 375 × 647 and 320 × 520, as its rows stopped at 3 px: they now
+   shrink to 2 px, the blocks 4 px apart
+   ([ADR-0058](0058-long-bar-editor-one-line-mini-grid-blocks.md) item 5).*
+
 ## Consequences
 
 - In the mockups, on the sizes tried:
@@ -58,6 +67,20 @@ area and left the rest as it was.
   | 360 × 592 | Gaps, numbers, icons | Reduced: targets of 44 |
   | 320 × 520 | Reduced: targets of 44 | Reduced, and it scrolls |
 
+- 16 × 16 with the counters, playing, the tallest mini-grid, in the mockups since 2026-12-07,
+  between it and the tempo's numbers:
+
+  | Screen | Room left | Rows |
+  |---|---|---|
+  | 411 × 749 | 16 px | 3 px |
+  | 390 × 763 | 11 px | 4 px |
+  | 360 × 720 | 14 px | 2 px |
+  | 375 × 647 | 12 px | 2 px |
+  | 360 × 592 | 7 px | 3 px |
+  | 320 × 520 | 6 px | 2 px, the screen reduced |
+
+  With the beat animation on too there is less room; the mockups cannot show it in the Pattern
+  tab, and it was not tried.
 - With few beats, a short screen has smaller icons, or smaller targets, than it would need.
 - The tempo is at one place on one screen with the same Preferences. Play moves 2 to 4 px between
   the stats row and the tempo % buttons, as in the 390 × 844 mockups. Changing the counters or the
