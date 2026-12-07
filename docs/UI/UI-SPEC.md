@@ -872,8 +872,9 @@ its control and its edge cases are defined there; names, types and defaults in
 ## 11. Help, about and onboarding (`SE-4`, `SE-5`)
 
 - **Help & about**: the app version, a link to the user guide, a link to the privacy
-  policy (`NF-8`), and a feedback contact route (`SE-5`). Links open in the
-  browser; the app itself makes no network requests (`NF-8`).
+  policy (`NF-8`), and a feedback contact route (`SE-5`): contact@forge.coko.uk, also the
+  general contact address. Links open in the browser; the app itself makes no network requests
+  (`NF-8`).
 - **Help** opens on time signatures, the most common question (`ME-4`): the three numbers the
   app asks for, a table of written metres and how to set them (DOMAIN.md §2), and that Beats/bar
   alone changes nothing audible (`ME-6`). Then a tip for long-press help, the user guide (in the
