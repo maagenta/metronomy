@@ -17,8 +17,14 @@ const locale = "en";
 const plurals = new Intl.PluralRules(locale);
 const numbers = new Intl.NumberFormat(locale);
 
+/** Whether a text exists: for keys made at run time, as a control's help. */
+export function hasText(key: string): key is StringKey {
+  return Object.prototype.hasOwnProperty.call(en, key);
+}
+
 export function t(key: StringKey, args: { n?: number; [name: string]: string | number | undefined } = {}): string {
-  const entry = en[key] as string | Plural;
+  const entry = en[key] as string | Plural | undefined;
+  if (entry === undefined) return key;
   const text = typeof entry === "string" ? entry : entry[plurals.select(args.n ?? 0)] ?? entry.other;
   return text.replace(/\{([a-z][a-z0-9_]*)\}/g, (whole, name: string) => {
     const value = args[name];

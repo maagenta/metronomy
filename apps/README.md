@@ -1,8 +1,9 @@
 # Apps
 
 The three apps of Metronomy, one folder per platform, and what they share
-([ADR-0046](../docs/adr/0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md)). No code yet: Android is built first, then the web, then iOS
-([ADR-0039](../docs/adr/0039-android-ios-and-web-on-one-engine.md) item 5).
+([ADR-0046](../docs/adr/0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md)). The web
+app has its code (see [`web/README.md`](web/README.md)); Android and iOS have none yet
+([ADR-0039](../docs/adr/0039-android-ios-and-web-on-one-engine.md) item 5 planned Android first).
 
 | Folder | What goes in it | Opened with |
 |---|---|---|

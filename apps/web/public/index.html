@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#232221">
+<meta name="color-scheme" content="dark">
+<title>Metronomy</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/app-icon-round.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/app-icon.svg">
+<link rel="preload" href="fonts/Rubik-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:'Rubik';src:url('fonts/Rubik-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Rubik';src:url('fonts/Rubik-Italic-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Lobster';src:url('fonts/lobster.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+html,body{margin:0;background:#282725;color:#f2f2f2;font-family:'Rubik',system-ui,sans-serif}
+#mtgate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+#mtgate[hidden]{display:none}
+#mtgate div{max-width:520px}
+#mtgate h1{font-family:'Lobster',cursive;font-weight:400;font-size:40px;margin:16px 0 8px}
+#mtgate p{font-size:17px;line-height:1.5;color:#d6d6d6;margin:8px 0}
+#mtgate a{color:#7cc4e4}
+#mtgate img{height:96px}
+</style>
+</head>
+<body>
+<!-- Checked before anything loads (ADR-0040 item 9, ADR-0042 item 1): a phone gets the page to
+     get the phone app; a browser without what the app needs gets a page that says why. -->
+<div id="mtgate" hidden><div><img src="icons/app-logo.svg" alt=""><h1>Metronomy</h1><p id="mtwhy"></p></div></div>
+<mt-app></mt-app>
+<script>
+(() => {
+  const gate = document.getElementById("mtgate"), why = document.getElementById("mtwhy");
+  const stop = html => { why.innerHTML = html; gate.hidden = false; document.querySelector("mt-app").remove(); window.__mtStopped = true; };
+  const short = Math.min(screen.width, screen.height);
+  const ua = navigator.userAgent;
+  if (short < 600 && !/[?&]phone=allow/.test(location.search)) {
+    const android = /Android/i.test(ua), iphone = /iPhone|iPod/i.test(ua);
+    stop("Metronomy on a phone is an app of its own, made for its screen." +
+      (android ? " Get it for Android." : iphone ? " Get it for the iPhone." : " Get it for Android or for the iPhone.") +
+      "<br>The web app is for computers and tablets.");
+    return;
+  }
+  const missing = [];
+  if (!("AudioWorkletNode" in window) || !window.AudioContext) missing.push("AudioWorklet, to play the clicks");
+  if (typeof WebAssembly !== "object") missing.push("WebAssembly, for the sound engine");
+  if (!navigator.storage || !navigator.storage.getDirectory) missing.push("the private file system (OPFS), to keep your presets");
+  if (!window.Worker) missing.push("Web Workers");
+  if (missing.length) {
+    stop("This browser cannot run Metronomy: it lacks " + missing.join(", ") +
+      ".<br>It runs in Chrome or Edge 108, Firefox 111, Safari 16.4 and later.");
+  }
+})();
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

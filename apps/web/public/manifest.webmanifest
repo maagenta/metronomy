@@ -1,0 +1,17 @@
+{
+  "name": "Metronomy",
+  "short_name": "Metronomy",
+  "description": "A metronome: open source, every feature free, no ads, no tracking.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#282725",
+  "theme_color": "#232221",
+  "icons": [
+    { "src": "icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "file_handlers": [
+    { "action": "./", "accept": { "application/vnd.metronomy.beats+json": [".metronomy"] } }
+  ]
+}

@@ -33,4 +33,12 @@ Java_app_metronomy_audio_Engine_setTempo(JNIEnv*, jobject, jlong m, jdouble bpm)
 
 They are compiled with tickwave: into iOS's XCFramework, into the web's `.wasm` by Emscripten, and
 into Android's native library with the JNI functions.
-The first draft is `web-test/bridge.cpp`, which moves here when the web's code starts.
+
+| File | What it holds |
+|---|---|
+| `tickwave_c.h` | Every function, its rules and its result codes |
+| `tickwave_c.cpp` | The engine and `tickwave_ogg`: the setters, `startPreset`, the transport, `render`, the marks as bytes, the sounds (`load`, `setSound`, `savePrepared`, the previews) |
+| `tickwave_sync_c.cpp` | `tickwave_sync`: where the music is at a frame, from the marks' bytes; built alone for the web's page |
+
+The web builds them with `apps/web/build.mjs`. They took the place of `web-test/bridge.cpp`, the
+first draft.

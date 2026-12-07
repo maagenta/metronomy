@@ -192,6 +192,7 @@ _metronome_beats
 
 # The web app's build output and its tools (ADR-0046)
 /apps/web/dist/
+/apps/web/dist-test/
 node_modules/
 
 
