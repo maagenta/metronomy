@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 8.2.7 A wide window: Library, Presets (4.1), 673 × 841 (ADR-0063). The tabs, the search field, the rows and the bottom
+     bar span the width; one list, no panes: the web's two panes (ADR-0054) are for tablets. -->
+<div id='bmiyk' style="position: relative; width: 673px; height: 841px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
+
+<mt-top-tabs tabs="Presets, Setlists" selected="Presets"></mt-top-tabs>
+<mt-search-field label="Search presets"></mt-search-field>
+<div id='lblst' style="position: absolute; left: 0; top: 132px; width: 673px">
+<mt-preset-row name="50 bpm, 4 beats per bar" bpm="50" beats-per-bar="4" mode="pattern"></mt-preset-row>
+<mt-preset-row name="50 bpm, 4 beats per bar (2)" bpm="50" beats-per-bar="4" mode="metronome"></mt-preset-row>
+<mt-preset-row name="Funk groove" bpm="96" beats-per-bar="4" mode="pattern"></mt-preset-row>
+<mt-preset-row name="Waltz practice" bpm="120" beats-per-bar="3" mode="metronome"></mt-preset-row>
+</div>
+
+<mt-add-button label="Add preset"></mt-add-button>
+<mt-bottom-bar active="library" style="position: absolute; left: 0; top: 757px; width: 673px; z-index: 2"></mt-bottom-bar>
+</div>
+</body>
+</html>

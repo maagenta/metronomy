@@ -13,7 +13,7 @@ Its modules, as [ENGINE §2](../../docs/ENGINE.md) lays them out:
 |---|---|---|
 | `app/` | `:app` | The Compose screens, and in them the visual render |
 | `core/model/` | `:core:model` | The app's domain types ([DOMAIN.md](../../docs/DOMAIN.md)) |
-| `core/audio/` | `:core:audio` | The Oboe output, the frame being heard, audio focus, the service, and the JNI bridge to tickwave |
+| `core/audio/` | `:core:audio` | The Oboe output, the frame being heard, audio focus, the service, and the JNI bridge to tickwave, over the C functions of `apps/shared/tickwave-c/` |
 | `core/data/` | `:core:data` | Room and DataStore ([DATA-FORMAT.md](../../docs/DATA-FORMAT.md)) |
 
 The texts are not written here: `app/src/main/res/values/strings.xml` is generated from

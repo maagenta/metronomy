@@ -29,9 +29,10 @@ The views are drawn twice, once per kind of window, from one tree of views:
 
 - [`mobile/`](mobile/): phones (the name is older than the tablets' move), 390 × 844, portrait. A
   phone's large window, a foldable opened or
-  split screen, shows these same views in a centred column (ADR-0036), but for the Metronome and
-  Pattern tabs, which fill a window 600 dp wide or more with their controls in two rows (8.2,
-  [ADR-0062](../../adr/0062-wide-window-main-tabs-fill-the-width-two-rows.md)). The apps are not offered to tablets in this version ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
+  split screen, shows these same views in a centred column (ADR-0036) below 600 dp wide; from
+  600 dp every view fills the width, the Metronome and Pattern tabs with their controls in two rows
+  (8.2, [ADR-0062](../../adr/0062-wide-window-main-tabs-fill-the-width-two-rows.md),
+  [ADR-0063](../../adr/0063-wide-window-every-screen-fills-the-width.md)). The apps are not offered to tablets in this version ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
 - [`web-tablet/`](web-tablet/): the web app in the browser of a computer or a tablet, with mouse
   and keyboard or by touch, and, later, the native apps on a tablet, which draw these same views
   ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). Each view fills the window: drawn at 1440 × 900, it grows and shrinks with
@@ -101,8 +102,8 @@ New files follow the names already in these folders:
 Every mockup is in the dark theme, the only one (ADR-0035). A mobile mockup uses a 390 × 844
 portrait artboard: phones are portrait only, and a phone's large window shows the same layout in
 a centred column, so there are no landscape or tablet versions (ADR-0036). The exception is 8.2: the
-Metronome and Pattern tabs on a wide window, drawn at 673 × 841, an opened foldable upright
-(ADR-0062). A web mockup is drawn
+views on a wide window, drawn at 673 × 841, an opened foldable upright, and one at 840 × 650, on its
+side (ADR-0062, ADR-0063). A web mockup is drawn
 at 1440 × 900 and fills the browser window of a computer or a tablet (0.9.3,
 [responsive/](responsive/)).
 
@@ -345,7 +346,16 @@ Views
     └── 8.2  wide window ........................ ✓ — 8.2-Main-wide.window.html
         ├── 8.2.1 playing ....................... ✓ — 8.2.1-Main-playing-wide.window.html
         ├── 8.2.2 Pattern tab ................... ✓ — 8.2.2-Patterns-wide.window.html
-        └── 8.2.3 Pattern tab, playing .......... ✓ — 8.2.3-Patterns-playing-wide.window.html
+        ├── 8.2.3 Pattern tab, playing .......... ✓ — 8.2.3-Patterns-playing-wide.window.html
+        ├── 8.2.4 rhythm editor ................. ✓ — 8.2.4-Patterns-maximized-wide.window.html
+        ├── 8.2.5 controls hidden ............... ✓ — 8.2.5-Main-buttons.hidden-wide.window.html
+        ├── 8.2.6 full screen ................... ✓ — 8.2.6-Main-full.screen-wide.window.html
+        ├── 8.2.7 Library ....................... ✓ — 8.2.7-Library-presets-wide.window.html
+        ├── 8.2.8 preset editor ................. ✓ — 8.2.8-Library-preset.editor-wide.window.html
+        ├── 8.2.9 Live mode ..................... ✓ — 8.2.9-Library-live-wide.window.html
+        ├── 8.2.10 Preferences .................. ✓ — 8.2.10-Menu-Preferences-wide.window.html
+        ├── 8.2.11 a sheet ...................... ✓ — 8.2.11-Main-volume-wide.window.html
+        └── 8.2.12 on its side, playing ......... ✓ — 8.2.12-Main-playing-wide.window-side.html
 ```
 
 ---
@@ -420,9 +430,9 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
 | 0.1.1 | Bottom bar | ✓ `0.1.1-Bottom.bar.js` (mobile) | every file | `MO-1`, `PR-5` | Metronome · Pattern · Library · Menu, the `active` tab in blue. Live mode replaces it with its own transport (0.4.7); the other screens that open on top have none (N3). |
-| 0.1.2 | Top tabs | ✓ `0.1.2-Top.tabs.js` | 4.1, 4.2, 5.1, 5.1.1, 5.2 | `PR-5` | The `tabs` across the top, the `selected` one underlined in blue. |
+| 0.1.2 | Top tabs | ✓ `0.1.2-Top.tabs.js` | 4.1, 4.2, 5.1, 5.1.1, 5.2, 8.2.7, 8.2.10 | `PR-5` | The `tabs` across the top, the `selected` one underlined in blue, as wide as the view. |
 | 0.1.3 | Screen header | ✓ `0.1.3-Screen.header.js` | 4.3, 4.3.1, 4.3.2, 4.4, 4.4.1, 4.5, 4.5.7, 5.1.1, 5.2.1, 5.2.2, 5.2.13; later the other screens that open on top, which have no bottom bar (N3) | `PR-4` | ← Back, the `heading` on one line, cut with … when it does not fit, and the screen's `action` at the right: in Live mode, Setlist, which opens the setlist sheet (4.5.6). Icon buttons (0.0.6) in light grey. `action-text` makes it a text button in blue instead: Save in the editors, Add 3 in the chooser; `action-disabled` greys it out. |
-| 0.1.4 | Selection bar | ✓ `0.1.4-Selection.bar.js` | 4.1.2, 4.2.2 | `PR-6` | In place of the top tabs while rows are selected: ×, "2 selected", Select all and Delete (greyed out at 0). A long-press on a row starts it. |
+| 0.1.4 | Selection bar | ✓ `0.1.4-Selection.bar.js` | 4.1.2, 4.2.2 | `PR-6` | In place of the top tabs, as wide as the view, while rows are selected: ×, "2 selected", Select all and Delete (greyed out at 0). A long-press on a row starts it. |
 | 0.1.5 | Pager | ✓ `0.1.5-Pager.js` | 6 | `SE-4` | The frame of an Onboarding page: Skip at the top right, and at the foot a dot per page, the current one a blue bar, with Next, or Done on the last page, where Skip goes. |
 
 ### 0.2 Beat display
@@ -433,7 +443,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.2.2 | Beat lights | ✓ `0.2.2-Beat.lights.js` | every Metronome file, 4.5, 4.5.7; later 4.3, 6 | `VI-1`, `ME-5`, `ME-1` | One light per beat, 1 to 16: one row up to 7, a single light centred, compact from 8 and on two rows from 9 (UI-SPEC §2.2). `muted` beats in grey with the mute icon. `playing` lights the current beat at `bpm`. `current` draws a still frame: that beat as the one being played, with no animation (1.14). `columns` sets the most lights a row, all of one size, the last row starting at the left: 4 on the phone and 8 on the web, in full screen (1.15). Each light is coloured by its beat's state, from `accents` (default beat 1) and `muted`: accent orange, normal yellow, muted grey. Each is a button that says its number and state; a picture in Live mode (ADR-0053). |
 | 0.2.3 | Animation track | ✓ `0.2.3-Animation.track.js` | 1.4–1.4.2, 1.5, 1.5.1, 1.7.2.1 | `VI-2`, `VI-3` | The line under the lights; `playing` adds the ball, one crossing per beat. Shown only with Beat animation on, off by default, in the Metronome tab. |
 | 0.2.4 | Mini-grid | ✓ `0.2.4-Mini.grid.js` | 2, 2.3, 2.5, 2.5.1, 8.2.2, 8.2.3, 4.5 (a pattern item, from its mock script); later 4.3.1, 4.5.3 | `MO-3` | The pattern in place of the lights: rows A/B/C (`row-a`, `row-b`, `row-c`) in the sound colours, one column per slot, and the `playhead`. Beats and clicks 1 to 16: over 32 columns, blocks of whole beats, their rows shrinking to `max-height` (150 px; the phone's full screen gives more; 136 px with the counters, from 0.2.7), down to 2 px, the blocks then 4 px apart (ADR-0058, ADR-0059). A button that sums up the pattern; a picture in full screen (ADR-0053). |
-| 0.2.5 | Rhythm grid | ✓ `0.2.5-Rhythm.grid.js` | 2.1, 2.1.2 | `MO-3` | The grid maximized: the A/B/C labels, beat numbers and separators, 39 px cells, and the `playhead`; beats and clicks 1 to 16, in one line that scrolls sideways. The pinned A, B and C take the colour of what is behind the grid (`--grid-surface`). Each cell is a switch, in a grid of three rows that is one stop of Tab, moved with the arrows; A, B and C are buttons (ADR-0053). |
+| 0.2.5 | Rhythm grid | ✓ `0.2.5-Rhythm.grid.js` | 2.1, 2.1.2, 8.2.4 | `MO-3` | The grid maximized, as wide as the view: the A/B/C labels, beat numbers and separators, 39 px cells, and the `playhead`; beats and clicks 1 to 16, in one line that scrolls sideways. The pinned A, B and C take the colour of what is behind the grid (`--grid-surface`). Each cell is a switch, in a grid of three rows that is one stop of Tab, moved with the arrows; A, B and C are buttons (ADR-0053). |
 | 0.2.6 | Now playing | ✓ `0.2.6-Now.playing.js` | 4.5, 4.5.7; later 4.5.3 | `PR-4` | Live mode's current item, over the beat display: its place in the setlist (`position` / `count`), its `name`, large, and "74 bpm, 4 beats per bar", worded as the preset row words it (0.5.3). The longer the name, the smaller the type, from 32 down to 22 px, then it is cut with …; the line keeps its height, so the lights never move from item to item. |
 | 0.2.7 | Display area | ✓ `0.2.7-Display.area.js` (mobile only) | every phone file of the Metronome and Pattern tabs but the rhythm editor's (2.1), the controls hidden (1.5, 1.5.1) and full screen, and the sheets over them (3) | `VI-9`, `VI-1`, `MO-3` | The top of the tab, one height whatever it holds: the counters, the lights or the mini-grid and the animation, written inside it. It centres them between the full-screen button and the tempo, so the tempo and the controls never move; with counters, they take the button's line and the mini-grid is 136 px at most; the animation's line sits just above the tempo (ADR-0059). |
 
@@ -445,7 +455,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.3.2 | Tempo slider | ✓ `0.3.2-Tempo.slider.js` | as 0.3.1 | `TP-3` | The track and its thumb at `bpm`. The arrows move it (ADR-0053). |
 | 0.3.3 | Tempo marking | ✓ `0.3.3-Tempo.marking.js` | as 0.3.1 | `TP-11` | The Italian name of the tempo, right-aligned, in Lobster (0.0.10). Not read on its own: it goes with the tempo (ADR-0053). |
 | 0.3.4 | Tempo % buttons | ✓ `0.3.4-Tempo.percent.buttons.js` | 1.1, 1.2.2, 1.2.3, 1.4.1–1.4.3, 1.7.1–1.7.2.1, 2.3, 2.5.1, 8.2.1, 8.2.3 | `TP-9` | Five buttons in place of the stats row while playing, the active `percent` filled. |
-| 0.3.5 | BPM strip | ✓ `0.3.5-BPM.strip.js` (mobile and web) | 1.5, 1.5.1, 2.1, 2.1.2; on the web also the bar of 1, 2, 3 and the preset editor, 4.3 to 4.3.3 | `MO-3` | The − BPM + strip of the rhythm editor. The web's has its parts centred, − and + as buttons, and its number is a field: a click or Tab selects it, the digits typed replace it, three at most, and Enter applies it, kept between 1 and `max`; Esc puts the old one back; ↑ ↓ and Page Up / Page Down move it by 1 and 5. Each new tempo is its `bpm` and a `change` event; `typing` draws it being typed. |
+| 0.3.5 | BPM strip | ✓ `0.3.5-BPM.strip.js` (mobile and web) | 1.5, 1.5.1, 2.1, 2.1.2, 8.2.4, 8.2.5; on the web also the bar of 1, 2, 3 and the preset editor, 4.3 to 4.3.3 | `MO-3` | The − BPM + strip of the rhythm editor. The web's has its parts centred, − and + as buttons, and its number is a field: a click or Tab selects it, the digits typed replace it, three at most, and Enter applies it, kept between 1 and `max`; Esc puts the old one back; ↑ ↓ and Page Up / Page Down move it by 1 and 5. Each new tempo is its `bpm` and a `change` event; `typing` draws it being typed. |
 
 ### 0.4 Controls
 
@@ -455,7 +465,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 | 0.4.2 | Stats row | ✓ `0.4.2-Stats.row.js` | 1, 1.4, 1.8, 2, 2.5, 3.1, 3.2, 8.2–8.2.3; later 4.3 | `TP-6`, `TP-7` | Beats/bar and Clicks/beat as dropdowns (0.0.16), each listing 1 to 16, with the chosen value shown; Tap tempo, while stopped. The three labels are small light capitals (12 sp, 3 sp apart), so the number under each is what stands out. In the web bar their columns are 108 and 124 px wide, and Tap tempo's 96, to fit the spaced words. |
 | 0.4.3 | Transport row | ✓ `0.4.3-Transport.row.js` | every Metronome file, 2, 2.3, 2.5, 2.5.1, 8.2–8.2.3; later 4.3 | `ST-5`, `TM-1`, `TM-3`, `TM-5` | Tempo trainer · Play (0.0.7) · Timer, in three equal columns under those of the stats row (0.4.2), each grey button with its name under it (0.0.6); `playing`: Stop and Pause; with `paused`, ▶ (Resume) in Pause's place; with `count-in`, what is left of it (0.0.11) in place of Pause (1.2.2, 1.2.3). `timer-left`: what is left of Stop after under that button, in blue after a small hourglass, "1:30" or "12 bars"; a tap does nothing (1.2, 1.2.1). |
 | 0.4.4 | Action row | ✓ `0.4.4-Action.row.js` | 1–1.4.3, 1.7.1–1.8, 2, 2.3, 2.5, 2.5.1, 3.1, 3.2, 8.2–8.2.3; later 4.3 | `PR-1`, `MO-5`, `MO-4`, `SN-4`, `SN-5`, `SN-8` | Save · Reset · Volume, icon buttons (0.0.6) with their names under them, in three equal columns under those of the stats row (0.4.2); with Polyrhythm before Volume in the Pattern tab (`polyrhythm`), four. In Vibration only, Volume is greyed out with a vibration icon (`vibration`, 1.8). |
-| 0.4.5 | Editor transport | ✓ `0.4.5-Editor.transport.js` | 1.5, 1.5.1, 2.1, 2.1.2 | `MO-3` | Beats/bar · Play (0.0.7) · Clicks/beat, under the maximized grid, and in the collapsed controls of the Metronome tab (1.5). Its labels are written as the stats row's (0.4.2). |
+| 0.4.5 | Editor transport | ✓ `0.4.5-Editor.transport.js` | 1.5, 1.5.1, 2.1, 2.1.2, 8.2.4, 8.2.5 | `MO-3` | Beats/bar · Play (0.0.7) · Clicks/beat, under the maximized grid, and in the collapsed controls of the Metronome tab (1.5). Its labels are written as the stats row's (0.4.2). |
 | 0.4.6 | Mixer button | ✓ `0.4.6-Mixer.button.js` | 2.1, 2.1.2 | not in the docs | The Mixer button at the top right of the rhythm editor; it opens the Volume & mixer sheet (3.3) over it (N8). |
 | 0.4.7 | Live transport | ✓ `0.4.7-Live.transport.js` | 4.5, 4.5.7; later 4.5.3 | `PR-4`, `TM-6` | Previous · Play/Pause · Stop · Stop setlist · Next, five equal 72 px keys across the foot of Live mode, in place of the bottom bar. Stop takes the current item back to its start; Stop setlist, a bar beside the square, takes the setlist back to its first item. Play/Pause in the accent colour, with Pause (0.0.17) while `playing`; dimmed and off during a `count-in`, as there is no pause then (UI-SPEC §3). The others grey with light icons. Previous and Next are greyed out on the `first` and the `last` item. A jump made while playing waits for the next bar, its key ringed in blue until then (`queued`, 4.5.1). |
 | 0.4.8 | Editor reset | ✓ `0.4.8-Editor.reset.js` | 2.1, 2.1.1, 2.1.2, 4.3.1.1 | `MO-5` | ↺ at the top left of the rhythm editor, across from Mixer (0.4.6): the grid back to the standard pattern at once, with Undo (2.1.1) (N8). |
@@ -465,7 +475,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
-| 0.5.1 | Search field | ✓ `0.5.1-Search.field.js` | 4.1, 4.1.1–4.1.4, 4.1.6, 4.2, 4.2.1, 4.2.2, 5.2; later 4.4.1 | `PR-6` | The rounded search field under the top tabs. With `value`, what was typed, a blue edge and × to clear it (4.1.6). |
+| 0.5.1 | Search field | ✓ `0.5.1-Search.field.js` | 4.1, 4.1.1–4.1.4, 4.1.6, 4.2, 4.2.1, 4.2.2, 5.2, 8.2.7, 8.2.10; later 4.4.1 | `PR-6` | The rounded search field under the top tabs, as wide as the view less 16 at each side. With `value`, what was typed, a blue edge and × to clear it (4.1.6). |
 | 0.5.2 | Group header | ✓ `0.5.2-Group.header.js` | 5.1, 5.2, 5.2.1; later 5.2.3–5.2.7 | `SE-2` | The blue Lobster (0.0.10) title over a group of rows. |
 | 0.5.3 | Preset row | ✓ `0.5.3-Preset.row.js` | 4.1, 4.1.1–4.1.4, 4.4.1, 5.1.1; later 4.5.6 | `PR-5`, `PR-6` | Name, mode icon, "96 bpm, 4 beats per bar" and ⋮ (0.0.4). With `select`, a checkbox (0.0.14) before the name in place of ⋮, ticked rows a shade lighter: the preset chooser (4.4.1), and later multi-select (4.1.2). |
 | 0.5.4 | Setlist row | ✓ `0.5.4-Setlist.row.js` | 4.2, 4.2.1, 4.2.2, 5.1.1 | `PR-3`, `PR-6`, `DP-1` | Name and ⋮ (0.0.4); every second row a shade darker. With `select`, a checkbox (0.0.14) before the name in place of ⋮, a ticked row a shade lighter; `detail` adds a grey line under the name, "6 presets" (5.1.1). |
@@ -701,18 +711,27 @@ Android draws these. Only the notification has content of ours to design.
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
 | 8.1 | ~~Phone landscape~~ | — | — | `BG-9` | Dropped: phones are portrait only (ADR-0036, UI-SPEC §2.3). |
-| 8.2 | Wide window | Layout | ✓ `8.2-Main-wide.window.html` | `BG-9`, `PR-5` · P1 | The Metronome tab on an opened foldable, upright, 673 × 841. From 600 dp wide the Metronome and Pattern tabs and the bottom bar fill the width, and the stats, transport and action rows become two rows of five (rule wide.window.js, §16): Beats/bar, Clicks/beat, Play, Trainer, Volume above; Tap tempo, Timer, Play, Save, Reset below, Play taking both rows. Stopped, the room of the tempo % buttons is kept empty above them, so nothing moves with Play. Library, Menu, the sheets and the dialogs stay in the centred column of 480, with the background colour on each side; no setlist panel (ADR-0036, ADR-0062, UI-SPEC §2.4). Tablets use the web app (ADR-0042). |
+| 8.2 | Wide window | Layout | ✓ `8.2-Main-wide.window.html` | `BG-9`, `PR-5` · P1 | The Metronome tab on an opened foldable, upright, 673 × 841. From 600 dp wide the Metronome and Pattern tabs and the bottom bar fill the width, and the stats, transport and action rows become two rows of five (rule wide.window.js, §16): Beats/bar, Clicks/beat, Play, Trainer, Volume above; Tap tempo, Timer, Play, Save, Reset below, Play taking both rows. Stopped, the room of the tempo % buttons is kept empty above them, so nothing moves with Play. Every other view fills the width too, a dialog keeping its phone size; no setlist panel (ADR-0062, ADR-0063, UI-SPEC §2.4). Tablets use the web app (ADR-0042). |
 | 8.2.1 | Wide window, playing | Layout | ✓ `8.2.1-Main-playing-wide.window.html` | `BG-9`, `TP-9` · P1 | Nothing hidden: the tempo % buttons across the width in the room 8.2 keeps, Beats/bar, Clicks/beat and Tap tempo where they were. Stop in the middle, Pause on its left (ADR-0062). |
 | 8.2.2 | Wide window, Pattern tab | Layout | ✓ `8.2.2-Patterns-wide.window.html` | `BG-9`, `MO-3` · P1 | The two rows of 8.2, Polyrhythm over Play in the middle column, Play in the lower row only; every other button where it is on the Metronome tab. The mini-grid keeps its phone size (ADR-0062). |
 | 8.2.3 | Wide window, Pattern tab, playing | Layout | ✓ `8.2.3-Patterns-playing-wide.window.html` | `BG-9`, `TP-9` · P1 | 8.2.1 on the Pattern tab. |
+| 8.2.4 | Wide window, rhythm editor | Layout | ✓ `8.2.4-Patterns-maximized-wide.window.html` | `BG-9`, `MO-3` · P1 | 2.1 across the width: the grid shows about 5 beats of 3 clicks at once; Beats/bar at the left, Play in the middle at 115 %, Clicks/beat at the right, the small ∧ centred over them, − 74 + across the width (ADR-0063). |
+| 8.2.5 | Wide window, controls hidden | Layout | ✓ `8.2.5-Main-buttons.hidden-wide.window.html` | `BG-9`, `VI-8` · P1 | 1.5 across the width: the controls of 8.2.4; the counters, the lights and the animation at their phone size, centred (ADR-0062 item 6). |
+| 8.2.6 | Wide window, full screen | Layout | ✓ `8.2.6-Main-full.screen-wide.window.html` | `BG-9`, `VI-9` · P1 | 1.15: the lights as large as the width allows, at most 4 a row. |
+| 8.2.7 | Wide window, Library | Layout | ✓ `8.2.7-Library-presets-wide.window.html` | `BG-9`, `PR-5` · P1 | 4.1 across the width: the tabs, the search field and the rows; one list, no panes (ADR-0063 item 5). |
+| 8.2.8 | Wide window, preset editor | Layout | ✓ `8.2.8-Library-preset.editor-wide.window.html` | `BG-9`, `PR-1` · P2 | 4.3 across the width, its controls in the two rows of 8.2. |
+| 8.2.9 | Wide window, Live mode | Layout | ✓ `8.2.9-Library-live-wide.window.html` | `BG-9`, `PR-4` · P2 | 4.5 across the width; the setlist stays in its sheet (4.5.6), with no panel beside the stage. |
+| 8.2.10 | Wide window, Preferences | Layout | ✓ `8.2.10-Menu-Preferences-wide.window.html` | `BG-9` · P2 | 5.2 across the width, each value at the right end of its row. |
+| 8.2.11 | Wide window, a sheet | Layout | ✓ `8.2.11-Main-volume-wide.window.html` | `BG-9`, `SN-3`–`SN-5` · P2 | 3.3: the sheet across the width, as on a phone. A dialog keeps its phone size, centred. |
+| 8.2.12 | Opened foldable on its side, playing | Layout | ✓ `8.2.12-Main-playing-wide.window-side.html` | `BG-9`, `NF-6` · P2 | 8.2.1 at 840 × 650: no layout of its own and no tablet view; the short screen's steps (0.2.8, ADR-0061) shrink it to fit. |
 | 8.3 | Split screen | Layout | — | `BG-8` · P3 | A half-height window. 1.5 is close to what fits. |
 | 8.4 | ~~Light theme~~ | — | — | `VI-6` | Dropped: the app is dark only, now and later; no Theme preference and no dynamic colour (ADR-0035, N9). |
 | 8.5 | 200 % display size | Accessibility | — | P2 | The main screen first: the readout, ±1 / ±5 and the stats row must not clip. The system's text size is not followed, so there is no large font to draw (`VI-7` dropped, ADR-0051). |
 | 8.6 | ~~Long translations~~ | Localisation | — | `NF-7` | For a later version: this one is English only (`NF-7`). When the other languages come, German and Russian labels on the stats row, the sheets and the preference rows. |
 
-Only the Metronome and Pattern tabs have a layout of their own for a wide window (8.2, ADR-0062).
-The rhythm editor, full screen, the hidden controls (1.5) and an opened foldable on its side are not
-drawn wide. No landscape or tablet layout of the apps ships in this version ([ADR-0036](../../adr/0036-portrait-only-centred-column-on-large-screens.md)); tablets use the web app ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
+Every view fills a wide window (8.2, ADR-0062, ADR-0063); the Metronome and Pattern tabs, the
+rhythm editor and the hidden controls lay their controls out for it, and the rest only stretch. An
+opened foldable on its side keeps that layout (8.2.12). No landscape or tablet layout of the apps ships in this version ([ADR-0036](../../adr/0036-portrait-only-centred-column-on-large-screens.md)); tablets use the web app ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).
 These layouts are of the mobile views. The web app's wide window is not one of them: it has views
 of its own, in [`web-tablet/`](web-tablet/) (*Platforms and folders*).
 
@@ -918,4 +937,4 @@ platform, or the shared one, loads it.
 | 0.2.8 | Short screen | ✓ `0.2.8-Short.screen.js` (mobile only) | 1.16, 1.16.1 | `NF-6`, `MO-2` | On a view smaller than 390 × 844 it takes the steps of ADR-0061, one at a time and only as far as 16 lights need, with the counters and the animation the view has: gaps, tempo numbers, icons, the whole screen down to 44 dp targets, and scrolling above the bottom bar. The display area keeps that height, and a mini-grid gets it less the counters' row. The steps taken are `data-short` on the view's outer box. |
 | 0.9.3 | Responsive | ✓ `0.9.3-Responsive.js` | every web file | ADR-0040 item 9, ADR-0052 | The stylesheet and the script that make a web view fill the browser window. Wide (landscape, 1280 px or more), at least 1280 × 640, the bar in one row; upright (portrait, or narrower), at least 600 px wide, the bars in two rows. Below 720 px wide the logo loses its name and the bars regroup for a 7" tablet. The lights grow and shrink with the window; the mini-grid fills the space; the rhythm editor's grid is one line that scrolls sideways, its cells sized by the window (ADR-0058). Under 640 px high, as the zoom makes it, the Metronome and Pattern tabs keep the tabs and the bar, and the middle shrinks, then scrolls. The rules, and a table of every view at every size, are in [responsive/](responsive/). |
 | — | Reading order | ✓ `reading.order.js` | the Metronome and Pattern tabs of both platforms | ADR-0053, `NF-6` | The order in which a screen reader and Tab go through the tab: the lights or the mini-grid, the tempo, the metre, the transport, the actions, then the view's options (hide the controls, full screen). The three tabs of the app are read where they are seen: first on the web, last on the phone. Each element stays where it is seen. |
-| — | Wide window | ✓ `wide.window.js` (mobile only) | 8.2–8.2.3 | `BG-9`, ADR-0062 | On a Metronome or Pattern view 600 px wide or more, the stats, transport and action rows become two rows of five columns: Beats/bar, Clicks/beat, Play (Polyrhythm on the Pattern tab), Trainer, Volume above; Tap tempo, Timer, Play, Save, Reset below, Play taking both rows when there is no Polyrhythm. The tempo % buttons, written by a playing view, are a row across the width above them; on a stopped view their room is kept empty, so nothing moves with Play. A narrower view keeps the phone's three rows. |
+| — | Wide window | ✓ `wide.window.js` (mobile only) | 8.2–8.2.12 | `BG-9`, ADR-0062, ADR-0063 | Marks a view 600 px wide or more `data-wide`. On the rhythm editor and the hidden controls it spreads Beats/bar, Play (115 %) and Clicks/beat across the width, centres the small ∧ and − BPM + (ADR-0063). On a Metronome or Pattern view 600 px wide or more, the stats, transport and action rows become two rows of five columns: Beats/bar, Clicks/beat, Play (Polyrhythm on the Pattern tab), Trainer, Volume above; Tap tempo, Timer, Play, Save, Reset below, Play taking both rows when there is no Polyrhythm. The tempo % buttons, written by a playing view, are a row across the width above them; on a stopped view their room is kept empty, so nothing moves with Play. A narrower view keeps the phone's three rows. |

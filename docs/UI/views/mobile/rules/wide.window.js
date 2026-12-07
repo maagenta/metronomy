@@ -1,6 +1,6 @@
 // Wide window, a rule (views.md §16): nothing to write in a view. It draws nothing of its own: on a
-// Metronome or Pattern view 600 px wide or more, a phone's large window such as an opened foldable,
-// it lays the controls out as the app does (ADR-0062):
+// view 600 px wide or more, a phone's large window such as an opened foldable, it marks the view's
+// outer box data-wide and lays the controls out as the app does (ADR-0062, ADR-0063):
 //   - the stats, transport and action rows become two rows of five columns:
 //
 //       Beats/bar   Clicks/beat   (Polyrhythm)   Trainer   Volume
@@ -10,7 +10,11 @@
 //     and Play the lower one, so every other button is where it is on the Metronome tab;
 //   - while playing nothing is hidden: the tempo % buttons are a row across the width above the two
 //     rows, and the stats keep their places. A stopped view writes no tempo % buttons, and the rule
-//     keeps their room empty, so nothing moves with Play (ADR-0059).
+//     keeps their room empty, so nothing moves with Play (ADR-0059);
+//   - the controls of the rhythm editor and of the hidden controls (0.4.5, 0.3.5) span the width:
+//     Beats/bar at the left, Play in the middle at 115 %, Clicks/beat at the right, the small ∧
+//     centred over them, and − BPM + across the width (ADR-0063).
+// Every other view fills the width by itself: its components take the width of the outer box.
 // A narrower view keeps the phone's three rows. The view says its size in the style of its outer
 // box (#bmiyk) and writes its rows as a phone view does; the rule puts them in a grid of its own,
 // #wdrws, after the reading order (shared/rules/reading.order.js) has put the chevron last.
@@ -31,15 +35,22 @@
 #bmiyk[data-wide] #wdrws > mt-action-row > * > :last-child{grid-area:2 / 5}
 #bmiyk[data-wide] #wdrws:has([aria-label="Polyrhythm"]) > mt-action-row > * > :nth-child(3){grid-area:2 / 3}
 #bmiyk[data-wide] #wdrws:has([aria-label="Polyrhythm"]) > mt-transport-row > * > :nth-child(2){grid-area:3 / 3;transform:none}
+#bmiyk[data-wide] mt-collapse-chevron[maximized] > button{margin-left:calc(50% - 23.5px) !important}
+#bmiyk[data-wide] #crow{margin-right:0 !important;padding:0 14px;box-sizing:border-box;width:100%}
+#bmiyk[data-wide] #crow > #zayxs{margin-left:auto !important;transform:scale(1.15)}
+#bmiyk[data-wide] #crow > #crfxj{margin-left:auto !important}
+#bmiyk[data-wide] #tmpbr{justify-content:center}
+#bmiyk[data-wide] #tmpbr > :is(#mnsgn, #plsgn){width:200px !important}
 `;
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-wide-window">${css}</style>`);
 
   addEventListener("DOMContentLoaded", () => {
     const screen = document.getElementById("bmiyk");
     const column = document.getElementById("vcntr");
-    const transport = column?.querySelector(":scope > mt-transport-row");
-    if (!transport || !(parseFloat(screen.style.width) >= 600)) return;
+    if (!(parseFloat(screen?.style.width) >= 600)) return;
     screen.dataset.wide = "";
+    const transport = column?.querySelector(":scope > mt-transport-row");
+    if (!transport) return;
     const rows = document.createElement("div");
     rows.id = "wdrws";
     column.insertBefore(rows, column.querySelector(":scope > :is(mt-tempo-percent-buttons, mt-stats-row)") ?? transport);

@@ -1,10 +1,11 @@
 # tickwave-c
 
-The C functions over tickwave: how Swift and JavaScript reach the engine
+The C functions over tickwave: how Swift, JavaScript and Kotlin reach the engine
 ([ADR-0046](../../../docs/adr/0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md)).
 
-tickwave is C++20, and neither Swift nor JavaScript can call C++: its classes, its standard types,
-its exceptions and its methods' names do not cross into another language. Both can call C. So each
+tickwave is C++20, and neither Swift, JavaScript nor Kotlin can call C++: its classes, its standard
+types, its exceptions and its methods' names do not cross into another language. All three can call
+C, Kotlin through JNI. So each
 thing the apps ask of tickwave is a C function of a line or two that calls it:
 
 ```cpp
@@ -20,5 +21,16 @@ The rules:
 - `tickwave_sync`'s functions are here too
   ([ADR-0045](../../../docs/adr/0045-tickwave-sync-says-where-the-music-is.md)).
 
-They are compiled with tickwave: into iOS's XCFramework, and into the web's `.wasm` by Emscripten.
+Android calls them too: its JNI functions, in `:core:audio`, only pass Kotlin's values to a `tw_`
+function and back, so every rule above is written once for the three apps:
+
+```cpp
+extern "C" JNIEXPORT void JNICALL
+Java_app_metronomy_audio_Engine_setTempo(JNIEnv*, jobject, jlong m, jdouble bpm) {
+    tw_set_tempo(reinterpret_cast<tw_metronome*>(m), bpm);
+}
+```
+
+They are compiled with tickwave: into iOS's XCFramework, into the web's `.wasm` by Emscripten, and
+into Android's native library with the JNI functions.
 The first draft is `web-test/bridge.cpp`, which moves here when the web's code starts.

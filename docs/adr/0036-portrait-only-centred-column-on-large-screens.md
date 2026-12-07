@@ -41,7 +41,10 @@ On phones, below 600 dp, the lock still works.
 
    *Since 2026-12-07, from 600 dp wide the Metronome and Pattern tabs and the bottom bar fill the
    width, with their controls in two rows
-   ([ADR-0062](0062-wide-window-main-tabs-fill-the-width-two-rows.md)).*
+   ([ADR-0062](0062-wide-window-main-tabs-fill-the-width-two-rows.md)); and every other screen
+   too, the dialogs keeping their phone size
+   ([ADR-0063](0063-wide-window-every-screen-fills-the-width.md)). The column stays for a window
+   between 480 and 600 dp wide.*
 4. **No layout of its own for tablets** in this version: no three panes and no permanent setlist
    panel. Library is the same two tabs as on a phone.
 5. **The *Tablet orientation* preference goes**, with its key `tablet_orientation`, and so does the

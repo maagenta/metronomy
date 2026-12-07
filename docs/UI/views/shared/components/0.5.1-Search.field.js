@@ -25,7 +25,7 @@ mt-search-field input::placeholder{color:#9a9a9a;opacity:1}
       const value = this.getAttribute("value");
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
       const clear = value ? `<button aria-label="Clear the search" style="flex-shrink: 0; width: 36px; height: 36px; margin-right: -10px; padding: 0; background: none; border: 0; color: #cfcfcf; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>` : "";
-      this.innerHTML = `<label id='lbsrc' style="position: absolute; left: 16px; top: 72px; width: 358px; height: 48px; box-sizing: border-box; border: ${value ? "2px solid #6bb7d9" : "1px solid #5a5853"}; border-radius: 24px; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #9a9a9a${more}">
+      this.innerHTML = `<label id='lbsrc' style="position: absolute; left: 16px; top: 72px; width: calc(100% - 32px); height: 48px; box-sizing: border-box; border: ${value ? "2px solid #6bb7d9" : "1px solid #5a5853"}; border-radius: 24px; display: flex; align-items: center; gap: 10px; padding: 0 16px; color: #9a9a9a${more}">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg>
 <input type="search" placeholder="${placeholder}" value="${value ?? ""}" aria-label="${label}" style="flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #f2f2f2; font: inherit; font-size: 16px">${clear}
 </label>`;

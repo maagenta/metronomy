@@ -24,7 +24,7 @@ mt-top-tabs{display:contents !important}
       const buttons = tabs.map(t => t === selected
         ? `<button role="tab" aria-selected="true" style="position: relative; background: none; border: 0; color: #f2f2f2; font-size: 17px; font-weight: 500">${t}<span style="position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: #6bb7d9"></span></button>`
         : `<button role="tab" aria-selected="false" style="background: none; border: 0; color: #bdbdbd; font-size: 17px; font-weight: 500">${t}</button>`).join("\n");
-      this.innerHTML = `<div id='lbtab' role="tablist" style="position: absolute; left: 0; top: 0; width: 390px; height: 56px; display: grid; grid-template-columns: ${tabs.map(() => "1fr").join(" ")}; border-bottom: 1px solid #45433f${more}">
+      this.innerHTML = `<div id='lbtab' role="tablist" style="position: absolute; left: 0; top: 0; width: 100%; height: 56px; display: grid; grid-template-columns: ${tabs.map(() => "1fr").join(" ")}; border-bottom: 1px solid #45433f${more}">
 ${buttons}
 </div>`;
     }

@@ -1,6 +1,8 @@
 # ADR-0046 — The apps live in `apps/`, one folder per platform; tickwave is reached through C functions in `apps/shared/`; the web is built with esbuild
 
 - **Status:** Accepted; the folders made, no code in them yet
+- **Amended:** 2026-12-07, open point 1: Android's JNI bridge calls the same C functions, so the
+  three apps share one bridge
 - **Date:** 2026-11-29
 - **Platform:** Common, Android, iOS, Web
 - **Settles:** [ADR-0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md) open point 3,
@@ -62,7 +64,7 @@ too. `web-test/bridge.cpp` is the first draft of these functions.
    │   ├── public/       what is served as it is: index.html, the icons, the manifest
    │   └── vendor/lit/   Lit, copied and pinned, with its licence (ADR-0040 item 2)
    └── shared/           what two or three platforms use
-       ├── tickwave-c/   the C functions over tickwave, for iOS and the web
+       ├── tickwave-c/   the C functions over tickwave, for the three apps
        ├── test-cases/   the rules' test cases as data, read by the three test suites
        └── strings/      the texts of the three apps (since ADR-0050)
    ```
@@ -119,8 +121,11 @@ too. `web-test/bridge.cpp` is the first draft of these functions.
 
 ## Open points
 
-1. Whether Android's JNI bridge calls these same C functions, so that the three platforms share
-   one bridge, or keeps its own functions written for JNI.
+1. ~~Whether Android's JNI bridge calls these same C functions, so that the three platforms share
+   one bridge, or keeps its own functions written for JNI.~~ *Settled on 2026-12-07 by the owner:
+   the three share them. Android's JNI functions, in `:core:audio`, only pass Kotlin's values to
+   the `tw_` functions and back, so the range checks, the error codes and who frees what are
+   written once.*
 2. Where the built-in sounds live for the three apps: in tickwave, as now, or in `apps/shared/`.
    *Settled: item 5, in `tickwave/sounds/`.*
 

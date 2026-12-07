@@ -250,8 +250,8 @@ None. Phones are portrait only and do not turn
 
 From a smallest width of 600 dp the app turns freely, as Android 16 requires, and on any window
 wider than the column, split screen included, it is the portrait layout in a **centred column, at
-most 480 dp wide**, with the background colour on each side. Library, Menu, the sheets and the
-dialogs stay inside the column. Library keeps its two tabs; there is no setlist panel (`PR-5`).
+most 480 dp wide**, with the background colour on each side, as far as 600 dp wide. Library keeps
+its two tabs; there is no setlist panel (`PR-5`).
 480 dp is a starting value, to be checked on the test tablet
 ([ADR-0036](../adr/0036-portrait-only-centred-column-on-large-screens.md)).
 
@@ -272,12 +272,20 @@ size. The stats, transport and action rows become two rows of five columns:
   two rows; Beats/bar, Clicks/beat and Tap tempo stay where they are. Pause, in the timer's place,
   is on Stop's left.
 - **Stopped, the room of the tempo % buttons is kept empty**, so the rows do not move with Play.
-- Not drawn wide yet, and in the column until they are: the rhythm editor, full screen and the
-  hidden controls (1.5).
+- **Every other screen fills the width too** ([ADR-0063](../adr/0063-wide-window-every-screen-fills-the-width.md);
+  views 8.2.4 to 8.2.12). The rhythm editor and the hidden controls (1.5) spread their controls:
+  Beats/bar at the left, Play in the middle at 115 %, Clicks/beat at the right, the small ∧ centred
+  over them, and − BPM + across the width; the editor's grid shows more of the bar at once. Full
+  screen shows the lights as large as the window allows. Library, Live mode, Menu and their
+  screens are one column across the width, with no panes, and the sheets span it; a dialog keeps
+  its phone size, centred. The beat display keeps its phone size, in the hidden controls too.
+- **An opened foldable on its side**, about 840 × 650, keeps this layout and takes the short
+  screen's steps (§2.2); it gets no tablet view.
 
 In this version the apps are not offered to tablets: a tablet uses the web app, which fills its
-screen, upright or on its side, and works by touch. The column is for the large windows a phone can
-have, a foldable opened or split screen, and the test tablet becomes an opened foldable. Later, after
+screen, upright or on its side, and works by touch. The column and the full width are for the
+large windows a phone can have, a foldable opened or split screen, and the test tablet becomes an
+opened foldable. Later, after
 each app's MVP, the apps on a tablet draw the web's views natively, in
 [`views/web-tablet/`](views/web-tablet/)
 ([ADR-0042](../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)).

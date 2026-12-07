@@ -41,7 +41,7 @@ mt-bpm-strip{display:contents !important}
     render() {
       const bpm = Number(this.getAttribute("bpm") ?? 74);
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
-      this.innerHTML = `<div id='tmpbr' style="position: relative; flex-shrink: 0; width: 390px; height: 94.444px; margin-top: 18.365px; background: #373633; z-index: 3; display: flex; align-items: flex-start${more}">
+      this.innerHTML = `<div id='tmpbr' style="position: relative; flex-shrink: 0; width: 100%; height: 94.444px; margin-top: 18.365px; background: #373633; z-index: 3; display: flex; align-items: flex-start${more}">
 <div id='mnsgn' role="button" tabindex="0" aria-label="Tempo down 1" style="position: relative; width: 126.404px; margin-top: 22.516px; font-size: 64px; font-weight: 300; line-height: 1; color: #f2f2f2; text-box: trim-both cap alphabetic; text-align: center; ">-</div>
 <div id='bpmlb' role="spinbutton" tabindex="0" aria-label="Tempo" aria-valuemin="1" aria-valuemax="300" aria-valuenow="${bpm}" aria-valuetext="${bpm} BPM, ${mt.tempoMarking(bpm)}" style="position: relative; width: 127.184px; margin-top: 22.516px; font-size: 64px; font-weight: 300; line-height: 1; color: #f2f2f2; text-box: trim-both cap alphabetic; text-align: center; ">${bpm}</div>
 <div id='plsgn' role="button" tabindex="0" aria-label="Tempo up 1" style="position: relative; width: 110.824px; margin-top: 19.696px; font-size: 64px; font-weight: 300; line-height: 1; color: #f2f2f2; text-box: trim-both cap alphabetic; text-align: center; ">+</div>

@@ -25,7 +25,7 @@ mt-selection-bar{display:contents !important}
     render() {
       const count = Number(this.getAttribute("count") ?? 0);
       const more = this.getAttribute("style") ? "; " + this.getAttribute("style") : "";
-      this.innerHTML = `<div role="toolbar" aria-label="Selection" style="position: absolute; left: 0; top: 0; width: 390px; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 4px; background: #33322f; border-bottom: 1px solid #45433f; z-index: 2${more}">
+      this.innerHTML = `<div role="toolbar" aria-label="Selection" style="position: absolute; left: 0; top: 0; width: 100%; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 4px; background: #33322f; border-bottom: 1px solid #45433f; z-index: 2${more}">
 ${mt.iconButton({ label: "Leave the selection", icon: close, style: "flex-shrink: 0; color: #f2f2f2" })}
 <div aria-live="polite" style="flex: 1; min-width: 0; font-size: 20px; font-weight: 500">${count} selected</div>
 ${mt.iconButton({ label: "Select all", icon: all, style: "flex-shrink: 0; color: #f2f2f2" })}

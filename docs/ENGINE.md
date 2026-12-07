@@ -49,7 +49,7 @@ tickwave_sync   C++20         where the music is at a frame, from the marks: mar
 
 In the repository, `tickwave` is its own repository, in `tickwave/`; the Android modules are in
 `apps/android/` (`:app` in `app/`, `:core:audio` in `core/audio/`, and so on), the iOS and web apps
-in `apps/ios/` and `apps/web/`, and the C functions over tickwave, which iOS and the web call, in
+in `apps/ios/` and `apps/web/`, and the C functions over tickwave, which the three apps call (Android through JNI), in
 `apps/shared/tickwave-c/` ([ADR-0046](adr/0046-apps-folder-one-per-platform-shared-c-bridge-esbuild.md)).
 
 `tickwave` has **no Android dependency**. It renders into a float buffer handed to it by
@@ -545,8 +545,8 @@ The position moves only while the mark is `Playing`; otherwise it stays where th
 matches the clicks tickwave played to within one frame. When a change moves the next click later,
 the mark that holds the position (`holdTick`, §3) keeps it before that click, so nothing on screen
 moves on, lights, flashes or vibrates before the click sounds. The visual render makes no conversion of
-its own: on Android it calls `tickwave_sync` through JNI, on iOS through the C functions over
-tickwave, and on the web as a WebAssembly module of its own on the page.
+its own: on Android and iOS it calls `tickwave_sync` through the C functions over tickwave, Android's
+JNI passing its values to them, and on the web as a WebAssembly module of its own on the page.
 
 Everything on screen is a function of that position:
 

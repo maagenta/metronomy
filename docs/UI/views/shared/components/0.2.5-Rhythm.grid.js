@@ -101,7 +101,7 @@ mt-rhythm-grid{display:contents !important}
 <div id='plhd' aria-hidden="true" style="grid-column: ${colOf(slot - 1)}; grid-row: 2 / 5; margin: -3px; border: 2px solid #f2f2f2; border-radius: 6px; pointer-events: none"></div>`;
       }
       // The scroll padding keeps the focused cell clear of the pinned A, B and C.
-      this.innerHTML = `<div id='gscrl'${picture ? ' role="img" aria-label="Pattern grid"' : ""} style="position: relative; width: 390px; flex-shrink: 0; scrollbar-width: none; scroll-padding: 0 16px 0 36px${more}">
+      this.innerHTML = `<div id='gscrl'${picture ? ' role="img" aria-label="Pattern grid"' : ""} style="position: relative; width: 100%; flex-shrink: 0; scrollbar-width: none; scroll-padding: 0 16px 0 36px${more}">
 <div id='grdpt' style="display: grid; grid-template-columns: 27px ${colTemplate}; grid-template-rows: 30px 39px 39px 39px; gap: 4px; width: max-content; padding: 0 16px 0 1.5px">
 <div id='glbls' style="grid-column: 1; grid-row: 1 / 5; display: grid; grid-template-rows: subgrid; position: sticky; left: 0; z-index: 2; background: var(--grid-surface, #282725); box-shadow: 4px 0 0 var(--grid-surface, #282725)">
 <div id='glbla'${label("A", "accent")} style="grid-row: 2; align-self: center; justify-self: center; position: relative; left: -1.5px; font-size: 22px; color: #e8e8e8; text-box: trim-both cap alphabetic">A</div>

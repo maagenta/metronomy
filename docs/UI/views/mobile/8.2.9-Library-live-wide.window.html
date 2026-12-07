@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+a{color:#7cc4e4}a:hover{color:#a9dcf2}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 8.2.9 A wide window: Live mode (4.5), 673 × 841 (ADR-0063). The stage and the keys span the width; the setlist stays
+     in its sheet, as on a phone (4.5.6): the web's panel beside the stage (ADR-0054) is for tablets. -->
+<div id='bmiyk' style="position: relative; width: 673px; height: 841px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<mt-screen-header heading="With the band" action="setlist"></mt-screen-header>
+<mt-now-playing position="2" count="5" name="Slow blues" bpm="74" beats-per-bar="4"></mt-now-playing>
+<mt-beat-lights beats-per-bar="4" muted="3" bpm="74"></mt-beat-lights>
+<div id='sptop' style="flex: 1"></div>
+<mt-counters-row id="bars" show="bar beat" bar="1" beat="1" value-size="90px" style="margin-top: 0"></mt-counters-row>
+<div id='spbot' style="flex: 1"></div>
+<mt-counters-row id="times" show="time setlist" time-label="Song" elapsed="0" setlist-elapsed="0" value-size="40px" style="margin-top: 0"></mt-counters-row>
+<mt-live-transport></mt-live-transport>
+</div>
+<!-- Mock only: the transport works (../shared/assets/live.mode.js). -->
+<script src="../shared/assets/live.mode.js"></script>
+</body>
+</html>
