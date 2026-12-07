@@ -14,6 +14,10 @@
 //   - the controls of the rhythm editor and of the hidden controls (0.4.5, 0.3.5) span the width:
 //     Beats/bar at the left, Play in the middle at 115 %, Clicks/beat at the right, the small ∧
 //     centred over them, and − BPM + across the width (ADR-0063).
+//   - beat lights are never further apart than on a phone: 292 px between centres, as 2 lights are
+//     on a 390 px screen, the row centred; and the row keeps 60 px free at each side, the
+//     full-screen button's margin and touch target, so no light comes under the button; full
+//     screen (columns) is left as it is (ADR-0063).
 // Every other view fills the width by itself: its components take the width of the outer box.
 // A narrower view keeps the phone's three rows. The view says its size in the style of its outer
 // box (#bmiyk) and writes its rows as a phone view does; the rule puts them in a grid of its own,
@@ -42,7 +46,15 @@
 #bmiyk[data-wide] #tmpbr{justify-content:center}
 #bmiyk[data-wide] #tmpbr > :is(#mnsgn, #plsgn){width:200px !important}
 `;
-  document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-wide-window">${css}</style>`);
+  // The widest a row of n beat lights gets: n - 1 gaps of 292 between centres, a 34 px light and
+  // the room kept free at each side; from 8 the row has 8 columns between those two rooms.
+  const SEPARATION = 292;
+  const CLEAR = 60;   // the full-screen button's 12 px margin and its 48 px touch target
+  const lights = Array.from({ length: 15 }, (_, i) => i + 2).map(n => {
+    const widest = n < 8 ? (n - 1) * SEPARATION + 34 + 2 * CLEAR : 8 * SEPARATION + 2 * CLEAR;
+    return `#bmiyk[data-wide] mt-beat-lights[beats-per-bar="${n}"]:not([columns]) > #trckf{width:100%;max-width:${widest}px;box-sizing:border-box;margin-left:auto !important;margin-right:auto !important;padding-left:${CLEAR}px !important;padding-right:${CLEAR}px !important}`;
+  }).join("\n");
+  document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-wide-window">${css}\n${lights}</style>`);
 
   addEventListener("DOMContentLoaded", () => {
     const screen = document.getElementById("bmiyk");

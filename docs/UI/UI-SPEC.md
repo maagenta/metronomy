@@ -120,7 +120,9 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   the whole screen, until a 48 target is 44; and then what is above the bottom bar scrolls. A screen
   where it fits keeps every size. The step is the one 16 beat lights need on that screen, with the
   counters and the animation when they are on, and the display area keeps that height: nothing moves
-  with the beats per bar, the pattern, the tab or playing. No landscape layout
+  with the beats per bar, the pattern, the tab or playing. The app works the step out before it
+  draws, from the fixed heights of each piece, and again only when the window or those Preferences
+  change (ADR-0061 item 7). No landscape layout
   ([ADR-0061](../adr/0061-short-phone-screens-shrink-in-steps-down-to-44.md)).
 - **Snackbar.** It keeps the same room inside with one line of text or two, and never has more:
   when a name the user wrote, as a preset's, does not fit, the name is cut with … and what happened
@@ -278,7 +280,10 @@ size. The stats, transport and action rows become two rows of five columns:
   over them, and − BPM + across the width; the editor's grid shows more of the bar at once. Full
   screen shows the lights as large as the window allows. Library, Live mode, Menu and their
   screens are one column across the width, with no panes, and the sheets span it; a dialog keeps
-  its phone size, centred. The beat display keeps its phone size, in the hidden controls too.
+  its phone size, centred. The beat display keeps its phone size, in the hidden controls too, and
+  its lights are never more than 292 dp apart, the most a phone shows (2 beats): a row spreads
+  across the width until then and is centred past it. It keeps 60 dp free at each side, the
+  full-screen button's margin and touch target, so no light comes under the button.
 - **An opened foldable on its side**, about 840 × 650, keeps this layout and takes the short
   screen's steps (§2.2); it gets no tablet view.
 

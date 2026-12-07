@@ -8,7 +8,10 @@
   screen too short for them; UI-SPEC §2.2: beat lights closer than 48 dp side to side on a narrow
   screen
 - **Amended:** 2026-12-07, item 6: the mini-grid gets the room under the counters, and
-  [ADR-0058](0058-long-bar-editor-one-line-mini-grid-blocks.md) item 5 lets it shrink further
+  [ADR-0058](0058-long-bar-editor-one-line-mini-grid-blocks.md) item 5 lets it shrink further;
+  item 5: on a wide window the lights are never more than 292 dp apart
+  ([ADR-0063](0063-wide-window-every-screen-fills-the-width.md)); item 7 added: the app works the
+  step out before it draws
 
 ## Context
 
@@ -43,6 +46,10 @@ area and left the rest as it was.
 5. **Beat lights keep 8 a row on every width.** On a screen narrower than 390 they are closer side
    to side, short or not: 46 apart at 375, 44 at 360, 39 at 320. Their rows stay 48 apart, 44 on a
    reduced screen.
+
+   *Since 2026-12-07, on a window 600 dp wide or more a row of lights is never more than 292 dp
+   apart, as on a phone, and is centred when it would be
+   ([ADR-0063](0063-wide-window-every-screen-fills-the-width.md)).*
 6. **The step is chosen by the screen and by Preferences, not by what shows:** it is the one 16 beat
    lights need, with the counters and the beat animation when they are on, and with the tempo %
    buttons of a playing metronome. The display area keeps the height it has then. So nothing moves
@@ -54,6 +61,22 @@ area and left the rest as it was.
    did not fit on 360 × 720, 375 × 647 and 320 × 520, as its rows stopped at 3 px: they now
    shrink to 2 px, the blocks 4 px apart
    ([ADR-0058](0058-long-bar-editor-one-line-mini-grid-blocks.md) item 5).*
+7. **The app works the step out before it draws, and only when the window or those Preferences
+   change** (added 2026-12-07). Each piece has a fixed height at each step, the 16 lights, the
+   counters, the animation, the tempo, the rows of controls and the bottom bar: the app adds them
+   up for each step, in order, and takes the first whose sum fits the window's height, the lights
+   also clear of the full-screen button's touch target. So the screen is drawn once, at its step,
+   with nothing to try and redraw, and the choice can be tested as a function of the window's size
+   and the Preferences, against the table below. The mockups measure the drawn view and try the
+   steps one by one (0.2.8) because they are pages in a browser, not because the app should.
+
+   ```kotlin
+   // Worked out again only when the window (turned, folded) or a Preference changes
+   val step = remember(windowWidth, windowHeight, prefs.counters, prefs.animation) {
+       chooseStep(windowWidth, windowHeight, prefs)  // the fixed heights summed: Gaps, Numbers, Icons, Reduced or Scroll
+   }
+   MetronomeScreen(step)  // drawn once, at that step
+   ```
 
 ## Consequences
 
