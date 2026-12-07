@@ -29,6 +29,8 @@ occasional action, not something used during play.
 - Collapsing the controls in the Pattern tab (views.md 2.1) hides the action row, and the
   Polyrhythm button with it.
 - Whether the maximized rhythm editor also shows the button is still open (views.md, N8).
+  *Settled on 2026-11-26 (views.md N8, UI-SPEC §4.1): it does not; Polyrhythm stays in the
+  Pattern tab's action row, one tap away.*
 
 ## Alternatives considered
 
