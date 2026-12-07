@@ -495,7 +495,8 @@ the caveat below. **On by default** ([ADR-0064](adr/0064-play-over-music-normal-
 - On, the default: Metronomy never asks for focus and keeps clicking alongside any other audio —
   for example, playing along to a recording in a music app. A call still pauses it: the app hears
   of it from the audio mode (Android 12 and later) or the call state (before), with no
-  permission.
+  permission. Whether a call in a calling app pauses it before Android 12 is open until the first
+  version is tested ([ADR-0065](adr/0065-open-headphone-buttons-on-screen-and-calls-in-calling-apps.md)).
 - Caveat: some manufacturers stop background apps aggressively. If the click stops while another
   app plays, Metronomy has to be allowed to run in the background in the phone's battery
   settings. The row's help text says so (`BG-5`).
@@ -525,6 +526,8 @@ the caveat below. **On by default** ([ADR-0064](adr/0064-play-over-music-normal-
   starts and stops the metronome. Next and previous act like the notification's skip buttons
   (`BG-2`): next or previous item in live mode, ±5 BPM elsewhere. In the background those buttons
   are the music's: the app has no `MediaSession` ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)).
+  Whether Bluetooth headphones reach it on screen is open until the first version is tested
+  ([ADR-0065](adr/0065-open-headphone-buttons-on-screen-and-calls-in-calling-apps.md)).
 - Off: those buttons are ignored. The notification's own buttons keep working.
 - A pedal that sends media keys counts as a media button, not as a pedal (§5).
 - **iOS:** no row; the buttons are the music's, as the app has no remote commands (ADR-0064).

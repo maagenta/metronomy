@@ -1,7 +1,9 @@
 # ADR-0064 — The metronome plays over music: a normal notification on Android, a Live Activity on iOS, the web's Media Session as it is
 
 - **Status:** Accepted; not implemented (the views draw it). The iPhone and Android tests of item 9
-  confirm what Apple's and Android's documentation say
+  confirm what Apple's and Android's documentation say; a point of items 3 and 7 each open in
+  [ADR-0065](0065-open-headphone-buttons-on-screen-and-calls-in-calling-apps.md) until the first
+  version is tested
 - **Date:** 2026-12-07
 - **Platform:** Common, Android, iOS
 - **Amends:** [ADR-0008](0008-foreground-service-playback.md): no `MediaSession`, a normal
@@ -57,18 +59,21 @@ the tempo changed from the lock screen while the music goes on. Two decisions st
 3. **Android's media buttons (`BG-7`) work only while Metronomy is on screen.** With no
    `MediaSession`, the headphones' and Bluetooth buttons belong to the music while Metronomy is in
    the background. On screen, the app takes play and pause, next and previous from the key events,
-   as it takes a pedal's keys (`EX-1`), while *Media buttons* is on.
+   as it takes a pedal's keys (`EX-1`), while *Media buttons* is on. *Whether Bluetooth
+   headphones reach it there with no `MediaSession` is open until the first version is tested
+   ([ADR-0065](0065-open-headphone-buttons-on-screen-and-calls-in-calling-apps.md)).*
 4. **iOS: a Live Activity, not Now Playing.** On the lock screen and at the top of the
    notification centre, a card the app draws (ActivityKit), with the logo alone, the title, the
    text and the buttons of item 1 (7.7, 7.7.1); in the Dynamic Island, the logo and the tempo, and
    the card's buttons when touched and held (7.7.2). The buttons are App Intents of the kind
    `LiveActivityIntent`, which iOS runs in the app's process, where the sound is, and not in the
    widget extension (iOS 17, ADR-0041 item 11). It starts with Play and ends with Stop, and the
-   app updates it as the tempo changes, while *BPM in notification* is on. No `MPNowPlayingInfoCenter` and no remote
-   commands: the music keeps Now Playing, and the headphones' buttons are the music's (`BG-7` does
-   not apply; the row stays hidden).
-   - It shows by itself, small, in the Dynamic Island while another app is in front, and opens only when
-     touched and held: the app updates it with no alert, so a change of tempo only changes the number.
+   app updates it as the tempo changes, while *BPM in notification* is on. No
+   `MPNowPlayingInfoCenter` and no remote commands: the music keeps Now Playing, and the
+   headphones' buttons are the music's (`BG-7` does not apply; the row stays hidden).
+   - It shows by itself, small, in the Dynamic Island while another app is in front, and opens
+     only when touched and held: the app updates it with no alert, so a change of tempo only
+     changes the number.
    - iOS ends a Live Activity after 8 hours; the next Play starts another. Cleared from the lock
      screen, the metronome plays on with nothing there, and the next Play shows it again.
    - The person can turn off the app's Live Activities in Settings: the metronome then plays the
@@ -84,7 +89,9 @@ the tempo changed from the lock screen while the music goes on. Two decisions st
 7. **_Ignore audio focus_ is on by default** (`BG-5`), on Android and iOS: Play does not stop
    the music. A call still pauses the metronome: iOS lets no app sound over a call, and Android's
    app hears of a call from the audio mode (`AudioManager`, Android 12 and later) or the call
-   state (`TelephonyManager`, before), with no permission. Off, as before: Play stops the music
+   state (`TelephonyManager`, before), with no permission. *Whether a call in a calling app pauses
+   it on Android 8 to 11, where the call state knows only phone calls, is open until the first
+   version is tested (ADR-0065).* Off, as before: Play stops the music
    and another app's sound pauses the metronome.
 8. **Stop ends the notification and the Live Activity; Pause keeps them.** At Stop, Android's
    service leaves the foreground and its notification goes, as the views have it (7.1); while
@@ -94,11 +101,11 @@ the tempo changed from the lock screen while the music goes on. Two decisions st
    stays: the sound stops when the task is removed.
 9. **Tested on devices before each app's code is called done:**
    - Android, API 26 and current: with a music app playing, the notification under the music's
-     player, its buttons from the lock screen, the headphones playing and pausing the music, and
-     with Metronomy on screen, wired and Bluetooth, the metronome (item 3); the permission
-     refused; whether Android 14 lets the notification be swiped away while it plays and,
-     swiped away, that it stays away until the next Play; Stop taking it away; a phone call and
-     a call in a calling app pausing the metronome with *Ignore audio focus* on;
+     player, its buttons from the lock screen, the headphones playing and pausing the music; the
+     permission refused; whether Android 14 lets the notification be swiped away while it plays
+     and, swiped away, that it stays away until the next Play; Stop taking it away; a phone call
+     pausing the metronome with *Ignore audio focus* on; the headphones with Metronomy on screen
+     and a call in a calling app, as ADR-0065 says;
    - an iPhone: that Now Playing is not given while the session mixes (the Context); the Live
      Activity's buttons from the lock screen and the Dynamic Island while the music plays, its
      updates as the tempo changes, and after the 8 hours.
@@ -110,6 +117,8 @@ the tempo changed from the lock screen while the music goes on. Two decisions st
 ## Consequences
 
 - The music keeps its player, its lock screen controls and its headphone buttons on all three.
+- Two points stay open until the first Android version is tested on devices: Bluetooth
+  headphones with Metronomy on screen, and calls in a calling app on Android 8 to 11 (ADR-0065).
 - After Stop nothing of Metronomy stays on the lock screen: Pause is for going on from there,
   Stop for ending.
 - Each native app has a case with nothing on the lock screen: the permission refused on Android,
