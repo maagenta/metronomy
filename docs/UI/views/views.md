@@ -894,8 +894,10 @@ changes is where things sit and how they are reached:
 
 How tickwave plays in the browser is settled by
 [ADR-0040](../../adr/0040-web-app-lit-typescript-tickwave-in-audioworklet.md). How a view fills
-the window is in [responsive/](responsive/), with the gaps still seen there. Still open: whether a
-wide window should use the space differently in Library and Live mode.
+the window is in [responsive/](responsive/), with the gaps still seen there. How Library and Live
+mode use a wide window is settled by
+[ADR-0054](../../adr/0054-live-mode-and-library-use-a-wide-window.md): the setlist beside the
+stage, the chosen setlist beside the list.
 
 ## 16. Rules
 

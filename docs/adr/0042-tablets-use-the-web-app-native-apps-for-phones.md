@@ -86,8 +86,11 @@ four small adjustments of the bars below 720 px wide (0.9.3) bring it in.
 
 ## Open points
 
-1. On an opened foldable, the centred column (ADR-0036) or the portrait layout stretched to the
-   width; the column stays until this is decided.
+1. ~~On an opened foldable, the centred column (ADR-0036) or the portrait layout stretched to the
+   width; the column stays until this is decided.~~ *Settled on 2026-12-07 by
+   [ADR-0062](0062-wide-window-main-tabs-fill-the-width-two-rows.md): on a window 600 dp wide or
+   more the Metronome and Pattern tabs and the bottom bar fill the width, their controls in two
+   rows; Library, Menu, the sheets and the dialogs stay in the column.*
 2. ~~Whether a 7" tablet should get the web app~~ *Settled 2026-12-01: yes, from 600 px.* Below
    720 px wide the top bar loses the logo's name, the tempo of the bottom bar takes a row of its
    own with Play between the trainer and the timer, and the tempo of the rhythm editor's bar is

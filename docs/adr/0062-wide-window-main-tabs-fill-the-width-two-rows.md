@@ -6,6 +6,8 @@
 - **Amends:** [ADR-0036](0036-portrait-only-centred-column-on-large-screens.md) item 3: the
   Metronome and Pattern tabs and the bottom bar leave the centred column; UI-SPEC §2.2: on a wide
   window the tempo % buttons do not take the stats row's place
+- **Settles:** [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md) open point 1,
+  the centred column or the width on an opened foldable
 
 ## Context
 
