@@ -486,32 +486,34 @@ group of Preferences, after Elapsed time.
 ### Ignore audio focus
 
 **Keys** `ignore_audio_focus` · **Requirement** `BG-5` · **Control** switch, with help text for
-the caveat below.
+the caveat below. **On by default** ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)).
 
 - Off: Metronomy asks Android for audio focus when it starts and gives it back when it stops
   ([ENGINE.md §10](ENGINE.md)). If another app takes focus — a call, a video, a music player —
   the metronome pauses and stays paused until the user resumes it (UI-SPEC.md §3). Short sounds
   such as notifications only lower the click for a moment (system ducking).
-- On: Metronomy never asks for focus and keeps clicking alongside any other audio — for example,
-  playing along to a recording in a music app.
+- On, the default: Metronomy never asks for focus and keeps clicking alongside any other audio —
+  for example, playing along to a recording in a music app. A call still pauses it: the app hears
+  of it from the audio mode (Android 12 and later) or the call state (before), with no
+  permission.
 - Caveat: some manufacturers stop background apps aggressively. If the click stops while another
   app plays, Metronomy has to be allowed to run in the background in the phone's battery
   settings. The row's help text says so (`BG-5`).
-- **iOS:** On mixes Metronomy with other apps' sound (`mixWithOthers`); Off stops it and lets it
-  pause the metronome. A call always pauses it, either way, and the help text says so in place
+- **iOS:** On, the default, mixes Metronomy with other apps' sound (`mixWithOthers`); Off stops it
+  and lets it pause the metronome. A call always pauses it, either way, and the help text says so in place
   of the caveat above. **Web:** hidden; a page has no audio focus ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)).
-- **Why this default:** pausing for a phone call is what people expect from any app that makes
-  sound.
+- **Why this default:** the metronome is meant to play over the music, and Play should not stop
+  it. A call pauses it either way, which is what people expect from any app that makes sound.
 
 ### BPM in notification
 
 **Keys** `show_bpm_in_notification` · **Requirement** `BG-2` · **Control** switch.
 
-- On: the playback notification shows the current tempo and updates as it changes
-  (UI-SPEC.md §7).
+- On: the notification shows the current tempo and updates as it changes (UI-SPEC.md §7).
 - Off: the notification shows fixed text; its buttons keep working.
-- **iOS and the web:** the same, on Now Playing and on the Media Session's controls, where the
-  browser shows them ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)).
+- **iOS and the web:** the same, on the Live Activity and on the Media Session's controls, where
+  the browser shows them ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md),
+  [ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)).
 - **Why this default:** changing tempo from the lock screen needs the tempo on screen. Off exists
   for devices where frequent notification updates glitch.
 
@@ -519,14 +521,16 @@ the caveat below.
 
 **Keys** `hardware_media_controls` · **Requirement** `BG-7` · **Control** switch.
 
-- On: play/pause on headphones, Bluetooth devices and car stereos starts and stops the
-  metronome. Next and previous act like the notification's skip buttons (`BG-2`): next or
-  previous item in live mode, ±5 BPM elsewhere.
+- On: while Metronomy is on screen, play/pause on headphones, Bluetooth devices and car stereos
+  starts and stops the metronome. Next and previous act like the notification's skip buttons
+  (`BG-2`): next or previous item in live mode, ±5 BPM elsewhere. In the background those buttons
+  are the music's: the app has no `MediaSession` ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)).
 - Off: those buttons are ignored. The notification's own buttons keep working.
 - A pedal that sends media keys counts as a media button, not as a pedal (§5).
-- **iOS and the web:** no row; the buttons always work. There the lock screen's controls and the
-  headphones' buttons are the same commands, so turning the buttons off would take the lock
-  screen's controls too ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)).
+- **iOS:** no row; the buttons are the music's, as the app has no remote commands (ADR-0064).
+  **Web:** no row; the buttons always work. There the media controls and the headphones' buttons
+  are the same commands, so turning the buttons off would take the media controls too
+  ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)).
 - **Why this default:** a play button on a headset is expected to work.
 
 ---

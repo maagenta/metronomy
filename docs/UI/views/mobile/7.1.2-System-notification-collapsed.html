@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 7.1.2 Notification (Android), collapsed: under another notification, Android shows it in one row (ADR-0064).
+     The icon in its larger circle, the tempo and the mode, and −5 · Pause · +5 as 40 dp keys; Stop is in the
+     expanded notification (7.1), which the chevron or a swipe down opens. Paused shows Play (#paused); in Live
+     mode the item, "2 / 5 · 74 BPM", and Previous · Pause · Next (#live). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(160deg, #1d2a33, #0e1114 60%); color: #f2f2f2; font-family: 'Roboto', 'Rubik', system-ui, sans-serif; overflow: hidden">
+<div id='ntsts' style="display: flex; justify-content: space-between; padding: 14px 24px 0; font-size: 14px; color: #e8e8e8"><span>12:30</span><span>▾ ◢ 87 %</span></div>
+<div id='ntclk' style="display: none; text-align: center; margin-top: 70px">
+<div style="font-size: 84px; font-weight: 300; line-height: 1">12:30</div>
+<div style="margin-top: 10px; font-size: 16px; color: #cfd6db">Tuesday, 25 November</div>
+</div>
+<div id='nttls' style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px 16px 8px">
+<div style="height: 60px; border-radius: 20px; background: #a8c7d9; color: #10222c; display: flex; align-items: center; padding: 0 16px; font-size: 14px">Wi-Fi</div>
+<div style="height: 60px; border-radius: 20px; background: #2c3439; display: flex; align-items: center; padding: 0 16px; font-size: 14px">Bluetooth</div>
+<div style="height: 60px; border-radius: 20px; background: #2c3439; display: flex; align-items: center; padding: 0 16px; font-size: 14px">Do not disturb</div>
+<div style="height: 60px; border-radius: 20px; background: #2c3439; display: flex; align-items: center; padding: 0 16px; font-size: 14px">Flashlight</div>
+</div>
+<section aria-label="Another notification" style="margin: 12px 12px 0; padding: 14px 16px; border-radius: 24px; background: #23292d; display: flex; gap: 12px; align-items: center">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #5a7d5a; flex-shrink: 0"></span>
+<div style="flex: 1; min-width: 0"><div style="font-size: 15px; font-weight: 500">Messages</div><div style="font-size: 14px; color: #b9c2c8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">See you at the rehearsal at seven</div></div>
+<span style="color: #b9c2c8; display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+</section>
+<section id='ntcrd' aria-label="Metronomy notification" style="margin: 12px 12px 0; padding: 12px 12px 12px 16px; border-radius: 24px; background: #23292d; display: flex; gap: 12px; align-items: center">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #282725; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="../shared/assets/app-logo-silhouette.svg" alt="" style="display: block; height: 28px; width: auto"></span>
+<div style="flex: 1; min-width: 0"><div id='nttit' style="font-size: 15px; font-weight: 500">120 BPM</div><div id='nttxt' style="font-size: 13px; color: #b9c2c8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Metronome</div></div>
+<div id='ntact' style="display: flex; gap: 6px; flex-shrink: 0"></div>
+<span style="color: #b9c2c8; display: flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+</section>
+</div>
+<script>
+// Mock only: the three keys of the collapsed notification, 40 dp, and the hashes.
+(() => {
+  const hash = location.hash;
+  const icon = {
+    minus: `<span style="font-size: 17px; font-weight: 500">−5</span>`,
+    plus: `<span style="font-size: 17px; font-weight: 500">+5</span>`,
+    pause: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>`,
+    play: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg>`,
+    previous: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="2.5" height="14"></rect><path d="M19 5L9 12l10 7z"></path></svg>`,
+    next: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="16.5" y="5" width="2.5" height="14"></rect><path d="M5 5l10 7-10 7z"></path></svg>`,
+  };
+  const key = (name, label, main) => `<button aria-label="${label}" style="width: 40px; height: 40px; border-radius: 50%; border: 0; display: flex; align-items: center; justify-content: center; background: ${main ? "#a8c7d9" : "#333b40"}; color: ${main ? "#10222c" : "#f2f2f2"}">${icon[name].replace(/17px/g, "15px").replace(/width="22" height="22"/g, 'width="20" height="20"')}</button>`;
+  const live = hash === "#live";
+  const paused = hash === "#paused";
+  document.getElementById("ntact").innerHTML = (live
+    ? [key("previous", "Previous item"), key("pause", "Pause", true), key("next", "Next item")]
+    : [key("minus", "Tempo down 5"), key(paused ? "play" : "pause", paused ? "Play" : "Pause", true), key("plus", "Tempo up 5")]).join("");
+  if (live) { document.getElementById("nttit").textContent = "Slow blues"; document.getElementById("nttxt").textContent = "2 / 5 · 74 BPM"; }
+  if (paused) document.getElementById("nttxt").textContent = "Paused · Metronome";
+})();
+</script>
+</body>
+</html>

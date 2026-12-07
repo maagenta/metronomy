@@ -739,7 +739,11 @@ stopped --play--> [count-in] --> playing <--pause/resume--> paused --stop--> sto
 - Play always starts a run from the beginning, also from paused. Pause keeps the position
   (`streamFrame` stands still, §9); resume goes on from it, with no count-in.
 - Audio focus is requested on start and **abandoned on stop**, unless the
-  ignore-audio-focus preference is set (`BG-5`).
+  ignore-audio-focus preference is set (`BG-5`). It is set by default, so by default focus is
+  not requested and the metronome plays over the music; a call still pauses it, heard from the
+  audio mode or the call state ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)).
+- The service has no `MediaSession`: its notification is a normal one, with the app's own
+  buttons (ADR-0064).
 - A setlist plays as one run: its items change inside it, without a stop
   ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)). Between runs, the service
   stays foregrounded while stopped-but-loaded so it is not reaped.

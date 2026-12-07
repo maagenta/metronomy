@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 7.7.2 Dynamic Island (iOS): with another app in front, here a sheet-music app, the Live Activity of 7.7 shows
+     in the Dynamic Island by itself, small, on the iPhones that have one (ADR-0064): the logo alone at the left,
+     the tempo at the right, updated as it changes. With Metronomy in front it is not there: the app is on screen.
+     - It opens only when touched and held (#expanded): the logo, the tempo, the text and −5 · Pause · +5 and Stop,
+       as on the lock screen; in Live mode the item, "With the band · 2 / 5 · 74 BPM", and Previous · Pause ·
+       Next · Stop (#live). The app updates it with no alert, so it never opens by itself: a change of tempo only
+       changes the number.
+     - A tap outside shrinks it again; a tap on it, not on a key, opens the app; a swipe to one side hides it
+       from the island, and the metronome plays on. Stop ends it.
+     - With music playing (#music), iOS shares the island: one activity in the island and the other in a circle
+       beside it, as iOS chooses; here the music in the island and Metronomy's logo in the circle.
+     - On iPhones without the island, the Live Activity shows on the lock screen and in the notification centre
+       only (7.7). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #fbfaf6; color: #222222; font-family: -apple-system, 'Rubik', system-ui, sans-serif; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 16px 30px 0; font-size: 15px; font-weight: 600"><span>12:30</span><span>87 %</span></div>
+<div style="padding: 70px 24px 0"><div style="font-size: 13px; color: #888888">Sheet music</div><div style="margin-top: 28px"><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div></div><div style="margin-top: 28px"><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div></div><div style="margin-top: 28px"><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div></div><div style="margin-top: 28px"><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div></div><div style="margin-top: 28px"><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div></div><div style="margin-top: 28px"><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div></div><div style="margin-top: 28px"><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div></div><div style="margin-top: 28px"><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div></div><div style="margin-top: 28px"><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div><div style="height: 1.5px; background: #222222; margin-top: 7px"></div></div></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: #222222"></div>
+<div id='laisl' aria-label="Metronomy in the Dynamic Island" style="position: absolute; left: 50%; top: 11px; transform: translateX(-50%); width: 200px; height: 36px; box-sizing: border-box; border-radius: 18px; background: #000000; color: #f2f2f2; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 12px; font-family: 'Rubik', system-ui, sans-serif">
+<img src="../shared/assets/app-logo.svg" alt="" style="display: block; height: 22px; width: auto">
+<span id='laisb' style="font-size: 15px; font-weight: 600">120</span>
+</div>
+<div id='lashr' hidden aria-label="The Dynamic Island shared with the music">
+<div style="position: absolute; left: calc(50% - 104px); top: 11px; width: 150px; height: 36px; box-sizing: border-box; border-radius: 18px; background: #000000; display: flex; align-items: center; justify-content: space-between; padding: 0 12px">
+<span style="width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #5b3d6e, #2e4a63)"></span>
+<span aria-hidden="true" style="display: flex; gap: 2px; align-items: center"><i style="width: 3px; height: 8px; border-radius: 2px; background: #e57bd8"></i><i style="width: 3px; height: 14px; border-radius: 2px; background: #e57bd8"></i><i style="width: 3px; height: 10px; border-radius: 2px; background: #e57bd8"></i><i style="width: 3px; height: 16px; border-radius: 2px; background: #e57bd8"></i></span>
+</div>
+<div style="position: absolute; left: calc(50% + 54px); top: 11px; width: 36px; height: 36px; border-radius: 50%; background: #000000; display: flex; align-items: center; justify-content: center"><img src="../shared/assets/app-logo.svg" alt="" style="display: block; height: 22px; width: auto"></div>
+</div>
+<div id='laexp' hidden style="position: absolute; left: 10px; right: 10px; top: 11px; box-sizing: border-box; border-radius: 40px; background: #000000; color: #f2f2f2; padding: 18px 20px 18px; font-family: 'Rubik', system-ui, sans-serif">
+<div style="display: flex; align-items: center; gap: 12px"><img src="../shared/assets/app-logo.svg" alt="" style="display: block; height: 40px; width: auto"><div style="flex: 1; min-width: 0"><div id='laext' style="font-size: 22px; font-weight: 600">120 BPM</div><div id='laexx' style="font-size: 14px; color: #bdbdbd">4 beats per bar · Metronome</div></div></div>
+<div id='laact' style="display: flex; align-items: center; gap: 8px; margin-top: 14px"></div>
+</div>
+</div>
+<script>
+// Mock only: the island's states. Its keys are App Intents the app runs (iOS 17), 48 pt.
+(() => {
+  const hash = location.hash;
+  const icon = {
+    minus: `<span style="font-size: 17px; font-weight: 500">−5</span>`,
+    plus: `<span style="font-size: 17px; font-weight: 500">+5</span>`,
+    pause: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>`,
+    play: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg>`,
+    previous: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="2.5" height="14"></rect><path d="M19 5L9 12l10 7z"></path></svg>`,
+    next: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="16.5" y="5" width="2.5" height="14"></rect><path d="M5 5l10 7-10 7z"></path></svg>`,
+  };
+  const key = (name, label, main) => `<button aria-label="${label}" style="width: 48px; height: 48px; border-radius: 50%; border: 0; display: flex; align-items: center; justify-content: center; background: ${main ? "#ff5722" : "#3a3936"}; color: #ffffff">${icon[name]}</button>`;
+  const live = hash === "#live";
+  const keys = live
+    ? [key("previous", "Previous item"), key("pause", "Pause", true), key("next", "Next item")]
+    : [key("minus", "Tempo down 5"), key("pause", "Pause", true), key("plus", "Tempo up 5")];
+  document.getElementById("laact").innerHTML = keys.join("") +
+    `<span style="flex: 1"></span><button style="height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid #5f5d59; background: none; color: #f2f2f2; font-size: 15px">Stop</button>`;
+  if (hash === "#expanded" || live) {
+    document.getElementById("laisl").style.display = "none";
+    document.getElementById("laexp").hidden = false;
+  }
+  if (live) {
+    document.getElementById("laext").textContent = "Slow blues";
+    document.getElementById("laexx").textContent = "With the band · 2 / 5 · 74 BPM";
+  }
+  if (hash === "#music") {
+    document.getElementById("laisl").style.display = "none";
+    document.getElementById("lashr").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

@@ -142,12 +142,12 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 | ID | Requirement | Details / acceptance criteria | Pri |
 |---|---|---|---|
 | BG-1 | Keeps playing on exit | Metronome continues when the app is backgrounded, so the user can read sheet music in another app. Foreground service + notification. | P0 |
-| BG-2 | Rich notification | Notification shows current BPM with stop and next/previous (or ±5) controls, so tempo can change from the lock screen. Styled to match the system. | P1 |
+| BG-2 | Rich notification | Notification shows current BPM with stop and next/previous (or ±5) controls, so tempo can change from the lock screen. Styled to match the system. A normal notification, not a media one, so it works while a music app plays and keeps its own player ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)). | P1 |
 | BG-3 | Stop on screen lock | Preference, **on** by default; unticking keeps playback through a lock. | P1 |
 | BG-4 | Keep screen awake | Preference to hold the screen unlocked while playing. | P1 |
-| BG-5 | Ignore audio focus | Preference to keep clicking while other apps make sound; release focus when stopped. Document the OEM "protected apps" caveat. | P1 |
+| BG-5 | Ignore audio focus | Preference to keep clicking while other apps make sound; release focus when stopped. Document the OEM "protected apps" caveat. **On by default**, so Play does not stop the music; a call still pauses the metronome ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)). | P1 |
 | BG-6 | Survives being killed | Sound must stop if the app is killed by OEM battery optimisation; service stays foregrounded when stopped via notification or pedal so it isn't reaped. | P1 |
-| BG-7 | Media button control | Respond to headphone/Bluetooth play-stop buttons; preference to disable. | P2 |
+| BG-7 | Media button control | Respond to headphone/Bluetooth play-stop buttons while Metronomy is on screen; preference to disable. In the background they are the music's ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)). | P2 |
 | BG-8 | Split-screen | Works in multi-window. | P3 |
 | BG-9 | Orientation | Phones portrait only. Large screens (smallest width ≥ 600 dp) turn freely and show the portrait layout in a centred column; no landscape or tablet layout of its own and no orientation preference ([ADR-0036](adr/0036-portrait-only-centred-column-on-large-screens.md)). In this version the app is not offered to tablets, which use the web app; the column is for a phone's large windows, a foldable opened or split screen ([ADR-0042](adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)). From 600 dp wide every screen fills the width, the Metronome and Pattern tabs with their controls in two rows ([ADR-0062](adr/0062-wide-window-main-tabs-fill-the-width-two-rows.md)), and a dialog keeps its phone size; an opened foldable on its side keeps that layout, with no tablet view ([ADR-0063](adr/0063-wide-window-every-screen-fills-the-width.md)). State (incl. BPM multiplier) must survive rotation, resizing and lock/unlock. | P1 |
 
@@ -156,12 +156,12 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 | ID | iOS | Web (tablets and computers) |
 |---|---|---|
 | BG-1 | The `audio` background mode keeps it playing | Keeps playing with the page hidden or the screen locked: Web Audio where the browser keeps it, an `<audio>` element where it does not (the iPad, to be tested). Only where neither works, a one-time hint to use split screen |
-| BG-2 | Now Playing: the tempo, the pattern, Play, Pause, Stop, next and previous | The Media Session, the same, where the browser shows media controls |
+| BG-2 | A Live Activity on the lock screen and in the Dynamic Island: the tempo, the pattern, −5 · Pause · +5 and Stop, or the setlist's buttons in live mode; not Now Playing, which iOS does not give an app that mixes ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)) | The Media Session, the same, where the browser shows media controls |
 | BG-3 | Only if a lock can be told apart from leaving the app (to be tested); otherwise hidden | Hidden: a page cannot tell a lock from being hidden, so a lock does not stop it |
 | BG-4 | As on Android | No preference: the screen stays on while the metronome plays |
-| BG-5 | Mixing with other apps' sound; a call always pauses | Hidden: a page has no audio focus |
+| BG-5 | Mixing with other apps' sound, on by default; a call always pauses | Hidden: a page has no audio focus |
 | BG-6 | Does not apply | Does not apply |
-| BG-7 | Always on, through Now Playing's commands; no preference | Where the browser passes media keys to the Media Session; no preference |
+| BG-7 | Does not apply: the headphones' buttons are the music's; no preference | Where the browser passes media keys to the Media Session; no preference |
 | BG-8 | Does not apply: no split screen on the iPhone | Works: the page is a window |
 
 ## 11. External control
@@ -289,6 +289,7 @@ presets/setlists/live mode (P1) → export/import, pedals, extras (P2/P3).
 | Beat lights without colour | **Accented and normal differ by colour alone**, every light a filled circle; muted has its icon, and the screen reader says each state. On the web, a second known exception: 1.4.1 Use of Color. | [ADR-0056](adr/0056-accented-and-normal-lights-differ-by-colour-alone.md) |
 | Screen readers and the keyboard | **The same words and order on the three platforms**, the words in `en.json`; every control reached with Tab and a visible focus; the same keys on Android and the web, under one switch, Keyboard and pedals, on by default on the web; Shift and the arrows for the tempo; Menu › General lists the keys in use, and `?` on the web. While playing the reader announces what changes, by the person or by the app (the trainer, live mode, the timer), never the beat. | [ADR-0053](adr/0053-screen-readers-and-the-keyboard.md) |
 | Languages | **English only in this version**, on the three platforms. The other seven planned languages come in a later version. The texts are written once for the three apps, in `apps/shared/strings/`, and `generate.py` writes Android's and iOS's files from them. | [NF-7](#15-non-functional), [ADR-0050](adr/0050-one-source-of-strings-for-the-three-apps.md) |
+| Playing over music | **The metronome plays over a music app and keeps its buttons on the lock screen**: on Android a normal notification, not a media one, with −5 · Pause · +5 and Stop; on iOS a Live Activity, in place of Now Playing; the web's Media Session as it is. *Ignore audio focus* on by default; the music keeps its player and its headphone buttons. Before, a media notification and Now Playing, which gave way to the music. | [ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md) |
 
 ## Open questions
 

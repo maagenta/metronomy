@@ -1,7 +1,9 @@
 # ADR-0049 — Background playback on iOS and the web: what BG-1 to BG-8 mean for each app
 
 - **Status:** Accepted; not implemented. How the web keeps playing hidden on tablets (BG-1) and BG-3
-  on iOS wait for the device tests of item 4
+  on iOS wait for the device tests of item 4. iOS's BG-2, BG-5 and BG-7 and item 4's iPhone test
+  amended by [ADR-0064](0064-play-over-music-normal-notification-live-activity.md): a Live Activity in place of Now Playing,
+  and the session mixing by default
 - **Date:** 2026-11-29
 - **Platform:** Common, iOS, Web
 - **Completes:** [ADR-0041](0041-ios-app-swiftui-all-native.md) items 4 and 5 (the audio session,
@@ -42,12 +44,12 @@ other.
    | | What it does |
    |---|---|
    | BG-1 | The `audio` background mode keeps it playing with another app in front or the screen locked (ADR-0041 item 4). |
-   | BG-2 | Now Playing (`MPNowPlayingInfoCenter`) shows the tempo as its title, `120 BPM`, and the pattern under it, as Android's notification does, while *BPM in notification* is on. The remote commands are Play, Pause, Stop, and next and previous track, which act as the notification's skip buttons: the next or previous item in live mode, ±5 BPM elsewhere. |
+   | BG-2 | ~~Now Playing (`MPNowPlayingInfoCenter`) shows the tempo as its title, `120 BPM`, and the pattern under it, as Android's notification does, while *BPM in notification* is on. The remote commands are Play, Pause, Stop, and next and previous track, which act as the notification's skip buttons: the next or previous item in live mode, ±5 BPM elsewhere.~~ *Amended by ADR-0064:* a Live Activity on the lock screen and in the Dynamic Island, with the title, the text and the buttons of Android's notification, as App Intents; no Now Playing and no remote commands, which iOS gives only to an app that does not mix. |
    | BG-3 | *Stop on screen lock* stays only if the lock can be told apart from another app coming in front; the test of item 4 says. If it cannot, the row is hidden and a lock does not stop the metronome: the lock screen's Pause does. |
    | BG-4 | *Keep screen awake*, as on Android, with `isIdleTimerDisabled` while Metronomy is visible and the metronome counts in, plays or is paused. |
-   | BG-5 | *Ignore audio focus* is the session's `mixWithOthers`. On, Metronomy plays alongside other apps' sound and does not stop it. Off, the default, starting the metronome stops other sound, and another app's sound pauses the metronome. A call always pauses it: iOS lets no app sound over a call. The row's help text says that, in place of Android's caveat about manufacturers. |
+   | BG-5 | *Ignore audio focus* is the session's `mixWithOthers`. On, Metronomy plays alongside other apps' sound and does not stop it. Off, starting the metronome stops other sound, and another app's sound pauses the metronome. *On is the default since ADR-0064.* A call always pauses it: iOS lets no app sound over a call. The row's help text says that, in place of Android's caveat about manufacturers. |
    | BG-6 | Does not apply: iOS keeps an app whose audio session plays. If iOS ends the app, the sound ends with it. |
-   | BG-7 | Headphone and Bluetooth buttons always work, through the remote commands of BG-2. The *Media buttons* row is hidden: turning the commands off would take away the lock screen's controls too. |
+   | BG-7 | ~~Headphone and Bluetooth buttons always work, through the remote commands of BG-2.~~ *Amended by ADR-0064:* does not apply: with no remote commands the headphones' and Bluetooth buttons are the music's. The *Media buttons* row is hidden. |
    | BG-8 | Does not apply: the iPhone has no split screen, and the iPad uses the web app (ADR-0042). |
 
 3. **The web**, on tablets and computers:
@@ -70,8 +72,8 @@ other.
      can be heard; the Media Session controls
      (BG-2, BG-7);
    - a computer: a hidden tab and a minimised window (BG-1);
-   - an iPhone: whether a lock can be told apart from leaving the app (BG-3); Now Playing and the
-     remote commands (BG-2, BG-7).
+   - an iPhone: whether a lock can be told apart from leaving the app (BG-3); ~~Now Playing and the
+     remote commands (BG-2, BG-7)~~ the Live Activity, as ADR-0064 item 9 says.
 
 ## Consequences
 

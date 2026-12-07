@@ -340,7 +340,13 @@ Views
 │   │   └── 5.2.13 my sounds .................... ✓ ✓ 5.2.13-Menu-Preferences-my.sounds.html
 ├── 6  Onboarding ............................... ✓ ✓ 6-Onboarding-1.html to 6-Onboarding-4.html
 ├── 7  System
-│   ├── 7.1  notification ....................... ✓ — 7.1-System-notification.html (#paused, #live, #off, #lock)
+│   ├── 7.1  notification (Android) ............. ✓ — 7.1-System-notification.html (#paused, #live, #off, #lock)
+│   │   ├── 7.1.1 with music .................... ✓ — 7.1.1-System-notification-music.html
+│   │   └── 7.1.2 collapsed ..................... ✓ — 7.1.2-System-notification-collapsed.html (#paused, #live)
+│   ├── 7.7  Live Activity (iOS) ................ ✓ — 7.7-System-live.activity.html (#paused, #live, #off)
+│   │   ├── 7.7.1 with music .................... ✓ — 7.7.1-System-live.activity-music.html
+│   │   └── 7.7.2 Dynamic Island ................ ✓ — 7.7.2-System-live.activity-island.html (#expanded, #live, #music)
+│   ├── 7.8  media controls (web) ............... — ✓ 7.8-System-media.controls.html (#paused, #live, #off)
 │   └── share sheet · file picker · MIDI picker · permission · icon
 └── 8  Layouts: wide window · split screen · display size · long text
     └── 8.2  wide window ........................ ✓ — 8.2-Main-wide.window.html
@@ -695,16 +701,22 @@ Preferences; the other four are rows of General, under the Lobster group headers
 
 ## 7. System surfaces
 
-Android draws these. Only the notification has content of ours to design.
+The system draws these: Android, iOS or the browser. Three have content of ours to design, the same words and buttons on each: Android's notification, the iOS Live Activity and the web's media controls (ADR-0064). The music keeps its own player, lock screen controls and headphone buttons beside them.
 
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
-| 7.1 | Notification | System | ✓ `7.1-System-notification.html` | `BG-1`, `BG-2` · P0 | Android's media template in the shade: "120 BPM", "4 beats per bar · Metronome", −5 · Pause · +5 and Stop. Paused shows Play and says Paused (#paused); Live mode shows the item, "With the band · 2 / 5 · 74 BPM", and Previous · Pause · Next (#live); fixed text "Metronome · Playing" with BPM in notification off (#off); the same card on the lock screen (#lock). A tap opens the app. No "4/4", which UI-SPEC §7 sketches: the app has no time signature (DOMAIN §2). |
+| 7.1 | Notification (Android) | System | ✓ `7.1-System-notification.html` | `BG-1`, `BG-2` · P0 | A normal notification, not a media one (ADR-0064), expanded in the shade: Android draws the frame (the Ink circle with the logo's silhouette, "Metronomy · now", the chevron) and the app draws what is inside: "120 BPM", "4 beats per bar · Metronome", −5 · Pause · +5 and Stop. Paused shows Play and says Paused (#paused); Live mode shows the item, "With the band · 2 / 5 · 74 BPM", and Previous · Pause · Next (#live); fixed text "Metronome · Playing" with BPM in notification off (#off); the same card on the lock screen (#lock). A tap opens the app. No "4/4", which UI-SPEC §7 sketches: the app has no time signature (DOMAIN §2). |
+| 7.1.1 | With music | System | ✓ `7.1.1-System-notification-music.html` | `BG-2` · P0 | A music app's player at the top of the shade and the notification of 7.1 under it, each with its own buttons: the music's player and the headphones play the music, the notification changes the metronome. |
+| 7.1.2 | Collapsed | System | ✓ `7.1.2-System-notification-collapsed.html` | `BG-2` · P0 | Under another notification, one row: the icon in its larger circle, the tempo and the mode, −5 · Pause · +5 as 40 dp keys; Stop is in the expanded one. #paused; Live mode's item, "2 / 5 · 74 BPM", and Previous · Pause · Next (#live). |
 | 7.2 | Share sheet | System | — | `DP-1` | After Export (5.1.1). |
 | 7.3 | File picker | System | — | `DP-2`, `SN-9` | Import; adding a sound in My sounds (5.2.13). |
 | 7.4 | Bluetooth MIDI picker | System | — | `EX-3` | From 5.2.7. |
-| 7.5 | Notification permission | System | — | `BG-1` · P0 | Android 13 and later, asked at the right moment ([ADR-0008](../../adr/0008-foreground-service-playback.md)), most likely the first Play. |
+| 7.5 | Notification permission | System | — | `BG-1` · P0 | Android 13 and later, asked at the right moment ([ADR-0008](../../adr/0008-foreground-service-playback.md)), most likely the first Play. The notification of 7.1 needs it, as a normal notification ([ADR-0064](../../adr/0064-play-over-music-normal-notification-live-activity.md)); refused, the metronome plays the same, with no notification. |
 | 7.6 | Icon and splash | Asset | — | `DI-6` · P0 | Our own launcher icon: the isometric logo on Ink `#282725`, in the shape the phone gives it (a circle or a rounded square; on iOS the rounded square). Android 12 and later also shows it on the splash screen, with no icon background, so the logo stands alone on the app's background. See the App icon section of `design/logo/index.html`. |
+| 7.7 | Live Activity (iOS) | System | ✓ `7.7-System-live.activity.html` | `BG-1`, `BG-2` · P0 | What 7.1 is on the iPhone, in place of Now Playing (ADR-0064): a card on the lock screen and at the top of the notification centre, drawn by the app with the logo alone and the app's colours. The same title, text and buttons as 7.1; Pause orange, as the Play button. #paused, #live, #off as in 7.1. It starts with Play and ends with Stop; cleared from the lock screen, the metronome plays on and the next Play shows it again. |
+| 7.7.1 | With music | System | ✓ `7.7.1-System-live.activity-music.html` | `BG-2` · P0 | The music keeps Now Playing on the lock screen, and the card of 7.7 is under it. |
+| 7.7.2 | Dynamic Island | System | ✓ `7.7.2-System-live.activity-island.html` | `BG-2` · P1 | With another app in front, here sheet music: the logo and the tempo, small, by themselves; never with Metronomy in front. It opens only when touched and held (#expanded): the tempo, the text and the four buttons; in Live mode Previous · Pause · Next · Stop (#live). A tap outside shrinks it, a tap on it opens the app, a swipe to one side hides it. With music (#music) iOS shares the island: one in the island, the other in a circle beside it. |
+| 7.8 | Media controls (web) | System | ✓ `7.8-System-media.controls.html` | `BG-2` · P1 | The browser's controls for the page's Media Session, with another tab in front: "120 BPM", "4 beats per bar · Metronome" and the logo on an Ink square as its artwork; the browser's ⏮ ⏸ ⏭, ⏮ and ⏭ as −5 and +5, or the previous and next item in Live mode (#live). #paused, #off as in 7.1. The computer's own controls and the media keys do the same (ADR-0049 item 3). |
 
 ## 8. Layouts
 
@@ -900,9 +912,9 @@ changes is where things sit and how they are reached:
   tempo marking, under Play and larger, at 90 %. A click on it, or Tab, selects it, the digits typed replace it, and Enter
   applies it, kept between 1 and the Maximum BPM; Esc puts the old one back, and ↑ ↓ and Page Up /
   Page Down move it by 1 and 5. So there is no BPM entry (1.9) on the web (web 1, `#typing`).
-- **What the browser cannot do** is left out: vibration (1.8), the notification and the other
-  system surfaces (7), and the preferences Vibration, Vibration strength, Stop on screen lock,
-  Ignore audio focus, BPM in notification (5.2); Keyboard and pedals is on by default there. Import and My sounds use
+- **What the browser cannot do** is left out: vibration (1.8), the phones' system surfaces (7), the
+  browser's media controls (7.8) aside, and the preferences Vibration, Vibration strength, Stop on
+  screen lock, Keep screen awake, Ignore audio focus and Media buttons (5.2, ADR-0049); Keyboard and pedals is on by default there. Import and My sounds use
   the browser's file chooser; Export downloads the file.
 - **Onboarding** (6): the four pages in a card over the Metronome tab; under 928 px wide the card is
   stacked, the picture above and the text below.

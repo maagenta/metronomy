@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 7.8 Media controls (web): what the browser shows for the page's Media Session, here the toolbar's media
+     controls, opened while another tab is in front and Metronomy plays in its own; the computer's own controls (the Mac's Control Centre, Windows' media panel)
+     and the media keys show and do the same (UI-SPEC §7, BG-2, ADR-0049 item 3, ADR-0064). The web keeps the Media
+     Session alone: a computer mixes a tab's sound with the music's.
+     - The browser draws it all; the page gives the title, the text and the artwork: "120 BPM", "4 beats per bar ·
+       Metronome", and the logo on an Ink square, which the browser rounds its own way (design/logo, App icon).
+     - The buttons are the browser's: ⏮ and ⏭ are −5 and +5, or the previous and next item in Live mode (#live).
+       Paused shows Play (#paused); fixed text with BPM in notification off (#off). -->
+<div id='bmiyk' style="position: relative; width: 100vw; height: 100vh; box-sizing: border-box; background: #1f1f1f; color: #e8e8e8; font-family: system-ui, 'Rubik', sans-serif; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 42px; flex-shrink: 0; display: flex; align-items: flex-end; padding: 0 10px; gap: 4px; background: #1f1f1f">
+<div style="height: 34px; width: 240px; border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px; color: #b0b0b0"><img src="../shared/assets/app-logo.svg" alt="" style="display: block; height: 16px; width: auto"><span>Metronomy</span><span aria-label="Playing sound" style="margin-left: auto; font-size: 12px">🔊</span></div>
+<div style="height: 34px; width: 240px; border-radius: 10px 10px 0 0; background: #3c3c3c; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #777777"></span><span>Sheet music</span><span style="margin-left: auto; opacity: 0.6">×</span></div>
+</div>
+<div style="height: 44px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: #3c3c3c">
+<span style="opacity: 0.7">←</span><span style="opacity: 0.7">→</span><span style="opacity: 0.7">↻</span>
+<div style="flex: 1; height: 30px; border-radius: 15px; background: #282828"></div>
+<span aria-label="Media controls" style="width: 30px; height: 30px; border-radius: 50%; background: #5a5a5a; display: flex; align-items: center; justify-content: center; font-size: 14px">♫</span>
+</div>
+<div aria-label="Another tab: sheet music" style="flex: 1; min-height: 0; overflow: hidden; background: #e9e7e1; display: flex; justify-content: center"><div style="width: 760px; margin-top: 24px; background: #fbfaf6; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); padding: 32px 48px; color: #222222"><div style="font-size: 22px; text-align: center; font-family: Georgia, serif">Slow blues</div><div style="margin-top: 34px"><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div></div><div style="margin-top: 34px"><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div></div><div style="margin-top: 34px"><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div></div><div style="margin-top: 34px"><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div></div><div style="margin-top: 34px"><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div></div><div style="margin-top: 34px"><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div></div><div style="margin-top: 34px"><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div></div><div style="margin-top: 34px"><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div></div><div style="margin-top: 34px"><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div></div><div style="margin-top: 34px"><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div><div style="height: 1.5px; background: #222222; margin-top: 9px"></div></div></div></div>
+<section id='mccrd' aria-label="The browser's media controls" style="position: absolute; right: 16px; top: 92px; width: 360px; box-sizing: border-box; border-radius: 14px; background: #2d2d2d; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); padding: 16px">
+<div style="font-size: 12px; color: #a8a8a8">Metronomy</div>
+<div style="display: flex; gap: 14px; align-items: center; margin-top: 10px">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 10px; background: #282725; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><img src="../shared/assets/app-logo.svg" alt="" style="display: block; height: 46px; width: auto"></span>
+<div style="min-width: 0"><div id='mctit' style="font-size: 17px; font-weight: 600">120 BPM</div><div id='mctxt' style="font-size: 14px; color: #b8b8b8">4 beats per bar · Metronome</div></div>
+</div>
+<div style="display: flex; justify-content: center; gap: 28px; margin-top: 16px; align-items: center">
+<button aria-label="Previous track" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: #e8e8e8"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="2.5" height="14"></rect><path d="M19 5L9 12l10 7z"></path></svg></button>
+<button id='mcply' aria-label="Pause" style="width: 48px; height: 48px; border: 0; border-radius: 50%; background: #e8e8e8; color: #2d2d2d; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></button>
+<button aria-label="Next track" style="width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: #e8e8e8"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="16.5" y="5" width="2.5" height="14"></rect><path d="M5 5l10 7-10 7z"></path></svg></button>
+</div>
+</section>
+</div>
+<script>
+// Mock only: the hashes. The buttons are the browser's: ⏮ and ⏭ are −5 and +5, or the previous and next item in Live mode.
+(() => {
+  const hash = location.hash;
+  const title = document.getElementById("mctit");
+  const text = document.getElementById("mctxt");
+  if (hash === "#live") { title.textContent = "Slow blues"; text.textContent = "With the band · 2 / 5 · 74 BPM"; }
+  if (hash === "#paused") {
+    text.textContent = "Paused · 4 beats per bar · Metronome";
+    const play = document.getElementById("mcply");
+    play.setAttribute("aria-label", "Play");
+    play.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg>`;
+  }
+  if (hash === "#off") { title.textContent = "Metronome"; text.textContent = "Playing"; }
+})();
+</script>
+</body>
+</html>

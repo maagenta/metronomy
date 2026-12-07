@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 7.7 Live Activity (iOS): what Android's notification (7.1) is on the iPhone, on the lock screen and at the top
+     of the notification centre (UI-SPEC §7, BG-1, BG-2, ADR-0064). It replaces Now Playing, which iOS gives only to
+     an app that does not mix with other sound: with Ignore audio focus on, the way to play over the music, there
+     would be no tempo and no buttons. The app draws the whole card (ActivityKit, SwiftUI), so it uses the app's
+     own colours and the logo stands alone, with no shape (design/logo, App icon).
+     - The same title, text and buttons as 7.1: "120 BPM", "4 beats per bar · Metronome", −5 · Pause · +5 and Stop;
+       Paused (#paused); Live mode's item and Previous · Pause · Next · Stop (#live); fixed text with BPM in
+       notification off (#off). The keys are App Intents the app runs (iOS 17, ADR-0041 item 11); Pause is
+       orange, as the app's Play button.
+     - It starts with Play and ends with Stop. The app updates it as the tempo changes. iOS ends a Live Activity
+       after 8 hours; the next Play starts another.
+     - If the person clears the card from the lock screen (a swipe to the left, Clear), the metronome plays on with
+       nothing there, and the next Play shows it again. If they turn off the app's Live Activities in Settings,
+       the metronome plays the same, with nothing on the lock screen. With music playing, the music's Now Playing
+       stays above it (7.7.1). -->
+<div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(170deg, #3b4a5a, #6f5a86 55%, #2a2433); color: #ffffff; font-family: -apple-system, 'Rubik', system-ui, sans-serif; overflow: hidden">
+<div style="display: flex; justify-content: flex-end; padding: 16px 28px 0; font-size: 15px; font-weight: 600">87 %</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 11px; transform: translateX(-50%); width: 124px; height: 36px; border-radius: 18px; background: #000000"></div>
+<div style="text-align: center; margin-top: 40px"><div style="font-size: 20px; font-weight: 600; opacity: 0.9">Tuesday 25 November</div><div style="font-size: 96px; font-weight: 700; line-height: 1">12:30</div></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 120px">
+<section id='lacrd' aria-label="Metronomy Live Activity" style="margin: 0 12px; padding: 16px; border-radius: 24px; background: rgba(40, 39, 37, 0.94); color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif">
+<div style="display: flex; align-items: center; gap: 12px">
+<img src="../shared/assets/app-logo.svg" alt="" style="display: block; height: 40px; width: auto">
+<div style="flex: 1; min-width: 0"><div id='latit' style="font-size: 24px; font-weight: 600">120 BPM</div><div id='latxt' style="font-size: 15px; color: #bdbdbd">4 beats per bar · Metronome</div></div>
+</div>
+<div id='laact' style="display: flex; align-items: center; gap: 8px; margin-top: 14px"></div>
+</section>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 46px; right: 46px; bottom: 44px; display: flex; justify-content: space-between">
+<span style="width: 50px; height: 50px; border-radius: 50%; background: rgba(0, 0, 0, 0.35)"></span><span style="width: 50px; height: 50px; border-radius: 50%; background: rgba(0, 0, 0, 0.35)"></span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: #ffffff"></div>
+</div>
+<script>
+// Mock only: the buttons, App Intents the app runs (iOS 17), and the hashes. Each round key is 48 pt.
+(() => {
+  const hash = location.hash;
+  const icon = {
+    minus: `<span style="font-size: 17px; font-weight: 500">−5</span>`,
+    plus: `<span style="font-size: 17px; font-weight: 500">+5</span>`,
+    pause: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>`,
+    play: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg>`,
+    previous: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="2.5" height="14"></rect><path d="M19 5L9 12l10 7z"></path></svg>`,
+    next: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="16.5" y="5" width="2.5" height="14"></rect><path d="M5 5l10 7-10 7z"></path></svg>`,
+  };
+  const key = (name, label, main) => `<button aria-label="${label}" style="width: 48px; height: 48px; border-radius: 50%; border: 0; display: flex; align-items: center; justify-content: center; background: ${main ? "#ff5722" : "#3a3936"}; color: #ffffff">${icon[name]}</button>`;
+  const live = hash === "#live";
+  const paused = hash === "#paused";
+  const keys = live
+    ? [key("previous", "Previous item"), key("pause", "Pause", true), key("next", "Next item")]
+    : [key("minus", "Tempo down 5"), key(paused ? "play" : "pause", paused ? "Play" : "Pause", true), key("plus", "Tempo up 5")];
+  document.getElementById("laact").innerHTML = keys.join("") +
+    `<span style="flex: 1"></span><button style="height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid #5f5d59; background: none; color: #f2f2f2; font-size: 15px">Stop</button>`;
+  const title = document.getElementById("latit");
+  const text = document.getElementById("latxt");
+  if (live) { title.textContent = "Slow blues"; text.textContent = "With the band · 2 / 5 · 74 BPM"; }
+  if (paused) text.textContent = "Paused · 4 beats per bar · Metronome";
+  if (hash === "#off") { title.textContent = "Metronome"; text.textContent = "Playing"; }
+})();
+</script>
+</body>
+</html>

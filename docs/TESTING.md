@@ -251,9 +251,9 @@ it the no-allocation rule decays within a month.
 | Sample rates | 44.1 / 48 / 96 kHz devices all produce correct onsets |
 | Service | playback survives backgrounding, screen off, and 10 min idle |
 | Service | playback **stops** when the task is removed or the process is killed |
-| Focus | ducking behaviour with and without `ignore_audio_focus` (`BG-5`) |
-| Notification | ±5 and stop work from the lock screen |
-| Media buttons | headset play/pause, and the preference that disables it |
+| Focus | ducking behaviour with and without `ignore_audio_focus` (`BG-5`); on, the default, Play leaves a music app playing and a call still pauses the metronome, on API 26 and current ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)) |
+| Notification | ±5 and stop work from the lock screen; with a music app playing, the notification sits under the music's player and each keeps its buttons; refused the permission (API 33+), the metronome plays with no notification; whether Android 14 lets it be swiped away while it plays (ADR-0064) |
+| Media buttons | headset play/pause with Metronomy on screen, and the preference that disables it; in the background they play and pause the music, not the metronome (ADR-0064) |
 | Pedals | arrow, d-pad, page-up/down, space/enter in live mode |
 | Room | every migration from each released version, against a fixture DB |
 | Import | an attachment opens the app and imports (METRONOMY-FILE.md §8) |
@@ -285,7 +285,7 @@ it is measurable by eye.
 | Must pass | one foldable, opened | the centred column, at most 480 dp wide, on a window narrower than 600 dp, such as split screen (`BG-9`); the Metronome and Pattern tabs across the width, their controls in two rows, and nothing moving with Play (ADR-0062); every other screen across the width, a dialog at its phone size, 2 beat lights 292 dp apart and centred, no light under the full-screen button, and on its side the same layout, shrunk as a short screen but with 48 dp targets, at any beats per bar (ADR-0063); tablets use the web app, not this one (ADR-0042) |
 | Smoke | emulator, API 26 and current | min and max SDK |
 | Must pass (web) | one iPad with Safari, one Android tablet with Chrome, one 7" tablet (600 px, upright and on its side), one computer | whether the sound goes on in split screen, with another app in front, with the screen locked, in a hidden tab and a minimised window, with Web Audio alone and through the `<audio>` element (`BG-1`); the Media Session controls (`BG-2`, `BG-7`); [ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md) |
-| Must pass (iOS) | one current iPhone | whether a lock can be told apart from leaving the app (`BG-3`); Now Playing and its commands (`BG-2`, `BG-7`); [ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md) |
+| Must pass (iOS) | one current iPhone | whether a lock can be told apart from leaving the app (`BG-3`); that Now Playing is not given while the session mixes, and the Live Activity's buttons from the lock screen and the Dynamic Island while a music app plays, its updates as the tempo changes, and after 8 hours (`BG-2`, [ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)); [ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md) |
 
 Budget devices are not optional. Audio bugs are often device-specific (a first beat muffled on one budget phone).
 
@@ -355,7 +355,8 @@ cases available — someone has already proven each one is reachable.
 - [ ] Sound stops if the app is killed by battery optimisation
 - [ ] Pressing play as the app backgrounds does not crash
 - [ ] Web: the sound goes on with the page hidden and with the screen locked, on a computer and on each tablet (`BG-1`)
-- [ ] iOS: the lock screen shows the tempo, and Play, Pause, Stop, next and previous work there and from headphones (`BG-2`, `BG-7`)
+- [ ] iOS: with a music app playing, the Live Activity shows the tempo on the lock screen and in the Dynamic Island, its buttons work there, and the headphones still play and pause the music (`BG-2`, ADR-0064)
+- [ ] Android: with a music app playing, the notification's buttons work from the lock screen and the music keeps its player (`BG-2`, ADR-0064)
 
 ---
 

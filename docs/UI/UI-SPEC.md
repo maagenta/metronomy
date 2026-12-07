@@ -722,7 +722,10 @@ The only screen designed to be read at two metres under stage lighting.
 
 ## 7. Notification
 
-Ongoing, from the foreground service, with a MediaSession:
+Ongoing while the metronome plays, so that the tempo can be changed from the lock screen while
+another app is in front: a music app, a score. A normal notification on Android, a Live Activity on
+iOS, the Media Session's controls on the web
+([ADR-0064](../adr/0064-play-over-music-normal-notification-live-activity.md)), with the same words:
 
 ```
 120 BPM
@@ -735,9 +738,23 @@ Live mode the title is the item, the text "With the band · 2 / 5 · 74 BPM", an
 Previous · Pause · Next · Stop. Paused shows Play and says Paused
 ([views.md](views/views.md) 7.1).
 
+- **Android:** a normal notification, not a media one, so a music app keeps its own player above
+  it (7.1.1). Android draws its frame, the Ink circle with the logo's silhouette and the app's
+  name; the app draws what is inside. Collapsed under other notifications it keeps the tempo and
+  −5 · Pause · +5 (7.1.2). It is public on the lock screen, and needs the notifications
+  permission on Android 13 and later (7.5); refused, the metronome plays the same.
+- **iOS:** a Live Activity on the lock screen and at the top of the notification centre, drawn by
+  the app with the logo alone (7.7, 7.7.1). With another app in front, the Dynamic Island shows the
+  logo and the tempo; a touch and hold opens it with the buttons, and it never opens by itself
+  (7.7.2).
+- **Web:** the browser's media controls for the page's Media Session (7.8): the title and the text
+  above, the logo on Ink as the artwork, and the browser's ⏮ ⏸ ⏭, ⏮ and ⏭ as −5 and +5, or the
+  previous and next item in Live mode.
+
 The skip controls are ±5 or previous/next, as `BG-2` allows. Tempo is adjustable from the lock
 screen. `show_bpm_in_notification` can turn the tempo text off for devices where frequent
-updates glitch. Tapping opens the app.
+updates glitch. Tapping opens the app. On all three the music keeps its own player, its lock
+screen controls and its headphone buttons.
 
 ---
 

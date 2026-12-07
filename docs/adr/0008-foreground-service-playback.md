@@ -1,6 +1,7 @@
 # ADR-0008 — Foreground service with a MediaSession
 
-- **Status:** Accepted
+- **Status:** Accepted; amended by [ADR-0064](0064-play-over-music-normal-notification-live-activity.md): no `MediaSession`, a normal
+  notification, so that the metronome plays over music
 - **Date:** 2026-10-13
 - **Platform:** Android
 
@@ -19,11 +20,13 @@ optimisation that keeps making sound.
 
 A foreground `Service` of type `mediaPlayback` owns the engine for its whole lifetime, with
 a `MediaSession` attached. The UI binds to it and is otherwise irrelevant to playback.
+*(Amended by ADR-0064: no `MediaSession`; the service stays.)*
 
 Lifecycle rules:
 
 1. The service starts foreground when playback starts and shows an ongoing notification with
-   BPM, ±5, play/pause and stop.
+   BPM, ±5, play/pause and stop. *(ADR-0064: a normal notification, the app's layout in the
+   system's frame, not a media one.)*
 2. It **stays foreground while stopped-but-loaded** so it is not reaped between items in a
    setlist.
 3. Audio focus is requested on start and **abandoned on stop**, unless
@@ -32,7 +35,8 @@ Lifecycle rules:
    after the app has been swept away is the worst bug this app can have, and it is a
    test case, not a hope.
 5. `MediaSession` handles media buttons, Bluetooth headset controls and pedal key events
-   (`BG-7`, `EX-1`).
+   (`BG-7`, `EX-1`). *(ADR-0064: no `MediaSession`; in the background those buttons are the
+   music's, and on screen the app takes them from the key events, as it takes a pedal's.)*
 
 ## Consequences
 

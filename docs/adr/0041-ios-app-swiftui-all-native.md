@@ -1,6 +1,6 @@
 # ADR-0041 — The iOS app: Swift and SwiftUI, all native; tickwave through C, its output a C++ render callback
 
-- **Status:** Accepted; not implemented; items 2, 8 and 10 amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): `tickwave_sync` beside tickwave; items 4 and 5 completed by [ADR-0049](0049-background-playback-on-ios-and-the-web.md): what each BG requirement does on iOS
+- **Status:** Accepted; not implemented; items 2, 8 and 10 amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): `tickwave_sync` beside tickwave; items 4 and 5 completed by [ADR-0049](0049-background-playback-on-ios-and-the-web.md): what each BG requirement does on iOS; items 4 and 5 amended by [ADR-0064](0064-play-over-music-normal-notification-live-activity.md): the session mixes by default, and a Live Activity in place of Now Playing
 - **Date:** 2026-11-27
 - **Platform:** iOS
 - **Settles:** open point 2 of [ADR-0039](0039-android-ios-and-web-on-one-engine.md), the
@@ -36,7 +36,8 @@ calls through a generated layer.
 
 4. **The audio session.** Category `.playback`, so it sounds with the silent switch on and in
    the background (the `audio` background mode); a short I/O buffer is asked for. A call or
-   another app's audio that interrupts it pauses it. A new route (headphones plugged in, a
+   another app's audio that interrupts it pauses it. *(ADR-0064: with Ignore audio focus on, the
+   default, the session mixes with others' sound, so only a call interrupts it.)* A new route (headphones plugged in, a
    Bluetooth speaker) can bring a new rate: the app then calls `setSound()` again, as on Android
    (PROPERTIES-1 §2).
 
@@ -45,7 +46,10 @@ calls through a generated layer.
    Android's MediaSession ([ADR-0008](0008-foreground-service-playback.md)). iOS needs no
    foreground service: the audio session keeps the app playing. *Completed by [ADR-0049](0049-background-playback-on-ios-and-the-web.md): the
    tempo and the pattern in Now Playing, Stop and next and previous track as well, and what
-   BG-1 to BG-8 do on iOS.*
+   BG-1 to BG-8 do on iOS. Amended by [ADR-0064](0064-play-over-music-normal-notification-live-activity.md): a Live
+   Activity on the lock screen and in the Dynamic Island, with its buttons as App Intents, and
+   no Now Playing or remote commands, which iOS does not give an app that mixes with others; the
+   app gains a widget extension.*
 
 6. **The sound is prepared off the audio and the main threads,** on a background queue
    (ADR-0031). The built-in sounds are `.ogg` files in the app bundle, which have a path, so
