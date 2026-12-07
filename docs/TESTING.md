@@ -249,11 +249,11 @@ it the no-allocation rule decays within a month.
 | Buffer profiles | all four profiles start, play and stop cleanly; on the reference device `getXRunCount()` stays 0 over 5 min at Minimum too |
 | Android 8.0 | on API 26, where Oboe uses OpenSL ES, all four profiles, Minimum included, play and stop cleanly at the size the stream takes (no underrun count there, [ADR-0024](adr/0024-android-output-oboe-callback.md), [ADR-0048](adr/0048-no-dropout-warning-minimum-buffer-everywhere.md)) |
 | Sample rates | 44.1 / 48 / 96 kHz devices all produce correct onsets |
-| Service | playback survives backgrounding, screen off, and 10 min idle |
+| Service | playback survives backgrounding, screen off, and 10 min paused; at Stop the service leaves the foreground and the notification goes (ADR-0064) |
 | Service | playback **stops** when the task is removed or the process is killed |
-| Focus | ducking behaviour with and without `ignore_audio_focus` (`BG-5`); on, the default, Play leaves a music app playing and a call still pauses the metronome, on API 26 and current ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)) |
-| Notification | ±5 and stop work from the lock screen; with a music app playing, the notification sits under the music's player and each keeps its buttons; refused the permission (API 33+), the metronome plays with no notification; whether Android 14 lets it be swiped away while it plays (ADR-0064) |
-| Media buttons | headset play/pause with Metronomy on screen, and the preference that disables it; in the background they play and pause the music, not the metronome (ADR-0064) |
+| Focus | ducking behaviour with and without `ignore_audio_focus` (`BG-5`); on, the default, Play leaves a music app playing and a call, by phone and in a calling app, still pauses the metronome, on API 26 and current ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)) |
+| Notification | ±5 and stop work from the lock screen; with a music app playing, the notification sits under the music's player and each keeps its buttons; refused the permission (API 33+), the metronome plays with no notification; whether Android 14 lets it be swiped away while it plays and, swiped away, that it stays away until the next Play (ADR-0064) |
+| Media buttons | headset play/pause with Metronomy on screen, wired and Bluetooth, and the preference that disables it; in the background they play and pause the music, not the metronome (ADR-0064) |
 | Pedals | arrow, d-pad, page-up/down, space/enter in live mode |
 | Room | every migration from each released version, against a fixture DB |
 | Import | an attachment opens the app and imports (METRONOMY-FILE.md §8) |

@@ -745,8 +745,9 @@ stopped --play--> [count-in] --> playing <--pause/resume--> paused --stop--> sto
 - The service has no `MediaSession`: its notification is a normal one, with the app's own
   buttons (ADR-0064).
 - A setlist plays as one run: its items change inside it, without a stop
-  ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)). Between runs, the service
-  stays foregrounded while stopped-but-loaded so it is not reaped.
+  ([ADR-0020](adr/0020-live-mode-switches-presets-in-one-run.md)). While paused the service stays
+  foregrounded so it is not reaped; at Stop it leaves the foreground and its notification goes,
+  and the next Play starts both again (ADR-0064).
 - `onTaskRemoved` / process death must stop the stream — a metronome still clicking after the
   app is swept away is the worst possible bug.
 - Close the Oboe stream on stop; do not hold an exclusive low-latency stream open while idle.

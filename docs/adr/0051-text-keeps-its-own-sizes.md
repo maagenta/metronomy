@@ -1,6 +1,7 @@
 # ADR-0051 — The text keeps the app's own sizes: the system's text size is not followed
 
-- **Status:** Accepted; not implemented
+- **Status:** Accepted; not implemented; a consequence amended by [ADR-0064](0064-play-over-music-normal-notification-live-activity.md): the app's sizes inside
+  the notification and the Live Activity, which the app draws
 - **Date:** 2026-11-29
 - **Platform:** Common, Android, iOS, Web
 - **Supersedes:** `VI-7` (the layout survives the system's large font sizes), and "the largest
@@ -48,8 +49,10 @@ The owner decided that the app does not follow the system's text size, on any pl
   stand (the tempo, the counters) are already large.
 - Android's lint warns about text sizes that ignore the font scale; the root `Density` keeps the
   sizes in `sp`, so it does not.
-- What the system draws for the app keeps the system's size: the notification, the lock screen's
-  Now Playing, the system's own pickers and dialogs.
+- What the system draws for the app keeps the system's size: ~~the notification, the lock screen's
+  Now Playing,~~ the notification's frame, the system's own pickers and dialogs. *(ADR-0064: what is
+  inside Android's notification and the iOS Live Activity is drawn by the app and keeps its
+  sizes, as their room is fixed.)*
 - Documents changed with this ADR: REQUIREMENTS (`VI-7`, the decisions table), UI-SPEC §8,
   views.md (the tree of §8, 8.5 and a stress case), and the ADR index.
 

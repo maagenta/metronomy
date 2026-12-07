@@ -30,7 +30,9 @@ button{font-family:inherit;cursor:pointer}
        where frequent updates glitch; the buttons keep working (PREFERENCES, BPM in notification).
      - On the lock screen (#lock) the same card, with the same buttons, so the tempo can be changed without
        unlocking (UI-SPEC §7): the notification is public on the lock screen. A tap on the card opens the app
-       where it was. Stop ends playback and the notification goes.
+       where it was. Stop ends playback and the notification goes; Pause keeps it (ADR-0064 item 8).
+     - Swiped away, which Android 14 and later allow while it plays, the metronome plays on with nothing
+       there, and the app does not post it again until the next Play.
      - Android 13 and later show it only with the notifications permission (7.5); without it the metronome plays
        the same, with no notification. -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: linear-gradient(160deg, #1d2a33, #0e1114 60%); color: #f2f2f2; font-family: 'Roboto', 'Rubik', system-ui, sans-serif; overflow: hidden">

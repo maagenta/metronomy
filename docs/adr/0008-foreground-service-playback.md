@@ -1,7 +1,8 @@
 # ADR-0008 — Foreground service with a MediaSession
 
 - **Status:** Accepted; amended by [ADR-0064](0064-play-over-music-normal-notification-live-activity.md): no `MediaSession`, a normal
-  notification, so that the metronome plays over music
+  notification, so that the metronome plays over music; Stop takes the service out of the
+  foreground (item 2)
 - **Date:** 2026-10-13
 - **Platform:** Android
 
@@ -14,7 +15,9 @@ engine must outlive the Activity.
 Android also requires that lock-screen controls, Bluetooth media buttons and pedals route
 through a `MediaSession`, and what happens otherwise is well known — a service
 that times out between setlist items and, worse, an app killed by OEM battery
-optimisation that keeps making sound.
+optimisation that keeps making sound. *(ADR-0064: a normal notification has its own buttons on
+the lock screen with no `MediaSession`; only the headphones' buttons need one, and they are left
+to the music.)*
 
 ## Decision
 
@@ -28,7 +31,8 @@ Lifecycle rules:
    BPM, ±5, play/pause and stop. *(ADR-0064: a normal notification, the app's layout in the
    system's frame, not a media one.)*
 2. It **stays foreground while stopped-but-loaded** so it is not reaped between items in a
-   setlist.
+   setlist. *(ADR-0064: no longer: at Stop it leaves the foreground and the notification goes;
+   while paused it stays. Since ADR-0020 a setlist is one run and does not pass through Stop.)*
 3. Audio focus is requested on start and **abandoned on stop**, unless
    `ignore_audio_focus` is set (`BG-5`).
 4. `onTaskRemoved` and `onDestroy` stop the track and release it. A metronome still clicking
@@ -47,8 +51,8 @@ Lifecycle rules:
   notification permission is requested at the right moment on API 33+.
 - The engine must be fully constructible without an Activity, which keeps the dependency
   direction clean.
-- Cost: a persistent notification whenever loaded. This matches user expectation for a
-  media app and is how media apps behave.
+- Cost: a persistent notification whenever loaded *(ADR-0064: while playing or paused)*. This
+  matches user expectation for a media app and is how media apps behave.
 
 ## Alternatives considered
 

@@ -736,13 +736,14 @@ iOS, the Media Session's controls on the web
 The app has no time signature (DOMAIN §2), so the text gives the beats per bar, not "4/4". In
 Live mode the title is the item, the text "With the band · 2 / 5 · 74 BPM", and the buttons
 Previous · Pause · Next · Stop. Paused shows Play and says Paused
-([views.md](views/views.md) 7.1).
+([views.md](views/views.md) 7.1). Stop ends it on Android and iOS; Pause keeps it.
 
 - **Android:** a normal notification, not a media one, so a music app keeps its own player above
   it (7.1.1). Android draws its frame, the Ink circle with the logo's silhouette and the app's
   name; the app draws what is inside. Collapsed under other notifications it keeps the tempo and
   −5 · Pause · +5 (7.1.2). It is public on the lock screen, and needs the notifications
-  permission on Android 13 and later (7.5); refused, the metronome plays the same.
+  permission on Android 13 and later (7.5); refused, the metronome plays the same. Swiped away,
+  which Android 14 allows while it plays, it stays away until the next Play, as on iOS.
 - **iOS:** a Live Activity on the lock screen and at the top of the notification centre, drawn by
   the app with the logo alone (7.7, 7.7.1). With another app in front, the Dynamic Island shows the
   logo and the tempo; a touch and hold opens it with the buttons, and it never opens by itself
@@ -754,7 +755,9 @@ Previous · Pause · Next · Stop. Paused shows Play and says Paused
 The skip controls are ±5 or previous/next, as `BG-2` allows. Tempo is adjustable from the lock
 screen. `show_bpm_in_notification` can turn the tempo text off for devices where frequent
 updates glitch. Tapping opens the app. On all three the music keeps its own player, its lock
-screen controls and its headphone buttons.
+screen controls and its headphone buttons. What the app draws inside the notification and the
+Live Activity keeps the app's text sizes, as their room is fixed
+([ADR-0051](../adr/0051-text-keeps-its-own-sizes.md)).
 
 ---
 

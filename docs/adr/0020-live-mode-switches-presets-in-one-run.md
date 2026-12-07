@@ -1,6 +1,7 @@
 # ADR-0020 — Live mode switches presets inside one run
 
-- **Status:** Accepted
+- **Status:** Accepted; its consequence on ENGINE §10 (stopped but loaded) amended by
+  [ADR-0064](0064-play-over-music-normal-notification-live-activity.md): Stop takes the service out of the foreground
 - **Date:** 2026-11-10
 - **Platform:** Common
 - **Accepted:** 2026-11-24 by the owner, and implemented in tickwave the same day
@@ -264,7 +265,8 @@ met.setMute(mute);                             // sent whole: what is left out w
   preset is pending (item 6). That preset then starts at the end of the bar where the timer is
   reached, which for a timer in bars is the timer's own frame (item 4).
 - ENGINE §10: the service no longer passes through "stopped" between items. "Stopped-but-loaded"
-  remains for the time between runs.
+  remains for the time between runs. *([ADR-0064](0064-play-over-music-normal-notification-live-activity.md): no longer; at Stop the
+  service leaves the foreground, as nothing passes through Stop between items.)*
 - Two ways in, each for one thing: a setter changes a value of what is sounding; `startPreset` starts
   what comes next. They never compete for the same value.
 - tickwave gains `Preset` (with `CountIn`, `Timer` and `MuteSpec`), `At`, `startPreset`, `setTimer`,
