@@ -22,7 +22,8 @@ export class MtSlider extends MtElement {
   @property({ type: Number }) notchPx = 3;
   @property({ type: Boolean }) disabled = false;
   @state() private dragging = false;
-  private dragValue = 0;
+  /** Where the pointer holds the knob: drawn at once, whether or not the screen answers `input`. */
+  @state() private dragValue = 0;
 
   private toValue(clientX: number): number {
     const r = this.querySelector("[role=slider]")!.getBoundingClientRect();
@@ -41,7 +42,7 @@ export class MtSlider extends MtElement {
   private down = (e: PointerEvent) => {
     if (this.disabled) return;
     const el = e.currentTarget as HTMLElement;
-    el.setPointerCapture(e.pointerId);
+    try { el.setPointerCapture(e.pointerId); } catch { /* a pointer the browser no longer knows */ }
     el.focus();
     this.dragging = true;
     this.dragValue = this.toValue(e.clientX);

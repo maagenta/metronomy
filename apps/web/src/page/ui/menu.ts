@@ -64,6 +64,9 @@ export class MtMenu extends MtStoreElement {
   @state() private percentError: string | null = null;
   @state() private soundError: { name: string; why: string } | null = null;
   @state() private lengths: Record<string, number> = {};
+  /** Custom sound: a pitch (cents) or a length (ms) being dragged, shown before it is let go. */
+  @state() private dragged: Record<string, number> = {};
+  private asked = new Set<string>();
   @state() private text = "";
   @state() private moved: string | null = null;
 
@@ -430,15 +433,28 @@ export class MtMenu extends MtStoreElement {
     return html`${p(t("custom_sound_text"), "margin-top: 8px")}
       ${roles.map(([role, label], i) => {
         const id = pr[`custom_${role}_sound`];
-        const hz = pr[`custom_${role}_hz`];
-        const ms = pr[`custom_${role}_length_ms`];
         const name = soundName(pr, id);
         const full = this.lengths[id];
-        if (full === undefined) app.worker.call<number>("soundLength", id).then(n => { this.lengths = { ...this.lengths, [id]: n }; }).catch(() => {});
-        const cents = Math.round(1200 * Math.log2(hz / (C4_HZ / 8)));
+        if (full === undefined && !this.asked.has(id)) {
+          this.asked.add(id); // asked once, however often the screen is drawn meanwhile
+          app.worker.call<number>("soundLength", id).then(n => { this.lengths = { ...this.lengths, [id]: n }; }).catch(() => this.asked.delete(id));
+        }
         const top = Math.max(6, full ?? 100);
+        // While a slider is dragged its value is shown, and kept only when let go: nothing is
+        // prepared or sounds before (UI-SPEC §4.4).
+        const pitchKey = `${role}_pitch`, lengthKey = `${role}_length`;
+        const hzOf = (c: number) => (c === 3600 ? C4_HZ : (C4_HZ / 8) * 2 ** (c / 1200));
+        const msOf = (v: number) => (v >= top ? 0 : v);
+        const hz = pitchKey in this.dragged ? hzOf(this.dragged[pitchKey]) : pr[`custom_${role}_hz`];
+        const ms = lengthKey in this.dragged ? msOf(this.dragged[lengthKey]) : pr[`custom_${role}_length_ms`];
+        const cents = Math.round(1200 * Math.log2(hz / (C4_HZ / 8)));
         const lengthValue = ms === 0 || ms >= top ? top : ms;
-        const update = (patch: Partial<Prefs>) => this.set({ ...patch, sound_set: "custom" });
+        const drag = (key: string) => (e: CustomEvent) => { this.dragged = { ...this.dragged, [key]: e.detail }; };
+        const letGo = (key: string, patch: Partial<Prefs>) => {
+          const { [key]: _, ...rest } = this.dragged;
+          this.dragged = rest;
+          this.set({ ...patch, sound_set: "custom" });
+        };
         return html`<div style="margin: 8px 16px 12px; padding: 14px 16px 6px; border-radius: 16px; background: #33322f; --grid-surface: #33322f">
           <div style="font-size: 16px; color: #bdbdbd; margin-bottom: 8px">${label}</div>
           <div style="display: flex; align-items: center; gap: 12px">
@@ -451,13 +467,15 @@ export class MtMenu extends MtStoreElement {
           <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 14px"><span style="color: #9a9a9a">${t("pitch")}</span><span style="color: #6bb7d9">${Math.round(hz)} Hz (${noteName(hz)})</span></div>
           <div style="position: relative; display: flex">
             <mt-slider .label=${t("pitch_of", { role: label })} .min=${0} .max=${7200} .value=${cents} .notch=${3600} .valuetext=${`${Math.round(hz)} Hz, ${noteName(hz)}`}
-              @change=${(e: CustomEvent) => update({ [`custom_${role}_hz`]: e.detail === 3600 ? C4_HZ : (C4_HZ / 8) * 2 ** (e.detail / 1200) } as Partial<Prefs>)}></mt-slider>
+              @input=${drag(pitchKey)}
+              @change=${(e: CustomEvent) => letGo(pitchKey, { [`custom_${role}_hz`]: hzOf(e.detail) } as Partial<Prefs>)}></mt-slider>
             <span aria-hidden="true" style="position: absolute; left: 50%; top: 13px; width: 2px; height: 14px; margin-left: -1px; background: #9a9a9a; pointer-events: none"></span>
           </div>
           <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; margin-top: -4px"><span>33 Hz (C1)</span><span>262 Hz (C4)</span><span>2093 Hz (C7)</span></div>
           <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 14px"><span style="color: #9a9a9a">${t("length")}</span><span style="color: #6bb7d9">${ms === 0 || (full !== undefined && ms >= full) ? t("length_uncut", { n: full ?? 0 }) : `${ms} ms`}</span></div>
           <div style="display: flex"><mt-slider .label=${t("length_of", { role: label })} .min=${5} .max=${top} .value=${lengthValue} .valuetext=${ms === 0 ? t("length_uncut", { n: full ?? 0 }) : `${ms} ms`}
-            @change=${(e: CustomEvent) => update({ [`custom_${role}_length_ms`]: e.detail >= top ? 0 : e.detail } as Partial<Prefs>)}></mt-slider></div>
+            @input=${drag(lengthKey)}
+            @change=${(e: CustomEvent) => letGo(lengthKey, { [`custom_${role}_length_ms`]: msOf(e.detail) } as Partial<Prefs>)}></mt-slider></div>
           <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; margin: -4px 0 6px"><span>5 ms</span><span>${t("length_uncut", { n: full ?? 0 })}</span></div>
         </div>`;
       })}`;
