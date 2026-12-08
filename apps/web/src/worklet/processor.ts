@@ -74,7 +74,11 @@ class TickwaveProcessor extends AudioWorkletProcessor {
     switch (msg.t) {
       case "workerPort":
         this.worker = msg.port;
-        this.worker.onmessage = e => this.onSound(e.data as SoundMessage);
+        this.worker.onmessage = e => {
+          try { this.onSound(e.data as SoundMessage); } catch (err) {
+            this.post({ t: "error", message: `sound: ${String((err as Error)?.stack ?? err)}` });
+          }
+        };
         return;
       case "tempo": tw.tw_set_tempo(m, msg.micro); return;
       case "percent": tw.tw_set_tempo_percent(m, msg.v); return;

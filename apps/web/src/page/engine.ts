@@ -48,6 +48,7 @@ export class Engine {
   private runStart: number | null = null;
   private wasm: ArrayBuffer | null = null;
   private profile: Prefs["audio_buffer_profile"] = "BALANCED";
+  get bufferProfile() { return this.profile; }
   /** Everything that reacts to a new mark, without waiting for it to be heard (ENGINE §7). */
   onMarks: () => void = () => {};
   onSound: (kind: string, code: number) => void = () => {};

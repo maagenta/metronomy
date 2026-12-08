@@ -246,18 +246,17 @@ export class App {
 
   /** The Audio buffer applies at the next start: the context is made again while stopped. */
   private async reopenIfNeeded(): Promise<boolean> {
-    const channel = new MessageChannel();
     const profile = this.prefs.audio_buffer_profile;
-    const before = this.engine.ctx;
-    if (!before) return false;
+    // Only when the profile changed: the Worker takes the port it is given at once, so a port given
+    // and then closed would leave it sending every new sound nowhere.
+    if (!this.engine.ctx || profile === this.engine.bufferProfile) return false;
+    const channel = new MessageChannel();
     this.worker.givePort(channel.port1);
-    const reopened = await this.engine.reopen(profile, channel.port2);
-    if (reopened) {
-      await this.worker.call("rate", this.engine.sampleRate);
-      this.applySound();
-      await this.engine.start();
-    } else channel.port1.close();
-    return reopened;
+    await this.engine.reopen(profile, channel.port2);
+    await this.worker.call("rate", this.engine.sampleRate);
+    this.applySound();
+    await this.engine.start();
+    return true;
   }
 
   /** A new mark: what reacts to it reads the newest, without waiting to hear it (ENGINE §7). */

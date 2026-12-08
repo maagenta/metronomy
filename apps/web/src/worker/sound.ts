@@ -25,7 +25,9 @@ export async function initSound(wasmUrl: string, soundsBase: string) {
 }
 
 export function setWorkletPort(p: MessagePort) {
+  port?.close();
   port = p;
+  held = new Set(); // a new worklet holds no sound yet: send them all again
   port.onmessage = e => {
     if (e.data?.t === "held") held = new Set(e.data.ids as string[]);
   };
