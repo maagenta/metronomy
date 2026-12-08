@@ -69,6 +69,8 @@ button{font-family:inherit;cursor:pointer}
 // The length runs from 5 ms to uncut, at the right end, which plays the whole sound and shows how
 // long it lasts (ADR-0029). A length longer than the sound reads uncut too. Choosing another sound
 // moves the end; the length itself is kept. The pitch never moves it.
+// Each role is drawn in its sound colour (PREFERENCES Sound colours): the bar in its field, its ▶
+// and its two sliders, so a change of colour there shows here too.
 // Each ▶ plays its sound with what is on screen (ADR-0023: only while stopped, and opening this
 // screen stops playback). Nothing sounds while a slider is dragged. Any change selects Custom.
 // Save as set, in the header, opens 5.2.2.1: it keeps the three roles as they are on screen as one
@@ -122,12 +124,13 @@ button{font-family:inherit;cursor:pointer}
   const byFile = file => sounds.find(s => s.file === file);
 
   // value: the pitch in Hz; C4 plays the sound as recorded. length: the stored length in ms;
-  // 0 means uncut. The defaults: every role at C4 and uncut (ADR-0030).
+  // 0 means uncut. The defaults: every role at C4 and uncut (ADR-0030). color: the role's sound
+  // colour (Sound colours, 0.0.18), here the default one.
   const C4 = 261.6256;
   const roles = [
-    { key: "accent", label: "Accent", sound: "000_Knock.ogg", value: C4, length: 0, color: "#f07a12", play: "Play the accent" },
-    { key: "beat", label: "Beat", sound: "000_Knock.ogg", value: C4, length: 0, color: "#e3cf1a", play: "Play the beat" },
-    { key: "subdivision", label: "Subdivision", sound: "000_Knock.ogg", value: C4, length: 0, color: "#4cc38a", play: "Play the subdivision" },
+    { key: "accent", label: "Accent", sound: "000_Knock.ogg", value: C4, length: 0, color: mt.colours.orange.hex, play: "Play the accent" },
+    { key: "beat", label: "Beat", sound: "000_Knock.ogg", value: C4, length: 0, color: mt.colours.yellow.hex, play: "Play the beat" },
+    { key: "subdivision", label: "Subdivision", sound: "000_Knock.ogg", value: C4, length: 0, color: mt.colours.green.hex, play: "Play the subdivision" },
   ];
   if (location.hash === "#edited") {
     roles[0].value = 2 * C4;   // the accent an octave up: C5, and still as long

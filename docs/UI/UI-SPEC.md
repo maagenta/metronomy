@@ -568,7 +568,9 @@ them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
   [ADR-0029](../adr/0029-custom-sound-length-per-role-to-uncut.md),
   [ADR-0030](../adr/0030-pitch-keeps-length-signalsmith-stretch.md)).
   Each role shows its sound in a field, with a ▶ beside it that plays the sound with the values on
-  screen, and under it its pitch slider and its length slider. The pitch runs from C1 to C7, every
+  screen, and under it its pitch slider and its length slider. A bar in the field, the ▶ and both
+  sliders are in the role's sound colour ([PREFERENCES.md](../PREFERENCES.md#sound-colours)), the
+  same on every platform; the values above the sliders stay blue. The pitch runs from C1 to C7, every
   octave the same width and C4 in the middle, and reads in Hz with the nearest note,
   `262 Hz (C4)`; every sound is treated as C4, and changing the pitch keeps its length. A notch
   marks C4, labelled under the track like the two ends: let go less than 3 dp from it, and the

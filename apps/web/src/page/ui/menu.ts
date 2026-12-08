@@ -429,6 +429,7 @@ export class MtMenu extends MtStoreElement {
   private customSound() {
     const pr = store.s.prefs;
     const roles = [["accent", t("sound_accent")], ["beat", t("sound_beat")], ["subdivision", t("sound_subdivision")]] as const;
+    // Each role in its sound colour (Sound colours): the bar in its field, its ▶ and its two sliders.
     const colours = [COLOURS[pr.accent_color].hex, COLOURS[pr.beat_color].hex, COLOURS[pr.subdivision_color].hex];
     return html`${p(t("custom_sound_text"), "margin-top: 8px")}
       ${roles.map(([role, label], i) => {
@@ -458,22 +459,23 @@ export class MtMenu extends MtStoreElement {
         return html`<div style="margin: 8px 16px 12px; padding: 14px 16px 6px; border-radius: 16px; background: #33322f; --grid-surface: #33322f">
           <div style="font-size: 16px; color: #bdbdbd; margin-bottom: 8px">${label}</div>
           <div style="display: flex; align-items: center; gap: 12px">
-            <button type="button" class="mt-row" @click=${() => { this.dlg = { kind: "sounds", role }; }} style="flex: 1; min-width: 0; display: flex; align-items: center; height: 56px; box-sizing: border-box; padding: 0 16px; border: 1px solid #5a5853; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left">
+            <button type="button" class="mt-row" @click=${() => { this.dlg = { kind: "sounds", role }; }} style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 56px; box-sizing: border-box; padding: 0 16px 0 12px; border: 1px solid #5a5853; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left">
+              <span aria-hidden="true" style="flex-shrink: 0; width: 4px; height: 22px; border-radius: 2px; background: ${colours[i]}"></span>
               <span style="flex: 1; min-width: 0"><span style="display: block; font-size: 18px">${name.name}</span><span style="display: block; font-size: 13px; color: #9a9a9a">${name.group}</span></span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
             </button>
-            <button type="button" aria-label=${t("play_role", { role: label })} @click=${() => app.preview(customSpec(pr), i as 0 | 1 | 2)} style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: ${colours[i]}; color: #1c1b1a; display: flex; align-items: center; justify-content: center; flex-shrink: 0">${playIcon}</button>
+            <button type="button" aria-label=${t("play_role", { role: label })} @click=${() => app.preview(customSpec(pr), i as 0 | 1 | 2)} style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: #3a3936; color: ${colours[i]}; display: flex; align-items: center; justify-content: center; padding-left: 4px; flex-shrink: 0"><span style="display: flex; transform: scale(0.8)">${playIcon}</span></button>
           </div>
           <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 14px"><span style="color: #9a9a9a">${t("pitch")}</span><span style="color: #6bb7d9">${Math.round(hz)} Hz (${noteName(hz)})</span></div>
           <div style="position: relative; display: flex">
-            <mt-slider .label=${t("pitch_of", { role: label })} .min=${0} .max=${7200} .value=${cents} .notch=${3600} .valuetext=${`${Math.round(hz)} Hz, ${noteName(hz)}`}
+            <mt-slider .label=${t("pitch_of", { role: label })} .color=${colours[i]} .min=${0} .max=${7200} .value=${cents} .notch=${3600} .valuetext=${`${Math.round(hz)} Hz, ${noteName(hz)}`}
               @input=${drag(pitchKey)}
               @change=${(e: CustomEvent) => letGo(pitchKey, { [`custom_${role}_hz`]: hzOf(e.detail) } as Partial<Prefs>)}></mt-slider>
             <span aria-hidden="true" style="position: absolute; left: 50%; top: 13px; width: 2px; height: 14px; margin-left: -1px; background: #9a9a9a; pointer-events: none"></span>
           </div>
           <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; margin-top: -4px"><span>33 Hz (C1)</span><span>262 Hz (C4)</span><span>2093 Hz (C7)</span></div>
           <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 14px"><span style="color: #9a9a9a">${t("length")}</span><span style="color: #6bb7d9">${ms === 0 || (full !== undefined && ms >= full) ? t("length_uncut", { n: full ?? 0 }) : `${ms} ms`}</span></div>
-          <div style="display: flex"><mt-slider .label=${t("length_of", { role: label })} .min=${5} .max=${top} .value=${lengthValue} .valuetext=${ms === 0 ? t("length_uncut", { n: full ?? 0 }) : `${ms} ms`}
+          <div style="display: flex"><mt-slider .label=${t("length_of", { role: label })} .color=${colours[i]} .min=${5} .max=${top} .value=${lengthValue} .valuetext=${ms === 0 ? t("length_uncut", { n: full ?? 0 }) : `${ms} ms`}
             @input=${drag(lengthKey)}
             @change=${(e: CustomEvent) => letGo(lengthKey, { [`custom_${role}_length_ms`]: msOf(e.detail) } as Partial<Prefs>)}></mt-slider></div>
           <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; margin: -4px 0 6px"><span>5 ms</span><span>${t("length_uncut", { n: full ?? 0 })}</span></div>

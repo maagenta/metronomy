@@ -81,8 +81,9 @@ screen of its own, opened by the Sound set row of Preferences, in two groups (UI
 **Keys** `custom_accent_sound` · `custom_beat_sound` · `custom_subdivision_sound` ·
 `custom_accent_hz` · `custom_beat_hz` · `custom_subdivision_hz` · `custom_accent_length_ms` ·
 `custom_beat_length_ms` · `custom_subdivision_length_ms` · **Requirement** `SN-2` · **Control** for
-each role, the sound it plays, with a ▶ beside it, and under it a pitch slider and a length slider
-(views 5.2.2).
+each role, the sound it plays, with a ▶ beside it, and under it a pitch slider and a length slider;
+a bar in the field, the ▶ and both sliders are in the role's colour ([Sound colours](#sound-colours),
+views 5.2.2).
 
 - Defines the click played when the sound set is Custom: for each role — accent, beat,
   subdivision — a recorded sound, the pitch it plays at and its length
@@ -285,7 +286,8 @@ can vary its strength.
 switches, each opening a palette.
 
 - The colour of each of the three sounds wherever it is shown: the beat lights (accented and
-  normal beats), rows A, B and C of the advanced grid, and the screen flash.
+  normal beats), rows A, B and C of the advanced grid, the screen flash, and each role of Custom
+  sound: the bar in its field, its ▶ and its pitch and length sliders, on every platform.
 - The palette is a fixed set of named colours ([DATA-FORMAT.md §3](DATA-FORMAT.md#3-preferences-datastore-proto)).
   Names are stored, not raw colour values, so TalkBack can announce them and each colour can be
   tuned for the dark theme, the only one ([ADR-0035](adr/0035-dark-theme-only.md)). Two sounds may share a colour; accented and normal
