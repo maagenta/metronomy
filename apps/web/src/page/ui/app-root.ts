@@ -36,7 +36,7 @@ function topNav() {
     <div style="display: flex; align-items: center; gap: 12px"><img src="icons/app-logo.svg" alt="" style="display: block; height: 44px; width: auto"><span data-name style="font-family: 'Lobster', cursive; font-size: 26px; color: #f2f2f2">Metronomy</span></div>
     <nav aria-label=${t("tabs")} style="display: flex; gap: 4px">${tab("metronome")}${tab("pattern")}${tab("library")}</nav>
     <div style="display: flex; align-items: center; justify-content: flex-end">
-      <button type="button" data-menu aria-label=${t("menu")} aria-current=${menuOn ? "true" : nothing} data-help="menu" @click=${() => app.openWindow(menuOn ? null : { kind: "menu", tab: "general", screen: null })}
+      <button type="button" data-menu aria-label=${t("menu")} aria-haspopup="dialog" aria-current=${menuOn ? "true" : nothing} data-help="menu" @click=${() => app.openWindow(menuOn ? null : { kind: "menu", tab: "general", screen: null })}
         style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 22px; background: ${menuOn ? "#3a3936" : "none"}; color: ${menuOn ? "#6bb7d9" : "#eeeeee"}; font-size: 16px">${navIcons.menu}${t("menu")}</button>
     </div>
   </header>`;

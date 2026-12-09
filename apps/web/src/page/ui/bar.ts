@@ -64,14 +64,14 @@ export class MtTransportRow extends MtStoreElement {
     const withLeft = (button: unknown) => left == null ? button
       : html`<div style="position: relative">${button}<div role="timer" aria-label=${t("stop_after_left", { left })} style="position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 2px; display: flex; align-items: center; gap: 4px; font-size: 15px; color: #6bb7d9; white-space: nowrap; font-variant-numeric: tabular-nums"><span style="display: flex">${icons.glass}</span>${left}</div></div>`;
     let right;
-    if (!playing) right = iconButton({ label: store.s.state.timer.enabled ? t("timer_on") : t("timer_off"), icon: icons.timer, name: t("timer"), help: "timer", onClick: () => app.openWindow({ kind: "timer" }), style: store.s.state.timer.enabled ? "color: #6bb7d9" : "" });
+    if (!playing) right = iconButton({ label: store.s.state.timer.enabled ? t("timer_on") : t("timer_off"), icon: icons.timer, name: t("timer"), help: "timer", popup: true, onClick: () => app.openWindow({ kind: "timer" }), style: store.s.state.timer.enabled ? "color: #6bb7d9" : "" });
     else if (v.countIn) {
       const [b, k] = v.countIn.split(".");
       right = withLeft(countdown(v.countIn, k ? t("count_in_bar_beat", { bar: b, beat: k }) : t("count_in_beats", { left: v.countIn })));
     } else if (tr === "paused") right = withLeft(iconButton({ label: t("resume"), icon: html`<span style="display: flex; transform: scale(1.15)">${playIcon}</span>`, name: t("resume"), help: "resume", onClick: () => app.pauseResume() }));
     else right = withLeft(iconButton({ label: t("pause"), icon: pauseIcon, name: t("pause"), help: "pause", onClick: () => app.pauseResume() }));
     return html`<div id="zayxs" style="display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; align-items: center; margin-top: 15px; flex-shrink: 0">
-      ${iconButton({ label: trainer ? t("tempo_trainer_on") : t("tempo_trainer_off"), icon: icons.trainer, name: t("trainer"), help: "trainer", pressed: trainer, onClick: () => app.openWindow({ kind: "trainer" }), style: trainer ? "color: #6bb7d9" : "" })}
+      ${iconButton({ label: trainer ? t("tempo_trainer_on") : t("tempo_trainer_off"), icon: icons.trainer, name: t("trainer"), help: "trainer", pressed: trainer, popup: true, onClick: () => app.openWindow({ kind: "trainer" }), style: trainer ? "color: #6bb7d9" : "" })}
       ${playButton({ playing, label: playing ? t("stop") : t("play"), help: playing ? "stop" : "play", onClick: () => app.playStop() })}
       ${right}
     </div>`;
@@ -118,14 +118,14 @@ export class MtActionRow extends MtStoreElement {
 
   protected override render() {
     const st = store.s.state;
-    const volume = iconButton({ label: st.muted ? t("volume_muted") : t("volume"), icon: st.muted ? icons.muted : icons.sound, name: t("volume"), help: "volume", onClick: () => app.openWindow({ kind: "volume" }) });
+    const volume = iconButton({ label: st.muted ? t("volume_muted") : t("volume"), icon: st.muted ? icons.muted : icons.sound, name: t("volume"), help: "volume", popup: true, onClick: () => app.openWindow({ kind: "volume" }) });
     return html`<div id="gxcjt" style="display: grid; grid-template-columns: repeat(${this.polyrhythm ? 4 : 3}, 1fr); justify-items: center; align-items: center; margin-top: 15px; flex-shrink: 0">
-      ${iconButton({ label: t("save_preset"), icon: icons.save, name: t("save"), help: "save", onClick: () => openSave() })}
+      ${iconButton({ label: t("save_preset"), icon: icons.save, name: t("save"), help: "save", popup: true, onClick: () => openSave() })}
       <div style="position: relative" @pointerdown=${this.resetDown} @pointerup=${this.resetUp} @pointercancel=${this.resetUp} @keydown=${(e: KeyboardEvent) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); app.reset(false); } }}>
         <button type="button" aria-label=${t("reset")} data-help="reset" style="width: 64px; height: 56px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: none; border: 0; color: #b8b8b8"><span style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center">${resetIcon()}</span><span style="font-size: 11px; line-height: 12px; opacity: 0.92">${t("reset")}</span></button>
         ${this.ring > 0 ? html`<svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" style="position: absolute; left: 2px; top: -2px; pointer-events: none; transform: rotate(-90deg)"><circle cx="30" cy="30" r="27" fill="none" stroke="#3a3936" stroke-width="3"></circle><circle cx="30" cy="30" r="27" fill="none" stroke="#6bb7d9" stroke-width="3" stroke-dasharray=${2 * Math.PI * 27} stroke-dashoffset=${2 * Math.PI * 27 * (1 - this.ring)}></circle></svg>` : nothing}
       </div>
-      ${this.polyrhythm ? iconButton({ label: t("polyrhythm"), icon: icons.polyrhythm, name: t("polyrhythm"), help: "polyrhythm", onClick: () => app.openWindow({ kind: "polyrhythm" }) }) : nothing}
+      ${this.polyrhythm ? iconButton({ label: t("polyrhythm"), icon: icons.polyrhythm, name: t("polyrhythm"), help: "polyrhythm", popup: true, onClick: () => app.openWindow({ kind: "polyrhythm" }) }) : nothing}
       ${volume}
     </div>`;
   }
@@ -315,7 +315,7 @@ export function chevronButton(o: { label: string; up: boolean; small?: boolean; 
 }
 
 export function mixerButton() {
-  return iconButton({ label: t("mixer"), icon: icons.mixer, help: "mixer", onClick: () => app.openWindow({ kind: "volume" }), style: "display: flex; align-items: center; justify-content: center; padding: 0" });
+  return iconButton({ label: t("mixer"), icon: icons.mixer, help: "mixer", popup: true, onClick: () => app.openWindow({ kind: "volume" }), style: "display: flex; align-items: center; justify-content: center; padding: 0" });
 }
 
 export function editorResetButton() {

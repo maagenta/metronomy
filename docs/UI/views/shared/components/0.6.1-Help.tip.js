@@ -1,8 +1,9 @@
 // 0.6.1 Long-press help: <mt-help-tip heading="Tap tempo" text="…" top="520" arrow="324"></mt-help-tip>
 // What a long-press on any control, icon or preference row shows (SE-3): a card with the control's name
 // and what it does, over the screen, with a small arrow pointing at the control. It stays while the finger
-// is down and for a few seconds after, and a tap anywhere closes it; the long-press does nothing else, so
-// a control can be explored without being used. TalkBack users get the same text as the control's hint.
+// is down and for a few seconds after, and a tap anywhere closes it, so it never stays over what a control
+// opens; the long-press does nothing else, so a control can be explored without being used. TalkBack
+// users get the same text as the control's hint.
 // It sits in the view's outer box, which needs position: relative.
 //   heading  the control's name, as its label says it.
 //   text     what it does, in one or two short sentences.

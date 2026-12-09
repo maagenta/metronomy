@@ -924,7 +924,10 @@ its control and its edge cases are defined there; names, types and defaults in
   for good (`onboarding_completed`). Help replays it (6).
 - **Long-press help** (`SE-3`): holding any control, icon, light or preference row shows a card
   with its name and what it does, pointing at it; holding never does the control's own action
-  (1.13).
+  (1.13). It stays a few seconds after the finger lets go, and a tap or a click anywhere closes it
+  at once, so it never stays over what a control opens (a window, a dialog, a list, the tempo
+  slider); while that is open, the control's card does not show again. The same on every
+  platform; on the web it also shows on hover (views.md §15).
 
 ---
 

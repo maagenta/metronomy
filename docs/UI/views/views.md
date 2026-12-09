@@ -499,7 +499,7 @@ All drawn: 0.6.3 in its view (5.1.5), the others as components.
 
 | ID | Component | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
-| 0.6.1 | Long-press help | Overlay | ✓ `0.6.1-Help.tip.js` | `SE-3` · P2 | A light card with the control's name in bold and what it does, and an arrow pointing at the control, above it or `below` it. The same card for any control, icon, light or preference row; holding never does the control's own action (1.13). |
+| 0.6.1 | Long-press help | Overlay | ✓ `0.6.1-Help.tip.js` | `SE-3` · P2 | A light card with the control's name in bold and what it does, and an arrow pointing at the control, above it or `below` it. The same card for any control, icon, light or preference row; holding never does the control's own action (1.13). A tap or a click anywhere closes it, so it never stays over what a control opens, on every platform. |
 | 0.6.2 | Snackbar | Snackbar | ✓ `0.6.2-Snackbar.js` | — | Drawn for 1.12 and 2.1.1: a light bar over the foot of the view, on a phone centred on the bottom bar where there is one, on the web just above the bar of controls where there is one, with a `message` and one `action` in blue, two lines at most with the same room inside as one: a long `name`, where `{name}` stands in the message, is cut with …. One template for: undo after a delete or a Reset; "Saved at 420 BPM, playing at 300. Raise Maximum BPM in Preferences."; "Page Down moved from Next item"; on the web, once, at the first Play, the hint to use split screen, only on a tablet whose browser stops the sound of a hidden page (ADR-0049). |
 | 0.6.3 | Inline error | Inline | in its view (5.1.5) | UI-SPEC §8 · P1 | A specific message, never a toast that says "Error": audio device failure on the main screen and in Live mode, import failure in 5.1.5.. Drawn in 5.1.5: under the row that started it, a dark red card with a red bar at the left, ⓘ, what failed in bold, why, and × to close it |
 | 0.6.4 | Screen flash | Overlay | ✓ `0.6.4-Screen.flash.js` | `VI-4` · P2 | The screen's background in the colour of the sound that clicked (0.0.18), at its brightest; the lights, numbers, buttons and bottom bar stay on top, uncovered. It fades within half the gap to the next flash or 150 ms. Also in Live mode (1.14). With `follow`, it runs in time with the beat lights and takes each beat's colour from its light, that is from the beat's state, accented or normal, wherever it is; a muted beat does not flash. `subdivision`: a subdivision click, in the subdivision colour. |
@@ -904,8 +904,11 @@ changes is where things sit and how they are reached:
   menu. There is no swipe to delete (4.1.3, 4.2.3).
 - **Live mode** (4.5): the whole view, the stage at 140 % and the five keys across the foot.
 - **Click, not tap**: the texts say click. The long-press help (1.13) is shown on hover, after
-  half a second; holding a button down shows it too, and Reset held down still resets the tempo
-  (1.12.1).
+  0.7 s; holding a button down shows it too, and Reset held down still resets the tempo
+  (1.12.1). A click anywhere closes it at once, and it does not come back while the mouse stays on
+  the control. The controls that open something are marked `aria-haspopup`, so a screen reader
+  says so: Beats/bar and Clicks/beat (a list), the tempo slider's arrow, Trainer, Timer, Save,
+  Polyrhythm, Volume, Mixer and Menu.
 - **The tempo is typed in place**: the number of the tempo in the bar is a field, the web's BPM
   strip (0.3.5), in every view with a bar, the rhythm editor's too, and in the preset editor
   (4.3 and those under it), where − BPM + takes the place of the readout, the slider and the

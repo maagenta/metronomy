@@ -35,11 +35,13 @@ export const resetIcon = (size = 36, width = 1.6) => html`<svg width=${size} hei
 
 // ---- Buttons (0.0.4 to 0.0.7) ----
 
-export function iconButton(o: { label: string; icon: TemplateResult; name?: string; style?: string; onClick?: (e: Event) => void; id?: string; disabled?: boolean; help?: string; pressed?: boolean }) {
+/** `popup`: the button opens a window or a dialog (aria-haspopup), so a screen reader says so. */
+export function iconButton(o: { label: string; icon: TemplateResult; name?: string; style?: string; onClick?: (e: Event) => void; id?: string; disabled?: boolean; help?: string; pressed?: boolean; popup?: boolean }) {
+  const popup = o.popup ? "dialog" : nothing;
   if (o.name == null) {
-    return html`<button type="button" id=${o.id ?? nothing} aria-label=${o.label} data-help=${o.help ?? nothing} ?disabled=${o.disabled} aria-pressed=${o.pressed == null ? nothing : String(o.pressed)} @click=${o.onClick} style="width: 48px; height: 48px; background: none; border: 0; color: #9a9a9a${o.style ? "; " + o.style : ""}">${o.icon}</button>`;
+    return html`<button type="button" id=${o.id ?? nothing} aria-label=${o.label} data-help=${o.help ?? nothing} aria-haspopup=${popup} ?disabled=${o.disabled} aria-pressed=${o.pressed == null ? nothing : String(o.pressed)} @click=${o.onClick} style="width: 48px; height: 48px; background: none; border: 0; color: #9a9a9a${o.style ? "; " + o.style : ""}">${o.icon}</button>`;
   }
-  return html`<button type="button" id=${o.id ?? nothing} aria-label=${o.label} data-help=${o.help ?? nothing} ?disabled=${o.disabled} aria-pressed=${o.pressed == null ? nothing : String(o.pressed)} @click=${o.onClick} style="width: 64px; height: 56px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: none; border: 0; color: #b8b8b8${o.style ? "; " + o.style : ""}"><span style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center">${o.icon}</span><span style="font-size: 11px; line-height: 12px; opacity: 0.92">${o.name}</span></button>`;
+  return html`<button type="button" id=${o.id ?? nothing} aria-label=${o.label} data-help=${o.help ?? nothing} aria-haspopup=${popup} ?disabled=${o.disabled} aria-pressed=${o.pressed == null ? nothing : String(o.pressed)} @click=${o.onClick} style="width: 64px; height: 56px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: none; border: 0; color: #b8b8b8${o.style ? "; " + o.style : ""}"><span style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center">${o.icon}</span><span style="font-size: 11px; line-height: 12px; opacity: 0.92">${o.name}</span></button>`;
 }
 
 export function playButton(o: { playing: boolean; label: string; onClick: () => void; id?: string; style?: string; accent?: string; help?: string }) {

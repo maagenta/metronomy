@@ -1,5 +1,5 @@
 // What opens over a view: the window (0.9.2), in place of a sheet or a screen that opens on top,
-// and the dialog (0.6.5); and the long-press help (0.6.1), shown on hover after half a second on the
+// and the dialog (0.6.5); and the long-press help (0.6.1), shown on hover after 0.7 s on the
 // web, or while a control is held down by touch (SE-3, views.md §15).
 
 import { customElement, state } from "lit/decorators.js";
@@ -77,10 +77,13 @@ const HELP = (key: string) => {
   return hasText(k) ? t(k) : "";
 };
 
+/** A click or a tap anywhere closes the card, so it never stays over what a control opens; while
+ *  what a control opened is open (`aria-expanded`), its card does not show again. */
 @customElement("mt-help")
 export class MtHelp extends MtElement {
   @state() private tip: { heading: string; text: string; x: number; y: number; below: boolean } | null = null;
-  private timer = 0;
+  private timer = 0; // the half second before the card shows
+  private linger = 0; // the 2.5 s it stays after the finger lets go
   private target: HTMLElement | null = null;
   private pressed = false;
 
@@ -100,6 +103,9 @@ export class MtHelp extends MtElement {
     const key = el.dataset.help!;
     const text = HELP(key);
     if (!text) return;
+    const open = '[aria-haspopup][aria-expanded="true"]';
+    if (el.matches(open) || el.querySelector(open)) return;
+    clearTimeout(this.linger);
     const r = el.getBoundingClientRect();
     const heading = el.getAttribute("aria-label")?.split(",")[0] ?? "";
     const below = r.top < 200;
@@ -113,7 +119,7 @@ export class MtHelp extends MtElement {
     this.target = el;
     clearTimeout(this.timer);
     this.tip = null;
-    if (el) this.timer = window.setTimeout(() => this.show(el), 500);
+    if (el) this.timer = window.setTimeout(() => this.show(el), 700);
   };
   private out = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
@@ -122,17 +128,21 @@ export class MtHelp extends MtElement {
     if (el && to !== el) { clearTimeout(this.timer); this.target = null; this.tip = null; }
   };
   /** By touch, or with the mouse held down: the help shows while the control is held, and the
-   *  control's own action does not happen (Reset held still resets the tempo, 1.12.1). */
+   *  control's own action does not happen (Reset held still resets the tempo, 1.12.1). A card
+   *  already shown goes at once, whatever is clicked or tapped. */
   private down = (e: PointerEvent) => {
     const el = this.find(e);
     this.pressed = false;
-    if (!el) { this.tip = null; return; }
-    clearTimeout(this.timer);
+    this.hide();
+    if (!el) return;
     this.timer = window.setTimeout(() => { this.pressed = el.dataset.help !== "reset"; this.show(el); }, 500);
   };
   private up = () => {
     clearTimeout(this.timer);
-    if (this.tip && this.pressed) window.setTimeout(() => { this.tip = null; }, 2500);
+    if (this.tip && this.pressed) {
+      clearTimeout(this.linger);
+      this.linger = window.setTimeout(() => { this.tip = null; }, 2500);
+    }
   };
   private swallow = (e: Event) => {
     if (this.pressed) {
@@ -141,7 +151,7 @@ export class MtHelp extends MtElement {
       this.pressed = false;
     }
   };
-  private hide = () => { clearTimeout(this.timer); this.tip = null; };
+  private hide = () => { clearTimeout(this.timer); clearTimeout(this.linger); this.tip = null; };
 
   protected override render() {
     const tip = this.tip;

@@ -56,7 +56,7 @@ export class MtMainTab extends MtStoreElement {
         : html`<mt-stats-row style="display: contents"></mt-stats-row>`}
       <div id="mntmp" style="display: flex; justify-content: flex-end; align-items: center; gap: 8px">
         <div style="zoom: 0.65"><mt-bpm-strip stripStyle="width: 364px; height: 80px; margin-top: 0; border-radius: 40px; align-items: center"></mt-bpm-strip></div>
-        <button type="button" id="tmarw" aria-label=${s.ui.slider ? t("hide_tempo_slider") : t("show_tempo_slider")} aria-expanded=${String(s.ui.slider)} title=${t("tempo_slider")} data-help="slider_arrow"
+        <button type="button" id="tmarw" aria-label=${s.ui.slider ? t("hide_tempo_slider") : t("show_tempo_slider")} aria-haspopup="dialog" aria-expanded=${String(s.ui.slider)} title=${t("tempo_slider")} data-help="slider_arrow"
           @click=${() => store.ui({ slider: !s.ui.slider })}
           style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: ${s.ui.slider ? "#3a3936" : "none"}; color: ${s.ui.slider ? "#6bb7d9" : "#9a9a9a"}; display: flex; align-items: center; justify-content: center">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d=${s.ui.slider ? "M6 9l6 6 6-6" : "M6 15l6-6 6 6"}></path></svg></button>
