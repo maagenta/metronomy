@@ -178,7 +178,12 @@ Also at this level:
   70 cents three octaves down, at C1 (36 cents measured); a click three octaves up keeps its
   attack within 2 ms of where it was (0.38 ms measured); at 261.63 Hz the sound comes back
   untouched; a sound shorter than one block still works; nothing is NaN; a pitch outside C1–C7 or
-  an empty sound throws
+  an empty sound throws. With a base of its own (ADR-0066), a sound comes back untouched at its base,
+  the range is three octaves either side of that base, and a NaN base is out of range
+- **Pitch detection** (`tickwave/tests/PitchDetectTest.cpp`, ADR-0066): a 196 Hz sine is found within
+  2 cents with flatness below 0.01; the lowest of a 110 Hz tone and its octave is 110 Hz; white noise
+  has flatness above 0.5; silence has no pitch; an empty sound throws. The shipped drums are checked
+  against the render script's measurement by hand: within 1.5 cents for 44 of 45, 6.5 cents for Sticks
 - **Custom sound's pitch and length** (ADR-0027, ADR-0029, ADR-0030): a sound at 261.63 Hz at the
   output's rate is used as decoded; at 523.25 Hz it is an octave higher and as long as recorded; a
   44.1 kHz file on a 48 kHz output is pitched at its own rate first, then converted; each sound is
@@ -193,7 +198,7 @@ Also at this level:
   rejected; with `Channels::MixDown` a stereo file comes back as the average of its two channels,
   and three channels are still rejected ([ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md))
 - **`setSound()` and the `SoundSet`** (ADR-0028): every invalid case (rate, null or empty sample,
-  pitch outside C1–C7, a length neither 0 nor 5–2 000) throws and changes nothing, and `preview()`
+  pitch outside its base's three octaves, a length neither 0 nor 5–2 000) throws and changes nothing, and `preview()`
   returns `false` for the same; the first frame of a resampled sound is the first frame of the
   recording; a 23 kHz sine in a 48 kHz file converted to 44.1 kHz comes out below −60 dB, because
   it would fold back; `play()` after `setSound()` allocates nothing; a `Metronome` with no

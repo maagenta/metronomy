@@ -435,6 +435,10 @@
     <string name="percentages_text">The buttons that appear while the metronome plays. Between 10 and 200 %, all different.</string>
     <string name="pitch">Pitch</string>
     <string name="pitch_of">%1$s pitch</string>
+    <string name="pitch_recorded">Recorded at %1$s</string>
+    <string name="recorded_pitch">Recorded pitch</string>
+    <string name="recorded_pitch_text">The pitch the sound really has. It plays as recorded at this pitch, and its pitch slider starts here.</string>
+    <string name="set_pitch_name">Set the recorded pitch of %1$s</string>
     <string name="play_name">Play %1$s</string>
     <string name="play_role">Play the %1$s sound</string>
     <string name="playback">Playback</string>

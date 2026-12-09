@@ -51,6 +51,7 @@ export interface WireRole {
   samples: Float32Array | null; // null when the worklet already holds it
   sampleRate: number;
   hz: number;
+  base: number; // the pitch the sound was recorded at (ADR-0061)
   length_ms: number;
 }
 

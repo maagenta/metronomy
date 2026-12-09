@@ -572,11 +572,12 @@ them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
   Each role shows its sound in a field, with a ▶ beside it that plays the sound with the values on
   screen, and under it its pitch slider and its length slider. A bar in the field, the ▶ and both
   sliders are in the role's sound colour ([PREFERENCES.md](../PREFERENCES.md#sound-colours)), the
-  same on every platform; the values above the sliders stay blue. The pitch runs from C1 to C7, every
-  octave the same width and C4 in the middle, and reads in Hz with the nearest note,
-  `262 Hz (C4)`; every sound is treated as C4, and changing the pitch keeps its length. A notch
-  marks C4, labelled under the track like the two ends: let go less than 3 dp from it, and the
-  knob settles on C4 exactly, as recorded; it catches only on release. The length
+  same on every platform; the values above the sliders stay blue. The pitch runs three octaves either side of the
+  sound's base (ADR-0066), every octave the same width and the base in the middle, and reads in Hz
+  with the nearest note, `262 Hz (C4)`; each sound is at its own base, and changing the pitch keeps
+  its length. A notch marks the base, labelled under the track like the two ends, with the line
+  "Recorded at …" below: let go less than 3 dp from it, and the knob settles on the base exactly, as
+  recorded; it catches only on release. The length
   runs from 5 ms to uncut, at the right end, which plays the whole sound and shows how long it
   lasts, `96 ms (uncut)`; the end moves when the sound changes, not the pitch. A tap on the field opens a
   sheet with every sound in three groups — My sounds, Metronome, Drum kit; a tap on a sound
@@ -585,9 +586,11 @@ them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
   then selects it (5.2.2.1).
   Nothing sounds while a slider is dragged
   ([ADR-0023](../adr/0023-previews-only-while-stopped.md), [views.md](views/views.md) 5.2.2).
-- **My sounds** (`SN-9`): a screen of its own (screen 23). It explains that each sound is treated
-  as C4 and gives the limits (Ogg Vorbis, up to 2 seconds); lists the user's sounds with their
-  length, a ▶ that plays each as recorded and a delete button, with Undo in a snackbar; and has a
+- **My sounds** (`SN-9`): a screen of its own (screen 23). It explains the pitch each sound was
+  recorded at and gives the limits (Ogg Vorbis, up to 2 seconds); lists the user's sounds with their
+  length and the pitch they were recorded at, a ▶ that plays each as recorded, a **Set pitch** button
+  that opens the Recorded pitch sheet (a slider from 20 Hz to 8 kHz on a log scale, with Cancel and
+  Save; the pitch is the one the sound really has, and the slider starts there), and a delete button, with Undo in a snackbar; and has a
   + that opens the file picker. A refused file gets an inline message that says why, and nothing
   is added ([PREFERENCES.md](../PREFERENCES.md#my-sounds), [views.md](views/views.md) 5.2.13).
 

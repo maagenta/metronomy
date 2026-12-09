@@ -1,5 +1,7 @@
 # ADR-0038 — The app keeps the sound tickwave prepared between launches, as bytes in its cache
 
+- **Amended by:** [ADR-0066](0066-each-sound-has-its-own-base-pitch-drums-as-recorded.md):
+  `kPrepareVersion` is 2, and the base of each role is part of the key.
 - **Status:** Accepted; implemented in tickwave (2026-11-28)
 - **Date:** 2026-11-27
 - **Platform:** Common, Android, Web

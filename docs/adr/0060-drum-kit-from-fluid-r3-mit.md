@@ -1,6 +1,8 @@
 # ADR-0060 — The Drum kit is samples of Fluid (R3), MIT; the GPL-2 renders are removed
 
-- **Status:** Accepted; not implemented (the sounds are in `tickwave/sounds/drums`)
+- **Status:** Accepted; decision 2 (all moved to C4) is superseded by
+  [ADR-0066](0066-each-sound-has-its-own-base-pitch-drums-as-recorded.md) (2026-12-09): the drums are
+  kept as recorded, each with its own base pitch. The rest stands.
 - **Date:** 2026-12-05
 - **Platform:** Common
 - **Amends:** [ADR-0013](0013-open-source-and-licensing.md) §4: a bundled sound may also be under a

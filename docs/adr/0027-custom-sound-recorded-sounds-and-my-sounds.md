@@ -11,7 +11,9 @@
   [views.md](../UI/views/views.md) 5.2.2.
 - **Amends:** [ADR-0023](0023-previews-only-while-stopped.md) item 7 (where Custom sound's ▶ buttons
   are, and what else plays a preview).
-- **Amended by:** [ADR-0029](0029-custom-sound-length-per-role-to-uncut.md): each role has its own
+- **Amended by:** [ADR-0066](0066-each-sound-has-its-own-base-pitch-drums-as-recorded.md): item 2's
+  "every sound is treated as C4" is each sound's own base, and the pitch range is three octaves
+  either side of that base. [ADR-0029](0029-custom-sound-length-per-role-to-uncut.md): each role has its own
   length, from 5 ms to uncut, in place of the one length of item 1.
   [ADR-0030](0030-pitch-keeps-length-signalsmith-stretch.md): changing the pitch keeps the length
   (item 2); the pitch runs from C1 to C7, and every role starts at C4, uncut (item 1).

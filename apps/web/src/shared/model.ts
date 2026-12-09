@@ -97,10 +97,16 @@ export interface RoleSound {
   length_ms: number; // 0 uncut, or 5..2000
 }
 
+// A role as it plays: the pitch it is at and the pitch its sound was recorded at (ADR-0061).
+export interface PlayRole extends RoleSound {
+  base: number;
+}
+
 export interface MySound {
   id: string; // a UUID
   name: string;
   length_ms: number;
+  base_hz: number; // the pitch it was recorded at (ADR-0061): its detected pitch, or C4
 }
 
 export interface MySet {

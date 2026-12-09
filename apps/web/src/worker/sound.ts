@@ -5,6 +5,7 @@
 
 import type { SoundMessage, WireRole } from "../shared/messages.js";
 import { builtInSound, type SoundSpec } from "../shared/sounds.js";
+import { C4_HZ } from "../shared/model.js";
 import { instantiate, type TickwaveExports } from "../shared/wasm.js";
 import { readFile, removeFile, writeFile } from "./opfs.js";
 
@@ -69,9 +70,12 @@ async function roles(spec: SoundSpec): Promise<{ wire: WireRole[]; args: number[
     let d: Decoded;
     let id = role.sound;
     try { d = await decode(id); } catch { id = "metronome.knock"; d = await decode(id); }
+    // The sound's base is set on its handle before tickwave prepares it (ADR-0061).
+    const base = id === role.sound ? role.base : C4_HZ;
+    tw.tw_sample_set_base(d.handle, base);
     if (!decoded.has(id)) id = "metronome.knock";
     ids.push(id);
-    wire.push({ id, samples: held.has(id) ? null : d.samples.slice(), sampleRate: d.rate, hz: role.hz, length_ms: role.length_ms });
+    wire.push({ id, samples: held.has(id) ? null : d.samples.slice(), sampleRate: d.rate, hz: role.hz, base, length_ms: role.length_ms });
     args.push(d.handle, role.hz, 1, role.length_ms);
   }
   return { wire, args, ids };
@@ -131,16 +135,30 @@ export type AddSoundError = "not_ogg" | "too_big" | "too_long";
 
 /** Adds one of the user's files: no path from the file, a size cap before decoding, decoded before
  *  anything is written, all or nothing. */
-export async function addSound(bytes: Uint8Array): Promise<{ id: string; length_ms: number } | { error: AddSoundError }> {
+export async function addSound(bytes: Uint8Array): Promise<{ id: string; length_ms: number; detected_hz: number; flatness: number } | { error: AddSoundError }> {
   if (bytes.byteLength > MAX_SOUND_BYTES) return { error: "too_big" };
   const d = decodeBytes(bytes);
   if (!d) return { error: "not_ogg" };
   const seconds = d.samples.length / d.rate;
   if (seconds > MAX_SOUND_SECONDS) { tw.tw_sample_release(d.handle); return { error: "too_long" }; }
+  const { hz, flatness } = detect(d.handle);
   const id = crypto.randomUUID();
   await writeFile(`sounds/${id}.ogg`, bytes);
   decoded.set(`user.${id}`, d);
-  return { id, length_ms: Math.round(seconds * 1000) };
+  return { id, length_ms: Math.round(seconds * 1000), detected_hz: hz, flatness };
+}
+
+/** The pitch a sound was recorded at, measured by tickwave (ADR-0061). A failure reads as no clear
+ *  pitch: flatness 1, which the app treats as C4. */
+function detect(handle: number): { hz: number; flatness: number } {
+  const out = tw.tw_alloc(16);
+  try {
+    if (tw.tw_sample_detect(handle, out, out + 8) !== 0) return { hz: 0, flatness: 1 };
+    const [hz, flatness] = new Float64Array(tw.memory.buffer, out, 2);
+    return { hz, flatness };
+  } finally {
+    tw.tw_free(out);
+  }
 }
 
 export async function deleteSoundFile(id: string) {

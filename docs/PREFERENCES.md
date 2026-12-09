@@ -94,15 +94,17 @@ views 5.2.2).
   user's own, below), Metronome and Drum kit (built in). A tap on a sound chooses it and plays it
   as that role will; the sheet stays open to try others, and a tap outside closes it. My sounds
   ends with a row that opens the My sounds screen.
-- **The pitch.** Every sound is treated as C4 (261.63 Hz): at C4 it plays as recorded, untouched.
-  Any other pitch moves it up or down and **keeps its length**: the Knock at C5 sounds an
-  octave higher and still lasts 180 ms. The slider runs from C1 to C7 (33 to 2 093 Hz), three
-  octaves each way, with every octave the same width and C4 in the middle. The value shows the
-  nearest note in parentheses, `523 Hz (C5)`, and so do the ends of the range. For a sound with no
-  note, such as a hi-hat, C4 just means "as recorded".
-- **A notch marks C4** on the pitch slider, with `262 Hz (C4)` under it. Let go less than 3 dp
-  from it, and the knob settles on C4 exactly, so the sound plays as recorded. A semitone is about
-  4 dp on a phone, so C#4 and B3 can still be chosen.
+- **The pitch.** Every sound has its own base: the pitch it was recorded at (ADR-0066). At its base
+  it plays as recorded, untouched. A drum's base is its measured pitch; a Metronome sound's is C4
+  (261.63 Hz); a My sound's is the pitch detected when it was added, or C4 when it has no clear pitch.
+  Any other pitch moves it up or down and **keeps its length**: the Knock at C5 sounds an octave
+  higher and still lasts 180 ms. The slider runs three octaves each way from the base, with every
+  octave the same width. The value shows the nearest note in parentheses, `523 Hz (C5)`, and so do
+  the ends of the range. Choosing a sound sets its pitch to its base.
+- **A notch marks the base** on the pitch slider, with its pitch under it, for example `262 Hz (C4)`
+  for the Knock. Let go less than 3 dp from it, and the knob settles on the base exactly, so the
+  sound plays as recorded. A semitone is about 4 dp on a phone, so the notes next to the base can
+  still be chosen.
 - **The length** cuts the sound, with a short fade. Its slider runs from 5 ms to **uncut**, at the
   right end, which plays the whole sound. The end shows how long the sound lasts, and so does the
   value while the knob is there: `96 ms (uncut)`. The pitch does not change it.
@@ -120,7 +122,7 @@ views 5.2.2).
 - A sound that is missing — deleted from My sounds, or not brought back by a restore — plays as
   its role's default sound, in Custom and in My sets alike.
 - **Why these defaults:** Knock in all three roles, as the owner chose: a soft, short sound to
-  start from. Every pitch is C4 and every length uncut, so it plays exactly as made and whole,
+  start from. Every pitch is at its base and every length uncut, so it plays exactly as made and whole,
   with nothing processed. The three roles sound alike until a pitch is moved or another sound
   chosen; the built-in sets are the ones told apart from the start.
 
@@ -132,8 +134,10 @@ under Custom sound (views 5.2.13).
 
 - The user's own sounds, to choose in Custom sound. Not a setting in itself: the screen adds and
   deletes them.
-- The screen says that the app treats each sound as C4 (261.63 Hz): at C4 it plays as recorded,
-  and the pitch of each role moves it up or down from there. It also gives the limits: Ogg Vorbis
+- The screen says the pitch the sound was recorded at ("Recorded at …"): at that pitch it plays as
+  recorded, and the pitch of each role moves it up or down from there. The pitch is detected once,
+  when the sound is added and can be corrected in the Recorded pitch sheet, from its **Set pitch** button
+  (ADR-0066); a sound with no clear pitch is treated as C4. It also gives the limits: Ogg Vorbis
   files, up to 2 seconds.
 - Each sound shows its name and its length, a ▶ that plays it as recorded, and a delete button.
 - **+** opens Android's file picker. A file that is not Ogg Vorbis, is broken, is over 1 MB or

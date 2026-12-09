@@ -40,7 +40,8 @@ const ENGINE_EXPORTS = [
   "tw_is_paused", "tw_is_previewing", "tw_get_tempo", "tw_get_mute_seed", "tw_render",
   "tw_mark_size", "tw_marks", "tw_sample_create", "tw_sample_decode", "tw_sample_release",
   "tw_sample_length", "tw_sample_rate", "tw_sample_data", "tw_set_sound", "tw_set_sound_saved",
-  "tw_save_prepared", "tw_preview", "tw_preview_set",
+  "tw_save_prepared", "tw_preview", "tw_preview_set", "tw_sample_set_base", "tw_sample_base",
+  "tw_sample_detect",
 ];
 const SYNC_EXPORTS = ["tws_mark_size", "tws_position", "tws_mark_info", "malloc", "free"];
 
@@ -70,7 +71,7 @@ function buildWasm() {
     ...common, "-fwasm-exceptions",
     "-isystem", path.join(tickwave, "third_party/signalsmith"),
     "-isystem", path.join(tickwave, "third_party/stb_vorbis"),
-    ...["Metronome.cpp", "ClickLibrary.cpp", "Pattern.cpp", "SoundSet.cpp", "Resample.cpp", "FitLength.cpp", "PitchShift.cpp", "OggDecoder.cpp"].map(src),
+    ...["Metronome.cpp", "ClickLibrary.cpp", "Pattern.cpp", "SoundSet.cpp", "Resample.cpp", "FitLength.cpp", "PitchShift.cpp", "PitchDetect.cpp", "OggDecoder.cpp"].map(src),
     path.join(bridge, "tickwave_c.cpp"), obj,
     "-sSTANDALONE_WASM", "--no-entry", "-sALLOW_MEMORY_GROWTH=1",
     `-sEXPORTED_FUNCTIONS=${ENGINE_EXPORTS.map(f => "_" + f).join(",")}`,

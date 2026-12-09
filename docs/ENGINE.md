@@ -379,12 +379,14 @@ on the audio thread. The sound comes from one of two places:
   ([ADR-0028](adr/0028-sound-reaches-tickwave-decoded.md)).
 - **Custom sound** (`SN-2`, [ADR-0027](adr/0027-custom-sound-recorded-sounds-and-my-sounds.md)): for
   each role, a recorded sound — built in, or one of the user's own (`SN-9`) — decoded at load the
-  same way. It is treated as C4 (261.63 Hz). Each sound is prepared once, in three steps: its pitch
-  is changed with `shiftPitch` (Signalsmith Stretch, 30 ms blocks), which keeps its length, unless
-  it is C4; it is converted to the device's rate; and it is cut at its own length, with a short
-  fade, unless that length is uncut ([ADR-0029](adr/0029-custom-sound-length-per-role-to-uncut.md),
-  [ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)). By default every role is at C4
-  and uncut, so nothing is processed. The synthesised tone Custom used before ADR-0027 is gone.
+  same way. Each sound has its own base, the pitch it was recorded at (ADR-0066): a drum's measured,
+  the Metronome's C4, an import's detected (`detectPitch`). Each sound is prepared once, in three
+  steps: its pitch is changed with `shiftPitch(sound, hz, base)` (Signalsmith Stretch, 30 ms blocks),
+  which keeps its length, unless it is at its base; it is converted to the device's rate; and it is
+  cut at its own length, with a short fade, unless that length is uncut
+  ([ADR-0029](adr/0029-custom-sound-length-per-role-to-uncut.md),
+  [ADR-0030](adr/0030-pitch-keeps-length-signalsmith-stretch.md)). By default every role is at its
+  base and uncut, so nothing is processed. The synthesised tone Custom used before ADR-0027 is gone.
 
 **Its lengths.** `setSound()` then makes each sound in shorter versions, each half as long as
 the one before, down to the shortest gap between two clicks: 900 BPM with 16 clicks per beat,

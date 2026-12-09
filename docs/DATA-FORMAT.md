@@ -14,7 +14,7 @@ has its own document: [METRONOMY-FILE.md](METRONOMY-FILE.md).
 | Current state: what a preset saves (tempo, metre, accents, mode, count-in, timer, tempo trainer), the patterns of **both** modes, plus tempo %, volume, mute and mixer | **DataStore** | must survive process death and restore exactly (`DP-6`); switching modes loses neither pattern (DOMAIN.md §6) |
 | Built-in sounds: Ogg Vorbis files, the Metronome and Drum kit groups | assets, decoded into memory at load | not user data; the built-in sound sets use the Metronome ones and have no files of their own (ENGINE.md §5, [ADR-0047](adr/0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md)) |
 | Custom sound's built-in sounds: one Ogg Vorbis file each, in two groups (Metronome, Drum kit) | assets, decoded into memory at load when chosen | not user data; each with its origin written beside it (ADR-0027, ADR-0060) |
-| My sounds: the user's own Ogg Vorbis files | app-private files, `filesDir/sounds/<uuid>.ogg`, listed in DataStore (`my_sounds`, §3.2) | user data, added by the user; carried by backup (§5), never by `.metronomy` files |
+| My sounds: the user's own Ogg Vorbis files, each with the pitch it was detected at (`base_hz`) | app-private files, `filesDir/sounds/<uuid>.ogg`, listed in DataStore (`my_sounds`, §3.2) | user data, added by the user; carried by backup (§5), never by `.metronomy` files |
 | My sets: Custom sound saved under a name | DataStore (`my_sets`, §3.3) | user data, a few values each; carried by backup (§5), never by `.metronomy` files (ADR-0032) |
 | The sound tickwave prepared: the three sounds in all their lengths, as bytes from `savePrepared()` | cache, `cacheDir/tickwave/prepared.bin`, one file, replaced when the sound changes | not user data: made again whenever it is missing, damaged or stale; never backed up (ADR-0038) |
 
@@ -133,7 +133,7 @@ sound.
 | [`custom_accent_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.knock` |
 | [`custom_beat_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.knock` |
 | [`custom_subdivision_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.knock` |
-| [`custom_accent_hz`](PREFERENCES.md#custom-sound) | float | 32.7032 – 2 093.0048 (C1 – C7) | 261.6256 (C4: as recorded) |
+| [`custom_accent_hz`](PREFERENCES.md#custom-sound) | float | 1 – 20 000; each sound's own range is three octaves either side of its base (ADR-0066) | the sound's base (C4 for the Metronome sounds, as recorded) |
 | [`custom_beat_hz`](PREFERENCES.md#custom-sound) | float | as `custom_accent_hz` | 261.6256 |
 | [`custom_subdivision_hz`](PREFERENCES.md#custom-sound) | float | as `custom_accent_hz` | 261.6256 |
 | [`custom_accent_length_ms`](PREFERENCES.md#custom-sound) | int | `0` (uncut), or 5 – 2 000 | `0` |
@@ -234,7 +234,9 @@ as `_`: `metronome.woodblock`, `drums.808_kick_2`. One of My sounds is `user.` a
 shipped, even if the name shown does.
 
 **`my_sounds`** lists the user's sounds in the order they were added: `id` (the UUID), `name` (as
-shown, unique in the list) and `length_ms` (as decoded, to show without decoding). It lives in
+shown, unique in the list), `length_ms` (as decoded, to show without decoding) and `base_hz` (the
+pitch the sound was recorded at, detected when it was added, ADR-0066; C4 when there is no clear
+pitch or the entry is older). It lives in
 DataStore beside the `custom_*_sound` keys, so deleting a sound and sending its role back to the
 default is **one write**.
 

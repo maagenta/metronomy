@@ -60,9 +60,8 @@ button{font-family:inherit;cursor:pointer}
 <script>
 // Mock only: Custom sound (PREFERENCES Custom sound, SN-2). Each role (accent, beat,
 // subdivision) has a field with the sound chosen for it and, under it, its pitch slider and its
-// length slider. Every sound is treated as C4: at C4 it plays as recorded (ADR-0027). The pitch
-// runs from C1 to C7, every octave the same width and C4 in the middle, and changing it keeps the
-// sound's length (ADR-0030). A notch marks C4: let go less than 3 dp from it, and the knob settles
+// length slider. Every sound plays as recorded at its own base, the pitch it was recorded at; the Knock's base is C4 (ADR-0066). The pitch
+// runs three octaves either side of the sound's base, which is C4 for the Knock: C1 to C7, every octave the same width and the base in the middle; changing it keeps the sound's length (ADR-0030, ADR-0066). A notch marks C4: let go less than 3 dp from it, and the knob settles
 // on C4 exactly, as recorded. The pitch sliders can be dragged here to try it. A click on the field opens a window with every sound, in three groups:
 // My sounds (the user's own, 5.2.13), Metronome and Drum kit. A tap on a sound chooses it and
 // plays it, and the window stays open to try others; × or Esc closes it.

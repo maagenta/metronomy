@@ -39,6 +39,9 @@ export interface TickwaveExports {
   tw_sample_length(s: number): number;
   tw_sample_rate(s: number): number;
   tw_sample_data(s: number): number;
+  tw_sample_set_base(s: number, hz: number): void;
+  tw_sample_base(s: number): number;
+  tw_sample_detect(s: number, hz: number, flatness: number): number;
   tw_set_sound(m: number, rate: number, ...roles: number[]): number;
   tw_set_sound_saved(m: number, rate: number, ...rest: number[]): number;
   tw_save_prepared(m: number, out: number): number;

@@ -5,6 +5,7 @@
 
 #include "tickwave/Metronome.hpp"
 #include "tickwave/OggDecoder.hpp"
+#include "tickwave/PitchDetect.hpp"
 
 #include <cmath>
 #include <cstdint>
@@ -21,6 +22,7 @@ struct tw_metronome {
 
 struct tw_sample {
     std::shared_ptr<const tickwave::DecodedSound> sound;
+    double base = tickwave::kC4Hz;  // the pitch it was recorded at (ADR-0061)
 };
 
 namespace {
@@ -53,7 +55,10 @@ tickwave::MuteSpec muteSpec(int enabled, int regularEnabled, int playBars, int m
 // A role of a SoundSet; a null sample is the caller's mistake, and SoundSet refuses it.
 tickwave::ClickSound role(tw_sample* s, double hz, double gain, double ms) {
     tickwave::ClickSound c;
-    if (s != nullptr) c.sample = s->sound;
+    if (s != nullptr) {
+        c.sample = s->sound;
+        c.base = static_cast<float>(s->base);
+    }
     c.hz = static_cast<float>(hz);
     c.gain = static_cast<float>(gain);
     c.lengthMs = static_cast<float>(ms);
@@ -236,6 +241,24 @@ void tw_sample_release(tw_sample* s) { delete s; }
 int tw_sample_length(const tw_sample* s) { return static_cast<int>(s->sound->samples.size()); }
 int tw_sample_rate(const tw_sample* s) { return s->sound->sampleRate; }
 const float* tw_sample_data(const tw_sample* s) { return s->sound->samples.data(); }
+
+void tw_sample_set_base(tw_sample* s, double hz) {
+    if (s != nullptr && std::isfinite(hz) && hz > 0.0) s->base = hz;
+}
+
+double tw_sample_base(const tw_sample* s) { return s->base; }
+
+int tw_sample_detect(const tw_sample* s, double* hz, double* flatness) {
+    if (s == nullptr || hz == nullptr || flatness == nullptr) return TW_ERROR;
+    try {
+        const tickwave::PitchEstimate e = tickwave::detectPitch(*s->sound);
+        *hz = e.hz;
+        *flatness = e.flatness;
+        return TW_OK;
+    } catch (...) {
+        return TW_ERROR;
+    }
+}
 
 int tw_set_sound(tw_metronome* m, int sample_rate,
                  tw_sample* accent, double accent_hz, double accent_gain, double accent_ms,

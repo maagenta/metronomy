@@ -2,14 +2,19 @@
 // A file NNN_Name.ogg shows as Name, with spaces for "_"; its id is the group and the name in lower
 // case, with spaces and dashes as "_" (DATA-FORMAT §3.2). An id never changes once shipped.
 
-import { C4_HZ, type MySet, type Prefs, type RoleSound } from "./model.js";
+import pitches from "../../../../tickwave/sounds/drums/pitches.json";
+import { C4_HZ, type MySet, type PlayRole, type Prefs, type RoleSound } from "./model.js";
 
 export interface BuiltInSound {
   id: string;
   name: string;
   group: "metronome" | "drums";
   file: string; // under sounds/
+  base_hz: number; // the pitch it was recorded at (ADR-0061)
 }
+
+// The drums' bases: each sound's pitch as recorded, measured by tickwave/sounds/render_drums.py.
+const DRUM_BASE = new Map<string, number>(pitches.sounds.map(s => [s.file.replace(/\.ogg$/, ""), s.base_hz]));
 
 const METRONOME = ["000_Knock", "001_Woodblock", "002_Marimba", "003_Beep", "004_Ping"];
 const DRUMS = [
@@ -24,9 +29,10 @@ const DRUMS = [
   "042_Std_Kick_5", "043_Brush_Snr_1", "044_Brush_Snr_2",
 ];
 
-function entry(group: "metronome" | "drums", base: string): BuiltInSound {
-  const name = base.slice(4).replace(/_/g, " ");
-  return { id: `${group}.${name.toLowerCase().replace(/[ -]/g, "_")}`, name, group, file: `${group}/${base}.ogg` };
+function entry(group: "metronome" | "drums", stem: string): BuiltInSound {
+  const name = stem.slice(4).replace(/_/g, " ");
+  const base_hz = group === "drums" ? (DRUM_BASE.get(stem) ?? C4_HZ) : C4_HZ;
+  return { id: `${group}.${name.toLowerCase().replace(/[ -]/g, "_")}`, name, group, file: `${group}/${stem}.ogg`, base_hz };
 }
 
 export const BUILT_IN_SOUNDS: BuiltInSound[] = [
@@ -49,9 +55,9 @@ export const BUILT_IN_SETS = [
 
 /** What a run plays: the three roles, each a sound id, a pitch and a length. */
 export interface SoundSpec {
-  accent: RoleSound;
-  beat: RoleSound;
-  subdivision: RoleSound;
+  accent: PlayRole;
+  beat: PlayRole;
+  subdivision: PlayRole;
 }
 
 export const ROLE_DEFAULT = "metronome.knock";
@@ -62,23 +68,45 @@ export function soundSpec(prefs: Prefs, setId = prefs.sound_set): SoundSpec {
   const builtIn = BUILT_IN_SETS.find(s => s.id === setId);
   if (builtIn) {
     return {
-      accent: { sound: builtIn.sound, hz: G4_HZ, length_ms: 0 },
-      beat: { sound: builtIn.sound, hz: C4_HZ, length_ms: 0 },
-      subdivision: { sound: builtIn.sound, hz: G3_HZ, length_ms: 0 },
+      accent: playRole(prefs, { sound: builtIn.sound, hz: G4_HZ, length_ms: 0 }),
+      beat: playRole(prefs, { sound: builtIn.sound, hz: C4_HZ, length_ms: 0 }),
+      subdivision: playRole(prefs, { sound: builtIn.sound, hz: G3_HZ, length_ms: 0 }),
     };
   }
   if (setId === "custom") return customSpec(prefs);
   const mine: MySet | undefined = setId.startsWith("set.") ? prefs.my_sets.find(s => `set.${s.id}` === setId) : undefined;
-  if (mine) return { accent: { ...mine.accent }, beat: { ...mine.beat }, subdivision: { ...mine.subdivision } };
+  if (mine) return { accent: playRole(prefs, mine.accent), beat: playRole(prefs, mine.beat), subdivision: playRole(prefs, mine.subdivision) };
   return soundSpec(prefs, "knock");
 }
 
 export function customSpec(prefs: Prefs): SoundSpec {
   return {
-    accent: { sound: prefs.custom_accent_sound, hz: prefs.custom_accent_hz, length_ms: prefs.custom_accent_length_ms },
-    beat: { sound: prefs.custom_beat_sound, hz: prefs.custom_beat_hz, length_ms: prefs.custom_beat_length_ms },
-    subdivision: { sound: prefs.custom_subdivision_sound, hz: prefs.custom_subdivision_hz, length_ms: prefs.custom_subdivision_length_ms },
+    accent: playRole(prefs, { sound: prefs.custom_accent_sound, hz: prefs.custom_accent_hz, length_ms: prefs.custom_accent_length_ms }),
+    beat: playRole(prefs, { sound: prefs.custom_beat_sound, hz: prefs.custom_beat_hz, length_ms: prefs.custom_beat_length_ms }),
+    subdivision: playRole(prefs, { sound: prefs.custom_subdivision_sound, hz: prefs.custom_subdivision_hz, length_ms: prefs.custom_subdivision_length_ms }),
   };
+}
+
+/** The pitch a sound was recorded at (ADR-0061): a built-in sound's, a My sound's, else C4. */
+export function baseOf(prefs: Prefs, id: string): number {
+  const built = builtInSound(id);
+  if (built) return built.base_hz;
+  const mine = id.startsWith("user.") ? prefs.my_sounds.find(s => `user.${s.id}` === id) : undefined;
+  return mine?.base_hz ?? C4_HZ;
+}
+
+/** A role as it plays: its pitch kept within three octaves either side of the sound's base, so
+ *  that at the base the sound plays as recorded (ADR-0061). */
+export function playRole(prefs: Prefs, r: RoleSound): PlayRole {
+  const base = baseOf(prefs, r.sound);
+  return { ...r, hz: Math.min(Math.max(r.hz, base / 8), base * 8), base };
+}
+
+/** The base of an imported sound from its detected pitch (ADR-0061). A sound with no clear pitch
+ *  (flatness at or above NO_CLEAR_PITCH) is treated as C4: as recorded. */
+export const NO_CLEAR_PITCH = 0.6;
+export function importedBase(hz: number, flatness: number): number {
+  return hz > 0 && flatness < NO_CLEAR_PITCH ? Math.round(hz * 100) / 100 : C4_HZ;
 }
 
 /** The sound's name as the screens show it, and its group. */

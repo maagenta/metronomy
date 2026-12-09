@@ -151,6 +151,7 @@ class TickwaveProcessor extends AudioWorkletProcessor {
     new Float32Array(tw.memory.buffer, p, role.samples.length).set(role.samples);
     const s = tw.tw_sample_create(p, role.samples.length, role.sampleRate);
     tw.tw_free(p);
+    if (s) tw.tw_sample_set_base(s, role.base); // the pitch it was recorded at (ADR-0061)
     if (s) this.samples.set(role.id, s);
     return s;
   }

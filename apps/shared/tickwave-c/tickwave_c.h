@@ -106,6 +106,15 @@ void tw_sample_release(tw_sample* s);
 int tw_sample_length(const tw_sample* s);
 int tw_sample_rate(const tw_sample* s);
 const float* tw_sample_data(const tw_sample* s);
+/* The pitch a sample was recorded at (Hz, ADR-0061): C4 (261.6256) unless set. It is the sound's
+ * own base: a role plays it as recorded at that pitch, and its slider runs three octaves either
+ * side of it. A value that is not a positive finite number is ignored. */
+void tw_sample_set_base(tw_sample* s, double hz);
+double tw_sample_base(const tw_sample* s);
+/* Measures the pitch of a sample (ADR-0061, the method of tickwave's detectPitch): *hz is the
+ * lowest strong peak, 0 when there is none; *flatness is 0 for a pure tone and near 1 for noise.
+ * TW_OK, or TW_ERROR for a sample it cannot measure (empty or with no rate). */
+int tw_sample_detect(const tw_sample* s, double* hz, double* flatness);
 
 /* A SoundSet: the output's rate and, for each role, a sample, its pitch (Hz, 261.6256 as
  * recorded), its gain and its length (ms, 0 whole). */

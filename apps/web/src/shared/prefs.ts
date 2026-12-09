@@ -3,7 +3,7 @@
 // (DATA-FORMAT §3). The same for the current state (DP-6).
 
 import {
-  ACTIONS, COLOUR_ORDER, defaultPrefs, defaultState, type Action, type ColourName, type CurrentState,
+  ACTIONS, C4_HZ, COLOUR_ORDER, defaultPrefs, defaultState, type Action, type ColourName, type CurrentState,
   type KeyInput, type MidiInput, type MySet, type MySound, type Prefs, type RoleSound,
 } from "./model.js";
 import { tryParse } from "./pattern.js";
@@ -16,7 +16,9 @@ const int = (v: unknown, lo: number, hi: number, d: number) => Math.round(num(v,
 const bool = (v: unknown, d: boolean) => (typeof v === "boolean" ? v : d);
 const oneOf = <T extends string>(v: unknown, words: readonly T[], d: T): T => (typeof v === "string" && (words as readonly string[]).includes(v) ? (v as T) : d);
 const colour = (v: unknown, d: ColourName) => oneOf(v, COLOUR_ORDER, d);
-const HZ_MIN = 32.7032, HZ_MAX = 2093.0048;
+// A pitch is kept within a wide range here: each sound's own range, three octaves either side of
+// its base, is applied where it plays (playRole, ADR-0061). Some drums are recorded above C7.
+const HZ_MIN = 1, HZ_MAX = 20000;
 const length = (v: unknown) => { const n = int(v, 0, 2000, 0); return n > 0 && n < 5 ? 5 : n; };
 
 function role(v: unknown, d: RoleSound): RoleSound {
@@ -28,7 +30,7 @@ export function readPrefs(raw: unknown): Prefs {
   const d = defaultPrefs();
   if (!isObj(raw)) return d;
   const mySounds: MySound[] = Array.isArray(raw.my_sounds)
-    ? raw.my_sounds.filter(isObj).filter(s => typeof s.id === "string").map(s => ({ id: String(s.id), name: String(s.name ?? "Sound"), length_ms: int(s.length_ms, 0, 2000, 0) }))
+    ? raw.my_sounds.filter(isObj).filter(s => typeof s.id === "string").map(s => ({ id: String(s.id), name: String(s.name ?? "Sound"), length_ms: int(s.length_ms, 0, 2000, 0), base_hz: num(s.base_hz, HZ_MIN, HZ_MAX, C4_HZ) }))
     : [];
   const sets: MySet[] = [];
   if (Array.isArray(raw.my_sets)) {
@@ -40,7 +42,7 @@ export function readPrefs(raw: unknown): Prefs {
         while (sets.some(x => x.name.toLowerCase() === `set ${n}`)) n++;
         name = `Set ${n}`;
       }
-      const r: RoleSound = { sound: "metronome.knock", hz: 261.6256, length_ms: 0 };
+      const r: RoleSound = { sound: "metronome.knock", hz: C4_HZ, length_ms: 0 };
       sets.push({ id: s.id, name, accent: role(s.accent, r), beat: role(s.beat, r), subdivision: role(s.subdivision, r) });
     }
   }

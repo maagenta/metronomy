@@ -2,6 +2,9 @@
 
 - **Status:** Accepted; implemented in tickwave (2026-11-28)
 - **Date:** 2026-11-13
+- **Superseded in part by:** [ADR-0066](0066-each-sound-has-its-own-base-pitch-drums-as-recorded.md)
+  (2026-12-09): `shiftPitch` takes the sound's base, and its range is three octaves either side of that
+  base, C1 to C7 only for a C4 base. Item 1's "every role starts at C4" is each sound's own base.
 - **Platform:** Common
 - **Supersedes:** in [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md), item 2's
   speed change ("faster or slower by `Hz / 261.63`: an octave up plays it twice as fast and half as
