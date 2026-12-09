@@ -95,11 +95,29 @@ export function baseOf(prefs: Prefs, id: string): number {
   return mine?.base_hz ?? C4_HZ;
 }
 
-/** A role as it plays: its pitch kept within three octaves either side of the sound's base, so
- *  that at the base the sound plays as recorded (ADR-0061). */
+// The pitch scale of every pitch slider: C1 to C9, the same notes at the same places for every sound
+// (ADR-0066).
+export const SCALE_MIN_HZ = 32.7032; // C1
+export const SCALE_MAX_HZ = 8372.0186; // C9
+export const SCALE_CENTS = 9600; // eight octaves above C1
+export const scaleCents = (hz: number) => Math.min(SCALE_CENTS, Math.max(0, Math.round(1200 * Math.log2(hz / SCALE_MIN_HZ))));
+export const scaleHz = (cents: number) => SCALE_MIN_HZ * 2 ** (cents / 1200);
+
+// A margin inside the limits: float rounding must not put a pitch just outside the engine's range.
+const INSIDE = 1.00001;
+
+/** The pitches a sound can be played at: three octaves either side of its base (ADR-0061), and on
+ *  the scale (ADR-0066). */
+export function playableRange(base: number): [number, number] {
+  return [Math.max(base / 8, SCALE_MIN_HZ) * INSIDE, Math.min(base * 8, SCALE_MAX_HZ) / INSIDE];
+}
+
+/** A role as it plays: its pitch kept within its playable range, so that at the base the sound
+ *  plays as recorded (ADR-0061, ADR-0066). */
 export function playRole(prefs: Prefs, r: RoleSound): PlayRole {
   const base = baseOf(prefs, r.sound);
-  return { ...r, hz: Math.min(Math.max(r.hz, base / 8), base * 8), base };
+  const [lo, hi] = playableRange(base);
+  return { ...r, hz: Math.min(Math.max(r.hz, lo), hi), base };
 }
 
 /** The base of an imported sound from its detected pitch (ADR-0061). A sound with no clear pitch

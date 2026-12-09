@@ -8,8 +8,8 @@ import {
   type Prefs,
 } from "../../shared/model.js";
 import {
-  BUILT_IN_SETS, BUILT_IN_SOUNDS, baseOf, customSpec, importedBase, noteName, pitchText, playRole, ROLE_DEFAULT, setName,
-  soundName, soundSpec, type SoundSpec,
+  BUILT_IN_SETS, BUILT_IN_SOUNDS, baseOf, customSpec, importedBase, noteName, pitchText, playableRange, playRole, ROLE_DEFAULT,
+  SCALE_CENTS, SCALE_MAX_HZ, SCALE_MIN_HZ, scaleCents, scaleHz, setName, soundName, soundSpec, type SoundSpec,
 } from "../../shared/sounds.js";
 import { freeName, sameName } from "../../shared/validate.js";
 import { t } from "../../strings.js";
@@ -450,14 +450,15 @@ export class MtMenu extends MtStoreElement {
         // While a slider is dragged its value is shown, and kept only when let go: nothing is
         // prepared or sounds before (UI-SPEC §4.4).
         const pitchKey = `${role}_pitch`, lengthKey = `${role}_length`;
-        // The slider runs three octaves either side of the sound's base, which is its middle notch
-        // (ADR-0061): at the base the sound plays as recorded.
+        // The slider runs over the same notes for every sound, C1 to C9. Its notch marks the sound's
+        // base, where it plays as recorded; the knob moves within the playable range (ADR-0066).
         const base = baseOf(pr, id);
-        const hzOf = (c: number) => (c === 3600 ? base : (base / 8) * 2 ** (c / 1200));
+        const [lo, hi] = playableRange(base);
+        const hzOf = (c: number) => Math.min(Math.max(scaleHz(c), lo), hi);
         const msOf = (v: number) => (v >= top ? 0 : v);
         const hz = pitchKey in this.dragged ? hzOf(this.dragged[pitchKey]) : playRole(pr, { sound: id, hz: pr[`custom_${role}_hz`], length_ms: 0 }).hz;
         const ms = lengthKey in this.dragged ? msOf(this.dragged[lengthKey]) : pr[`custom_${role}_length_ms`];
-        const cents = Math.round(1200 * Math.log2(hz / (base / 8)));
+        const cents = scaleCents(hz);
         const lengthValue = ms === 0 || ms >= top ? top : ms;
         const drag = (key: string) => (e: CustomEvent) => { this.dragged = { ...this.dragged, [key]: e.detail }; };
         const letGo = (key: string, patch: Partial<Prefs>) => {
@@ -477,13 +478,14 @@ export class MtMenu extends MtStoreElement {
           </div>
           <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 14px"><span style="color: #9a9a9a">${t("pitch")}</span><span style="color: #6bb7d9">${Math.round(hz)} Hz (${noteName(hz)})</span></div>
           <div style="position: relative; display: flex">
-            <mt-slider .label=${t("pitch_of", { role: label })} .color=${colours[i]} .min=${0} .max=${7200} .value=${cents} .notch=${3600} .valuetext=${`${Math.round(hz)} Hz, ${noteName(hz)}`}
+            <mt-slider .label=${t("pitch_of", { role: label })} .color=${colours[i]} .min=${0} .max=${SCALE_CENTS} .value=${cents} .notch=${scaleCents(base)} .valuetext=${`${Math.round(hz)} Hz, ${noteName(hz)}`}
               @input=${drag(pitchKey)}
-              @change=${(e: CustomEvent) => letGo(pitchKey, { [`custom_${role}_hz`]: hzOf(e.detail) } as Partial<Prefs>)}></mt-slider>
-            <span aria-hidden="true" style="position: absolute; left: 50%; top: 13px; width: 2px; height: 14px; margin-left: -1px; background: #9a9a9a; pointer-events: none"></span>
+              @change=${(e: CustomEvent) => letGo(pitchKey, { [`custom_${role}_hz`]: e.detail === scaleCents(base) ? base : hzOf(e.detail) } as Partial<Prefs>)}></mt-slider>
+            <span aria-hidden="true" style="position: absolute; left: ${(scaleCents(base) / SCALE_CENTS) * 100}%; top: 13px; width: 2px; height: 14px; margin-left: -1px; background: #9a9a9a; pointer-events: none"></span>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; margin-top: -4px"><span>${pitchText(base / 8)}</span><span>${pitchText(base)}</span><span>${pitchText(base * 8)}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; margin-top: -4px"><span>${pitchText(SCALE_MIN_HZ)}</span><span>${pitchText(SCALE_MAX_HZ)}</span></div>
           <div style="font-size: 12px; color: #9a9a9a; margin-top: 4px">${t("pitch_recorded", { pitch: pitchText(base) })}</div>
+          <div style="font-size: 12px; color: #9a9a9a; margin-top: 2px">${t("playable_range", { from: pitchText(lo), to: pitchText(hi) })}</div>
           <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 14px"><span style="color: #9a9a9a">${t("length")}</span><span style="color: #6bb7d9">${ms === 0 || (full !== undefined && ms >= full) ? t("length_uncut", { n: full ?? 0 }) : `${ms} ms`}</span></div>
           <div style="display: flex"><mt-slider .label=${t("length_of", { role: label })} .color=${colours[i]} .min=${5} .max=${top} .value=${lengthValue} .valuetext=${ms === 0 ? t("length_uncut", { n: full ?? 0 }) : `${ms} ms`}
             @input=${drag(lengthKey)}
@@ -522,7 +524,7 @@ export class MtMenu extends MtStoreElement {
         ${pr.my_sounds.length === 0 ? emptyState("presets", t("no_sounds"), t("no_sounds_text"), undefined, "padding: 24px") : pr.my_sounds.map(s => html`<div style="display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 0 8px 0 20px">
           <div style="flex: 1; min-width: 0"><div style="font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">${s.name}</div><div style="font-size: 14px; color: #9a9a9a">${s.length_ms} ms · ${t("pitch_recorded", { pitch: pitchText(s.base_hz) })}</div></div>
           ${iconButton({ label: t("play_name", { name: s.name }), icon: playIcon, onClick: () => { const r = playRole(pr, { sound: `user.${s.id}`, hz: s.base_hz, length_ms: 0 }); app.preview({ accent: r, beat: r, subdivision: r }, 1); }, style: "color: #f2f2f2" })}
-          ${iconButton({ label: t("set_pitch_name", { name: s.name }), icon: html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path><circle cx="9" cy="8" r="2.2"></circle><circle cx="15" cy="16" r="2.2"></circle></svg>`, onClick: () => { this.dlg = { kind: "soundPitch", id: s.id, cents: centsOfHz(s.base_hz) }; } })}
+          ${iconButton({ label: t("set_pitch_name", { name: s.name }), icon: html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"></path><circle cx="9" cy="8" r="2.2"></circle><circle cx="15" cy="16" r="2.2"></circle></svg>`, onClick: () => { this.dlg = { kind: "soundPitch", id: s.id, cents: scaleCents(s.base_hz) }; } })}
           ${iconButton({ label: t("delete_name", { name: s.name }), icon: html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"></path></svg>`, onClick: () => this.deleteSound(s.id) })}
         </div>`)}
       </div>
@@ -710,7 +712,7 @@ export class MtMenu extends MtStoreElement {
           textField({ label: t("name"), value: this.text, surface: "#2f2e2c", style: "margin: 8px 0 0", error: this.text ? error : null, helper: d.kind === "saveSet" ? t("save_set_helper") : undefined, onInput: v => { this.text = v; }, onEnter: done }));
       }
       case "soundPitch": {
-        const hz = hzOfCents(d.cents);
+        const hz = scaleHz(d.cents);
         const shown = pitchText(hz);
         const save = () => {
           this.set({ my_sounds: store.s.prefs.my_sounds.map(s => (s.id === d.id ? { ...s, base_hz: Math.round(hz * 100) / 100 } : s)) });
@@ -719,9 +721,9 @@ export class MtMenu extends MtStoreElement {
         return dialog({ heading: t("recorded_pitch"), width: 400, onCancel: cancel, buttons: [{ text: t("cancel"), onClick: cancel }, { text: t("save"), primary: true, onClick: save }] }, html`
           <p style="margin: 8px 0 0; font-size: 14px; color: #9a9a9a">${t("recorded_pitch_text")}</p>
           <div style="text-align: center; font-size: 28px; color: #6bb7d9; margin-top: 12px">${shown}</div>
-          <div style="display: flex"><mt-slider .label=${t("recorded_pitch")} .min=${0} .max=${recordedMaxCents} .step=${1} .value=${d.cents} .valuetext=${shown}
+          <div style="display: flex"><mt-slider .label=${t("recorded_pitch")} .min=${0} .max=${SCALE_CENTS} .step=${1} .value=${d.cents} .valuetext=${shown}
             @input=${(e: CustomEvent) => { this.dlg = { ...d, cents: e.detail }; }} @change=${(e: CustomEvent) => { this.dlg = { ...d, cents: e.detail }; }}></mt-slider></div>
-          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a"><span>${pitchText(RECORDED_MIN_HZ)}</span><span>${pitchText(RECORDED_MAX_HZ)}</span></div>`);
+          <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a"><span>${pitchText(SCALE_MIN_HZ)}</span><span>${pitchText(SCALE_MAX_HZ)}</span></div>`);
       }
       case "listen":
         return dialog({ heading: t("press_a_key"), onCancel: cancel, buttons: [{ text: t("cancel"), onClick: cancel }] }, html`<p style="margin: 0">${t("press_a_key_text", { action: actionName(d.action) })}</p>`);
@@ -755,13 +757,6 @@ function inputRow(action: string, detail: string | undefined, inputs: { text: st
     </div>
   </div>`;
 }
-
-// The recorded pitch of a My sound (ADR-0066) is set between these, on a slider in cents from the
-// lower one: a log scale, every octave the same width.
-const RECORDED_MIN_HZ = 20, RECORDED_MAX_HZ = 8000;
-const recordedMaxCents = Math.round(1200 * Math.log2(RECORDED_MAX_HZ / RECORDED_MIN_HZ));
-const hzOfCents = (c: number) => RECORDED_MIN_HZ * 2 ** (c / 1200);
-const centsOfHz = (hz: number) => Math.min(recordedMaxCents, Math.max(0, Math.round(1200 * Math.log2(hz / RECORDED_MIN_HZ))));
 
 function rolesToCustom(s: MySet): Partial<Prefs> {
   return {

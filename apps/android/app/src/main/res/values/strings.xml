@@ -436,6 +436,7 @@
     <string name="pitch">Pitch</string>
     <string name="pitch_of">%1$s pitch</string>
     <string name="pitch_recorded">Recorded at %1$s</string>
+    <string name="playable_range">The pitch can move from %1$s to %2$s</string>
     <string name="recorded_pitch">Recorded pitch</string>
     <string name="recorded_pitch_text">The pitch the sound really has. It plays as recorded at this pitch, and its pitch slider starts here.</string>
     <string name="set_pitch_name">Set the recorded pitch of %1$s</string>

@@ -434,6 +434,7 @@
   "pitch": "Pitch",
   "pitch_of": "{role} pitch",
   "pitch_recorded": "Recorded at {pitch}",
+  "playable_range": "The pitch can move from {from} to {to}",
   "recorded_pitch": "Recorded pitch",
   "recorded_pitch_text": "The pitch the sound really has. It plays as recorded at this pitch, and its pitch slider starts here.",
   "set_pitch_name": "Set the recorded pitch of {name}",

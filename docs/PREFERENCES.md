@@ -98,11 +98,13 @@ views 5.2.2).
   it plays as recorded, untouched. A drum's base is its measured pitch; a Metronome sound's is C4
   (261.63 Hz); a My sound's is the pitch detected when it was added, or C4 when it has no clear pitch.
   Any other pitch moves it up or down and **keeps its length**: the Knock at C5 sounds an octave
-  higher and still lasts 180 ms. The slider runs three octaves each way from the base, with every
-  octave the same width. The value shows the nearest note in parentheses, `523 Hz (C5)`, and so do
+  higher and still lasts 180 ms. The slider runs over the same notes for every sound, C1 to C9 (33 Hz to
+  8 372 Hz), every octave the same width. A sound can only be moved three octaves either side of its
+  base, and within the scale: the line under the slider says where it can go. The value shows the nearest note in parentheses, `523 Hz (C5)`, and so do
   the ends of the range. Choosing a sound sets its pitch to its base.
-- **A notch marks the base** on the pitch slider, with its pitch under it, for example `262 Hz (C4)`
-  for the Knock. Let go less than 3 dp from it, and the knob settles on the base exactly, so the
+- **A notch marks the base** on the pitch slider, at the note the sound was recorded at, with its
+  pitch under it, for example `262 Hz (C4)` for the Knock. The notch can sit anywhere on the scale; it is
+  not the middle. Let go less than 3 dp from it, and the knob settles on the base exactly, so the
   sound plays as recorded. A semitone is about 4 dp on a phone, so the notes next to the base can
   still be chosen.
 - **The length** cuts the sound, with a short fade. Its slider runs from 5 ms to **uncut**, at the

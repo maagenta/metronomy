@@ -7,7 +7,7 @@
 - **Supersedes:** [ADR-0060](0060-drum-kit-from-fluid-r3-mit.md) decision 2 (all drums moved to C4).
   In [ADR-0027](0027-custom-sound-recorded-sounds-and-my-sounds.md) item 2, "every sound is treated
   as C4". In [ADR-0030](0030-pitch-keeps-length-signalsmith-stretch.md) item 1, "every role starts at
-  C4" and the range C1 to C7 for every sound.
+  C4" and the range C1 to C7 for every sound, with the slider centred on each sound's base.
 - **Amends:** [ADR-0038](0038-prepared-sound-kept-between-launches.md): `kPrepareVersion` is 2, and
   the base of a sound is part of what is prepared.
 - **Builds on:** ADR-0030 (`shiftPitch` keeps the length), ADR-0032 (My sets keep three roles),
@@ -39,11 +39,13 @@ hi-hat behaved alike. The app has no way to know the pitch of a file a user adds
 3. **A role plays at its pitch, relative to the sound's base.** `shiftPitch(sound, hz, base)` changes
    the pitch by `hz / base`, keeping the length. At `hz == base` the sound is untouched, so a sound
    plays as recorded at its own base. A sound's pitch is kept within three octaves either side of its
-   base, from `base / 8` to `base * 8`. For a C4 base that is exactly C1 to C7, so the Metronome
-   sounds keep the range they had.
+   base, from `base / 8` to `base * 8`, and within the scale C1 to C9 (33 Hz to 8 372 Hz). The Metronome
+   sounds keep the range they had, C1 to C7.
 
-4. **The pitch slider runs from the sound's base.** Its middle notch is the base, with the note under
-   it, and its two ends are `base / 8` and `base * 8`, each with its note. Choosing a sound sets its
+4. **The pitch slider is one fixed scale, C1 to C9, the same notes at the same places for every sound.**
+   A notch marks the sound's base at its own note; the sound's playable range, three octaves either side of
+   the base and within the scale, is the part the knob can reach. (This replaces the centred slider first
+   written here, which moved its notes for each sound.) Choosing a sound sets its
    pitch to the base, so the sound plays as recorded until the slider moves. Saved pitches are still
    pitches in Hz, so a saved setting plays at the same pitch as before; only the sound it shifts has
    changed.

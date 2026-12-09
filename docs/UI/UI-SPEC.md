@@ -572,11 +572,13 @@ them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
   Each role shows its sound in a field, with a ▶ beside it that plays the sound with the values on
   screen, and under it its pitch slider and its length slider. A bar in the field, the ▶ and both
   sliders are in the role's sound colour ([PREFERENCES.md](../PREFERENCES.md#sound-colours)), the
-  same on every platform; the values above the sliders stay blue. The pitch runs three octaves either side of the
-  sound's base (ADR-0066), every octave the same width and the base in the middle, and reads in Hz
-  with the nearest note, `262 Hz (C4)`; each sound is at its own base, and changing the pitch keeps
-  its length. A notch marks the base, labelled under the track like the two ends, with the line
-  "Recorded at …" below: let go less than 3 dp from it, and the knob settles on the base exactly, as
+  same on every platform; the values above the sliders stay blue. The pitch runs over the same notes for every
+  sound, C1 to C9, every octave the same width (ADR-0066), and reads in Hz with the nearest note,
+  `262 Hz (C4)`; changing the pitch keeps its length. A notch marks the sound's base, at its own note
+  on the scale, not in the middle; the track ends are labelled `33 Hz (C1)` and `8 372 Hz (C9)`. Under
+  the track a line says "Recorded at …" and another says "The pitch can move from … to …", the
+  playable part, three octaves either side of the base and within the scale. The knob can be dragged
+  past it, but it settles at the nearest playable pitch: let go less than 3 dp from it, and the knob settles on the base exactly, as
   recorded; it catches only on release. The length
   runs from 5 ms to uncut, at the right end, which plays the whole sound and shows how long it
   lasts, `96 ms (uncut)`; the end moves when the sound changes, not the pitch. A tap on the field opens a

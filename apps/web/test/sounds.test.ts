@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { C4_HZ, defaultPrefs, type Prefs } from "../src/shared/model.js";
-import { baseOf, BUILT_IN_SOUNDS, importedBase, NO_CLEAR_PITCH, playRole } from "../src/shared/sounds.js";
+import { baseOf, BUILT_IN_SOUNDS, importedBase, NO_CLEAR_PITCH, playRole, SCALE_MAX_HZ, SCALE_MIN_HZ } from "../src/shared/sounds.js";
 
 const prefs = (extra: Partial<Prefs> = {}): Prefs => ({ ...defaultPrefs(), ...extra });
 
@@ -20,14 +20,19 @@ test("a metronome sound is based on C4, as recorded", () => {
   assert.equal(knock?.base_hz, C4_HZ);
 });
 
-test("a role plays within three octaves either side of its sound's base", () => {
+test("a role plays within its playable range, and at its base it is as recorded", () => {
   const p = prefs();
   const at = playRole(p, { sound: "drums.808_kick_2", hz: 51.78, length_ms: 0 });
   assert.equal(at.hz, at.base);
   const high = playRole(p, { sound: "drums.808_kick_2", hz: 5000, length_ms: 0 });
-  assert.ok(Math.abs(high.hz - 51.78 * 8) < 1e-9, "clamped to the top of the range");
+  assert.ok(Math.abs(high.hz - 51.78 * 8) < 0.01, "clamped to the top of the range");
   const low = playRole(p, { sound: "drums.808_kick_2", hz: 1, length_ms: 0 });
-  assert.ok(Math.abs(low.hz - 51.78 / 8) < 1e-9, "clamped to the bottom of the range");
+  assert.ok(Math.abs(low.hz - SCALE_MIN_HZ) < 1e-3, "clamped to C1, the bottom of the scale");
+});
+
+test("the pitch never leaves the scale, C1 to C9", () => {
+  const top = playRole(prefs(), { sound: "drums.tambourine", hz: 50000, length_ms: 0 });
+  assert.ok(top.hz <= SCALE_MAX_HZ && top.hz > 8000, "a high sound stops at C9");
 });
 
 test("a hi-hat above C7 keeps its own pitch as its default", () => {

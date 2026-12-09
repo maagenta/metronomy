@@ -61,7 +61,7 @@ button{font-family:inherit;cursor:pointer}
 // Mock only: Custom sound (PREFERENCES Custom sound, SN-2). Each role (accent, beat,
 // subdivision) has a field with the sound chosen for it and, under it, its pitch slider and its
 // length slider. Every sound plays as recorded at its own base, the pitch it was recorded at; the Knock's base is C4 (ADR-0066). The pitch
-// runs three octaves either side of the sound's base, which is C4 for the Knock: C1 to C7, every octave the same width and the base in the middle; changing it keeps the sound's length (ADR-0030, ADR-0066). A notch marks C4: let go less than 3 dp from it, and the knob settles
+// runs over the same notes for every sound, C1 to C9, every octave the same width; the notch marks the sound's base, C4 for the Knock; changing it keeps the sound's length (ADR-0030, ADR-0066). A notch marks C4: let go less than 3 dp from it, and the knob settles
 // on C4 exactly, as recorded. The pitch sliders can be dragged here to try it. A click on the field opens a window with every sound, in three groups:
 // My sounds (the user's own, 5.2.13), Metronome and Drum kit. A tap on a sound chooses it and
 // plays it, and the window stays open to try others; × or Esc closes it.
@@ -137,7 +137,7 @@ button{font-family:inherit;cursor:pointer}
   }
   // C1 to C7, three octaves each way. The slider works in octaves from C1, so each octave has the
   // same width and C4 sits in the middle.
-  const pitch = { min: C4 / 8, max: C4 * 8, unit: "Hz" };
+  const pitch = { min: C4 / 8, max: 8372.0186, unit: "Hz" };   // C1 to C9: the same notes for every sound (ADR-0066)
   const octaves = f => Math.log2(f / pitch.min);
   // The nearest note to a frequency, with A4 at 440 Hz: 440 → A4, 750 → F#5.
   const note = hz => {
@@ -172,7 +172,7 @@ button{font-family:inherit;cursor:pointer}
     <div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px; font-size: 15px">
       <span style="color: #c8c6c2">${name}</span><span data-value style="color: #6bb7d9">${value}</span>
     </div>
-    <div style="position: relative${notch == null ? "" : "; touch-action: none"}">${notch == null ? "" : `<div aria-hidden="true" style="position: absolute; left: ${notch}%; top: 12px; width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: #9a9a9a"></div>`}${slider}</div>
+    <div style="position: relative${notch == null ? "" : "; touch-action: none"}">${slider}${notch == null ? "" : `<div aria-hidden="true" style="position: absolute; left: ${notch}%; top: 12px; width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: #9a9a9a"></div>`}</div>
     <div style="position: relative; display: flex; justify-content: space-between; margin-top: -6px; font-size: 12px; color: #9a9a9a">
       <span>${from}</span>${mid ? `<span style="position: absolute; left: ${notch}%; transform: translateX(-50%)">${mid}</span>` : ""}<span>${to}</span>
     </div>`;
