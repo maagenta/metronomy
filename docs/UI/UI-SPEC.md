@@ -779,6 +779,14 @@ subdivision — are the user's choice ([PREFERENCES.md](../PREFERENCES.md#sound-
 for the dark theme; colour is never the only signal, except between accented and normal beat
 lights ([ADR-0056](../adr/0056-accented-and-normal-lights-differ-by-colour-alone.md)).
 
+### Text selection
+The app's text cannot be selected, on every platform: it is an instrument, not a page, so a
+long-press, a double click or a drag over a label, a number or a light never selects it or opens
+the system's copy menu, and a long-press only shows the help card (`SE-3`). Only what is typed in
+can be selected: the text fields, the number fields and the tempo typed in place (the web's BPM
+strip). The native apps' text is not selectable unless made so; on the web it is turned off for
+the whole page (views.md §15).
+
 ### Accessibility
 - Minimum touch target 48 dp — including beat lights from 8 beats per bar, which is why the
   row turns compact and then wraps rather than shrinking below that (§2.2; a screen narrower than
