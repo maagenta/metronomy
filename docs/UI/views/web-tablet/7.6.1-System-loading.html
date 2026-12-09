@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Metronome</title>
+<style>
+body{margin:0}
+/* Each piece is two copies stacked: the dim one below, the real one on top, cut at the same line on
+   screen, --cut, which the script sets, so the logo and the name fill as one sweep. */
+.ldfil{position:relative;display:block;line-height:0}
+.ldfil > .ldtop{position:absolute;inset:0;clip-path:inset(0 var(--cut,100%) 0 0)}
+#ldlgo img{display:block;height:150px;width:auto}
+#ldlgo .ldund{filter:grayscale(1) brightness(.7);opacity:.16}
+/* Lobster draws the tail of the y outside the text box: the padding makes room for it, so the cut
+   covers it, and the margin takes it back, so the name does not move. */
+#ldwrd{font-family:'Lobster',cursive;font-size:56px;line-height:1.05;margin:-.04em -.22em -.28em -.12em}
+#ldwrd span{display:block;padding:.04em .22em .28em .12em}
+#ldwrd .ldund{color:#3a3936}
+#ldwrd .ldtop{color:#f2f2f2}
+#ldbox{display:flex;flex-direction:column;align-items:center;gap:14px;transition:opacity .45s ease}
+#ldbox.ldout{opacity:0}
+@media (prefers-reduced-motion:reduce){#ldbox{transition:none}}
+</style>
+<script src="components/components.js"></script>
+</head>
+<body>
+<!-- 7.6.1 Loading (web): what the web app shows while it starts, in place of the splash screen a phone
+     draws (7.6). Web only: the apps have the system's splash. Drawn by the page itself, before its code
+     has loaded, so it is plain HTML and CSS in index.html (UI-SPEC §8, Loading).
+     - The logo and "Metronomy" in Lobster, dim, fill with their real colours from left to right as
+       one sweep: a single vertical line runs from the left edge of the two to the right edge, and each
+       is cut where it crosses it. The percentage under them, in Rubik, grey.
+     - The value is the real start: the app's code, the database, the sound engine, the sounds. What is
+       drawn chases it each frame and slows as it gets close (about 0.2 s), so the steps do not show;
+       between two steps it creeps on, never past the next.
+     - At 100 % it holds a moment and fades out over the app. A start under 800 ms shows nothing. It is
+       the computer's work more than the download (the database and the sound engine are made ready
+       each time), so even a fast connection often goes past 300 ms; 800 ms leaves out the quick ones.
+     - With reduced motion it moves straight to each value and does not fade.
+     - Not shown when the page says the phone app or the browser cannot run Metronomy (index.html).
+     The mockup runs the start again and again, in uneven steps. -->
+<div id='bmiyk' style="position: relative; width: 100vw; height: 100vh; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div id='ldbox' role="progressbar" aria-label="Loading Metronomy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<div class="ldfil" id='ldlgo'><img class="ldund" src="../shared/assets/app-logo.svg" alt=""><img class="ldtop" src="../shared/assets/app-logo.svg" alt=""></div>
+<div class="ldfil" id='ldwrd' aria-hidden="true"><span class="ldund">Metronomy</span><span class="ldtop">Metronomy</span></div>
+<div id='ldpct' aria-hidden="true" style="font-size: 14px; color: #9a9a9a; font-variant-numeric: tabular-nums; margin-top: 2px">0%</div>
+</div>
+</div>
+<script>
+(() => {
+  const box = document.getElementById('ldbox'), pct = document.getElementById('ldpct');
+  const tops = [...box.querySelectorAll('.ldtop')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let target = 0, shown = 0, last = performance.now(), doneAt = 0;
+
+  // The start's steps, as they arrive: uneven jumps.
+  setInterval(() => { if (target < 100) target = Math.min(100, target + Math.random() * 7 + 1); }, 220);
+
+  // One line for the two pieces, from the left edge of them to the right edge.
+  function sweep(p) {
+    const boxes = tops.map(t => t.getBoundingClientRect());
+    const left = Math.min(...boxes.map(b => b.left)), right = Math.max(...boxes.map(b => b.right));
+    const x = left + (right - left) * p / 100;
+    tops.forEach((t, i) => t.style.setProperty('--cut', Math.max(0, boxes[i].right - x) + 'px'));
+  }
+
+  function frame(now) {
+    const dt = Math.min(now - last, 100); last = now;
+    shown = still.matches ? target : shown + (target - shown) * (1 - Math.exp(-dt / 180));
+    if (target - shown < 0.05) shown = target;
+    sweep(shown);
+    pct.textContent = Math.floor(shown) + '%';
+    box.setAttribute('aria-valuenow', Math.floor(shown));
+    // At 100: hold, fade out, and start again.
+    if (shown === 100 && !doneAt) doneAt = now;
+    if (doneAt && now - doneAt > 900) box.classList.add('ldout');
+    if (doneAt && now - doneAt > 1400) { target = shown = 0; doneAt = 0; box.classList.remove('ldout'); }
+    requestAnimationFrame(frame);
+  }
+  sweep(0);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

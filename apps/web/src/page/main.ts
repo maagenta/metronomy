@@ -7,10 +7,17 @@ import { store } from "./store.js";
 import { addStyles } from "./ui/styles.js";
 import "./ui/app-root.js";
 
-declare global { interface Window { __mtStopped?: boolean } }
+declare global {
+  interface Window {
+    __mtStopped?: boolean;
+    /** The loader of index.html (view 7.6.1): step(done, nextEnd) as the start goes, then done(). */
+    __mtLoader?: { step(from: number, to: number): void; done(): void; hide(): void };
+  }
+}
 
 async function start() {
   if (window.__mtStopped) return;
+  window.__mtLoader?.step(20, 55); // the code is here; the Worker and its database next
   addStyles();
   installKeys();
   // Nothing is dragged out of the page: a link, an icon, a picture or selected text (views.md §15).
@@ -32,6 +39,7 @@ async function start() {
       });
     });
     if (!got) {
+      window.__mtLoader?.hide();
       store.ui({ locked: true });
       document.addEventListener("mt-take-over", () => {
         channel?.postMessage("take-over");

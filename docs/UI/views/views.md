@@ -344,6 +344,7 @@ Views
 │   ├── 7.1  notification (Android) ............. ✓ — 7.1-System-notification.html (#paused, #live, #off, #lock)
 │   │   ├── 7.1.1 with music .................... ✓ — 7.1.1-System-notification-music.html
 │   │   └── 7.1.2 collapsed ..................... ✓ — 7.1.2-System-notification-collapsed.html (#paused, #live)
+│   ├── 7.6.1 loading (web) ..................... — ✓ 7.6.1-System-loading.html
 │   ├── 7.7  Live Activity (iOS) ................ ✓ — 7.7-System-live.activity.html (#paused, #live, #off)
 │   │   ├── 7.7.1 with music .................... ✓ — 7.7.1-System-live.activity-music.html
 │   │   └── 7.7.2 Dynamic Island ................ ✓ — 7.7.2-System-live.activity-island.html (#expanded, #live, #music)
@@ -715,6 +716,7 @@ The system draws these: Android, iOS or the browser. Three have content of ours 
 | 7.4 | Bluetooth MIDI picker | System | — | `EX-3` | From 5.2.7. |
 | 7.5 | Notification permission | System | — | `BG-1` · P0 | Android 13 and later, asked at the right moment ([ADR-0008](../../adr/0008-foreground-service-playback.md)), most likely the first Play. The notification of 7.1 needs it, as a normal notification ([ADR-0064](../../adr/0064-play-over-music-normal-notification-live-activity.md)); refused, the metronome plays the same, with no notification. |
 | 7.6 | Icon and splash | Asset | — | `DI-6` · P0 | Our own launcher icon: the isometric logo on Ink `#282725`, in the shape the phone gives it (a circle or a rounded square; on iOS the rounded square). Android 12 and later also shows it on the splash screen, with no icon background, so the logo stands alone on the app's background. See the App icon section of `design/logo/index.html`. |
+| 7.6.1 | Loading (web) | Screen | ✓ `7.6.1-System-loading.html` | `DI-6` · P2 | Web only, in place of the splash (7.6): the logo and "Metronomy" in Lobster, dim, fill with their real colours from left to right as one sweep, the same line on screen cutting both, the percentage under them. The value is the real start (the app's code, the database, the sound engine, the sounds), eased so its steps do not show; at 100 % it fades out over the app. A start under 800 ms shows nothing. Plain HTML and CSS in index.html, as it shows before the code has loaded (UI-SPEC §8, Loading). |
 | 7.7 | Live Activity (iOS) | System | ✓ `7.7-System-live.activity.html` | `BG-1`, `BG-2` · P0 | What 7.1 is on the iPhone, in place of Now Playing (ADR-0064): a card on the lock screen and at the top of the notification centre, drawn by the app with the logo alone and the app's colours. The same title, text and buttons as 7.1; Pause orange, as the Play button. #paused, #live, #off as in 7.1. It starts with Play and ends with Stop; cleared from the lock screen, the metronome plays on and the next Play shows it again. |
 | 7.7.1 | With music | System | ✓ `7.7.1-System-live.activity-music.html` | `BG-2` · P0 | The music keeps Now Playing on the lock screen, and the card of 7.7 is under it. |
 | 7.7.2 | Dynamic Island | System | ✓ `7.7.2-System-live.activity-island.html` | `BG-2` · P1 | With another app in front, here sheet music: the logo and the tempo, small, by themselves; never with Metronomy in front. It opens only when touched and held (#expanded): the tempo, the text and the four buttons; in Live mode Previous · Pause · Next · Stop (#live). A tap outside shrinks it, a tap on it opens the app, a swipe to one side hides it. With music (#music) iOS shares the island: one in the island, the other in a circle beside it. |
@@ -926,6 +928,9 @@ changes is where things sit and how they are reached:
   browser's media controls (7.8) aside, and the preferences Vibration, Vibration strength, Stop on
   screen lock, Keep screen awake, Ignore audio focus and Media buttons (5.2, ADR-0049); Keyboard and pedals is on by default there. Import and My sounds use
   the browser's file chooser; Export downloads the file.
+- **Loading** (7.6.1): while the app starts, the logo and its name fill from left to right with the
+  percentage under them, and fade out when it is ready; a phone's apps have the system's splash in
+  its place (7.6).
 - **Onboarding** (6): the four pages in a card over the Metronome tab; under 928 px wide the card is
   stacked, the picture above and the text below.
 - **On a tablet** ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)): the same views, by touch. A long press on a row of Library

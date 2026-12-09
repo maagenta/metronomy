@@ -76,7 +76,8 @@ export class MtApp extends MtStoreElement {
     const live = ui.live !== null;
     const behind = !!ui.window || this.saving || ui.onboarding !== null;
     let body;
-    if (!s.ready) body = html`<main id="wmain" style="flex: 1; display: flex; align-items: center; justify-content: center; color: #9a9a9a">${t("loading")}</main>`;
+    // While it starts, the loader of index.html is over it (view 7.6.1).
+    if (!s.ready) body = html`<main id="wmain" style="flex: 1"></main>`;
     else if (live) body = html`<mt-live></mt-live>`;
     else if (ui.tab === "library") body = html`<mt-library></mt-library>`;
     else body = html`<mt-main-tab></mt-main-tab>`;

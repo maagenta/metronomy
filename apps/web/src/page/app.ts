@@ -57,6 +57,7 @@ export class App {
       const channel = new MessageChannel();
       this.worker.givePort(channel.port1);
       const init = await this.worker.call<{ prefs: unknown; state: unknown; library: Library; storage: "opfs" | "memory" }>("init", URLS, 48000);
+      window.__mtLoader?.step(55, 80); // the database is open; the sound engine next
       const prefs = readPrefs(init.prefs);
       const state = readState(init.state);
       if (state.loadedPresetId && !init.library.presets.some(p => p.id === state.loadedPresetId)) state.loadedPresetId = null;
@@ -71,12 +72,17 @@ export class App {
         } else if (code === 2) console.warn("A preview could not play");
       };
       await this.engine.init(prefs.audio_buffer_profile, channel.port2);
+      window.__mtLoader?.step(80, 92);
       await this.worker.call("rate", this.engine.sampleRate);
       this.clock.pattern = () => this.patternPlaying();
       this.clock.onFrame = frame => this.onFrame(frame);
       this.pushAll();
       this.applySound();
       store.set({ ready: true });
+      // The loader goes once the sound is ready too, so the first Play is heard at once; at most
+      // 1.5 s after, as Play waits for it (UI-SPEC §8, Loading).
+      window.__mtLoader?.step(92, 99);
+      this.waitForSound().then(() => window.__mtLoader?.done());
       if (!prefs.onboarding_completed) store.ui({ onboarding: 0 });
       if (init.library.unreadable > 0) this.snack(t("presets_unreadable", { n: init.library.unreadable }));
       if (init.storage === "memory") this.snack(t("storage_memory"));
@@ -85,6 +91,7 @@ export class App {
       this.media.init();
       if (prefs.midi_control) import("./midi.js").then(m => m.midi.open());
     } catch (err) {
+      window.__mtLoader?.hide();
       const message = String((err as Error)?.message ?? err);
       if (message === "locked") store.ui({ locked: true });
       else store.set({ error: message });

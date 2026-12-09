@@ -10,6 +10,7 @@
 <link rel="icon" href="icons/app-icon-round.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/app-icon.svg">
 <link rel="preload" href="fonts/Rubik-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/lobster.otf" as="font" type="font/otf" crossorigin>
 <style>
 @font-face{font-family:'Rubik';src:url('fonts/Rubik-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Rubik';src:url('fonts/Rubik-Italic-VariableFont_wght.ttf') format('truetype');font-weight:300 900;font-style:italic;font-display:swap}
@@ -22,6 +23,23 @@ html,body{margin:0;background:#282725;color:#f2f2f2;font-family:'Rubik',system-u
 #mtgate p{font-size:17px;line-height:1.5;color:#d6d6d6;margin:8px 0}
 #mtgate a{color:#7cc4e4}
 #mtgate img{height:96px}
+/* The loader (view 7.6.1, UI-SPEC §8 Loading): over the app while it starts. The logo and the name
+   are two copies each, the dim one below and the real one on top, cut at one line on screen
+   (--cut, set by the script below), so the two fill as one sweep. */
+#mtload{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#282725;transition:opacity .45s ease}
+#mtload[hidden]{display:none}
+#mtload.out{opacity:0;pointer-events:none}
+#mtload>div{display:flex;flex-direction:column;align-items:center;gap:14px}
+#mtload .fill{position:relative;display:block;line-height:0}
+#mtload .top{position:absolute;inset:0;clip-path:inset(0 var(--cut,100%) 0 0)}
+#mtload img{display:block;height:150px;width:auto}
+#mtload img.under{filter:grayscale(1) brightness(.7);opacity:.16}
+/* Lobster draws the tail of the y outside the text box: the padding makes room, the margin takes it back. */
+#mtload .word{font-family:'Lobster',cursive;font-size:56px;line-height:1.05;margin:-.04em -.22em -.28em -.12em}
+#mtload .word span{display:block;padding:.04em .22em .28em .12em}
+#mtload .word .under{color:#3a3936}
+#mtload .pct{font-size:14px;color:#9a9a9a;font-variant-numeric:tabular-nums;margin-top:2px}
+@media (prefers-reduced-motion:reduce){#mtload{transition:none}}
 </style>
 </head>
 <body>
@@ -51,6 +69,59 @@ html,body{margin:0;background:#282725;color:#f2f2f2;font-family:'Rubik',system-u
     stop("This browser cannot run Metronomy: it lacks " + missing.join(", ") +
       ".<br>It runs in Chrome or Edge 108, Firefox 111, Safari 16.4 and later.");
   }
+})();
+</script>
+<div id="mtload" hidden role="progressbar" aria-label="Loading Metronomy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div>
+<div class="fill"><img class="under" src="icons/app-logo.svg" alt=""><img class="top" src="icons/app-logo.svg" alt=""></div>
+<div class="fill word" aria-hidden="true"><span class="under">Metronomy</span><span class="top">Metronomy</span></div>
+<div class="pct" aria-hidden="true">0%</div>
+</div></div>
+<script>
+// The loader (view 7.6.1, UI-SPEC §8 Loading). The app tells it each step of its start, from what
+// is done to where the next step ends: __mtLoader.step(20, 55). Between two steps the value creeps
+// toward the next end, never reaching it; what is drawn eases toward the value each frame, so the
+// steps do not show. done() fills it, holds a moment and fades it out; hide() takes it away at once,
+// for a start that failed or a tab that gives way to another. A start under 800 ms shows nothing.
+(() => {
+  const box = document.getElementById("mtload");
+  if (window.__mtStopped) { box.remove(); return; }
+  const tops = [...box.querySelectorAll(".top")], pct = box.querySelector(".pct");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let value = 0, cap = 20, shown = 0, finished = false, last = performance.now(), full = 0, gone = false;
+  const sweep = p => {
+    const rects = tops.map(t => t.getBoundingClientRect());
+    const left = Math.min(...rects.map(r => r.left)), right = Math.max(...rects.map(r => r.right));
+    const x = left + (right - left) * p / 100;
+    tops.forEach((t, i) => t.style.setProperty("--cut", Math.max(0, rects[i].right - x) + "px"));
+  };
+  const remove = () => { gone = true; box.remove(); };
+  const frame = now => {
+    if (gone) return;
+    const dt = Math.min(now - last, 100); last = now;
+    if (!finished) value += (cap - value) * (1 - Math.exp(-dt / 1500));
+    shown = still.matches ? value : shown + (value - shown) * (1 - Math.exp(-dt / 180));
+    if (Math.abs(value - shown) < 0.05) shown = value;
+    sweep(shown);
+    pct.textContent = Math.floor(shown) + "%";
+    box.setAttribute("aria-valuenow", String(Math.floor(shown)));
+    if (finished && shown === 100) {
+      full ||= now;
+      if (now - full > 250) {
+        if (still.matches) return remove();
+        box.classList.add("out");
+        box.addEventListener("transitionend", remove, { once: true });
+        setTimeout(remove, 600);
+        return;
+      }
+    }
+    requestAnimationFrame(frame);
+  };
+  const shownAt = setTimeout(() => { if (gone) return; box.hidden = false; requestAnimationFrame(frame); }, 800);
+  window.__mtLoader = {
+    step(from, to) { if (finished) return; value = Math.max(value, from); cap = Math.max(cap, to); },
+    done() { if (finished) return; finished = true; value = 100; if (box.hidden) { clearTimeout(shownAt); remove(); } },
+    hide() { clearTimeout(shownAt); remove(); },
+  };
 })();
 </script>
 <script type="module" src="app.js"></script>

@@ -858,6 +858,21 @@ of the mini-grid and of the rhythm editor and the grid following it (§2.2, §4.
 drawn from the playback position, not run as system animations. Screen flash is opt-in, never the default, and turning it on always shows a
 photosensitivity warning first ([PREFERENCES.md](../PREFERENCES.md#screen-flash)).
 
+### Loading (web)
+The web app shows how far its start has gone (view 7.6.1); the apps have the system's splash screen
+instead (7.6). The logo and "Metronomy" fill from left to right as one sweep, with the percentage
+under them, and fade out over the app when it is ready.
+- **What it counts** is the real start, in steps: the app's code, the database opened, the sound
+  engine ready, the app drawn. Between two steps it creeps on, never past the next, so it is
+  never still; what is drawn eases toward the value in about 0.2 s, so the steps do not show.
+- **A quick start shows nothing**: under 800 ms the app appears with no loader. Most of a start is
+  the computer's work, not the download: compiling the database and the sound engine and opening
+  them, each time. So a fast connection still often takes more than 300 ms, and the loader shows only
+  for a start that is slow for real.
+- **Reduced motion**: the fill goes straight to each value and the loader goes without fading.
+- It is drawn by `index.html` itself, before the code has loaded, and not when the page says the
+  phone app or the browser cannot run Metronomy. If the start fails, its message takes its place.
+
 ### Errors
 Audio device failure and import failure get inline, specific messages.
 No toast that says "Error".
