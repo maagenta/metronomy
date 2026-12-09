@@ -1,7 +1,8 @@
 // 0.5.6 Link row: <mt-link-row icon="import" label="Import" detail="Load presets and setlists from a file"></mt-link-row>
 // A row of the General tab that opens a screen: an icon, a title, a subtitle and › (0.0.3).
 //   icon    import | export | help | about | select (a list with ticks) | add (a +) | guide (a book) |
-//           feedback (an envelope) | privacy (a shield) | licences (a page) | code (</>).
+//           feedback (an envelope) | privacy (a shield) | licences (a page) | code (</>) |
+//           donate (a heart).
 //   external the row opens the browser or another app: ↗ in place of › (5.3, 5.4).
 //   plain   no › at the end: the row does something here and does not open a screen (a + row).
 //   label   the title.
@@ -26,6 +27,7 @@ mt-link-row{display:contents !important}
     select: `${open}<path d="M3 6.5l2 2 3.5-4"></path><path d="M3 15.5l2 2 3.5-4"></path><path d="M12 7h9M12 16h9"></path></svg>`,
     add: `${open}<path d="M12 5v14M5 12h14"></path></svg>`,
     about: `${open}<circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><path d="M12 7h.01"></path></svg>`,
+    donate: `${open}<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"></path></svg>`,
     guide: `${open}<path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5z"></path><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"></path></svg>`,
     feedback: `${open}<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5l8.5 6.5 8.5-6.5"></path></svg>`,
     privacy: `${open}<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>`,

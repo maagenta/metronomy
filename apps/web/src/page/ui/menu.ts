@@ -1,5 +1,5 @@
 // The Menu window (views web 5.1, 5.2 and every screen under them): General (Import, Export,
-// Help, Keyboard shortcuts, About) and Preferences (the groups Sound, Visuals, Playback and
+// Help, Keyboard shortcuts, About, Donate) and Preferences (the groups Sound, Visuals, Playback and
 // Controls, and their screens and dialogs). One window, 640 px wide, for all of them.
 
 import { customElement, state } from "lit/decorators.js";
@@ -28,6 +28,7 @@ const linkIcons = {
   help: html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"></path></svg>`,
   keyboard: html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg>`,
   about: html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5h.01"></path></svg>`,
+  donate: html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"></path></svg>`,
   guide: html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19V5"></path></svg>`,
   feedback: html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>`,
   privacy: html`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>`,
@@ -153,6 +154,7 @@ export class MtMenu extends MtStoreElement {
       ${linkRow(linkIcons.help, t("help"), t("help_detail"), () => this.go("help"))}
       ${linkRow(linkIcons.keyboard, t("keyboard_shortcuts"), t("keyboard_shortcuts_detail"), () => this.go("shortcuts"))}
       ${linkRow(linkIcons.about, t("about"), t("about_detail"), () => this.go("about"))}
+      ${linkRow(linkIcons.donate, t("donate"), t("donate_detail"), () => window.open("https://forge.coko.uk/donate", "_blank", "noopener"), false, true)}
     </div>`;
   }
 

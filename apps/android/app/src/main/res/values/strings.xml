@@ -210,7 +210,7 @@
     <string name="help_tab_metronome">The metronome: beats, accents and clicks per beat.</string>
     <string name="help_tab_pattern">Patterns: a grid where each click can play any of the three sounds.</string>
     <string name="help_tab_library">Your presets and setlists.</string>
-    <string name="help_menu">Import, export, help, about and the preferences.</string>
+    <string name="help_menu">Import, export, help, about, donate and the preferences.</string>
     <string name="about">About</string>
     <string name="about_detail">Version, privacy, licences and feedback</string>
     <string name="about_text">Free and open source, with no ads and no accounts. Once it has loaded it needs no connection, and your presets stay in this browser, on this computer.</string>
@@ -265,6 +265,8 @@
     <string name="delete_takes_out">Deleting it also takes it out of</string>
     <string name="delete_takes_them_out">Deleting them also takes them out of these setlists:</string>
     <string name="discard">Discard</string>
+    <string name="donate">Donate</string>
+    <string name="donate_detail">Help keep Metronomy free</string>
     <string name="drag_to_reorder">Drag to reorder</string>
     <string name="drum_kit_sounds">The Drum kit\'s sounds</string>
     <string name="duplicates_text">%1$s and %2$s of this file are already in your library.</string>

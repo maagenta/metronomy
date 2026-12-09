@@ -34,7 +34,7 @@ Requirement IDs (`MO-1`, `TM-5`, …) refer to [REQUIREMENTS.md](../REQUIREMENTS
 | 22 | MIDI | `settings/midi` | `EX-3` |
 | 23 | My sounds | `settings/sounds/mine` | `SN-9` |
 
-Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Pattern share screen 1; Presets and Setlists share `library`. Menu: two top tabs, General (Import · Export · Help · About) and Preferences (§9).
+Bottom bar: Metronome · Pattern · Library · Menu (§2.2). Metronome and Pattern share screen 1; Presets and Setlists share `library`. Menu: two top tabs, General (Import · Export · Help · About · Donate) and Preferences (§9).
 
 ---
 
@@ -80,7 +80,7 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   - **Pattern**: advanced mode.
   - **Library**: presets and setlists, as two tabs at the top of the screen (screens 10 and 11, §5).
   - **Menu**: two tabs at the top of the screen, as Library has. **General** holds Import and
-    Export, under Data, and Help and About, under App (view 5.1). **Preferences** is the whole list
+    Export, under Data, and Help, About and Donate, under App (view 5.1). **Preferences** is the whole list
     of preferences (§9), the sound rows included (view 5.2). Opening Preferences stops playback
     ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
 - **Hiding the controls** (`VI-8`). The chevron ∨ under the tempo marking hides the tempo trainer,
@@ -927,6 +927,9 @@ its control and its edge cases are defined there; names, types and defaults in
 - **About**: the icon, name and version; Send feedback, which opens the email app; the privacy
   policy and the source code, in the browser; and the open-source licences (5.4), the Drum kit's
   sounds among them ([ADR-0060](../adr/0060-drum-kit-from-fluid-r3-mit.md)).
+- **Donate**: the last row of General's App group, with a heart and ↗: it opens
+  https://forge.coko.uk/donate in the browser. It is the only place the app asks: no banner,
+  no reminder, nothing unlocked by it ([ADR-0011](../adr/0011-no-paid-tier.md)).
 - **Onboarding** (`SE-4`): a first-run flow that introduces the two modes, the polyrhythm
   generator and the main controls. Four pages, each a still picture made of the app's own parts,
   a title and two or three sentences: the Metronome tab, the Pattern tab, polyrhythms, and

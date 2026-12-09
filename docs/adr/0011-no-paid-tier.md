@@ -58,4 +58,4 @@ unused code.
 |---|---|
 | Mirror a free/Pro split | Proven commercially, but this is not a commercial project; a paywall on an open-source app that anyone can build from source is theatre |
 | Everything free, pay to remove ads | Ads in an app that runs for an hour on a music stand are actively hostile, and an ad SDK is a tracker by another name |
-| Donations / "buy me a coffee" | Not rejected — it simply needs no architecture. A link in the README costs nothing and changes no code |
+| Donations / "buy me a coffee" | Not rejected — it simply needs no architecture. Taken up on 2026-12-09 as a Donate row in Menu › General (views.md 5.1) that opens forge.coko.uk/donate in the browser: a link, with nothing gated, counted or reminded |
