@@ -8,6 +8,9 @@ swipe to delete and 7.1 the Android notification, and 1.9 BPM entry, as the web 
 in its field in the bar. How they differ from the mobile views, in
 short, is in [views.md](../views.md) §15; each file's comment says it for its view.
 
+The views only the web app in a browser has, and the tablet apps will not draw, are not here but in
+[`../web/`](../web/): the loader (7.6.1) and the browser's media controls (7.8).
+
 - **Size**: drawn at 1440 × 900, dark theme, and filling the browser window: wide (landscape,
   1280 px or more) down to 1280 × 640, upright (portrait, or narrower) down to 600 px wide
   (0.9.3 Responsive). [`../responsive/`](../responsive/) shows every view at every size.

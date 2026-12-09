@@ -17,6 +17,8 @@ changed.
   its attributes.
 - `../../web-tablet/` — the same for the web app, and later the tablet apps (drawn at 1440 × 900, filling the window), with the same row and
   file name as the mobile page of the same view. See its README.
+- `../../web/` — the views only the web app in a browser has, which the tablet apps will not draw
+  (7.6.1 Loading, 7.8 Media controls). See its README.
 - `../../index.html` — every view and its hash variants in a grid, by platform and by section, in
   the order of the tree in views.md. `build-index.py` builds it from that tree and its mobile and
   web marks; run it again after adding a view:
