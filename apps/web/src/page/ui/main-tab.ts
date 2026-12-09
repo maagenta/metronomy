@@ -219,8 +219,8 @@ export class MtRhythmEditor extends MtStoreElement {
   protected override render() {
     const show = [store.s.prefs.show_elapsed_time ? "time" : "", store.s.prefs.show_bar_counter ? "bar" : "", store.s.prefs.show_beat_counter ? "beat" : ""].filter(Boolean).join(" ");
     return html`
-      <main id="wmain" style="position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 0 64px">
-        ${this.inEditor ? nothing : editorCloseButton(() => store.ui({ editor: false }))}
+      ${this.inEditor ? nothing : editorCloseButton(() => store.ui({ editor: false }))}
+      <main id="wmain" style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 0 64px">
         ${show ? html`<div style="width: 440px; zoom: 1.4; flex-shrink: 0"><mt-counters-row .show=${show} rowStyle="margin-top: 0"></mt-counters-row></div>` : nothing}
         <div id="pgrid" style="width: 1120px; zoom: 1.2; flex-shrink: 0"><mt-rhythm-grid></mt-rhythm-grid></div>
       </main>

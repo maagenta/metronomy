@@ -321,7 +321,7 @@ export function mixerButton() {
 /** 0.4.10 Editor close: × at the top right of the rhythm editor, back to the Pattern tab as ∧ is. */
 export function editorCloseButton(onClick: () => void) {
   const icon = html`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>`;
-  return iconButton({ label: t("close_rhythm_editor"), icon, help: "editor_close", onClick, style: "position: absolute; top: 12px; right: 24px; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 0" });
+  return iconButton({ label: t("close_rhythm_editor"), icon, help: "editor_close", onClick, style: "position: absolute; top: 76px; right: 24px; z-index: 3; display: flex; align-items: center; justify-content: center; padding: 0" });
 }
 
 export function editorResetButton() {
