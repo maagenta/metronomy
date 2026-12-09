@@ -228,6 +228,7 @@
   "animation_cutoff_never": "The animation is never hidden",
   "animation_cutoff_note": "Above this tempo the ball is hidden; the lights keep going. At the top it never hides.",
   "app": "App",
+  "as_recorded": "as recorded",
   "audio_buffer": "Audio buffer",
   "audio_buffer_detail": "Applies at next start",
   "audio_buffer_note": "Minimum can cut out on some devices. A larger buffer delays the start, never the spacing of the clicks.",

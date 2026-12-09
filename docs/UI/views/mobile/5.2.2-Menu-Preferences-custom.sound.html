@@ -22,8 +22,8 @@ button{font-family:inherit;cursor:pointer}
 // Mock only: Custom sound (PREFERENCES Custom sound, SN-2). Each role (accent, beat,
 // subdivision) has a field with the sound chosen for it and, under it, its pitch slider and its
 // length slider. Every sound plays as recorded at its own base, the pitch it was recorded at; the Knock's base is C4 (ADR-0066). The pitch
-// runs over the same notes for every sound, C1 to C9, every octave the same width; the notch marks the sound's base, C4 for the Knock; changing it keeps the sound's length (ADR-0030, ADR-0066). A notch marks C4: let go less than 3 dp from it, and the knob settles
-// on C4 exactly, as recorded. The pitch sliders can be dragged here to try it. A tap on the field opens a sheet with every sound, in three groups:
+// runs over the same notes for every sound, C1 to C9, every octave the same width; the notch marks the sound's base, C4 for the Knock; changing it keeps the sound's length (ADR-0030, ADR-0066). A notch marks C4: it catches the knob while it is dragged, within 3 dp with a mouse
+// and 6 dp with a finger, and holds it on C4 exactly, as recorded. The pitch sliders can be dragged here to try it. A tap on the field opens a sheet with every sound, in three groups:
 // My sounds (the user's own, 5.2.13), Metronome and Drum kit. A tap on a sound chooses it and
 // plays it, and the sheet stays open to try others; a tap outside the sheet closes it.
 // The length runs from 5 ms to uncut, at the right end, which plays the whole sound and shows how
@@ -161,6 +161,7 @@ button{font-family:inherit;cursor:pointer}
   const screen = document.getElementById("bmiyk");
   const rows = document.getElementById("csrws");
   rows.innerHTML = roles.map(roleBlock).join("");
+  roles.forEach(paint);
 
   // The sheet of one role: every sound under its group, the chosen one in blue with ✓.
   const soundRow = (s, on) => `<button role="radio" aria-checked="${on}" data-file="${s.file}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 20px; box-sizing: border-box; border: 0; background: none; color: ${on ? "#6bb7d9" : "#f2f2f2"}; font-size: 16px; text-align: left"><span style="flex: 1; min-width: 0">${s.name}</span><span data-check style="display: flex; visibility: ${on ? "visible" : "hidden"}">${check}</span></button>`;
@@ -197,14 +198,18 @@ button{font-family:inherit;cursor:pointer}
       // The new sound lasts longer or shorter, so the role is drawn again: the end of its length
       // slider moves, and the length itself is kept.
       rows.querySelector(`[data-block="${r.key}"]`).outerHTML = roleBlock(r);
+      paint(r);
     });
   };
 
   // The pitch sliders can be dragged, to try the notch at C4. Nothing sounds while dragging
-  // (ADR-0023). Let go less than 3 px from the notch and the knob settles on C4 exactly, as
-  // recorded; anywhere else it stays where it was let go. A semitone is about 4 px on this
-  // 298 px track, so C#4 and B3 can still be chosen.
-  const notchPx = 3;
+  // (ADR-0023). The notch catches the knob while it is dragged, not only when let go: within
+  // 3 px of it with a mouse or a pen, 6 px with a finger, the knob sits on C4 exactly, as
+  // recorded, and drags off it past that. While the knob sits there it glows in the sound's
+  // colour, the notch takes that colour, the value adds "· as recorded", and a phone gives a
+  // short buzz as it catches. A semitone is about 3 px on this track, so with a mouse C#4 and B3
+  // can still be chosen; with a finger the nearest are D4 and Bb3.
+  const notchPx = ev => (ev.pointerType === "touch" ? 6 : 3);
   rows.addEventListener("pointerdown", e => {
     const slider = e.target.closest('[data-pitch] [role="slider"]');
     if (!slider) return;
@@ -213,25 +218,38 @@ button{font-family:inherit;cursor:pointer}
     const r = roles.find(x => x.key === block.dataset.block);
     const rect = slider.getBoundingClientRect();
     const span = octaves(pitch.max);
-    const middle = octaves(C4) / span;                       // C4: the middle of the track
+    const middle = octaves(C4) / span;                       // C4, where the notch is
     const along = x => Math.min(1, Math.max(0, (x - rect.left) / rect.width));
-    const show = f => {
+    const place = ev => {
+      const raw = along(ev.clientX);
+      const f = Math.abs(raw - middle) * rect.width < notchPx(ev) ? middle : raw;
       const [, fill, knob] = slider.children;
       fill.style.width = knob.style.left = `${f * 100}%`;
+      const was = r.value === C4;
       r.value = f === middle ? C4 : pitch.min * 2 ** (f * span);
+      if (r.value === C4 && !was && ev.pointerType === "touch") navigator.vibrate?.(10);
       slider.setAttribute("aria-valuenow", (f * span).toFixed(2));
-      block.querySelector("[data-pitch] [data-value]").textContent = hz(r.value);
+      paint(r);
     };
     try { slider.setPointerCapture(e.pointerId); } catch { /* a pointer the browser no longer tracks */ }
-    show(along(e.clientX));
-    const move = ev => show(along(ev.clientX));
-    slider.addEventListener("pointermove", move);
+    place(e);
+    slider.addEventListener("pointermove", place);
     slider.addEventListener("pointerup", ev => {
-      slider.removeEventListener("pointermove", move);
-      const f = along(ev.clientX);
-      show(Math.abs(f - middle) * rect.width < notchPx ? middle : f);
+      slider.removeEventListener("pointermove", place);
+      place(ev);
     }, { once: true });
   });
+
+  // A pitch on the notch, as recorded: the knob glows, the notch takes the sound's colour and the
+  // value says so.
+  function paint(r) {
+    const block = rows.querySelector(`[data-block="${r.key}"]`);
+    const slider = block.querySelector('[data-pitch] [role="slider"]');
+    const on = r.value === C4;
+    slider.children[2].style.boxShadow = on ? `0 0 0 5px ${r.color}59` : "";
+    slider.nextElementSibling.style.background = on ? r.color : "#9a9a9a";
+    block.querySelector("[data-pitch] [data-value]").textContent = hz(r.value) + (on ? " · as recorded" : "");
+  }
 
   rows.addEventListener("click", e => {
     const field = e.target.closest("[data-role]");

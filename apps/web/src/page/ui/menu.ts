@@ -459,6 +459,7 @@ export class MtMenu extends MtStoreElement {
         const hz = pitchKey in this.dragged ? hzOf(this.dragged[pitchKey]) : playRole(pr, { sound: id, hz: pr[`custom_${role}_hz`], length_ms: 0 }).hz;
         const ms = lengthKey in this.dragged ? msOf(this.dragged[lengthKey]) : pr[`custom_${role}_length_ms`];
         const cents = scaleCents(hz);
+        const recorded = cents === scaleCents(base) ? ` · ${t("as_recorded")}` : "";
         const lengthValue = ms === 0 || ms >= top ? top : ms;
         const drag = (key: string) => (e: CustomEvent) => { this.dragged = { ...this.dragged, [key]: e.detail }; };
         const letGo = (key: string, patch: Partial<Prefs>) => {
@@ -476,12 +477,11 @@ export class MtMenu extends MtStoreElement {
             </button>
             <button type="button" aria-label=${t("play_role", { role: label })} @click=${() => app.preview(customSpec(pr), i as 0 | 1 | 2)} style="width: 48px; height: 48px; border-radius: 50%; border: 0; background: #3a3936; color: ${colours[i]}; display: flex; align-items: center; justify-content: center; padding-left: 4px; flex-shrink: 0"><span style="display: flex; transform: scale(0.8)">${playIcon}</span></button>
           </div>
-          <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 14px"><span style="color: #9a9a9a">${t("pitch")}</span><span style="color: #6bb7d9">${Math.round(hz)} Hz (${noteName(hz)})</span></div>
-          <div style="position: relative; display: flex">
-            <mt-slider .label=${t("pitch_of", { role: label })} .color=${colours[i]} .min=${0} .max=${SCALE_CENTS} .value=${cents} .notch=${scaleCents(base)} .valuetext=${`${Math.round(hz)} Hz, ${noteName(hz)}`}
+          <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 14px"><span style="color: #9a9a9a">${t("pitch")}</span><span style="color: #6bb7d9">${Math.round(hz)} Hz (${noteName(hz)})${recorded}</span></div>
+          <div style="display: flex">
+            <mt-slider .label=${t("pitch_of", { role: label })} .color=${colours[i]} .min=${0} .max=${SCALE_CENTS} .value=${cents} .notch=${scaleCents(base)} .valuetext=${`${Math.round(hz)} Hz, ${noteName(hz)}${recorded}`}
               @input=${drag(pitchKey)}
               @change=${(e: CustomEvent) => letGo(pitchKey, { [`custom_${role}_hz`]: e.detail === scaleCents(base) ? base : hzOf(e.detail) } as Partial<Prefs>)}></mt-slider>
-            <span aria-hidden="true" style="position: absolute; left: ${(scaleCents(base) / SCALE_CENTS) * 100}%; top: 13px; width: 2px; height: 14px; margin-left: -1px; background: #9a9a9a; pointer-events: none"></span>
           </div>
           <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; margin-top: -4px"><span>${pitchText(SCALE_MIN_HZ)}</span><span>${pitchText(SCALE_MAX_HZ)}</span></div>
           <div style="font-size: 12px; color: #9a9a9a; margin-top: 4px">${t("pitch_recorded", { pitch: pitchText(base) })}</div>

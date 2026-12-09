@@ -104,9 +104,10 @@ views 5.2.2).
   the ends of the range. Choosing a sound sets its pitch to its base.
 - **A notch marks the base** on the pitch slider, at the note the sound was recorded at, with its
   pitch under it, for example `262 Hz (C4)` for the Knock. The notch can sit anywhere on the scale; it is
-  not the middle. Let go less than 3 dp from it, and the knob settles on the base exactly, so the
-  sound plays as recorded. A semitone is about 4 dp on a phone, so the notes next to the base can
-  still be chosen.
+  not the middle. It catches the knob while it is dragged: within 3 dp of it with a mouse, 6 dp with
+  a finger, the knob sits on the base exactly, so the sound plays as recorded, and the value says
+  `· as recorded`. A semitone is about 3.4 dp on a phone, so a finger can still choose the notes a
+  whole tone from the base, and a mouse or the arrow keys the ones a semitone away.
 - **The length** cuts the sound, with a short fade. Its slider runs from 5 ms to **uncut**, at the
   right end, which plays the whole sound. The end shows how long the sound lasts, and so does the
   value while the knob is there: `96 ms (uncut)`. The pitch does not change it.

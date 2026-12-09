@@ -17,9 +17,13 @@ export class MtSlider extends MtElement {
   @property() color = "#6bb7d9";
   @property() valuetext = "";
   @property() trackStyle = "";
-  /** A value the knob settles on when let go near it: C4 on the pitch slider (5.2.2). */
+  /** A value the knob is caught on while dragged near it, the sound's base on the pitch slider
+   *  (5.2.2): a mark across the track, and the knob glows while it sits there. */
   @property({ type: Number }) notch: number | null = null;
+  /** How near the notch the pointer catches the knob: a mouse or a pen, and a finger. A semitone
+   *  is about 3.4 dp on a phone's pitch slider, so a finger can still reach D4 and Bb3 (UI-SPEC §9). */
   @property({ type: Number }) notchPx = 3;
+  @property({ type: Number }) notchTouchPx = 6;
   @property({ type: Boolean }) disabled = false;
   @state() private dragging = false;
   /** Where the pointer holds the knob: drawn at once, whether or not the screen answers `input`. */
@@ -32,11 +36,23 @@ export class MtSlider extends MtElement {
     return Math.min(this.max, Math.max(this.min, Math.round(raw / this.step) * this.step));
   }
 
-  private settle(v: number, clientX: number): number {
+  /** The value under the pointer, caught on the notch when it is near enough. The arrow keys
+   *  are not caught: they move by `step`, so the values beside the notch can still be chosen. */
+  private at(e: PointerEvent): number {
+    const v = this.toValue(e.clientX);
     if (this.notch == null) return v;
     const r = this.querySelector("[role=slider]")!.getBoundingClientRect();
     const notchX = r.left + ((this.notch - this.min) / (this.max - this.min)) * r.width;
-    return Math.abs(clientX - notchX) < this.notchPx ? this.notch : v;
+    const near = e.pointerType === "touch" ? this.notchTouchPx : this.notchPx;
+    return Math.abs(e.clientX - notchX) < near ? this.notch : v;
+  }
+
+  /** Where the knob is dragged to; a short buzz on a phone as it is caught on the notch. */
+  private drag(e: PointerEvent) {
+    const v = this.at(e);
+    if (v === this.notch && this.dragValue !== this.notch && e.pointerType === "touch") navigator.vibrate?.(10);
+    this.dragValue = v;
+    this.dispatchEvent(new CustomEvent("input", { detail: v }));
   }
 
   private down = (e: PointerEvent) => {
@@ -44,19 +60,17 @@ export class MtSlider extends MtElement {
     const el = e.currentTarget as HTMLElement;
     try { el.setPointerCapture(e.pointerId); } catch { /* a pointer the browser no longer knows */ }
     el.focus();
+    this.dragValue = this.value;
     this.dragging = true;
-    this.dragValue = this.toValue(e.clientX);
-    this.dispatchEvent(new CustomEvent("input", { detail: this.dragValue }));
+    this.drag(e);
   };
   private move = (e: PointerEvent) => {
-    if (!this.dragging) return;
-    this.dragValue = this.toValue(e.clientX);
-    this.dispatchEvent(new CustomEvent("input", { detail: this.dragValue }));
+    if (this.dragging) this.drag(e);
   };
   private up = (e: PointerEvent) => {
     if (!this.dragging) return;
     this.dragging = false;
-    const v = this.settle(this.toValue(e.clientX), e.clientX);
+    const v = this.at(e);
     this.dispatchEvent(new CustomEvent("change", { detail: v }));
   };
   private key = (e: KeyboardEvent) => {
@@ -78,12 +92,15 @@ export class MtSlider extends MtElement {
     const v = this.dragging ? this.dragValue : this.value;
     const pct = Math.max(0, Math.min(100, ((v - this.min) / (this.max - this.min || 1)) * 100));
     const color = this.disabled ? "#5f5d59" : this.color;
+    const caught = this.notch != null && v === this.notch;
+    const notchPct = this.notch == null ? 0 : ((this.notch - this.min) / (this.max - this.min || 1)) * 100;
     return html`<div role="slider" tabindex=${this.disabled ? -1 : 0} aria-label=${this.label} aria-valuemin=${this.min} aria-valuemax=${this.max} aria-valuenow=${v} aria-valuetext=${this.valuetext || nothing} aria-disabled=${this.disabled ? "true" : nothing}
       @pointerdown=${this.down} @pointermove=${this.move} @pointerup=${this.up} @pointercancel=${this.up} @keydown=${this.key}
       style="position: relative; height: 40px; flex: 1; min-width: 0; touch-action: none; cursor: ${this.disabled ? "default" : "pointer"}; ${this.trackStyle}">
       <div style="position: absolute; left: 0; right: 0; top: 18px; height: 4px; border-radius: 2px; background: #5a5853"></div>
       <div style="position: absolute; left: 0; width: ${pct}%; top: 18px; height: 4px; border-radius: 2px; background: ${color}"></div>
-      <div style="position: absolute; left: ${pct}%; top: 11px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: ${color}"></div>
+      ${this.notch == null ? nothing : html`<div aria-hidden="true" style="position: absolute; left: ${notchPct}%; top: 13px; width: 2px; height: 14px; margin-left: -1px; background: ${caught ? color : "#9a9a9a"}; pointer-events: none"></div>`}
+      <div style="position: absolute; left: ${pct}%; top: 11px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: ${color}; box-shadow: ${caught ? `0 0 0 5px color-mix(in srgb, ${color} 35%, transparent)` : "none"}"></div>
     </div>`;
   }
 }
