@@ -1,5 +1,5 @@
 // 0.4.8 Editor reset: <mt-editor-reset></mt-editor-reset>
-// Reset at the top left of the rhythm editor (views.md 2.1), across from Mixer (0.4.6):
+// Reset at the top left of the rhythm editor (views.md 2.1), with Mixer (0.4.6) beside it:
 // the action row's Reset icon. A tap returns the grid to the standard pattern at once,
 // with Undo in a snackbar (2.1.1), as the action row's Reset does (N8).
 //   style  added to the button's own style.

@@ -9,7 +9,7 @@ import { A, B, C, type Pattern } from "../../shared/pattern.js";
 import { t } from "../../strings.js";
 import { app } from "../app.js";
 import { store } from "../store.js";
-import { chevronButton, editorResetButton, mixerButton } from "./bar.js";
+import { chevronButton, editorCloseButton, editorResetButton, mixerButton } from "./bar.js";
 import { html, MtElement, MtStoreElement, nothing } from "./base.js";
 import { ClockController, soundColours } from "./display.js";
 import { fitAll } from "./responsive.js";
@@ -213,13 +213,14 @@ export class MtRhythmGrid extends MtStoreElement {
 
 @customElement("mt-rhythm-editor")
 export class MtRhythmEditor extends MtStoreElement {
-  /** Over the preset editor (4.3.1.1): ∧ goes back to it. */
+  /** Over the preset editor (4.3.1.1): ∧ goes back to it, and there is no ×: its ← goes back too. */
   inEditor = false;
   protected override updated() { fitAll(); }
   protected override render() {
     const show = [store.s.prefs.show_elapsed_time ? "time" : "", store.s.prefs.show_bar_counter ? "bar" : "", store.s.prefs.show_beat_counter ? "beat" : ""].filter(Boolean).join(" ");
     return html`
-      <main id="wmain" style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 0 64px">
+      <main id="wmain" style="position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 0 64px">
+        ${this.inEditor ? nothing : editorCloseButton(() => store.ui({ editor: false }))}
         ${show ? html`<div style="width: 440px; zoom: 1.4; flex-shrink: 0"><mt-counters-row .show=${show} rowStyle="margin-top: 0"></mt-counters-row></div>` : nothing}
         <div id="pgrid" style="width: 1120px; zoom: 1.2; flex-shrink: 0"><mt-rhythm-grid></mt-rhythm-grid></div>
       </main>

@@ -16,9 +16,10 @@ button{font-family:inherit;cursor:pointer}
 <script src="components/components.js"></script>
 </head>
 <body>
-<!-- 2.1 web: the rhythm editor: the grid across the view in one line, scrolling sideways when the bar does not fit (0.9.3 sets the cells' size), and the editor's controls in a bar across the foot: Mixer and Reset at the left, Beats/bar · Play · Clicks/beat in the middle, and the tempo, − 74 +, at the right. ∧, on a tab in the middle of the bar's top edge, right over Play, goes back to the Pattern tab. Same view as mobile/2.1-Patterns-maximized.html; UI-SPEC §2.2, §4.1. -->
+<!-- 2.1 web: the rhythm editor: the grid across the view in one line, scrolling sideways when the bar does not fit (0.9.3 sets the cells' size), and the editor's controls in a bar across the foot: Mixer and Reset at the left, Beats/bar · Play · Clicks/beat in the middle, and the tempo, − 74 +, at the right. ∧, on a tab in the middle of the bar's top edge, right over Play, goes back to the Pattern tab, and so does × at the top right of the view (0.4.10), where a window has its ×. Same view as mobile/2.1-Patterns-maximized.html; UI-SPEC §2.2, §4.1. -->
 <div id='bmiyk' style="position: relative; width: 100vw; height: 100vh; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-top-nav active="pattern"></mt-top-nav>
+<mt-editor-close style="top: 76px; right: 24px"></mt-editor-close>
 <main id='wmain' style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 0 64px">
 <div id='pgrid' style="width: 1120px; zoom: 1.2; flex-shrink: 0">
 <mt-rhythm-grid beats-per-bar="7" clicks-per-beat="3" row-a="1 7 13 16 19" row-b="4 10" row-c="17 18" playhead="4" style="width: max-content; max-width: 100%; margin: 0 auto"></mt-rhythm-grid>

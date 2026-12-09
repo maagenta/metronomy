@@ -1,6 +1,7 @@
 // 0.4.6 Mixer button: <mt-mixer-button></mt-mixer-button>
-// The Mixer button at the top right of the rhythm editor (views.md 2.1). A tap opens the
-// Volume & mixer sheet (3.3) over the editor, as Volume in the action row does (N8).
+// The Mixer button of the rhythm editor (views.md 2.1), at the top right; move it with style: beside
+// Reset (0.4.8) in the Pattern tab's editor, style="right: auto; left: 72px", with × (0.4.10) at the
+// right. A tap opens the Volume & mixer sheet (3.3) over the editor, as Volume in the action row does (N8).
 //   style  added to the button's own style, e.g. style="right: 6px".
 
 // Imports the subcomponents (views.md §0.0), as every component does, used or not.

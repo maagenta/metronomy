@@ -14,12 +14,13 @@ button{font-family:inherit;cursor:pointer}
 <!-- 2.1.1 Reset grid: the maximized grid (2.1) after Reset, back to the standard pattern of DOMAIN §5.2:
      accent on the first slot of the bar, the first slot of every other beat normal, nothing else. 7 beats
      of 3 clicks. No confirmation; the snackbar (0.6.2) offers Undo, the same as in 1.12. Reset is the ↺
-     at the top left of the editor (0.4.8), across from Mixer (N8). -->
+     at the top left of the editor (0.4.8), with Mixer beside it and × across from them (N8). -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; overflow: hidden">
 
 <div id='cntnt' style="position: absolute; left: 0; top: 0; width: 390px; height: 548.077px">
 <mt-editor-reset></mt-editor-reset>
-<mt-mixer-button></mt-mixer-button>
+<mt-mixer-button style="right: auto; left: 72px"></mt-mixer-button>
+<mt-editor-close></mt-editor-close>
 <div id='pgrid' style="display: flex; flex-direction: column; justify-content: center; width: 390px; height: 548.077px">
 <mt-rhythm-grid beats-per-bar="7" clicks-per-beat="3" row-a="1" row-b="4 7 10 13 16 19"></mt-rhythm-grid>
 </div>

@@ -36,6 +36,7 @@
     "0.4.7-Live.transport.js",
     "0.4.8-Editor.reset.js",
     "0.4.9-Full.screen.button.js",
+    "0.4.10-Editor.close.js",
     "0.5.1-Search.field.js",
     "0.5.2-Group.header.js",
     "0.5.3-Preset.row.js",

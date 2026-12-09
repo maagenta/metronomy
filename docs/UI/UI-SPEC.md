@@ -403,10 +403,12 @@ the last item of a setlist does (`TM-7`); a timer in bars ends at the end of its
 ### 4.1 Rhythm editor (advanced)
 
 Opened from the Pattern view by tapping the mini-grid or with the chevron ∨, which hides the
-controls as it does in the Metronome view (`MO-3`, §2.2); ∧ goes back. From the preset editor in
+controls as it does in the Metronome view (`MO-3`, §2.2); ∧ goes back, and so does **×** at the
+top right, where a window has its ×, on every platform. From the preset editor in
 Pattern mode, a tap on its mini-grid opens it over that screen, full screen with ← and no bottom
-bar; the grid is saved with the preset's Save (views 2.1, 4.3.1.1). Across the top: **Reset** (↺)
-at the left and **Mixer** at the right, which opens the Volume & mixer sheet (4.2) over the editor.
+bar, and no ×: ← goes back; the grid is saved with the preset's Save (views 2.1, 4.3.1.1). Across
+the top: **Reset** (↺) at the left and **Mixer** beside it, which opens the Volume & mixer sheet
+(4.2) over the editor; on the web they sit at the left of the editor's bar, in the same order.
 Polyrhythm is not repeated here: it stays in the Pattern view's action row. Three rows — A accent, B beat,
 C subdivision, each in its sound colour — and one column per subdivision slot, grouped by beat.
 The grid is always one line: it scrolls sideways when the bar does not fit, with the A/B/C labels
