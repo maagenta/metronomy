@@ -1,7 +1,7 @@
 // The page's CSS, added once (ADR-0040 item 1, as the mockups add each component's): the
 // components' own rules, the bar of the Metronome and Pattern tabs as the web views' heads lay it
 // out, and the CSS half of 0.9.3 Responsive. Sizes are px: the text keeps the app's own sizes
-// (ADR-0051). No text can be selected but what is typed in (UI-SPEC §8).
+// (ADR-0051). No text can be selected but what is typed in (UI-SPEC §8), and nothing dragged.
 
 const UPRIGHT = "(orientation: portrait), (max-width: 1279px)";
 
@@ -13,6 +13,7 @@ mt-editor-transport,mt-full-screen-button,mt-snack-slot,mt-snackbar,mt-slider,mt
 mt-help,mt-sheet,mt-preset-editor,mt-setlist-editor,mt-chooser,mt-prefs,mt-general,mt-export{display:contents}
 body{margin:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+*{-webkit-user-drag:none}
 a{color:#7cc4e4}a:hover{color:#a9dcf2}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:default}

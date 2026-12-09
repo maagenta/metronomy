@@ -908,6 +908,8 @@ changes is where things sit and how they are reached:
 - **No text selection** (UI-SPEC §8): a double click or a drag selects nothing, and a long press
   by touch opens no copy menu; only the text fields, the number fields and the BPM strip's number
   can be selected.
+- **Nothing is dragged**: a link, an icon, a picture or text cannot be dragged out of the page,
+  as a browser lets them be; only the app's own drags work (the sliders, the order of a setlist).
 - **Click, not tap**: the texts say click. The long-press help (1.13) is shown on hover, after
   0.7 s; holding a button down shows it too, and Reset held down still resets the tempo
   (1.12.1). A click anywhere closes it at once, and it does not come back while the mouse stays on

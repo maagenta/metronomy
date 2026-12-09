@@ -13,6 +13,8 @@ async function start() {
   if (window.__mtStopped) return;
   addStyles();
   installKeys();
+  // Nothing is dragged out of the page: a link, an icon, a picture or selected text (views.md §15).
+  document.addEventListener("dragstart", e => e.preventDefault());
   if ("serviceWorker" in navigator && location.protocol !== "file:" && !/[?&]nosw/.test(location.search)) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
