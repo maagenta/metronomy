@@ -173,14 +173,13 @@ private fun DisplayArea(app: AppController, s: S, inEditor: Boolean, collapsed: 
     }
 }
 
-/** 0.3.1 BPM readout: the tempo, large, its neighbours in grey, and ±1 / ±5 on either side. A long
- *  press opens the BPM entry sheet (TP-5); a tap does nothing. */
+/** 0.3.1 BPM readout: the tempo, large, with ±1 / ±5 on either side. A long press opens the BPM
+ *  entry sheet (TP-5); a tap does nothing. */
 @Composable
 private fun BpmReadout(app: AppController, s: S, tight: Boolean) {
     // Read from `s`, never from the controller: a parameter the body does not read does not make
     // Compose draw it again.
     val bpm = app.shownBpm(s.state)
-    val gap = if (tight) 10.dp else 22.dp
     val help = LocalHelp.current
     var bounds by remember { mutableStateOf(Rect.Zero) }
     val helpText = stringResource(R.string.help_tempo_touch)
@@ -203,10 +202,9 @@ private fun BpmReadout(app: AppController, s: S, tight: Boolean) {
                     setProgress { v -> app.setTempo(v.roundToInt(), shown = true); true }
                 },
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
-            Text("${bpm - 1}", style = rubik(40, FontWeight.Light, C.neighbour))
-            Text("$bpm", style = rubik(64, FontWeight.Light).copy(lineHeight = 64.sp), modifier = Modifier.padding(vertical = gap / 2))
-            Text("${bpm + 1}", style = rubik(40, FontWeight.Light, C.neighbour))
+            Text("$bpm", style = rubik(64, FontWeight.Light).copy(lineHeight = 64.sp))
         }
         Column(verticalArrangement = Arrangement.spacedBy(40.dp)) {
             StepButton("+", 1, stringResource(R.string.tempo_up, 1), stringResource(R.string.help_tempo_up), { app.nudge(1) })

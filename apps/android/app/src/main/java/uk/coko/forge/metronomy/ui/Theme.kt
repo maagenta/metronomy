@@ -30,7 +30,6 @@ object C {
     val text2 = Color(0xFF9A9A9A)
     val text3 = Color(0xFFBDBDBD)
     val icon = Color(0xFFB8B8B8)
-    val neighbour = Color(0xFF787875)
     val disabled = Color(0xFF5E5D5A)
     val blue = Color(0xFF6BB7D9)
     val blueTint = Color(0x246BB7D9)
