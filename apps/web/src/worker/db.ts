@@ -197,8 +197,12 @@ function renumber(db: DB, setlistId: string) {
 export function restorePresets(undo: PresetUndo) {
   const now = Date.now();
   d().transaction(db => {
+    // A delete leaves its places free, so each comes back to its own; the others move only if
+    // something took that place since, or the second one back would push the rest down.
     for (const { preset: p, sortIndex } of [...undo.presets].sort((a, b) => a.sortIndex - b.sortIndex)) {
-      db.exec({ sql: "UPDATE preset SET sortIndex = sortIndex + 1 WHERE sortIndex >= ?", bind: [sortIndex] });
+      if (Number(db.selectValue("SELECT COUNT(*) FROM preset WHERE sortIndex = ?", [sortIndex])) > 0) {
+        db.exec({ sql: "UPDATE preset SET sortIndex = sortIndex + 1 WHERE sortIndex >= ?", bind: [sortIndex] });
+      }
       db.exec({ sql: "INSERT INTO preset(id, name, beatsPerBar, mode, tempo, pattern, countIn, timer, mute, speedTrainer, createdAt, updatedAt, sortIndex) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)", bind: [p.id, p.name, beatsOf(p.pattern), p.mode, p.tempo, p.pattern, JSON.stringify(p.countIn), JSON.stringify(p.timer), JSON.stringify(p.mute), JSON.stringify(p.speedTrainer), now, now, sortIndex] });
     }
     const bySetlist = new Map<string, PresetUndo["items"]>();
@@ -264,7 +268,9 @@ export function restoreSetlists(undo: SetlistUndo) {
   const known = new Set(library().presets.map(p => p.id));
   d().transaction(db => {
     for (const { setlist: s, sortIndex } of [...undo.setlists].sort((a, b) => a.sortIndex - b.sortIndex)) {
-      db.exec({ sql: "UPDATE setlist SET sortIndex = sortIndex + 1 WHERE sortIndex >= ?", bind: [sortIndex] });
+      if (Number(db.selectValue("SELECT COUNT(*) FROM setlist WHERE sortIndex = ?", [sortIndex])) > 0) {
+        db.exec({ sql: "UPDATE setlist SET sortIndex = sortIndex + 1 WHERE sortIndex >= ?", bind: [sortIndex] });
+      }
       db.exec({ sql: "INSERT INTO setlist(id, name, createdAt, updatedAt, sortIndex, pauseBetweenItemsSeconds) VALUES(?,?,?,?,?,?)", bind: [s.id, s.name, now, now, sortIndex, s.pauseBetweenItemsSeconds] });
       writeItems(db, s.id, s.presetIds.filter(id => known.has(id)).map(presetId => ({ id: crypto.randomUUID(), presetId })));
     }
