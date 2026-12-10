@@ -51,9 +51,9 @@ fixes the behaviour. Where they disagree, §12 says which one applies for now.
 │                                      │
 │       ●     ○     ⊗     ○            │  beat lights (advanced: the mini-grid)
 │                                      │
-│ [ -1 ]         73            [ +1 ]  │
-│                74                    │  BPM readout, neighbours in grey
-│ [ -5 ]         75            [ +5 ]  │
+│ [ -1 ]                       [ +1 ]  │
+│                74                    │  BPM readout
+│ [ -5 ]                       [ +5 ]  │
 │                                      │
 │                         Allegro      │  tempo marking
 │  ├─────────●───────────────────┤     │  tempo slider
@@ -164,10 +164,10 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   under the beat lights with a ball that crosses it once per beat (views 1.4, 1.4.1). The Metronome
   tab only. It hides above `hide_animation_above_bpm`, and it must stay smooth at
   `beatsPerBar == 1`, a case that is easy to regress.
-- **BPM readout** (`TP-5`). The current tempo, large, with the previous and next tempo in grey
-  above and below it. Long-press to open the BPM entry sheet (4.2) and type an exact BPM. Reject non-numeric input and clamp
-  out-of-range input rather than crashing. A tap on the readout does nothing. Tempo taps go to the
-  Tap tempo button.
+- **BPM readout** (`TP-5`). The current tempo, large, on its own between the buttons that move
+  it. Long-press to open the BPM entry sheet (4.2) and type an exact BPM. Reject non-numeric
+  input and clamp out-of-range input rather than crashing. A tap on the readout does nothing.
+  Tempo taps go to the Tap tempo button.
 - **±1 / ±5** (`TP-4`). −1 and −5 sit on the left of the readout; +1 and +5 on the right. They must
   be readable at arm's length on a music stand and must not double-apply on a fast double tap.
 - **Tempo slider** (`TP-3`). Under the marking. Spans 1 BPM to the Maximum BPM preference (`TP-1`).
@@ -842,10 +842,9 @@ the whole page (views.md §15).
   large (24 px or more, or 18.66 px bold), as WCAG 1.4.3 and Android's and iOS's guides ask.
   Only disabled controls are dimmed below it, such as MIDI's settings while Use MIDI is off; a
   fixed value that cannot be changed, such as the 100 % of Tempo percentages, is information
-  and keeps the normal colour. Greys that hold it on the dark ground: `#787875` for the
-  neighbouring tempos (large text), `#9a9a9a` for secondary text and placeholders; text on the
-  blue of a selected tempo % button is dark (`#282725`). Measured on every view mock on
-  2026-11-30.
+  and keeps the normal colour. Greys that hold it on the dark ground: `#9a9a9a` for secondary
+  text and placeholders; text on the blue of a selected tempo % button is dark (`#282725`).
+  Measured on every view mock on 2026-11-30.
 
 ### Motion
 Respect the system's reduced motion: Android's animation scale

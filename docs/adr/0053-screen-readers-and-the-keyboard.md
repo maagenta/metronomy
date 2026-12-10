@@ -1,6 +1,6 @@
 # ADR-0053 — Screen readers and the keyboard: the same words and order everywhere, and the same keys on Android and the web
 
-- **Status:** Accepted; not implemented; items 8 and 9 amended on 2026-11-30: one switch, *Keyboard and pedals*, on by default on the web; the focused control first; Enter left out of the default keys; the keys listed in Menu › General; item 11 added on 2026-11-30: what is announced while playing
+- **Status:** Accepted; not implemented; items 8 and 9 amended on 2026-11-30: one switch, *Keyboard and pedals*, on by default on the web; the focused control first; Enter left out of the default keys; the keys listed in Menu › General; item 11 added on 2026-11-30: what is announced while playing; item 5 amended on 2026-12-10: the neighbouring BPM values are gone, the readout has only the tempo
 - **Date:** 2026-11-30
 - **Platform:** Common, Android, iOS, Web
 
@@ -58,9 +58,8 @@ on, off by default, so that a keyboard keeps moving the focus.
    - windows and sheets say their title as they open, "Tempo trainer, dialog", and hold the
      reader until they close;
    - colours say their name, never the colour alone.
-5. **What is not read:** the neighbouring BPM values, the tempo marking on its own (it goes with
-   the tempo), icons beside a name, the beat animation's line, the screen flash. What is announced
-   while playing is item 11.
+5. **What is not read:** the tempo marking on its own (it goes with the tempo), icons beside a
+   name, the beat animation's line, the screen flash. What is announced while playing is item 11.
 
 ### Keyboard
 

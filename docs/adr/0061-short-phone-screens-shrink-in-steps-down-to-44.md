@@ -11,7 +11,8 @@
   [ADR-0058](0058-long-bar-editor-one-line-mini-grid-blocks.md) item 5 lets it shrink further;
   item 5: on a wide window the lights are never more than 292 dp apart
   ([ADR-0063](0063-wide-window-every-screen-fills-the-width.md)); item 7 added: the app works the
-  step out before it draws
+  step out before it draws; 2026-12-10, item 1: the neighbouring tempos are gone, so their size
+  no longer shrinks
 
 ## Context
 
@@ -34,7 +35,7 @@ area and left the rest as it was.
    | Step | What changes |
    |---|---|
    | Gaps | Less room between the pieces |
-   | Numbers | The tempo 64 → 48, the previous and next 40 → 26, the counters' 30 → 22 |
+   | Numbers | The tempo 64 → 48, the counters' 30 → 22 |
    | Icons | The icons of the transport and the actions about 40 → 30, those of the bottom bar 26 → 22; the buttons of the transport and the actions 48 high; Play 66 → 52; the bar 84 → 60 |
    | Reduced | The whole screen, until a 48 target is **44 dp** (44 pt on iOS) |
    | Scroll | What is above the bottom bar scrolls; the bar stays |
@@ -91,7 +92,7 @@ area and left the rest as it was.
   | 320 × 520 | Reduced: targets of 44 | Reduced, and it scrolls |
 
 - 16 × 16 with the counters, playing, the tallest mini-grid, in the mockups since 2026-12-07,
-  between it and the tempo's numbers:
+  between it and the tempo:
 
   | Screen | Room left | Rows |
   |---|---|---|

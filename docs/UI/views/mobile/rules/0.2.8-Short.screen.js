@@ -2,7 +2,7 @@
 // own: on a Metronome or Pattern view smaller than the mockups' 390 × 844, it makes it fit as the
 // app does (ADR-0061), one step at a time and only as far as needed:
 //   spaces   the gaps between the pieces;
-//   numbers  the tempo's numbers, 64 to 48, those beside it 40 to 26, and the counters';
+//   numbers  the tempo's number, 64 to 48, and the counters';
 //   icons    the icons of the transport, the actions and the bottom bar; the buttons 48 high, Play
 //            52, the bar 60;
 //   reduced  the whole screen, until a 48 target is 44, the least;
@@ -26,14 +26,12 @@ window.mt || document.write(`<script src="${new URL("../../shared/components/sub
       ["mt-display-area > mt-beat-lights > *", "row-gap:14px !important"],   // 34 + 14: rows 48 apart, 44 reduced
       ["mt-display-area > mt-animation-track > *", "margin-top:4px !important"],
       ["#kzkwk", "row-gap:24px !important"],
-      ["#loyhq", "margin:12px 0 !important"],
       ["mt-tempo-slider > *, mt-collapse-chevron #mlvsi", "margin-top:8px !important"],
       ["mt-stats-row > *, mt-tempo-percent-buttons > *", "margin-top:4px !important"],
       ["mt-transport-row > *, mt-action-row > *", "margin-top:6px !important"],
     ]),
     step("numbers", [
-      ["#loyhq", "font-size:48px !important;margin:6px 0 !important"],
-      ["#tbpka, #uhdsb", "font-size:26px !important"],
+      ["#loyhq", "font-size:48px !important"],
       ["#kzkwk", "row-gap:12px !important;margin-top:0 !important"],
       ["mt-counters-row #utvnl, mt-counters-row #curql, mt-counters-row #tmval", "font-size:22px !important"],
       ["mt-counters-row #mdafu, mt-counters-row #dzltl, mt-counters-row #tmlbl", "font-size:12px !important"],

@@ -464,7 +464,7 @@ that hold it (for Rubik, every file), and after *later* the views that will.
 
 | ID | Component | File | Used in | Req | What it draws |
 |---|---|---|---|---|---|
-| 0.3.1 | BPM readout | ✓ `0.3.1-BPM.readout.js` | every Metronome file, 2, 2.3, 2.5, 2.5.1, 8.2.2, 8.2.3; later 4.3, 6 | `TP-5`, `TP-4` | The tempo, large, with the previous and next tempo in grey, and ±1 / ±5 (0.0.5) on either side. The tempo is one thing to move with the arrows; the previous and next are not read (ADR-0053). |
+| 0.3.1 | BPM readout | ✓ `0.3.1-BPM.readout.js` | every Metronome file, 2, 2.3, 2.5, 2.5.1, 8.2.2, 8.2.3; later 4.3, 6 | `TP-5`, `TP-4` | The tempo, large, on its own, and ±1 / ±5 (0.0.5) on either side. The tempo is one thing to move with the arrows (ADR-0053). |
 | 0.3.2 | Tempo slider | ✓ `0.3.2-Tempo.slider.js` | as 0.3.1 | `TP-3` | The track and its thumb at `bpm`. The arrows move it (ADR-0053). |
 | 0.3.3 | Tempo marking | ✓ `0.3.3-Tempo.marking.js` | as 0.3.1 | `TP-11` | The Italian name of the tempo, right-aligned, in Lobster (0.0.10). Not read on its own: it goes with the tempo (ADR-0053). |
 | 0.3.4 | Tempo % buttons | ✓ `0.3.4-Tempo.percent.buttons.js` | 1.1, 1.2.2, 1.2.3, 1.4.1–1.4.3, 1.7.1–1.7.2.1, 2.3, 2.5.1, 8.2.1, 8.2.3 | `TP-9` | Five buttons in place of the stats row while playing, the active `percent` filled. |
@@ -557,7 +557,7 @@ it too; its collapsed state is 2.1. The sheets this tab opens are in §3.
 
 | ID | View | Type | File | Req · Pri | What to draw |
 |---|---|---|---|---|---|
-| 1 | Metronome tab | Tab | ✓ `1-Main.html` | `MO-2` · P0 | Beat lights; BPM readout with its neighbours; ±1 / ±5; slider; tempo marking; collapse chevron; Beats/bar, Clicks/beat, Tap tempo; tempo trainer · Play · timer; Save · Reset · Volume. The file shows the stopped state (▶). |
+| 1 | Metronome tab | Tab | ✓ `1-Main.html` | `MO-2` · P0 | Beat lights; BPM readout; ±1 / ±5; slider; tempo marking; collapse chevron; Beats/bar, Clicks/beat, Tap tempo; tempo trainer · Play · timer; Save · Reset · Volume. The file shows the stopped state (▶). |
 | 1.1 | Transport states | State | ✓ `1.1-Main-playing.html`; the others prop | UI-SPEC §3, `TM-5`, `TM-6` · P0 | Stopped (▶); count-in, with what is left of it in place of Pause (1.2.2, 1.2.3); playing, with the current beat lit; paused, after Pause or lost audio focus. The file shows playing: Stop in place of Play, Pause in place of the timer, the tempo % buttons in place of the stats row. Paused: 1.1.1. Stop after armed: 1.2. |
 | 1.1.1 | Paused | State | ✓ `1.1.1-Main-paused.html` | `TM-6` · P0 | After Pause or lost audio focus: ▶ (Resume) in Pause's place, Stop still in the centre, the lights standing on their beat; the counters and the elapsed time stand still (N1). |
 | 1.2 | Practice states | State | ✓ `1.2-Main-timer.html` (timer armed); the trainer on is a prop | `ST-5`, `TM-3` · P1 | Tempo trainer on, by either of its switches: an active state nobody can miss. Timer armed: remaining bars or time under Pause while playing, drawn in 1.2. Elapsed time is not here but in 1.4. |
@@ -760,8 +760,7 @@ of its own, in [`web-tablet/`](web-tablet/) (*Platforms and folders*).
 
 Worth a mockup, or at least a check, wherever they apply:
 
-- 1 BPM, and the top of the range (300, or 900 with the preference), in the readout and its
-  neighbours.
+- 1 BPM, and the top of the range (300, or 900 with the preference), in the readout.
 - 8 beats per bar, where the row first turns compact, and 9, where the second row starts
   (UI-SPEC §2.2). 1 and 16 are 1.7.1 and 1.7.2; any playing file shows 8 or 9 with
   `beats-per-bar="8"` or `"9"`.
