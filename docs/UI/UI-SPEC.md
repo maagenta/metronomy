@@ -756,7 +756,12 @@ Previous · Pause · Next · Stop. Paused shows Play and says Paused
   it (7.1.1). Android draws its frame, the Ink circle with the logo's silhouette and the app's
   name; the app draws what is inside. Collapsed under other notifications it keeps the tempo and
   −5 · Pause · +5 (7.1.2). It is public on the lock screen, and needs the notifications
-  permission on Android 13 and later (7.5); refused, the metronome plays the same. Swiped away,
+  permission on Android 13 and later; refused, the metronome plays the same. At the first Play,
+  if the permission has not been granted and the rationale has not been shown, a bottom sheet
+  (7.5) explains the controls — with a preview of the notification — and offers Continue (which
+  launches the system permission dialog) or Not now. Either choice records that the rationale was
+  shown; it never appears again. The user can grant the permission later from the Notification
+  controls row in Preferences (§9, PREFERENCES.md *Notification controls*). Swiped away,
   which Android 14 allows while it plays, it stays away until the next Play, as on iOS.
 - **iOS:** a Live Activity on the lock screen and at the top of the notification centre, drawn by
   the app with the logo alone (7.7, 7.7.1). With another app in front, the Dynamic Island shows the
@@ -904,9 +909,10 @@ its control and its edge cases are defined there; names, types and defaults in
   Elapsed time and Keep after stop. Reset bar counter shows its value — "Never" for 0 — and opens
   a number dialog.
 - A row that does not apply to the device is hidden, not disabled — vibration on a device without
-  a vibration motor. iOS hides Media buttons, and Stop on screen lock if a lock cannot be told
-  apart from leaving the app; the web hides Stop on screen lock, Keep screen awake, Ignore audio
-  focus and Media buttons ([ADR-0049](../adr/0049-background-playback-on-ios-and-the-web.md)).
+  a vibration motor. iOS hides Media buttons, Notification controls, and Stop on screen lock if a
+  lock cannot be told apart from leaving the app; the web hides Stop on screen lock, Keep screen
+  awake, Ignore audio focus, Notification controls and Media buttons
+  ([ADR-0049](../adr/0049-background-playback-on-ios-and-the-web.md)).
 - Long-press on any row explains it (`SE-3`).
 
 ---

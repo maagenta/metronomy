@@ -171,6 +171,7 @@ sound.
 | [`stop_on_screen_lock`](PREFERENCES.md#stop-on-screen-lock) | bool | | **false** |
 | [`keep_screen_awake`](PREFERENCES.md#keep-screen-awake) | bool | | false |
 | [`ignore_audio_focus`](PREFERENCES.md#ignore-audio-focus) | bool | | true |
+| [`notification_rationale_shown`](PREFERENCES.md#notification-controls) | bool | | false |
 | [`show_bpm_in_notification`](PREFERENCES.md#bpm-in-notification) | bool | | true |
 | [`hardware_media_controls`](PREFERENCES.md#media-buttons) | bool | | true |
 | **Controls** | | | |

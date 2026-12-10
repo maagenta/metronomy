@@ -349,6 +349,7 @@ Views
 │   ├── 7.1  notification (Android) ............. ✓ — 7.1-System-notification.html (#paused, #live, #off, #lock)
 │   │   ├── 7.1.1 with music .................... ✓ — 7.1.1-System-notification-music.html
 │   │   └── 7.1.2 collapsed ..................... ✓ — 7.1.2-System-notification-collapsed.html (#paused, #live)
+│   ├── 7.5  notification rationale (Android) ... · — 7.5-System-notification.rationale.html
 │   ├── 7.6.1 loading (web) ..................... — ✓ 7.6.1-System-loading.html
 │   ├── 7.7  Live Activity (iOS) ................ ✓ — 7.7-System-live.activity.html (#paused, #live, #off)
 │   │   ├── 7.7.1 with music .................... ✓ — 7.7.1-System-live.activity-music.html

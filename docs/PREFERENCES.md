@@ -515,6 +515,30 @@ the caveat below. **On by default** ([ADR-0064](adr/0064-play-over-music-normal-
 - **Why this default:** the metronome is meant to play over the music, and Play should not stop
   it. A call pauses it either way, which is what people expect from any app that makes sound.
 
+### Notification controls
+
+**Keys** `notification_rationale_shown` (bool, internal) · **Requirement** `BG-2` · **Control**
+row with ›, Android only.
+
+The row is visible only on Android 13 and later. Its subtitle says "Pause, tempo and stop from
+outside the app". What it does depends on whether the notifications permission is granted:
+
+- **Granted:** the row is informational; tapping it opens the system's notification settings for
+  the app (`Settings.ACTION_APP_NOTIFICATION_SETTINGS`), where the user can revoke the permission
+  or tune the channel.
+- **Denied:** tapping opens the same system screen, where the user can grant the permission.
+
+A **rationale sheet** (view 7.5) appears once at the first Play if the permission has not been
+granted: a bottom sheet with a preview of the notification's controls — −5 · Pause · +5 · Stop —
+the text "To pause, change the tempo and stop from outside the app, Metronomy shows a notification
+with these controls" and a note "No other notifications are sent — ever." Two buttons: Continue,
+which launches the system permission dialog, and Not now, which skips it. Choosing either sets
+`notification_rationale_shown` to true; the sheet is never shown again. The metronome plays the
+same with or without the permission.
+
+- **iOS and the web:** no row, no rationale sheet. iOS shows its controls as a Live Activity
+  without any permission; the web uses the browser's Media Session.
+
 ### BPM in notification
 
 **Keys** `show_bpm_in_notification` · **Requirement** `BG-2` · **Control** switch.
