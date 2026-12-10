@@ -45,6 +45,7 @@ export class App {
   private prefsTimer = 0;
   private snackTimer = 0;
   private snackId = 0;
+  private keepAsked = false;
 
   get s() { return store.s; }
   get prefs() { return store.s.prefs; }
@@ -86,8 +87,6 @@ export class App {
       if (!prefs.onboarding_completed) store.ui({ onboarding: 0 });
       if (init.library.unreadable > 0) this.snack(t("presets_unreadable", { n: init.library.unreadable }));
       if (init.storage === "memory") this.snack(t("storage_memory"));
-      // Presets and My sounds cannot be made again: ask the browser to keep them (ADR-0040 item 6).
-      navigator.storage?.persist?.().catch(() => {});
       this.media.init();
       if (prefs.midi_control) import("./midi.js").then(m => m.midi.open());
     } catch (err) {
@@ -546,13 +545,24 @@ export class App {
       const old = clone(loaded);
       const next = this.presetFromState(loaded.name, loaded.id);
       await this.libraryCall("savePreset", next, null);
+      this.keepData();
       this.snack(t("preset_replaced"), t("undo"), async () => { await this.libraryCall("savePreset", old, null); }, loaded.name);
       return;
     }
     const p = this.presetFromState(trimmed);
     await this.libraryCall("savePreset", p, null);
+    this.keepData();
     this.setState({ loadedPresetId: p.id });
     this.snack(t("preset_saved"), undefined, undefined, p.name);
+  }
+
+  /** Something that cannot be made again was just kept (a preset, a setlist, a sound of My sounds
+   *  or an import): the browser is asked not to clear the page's data (ADR-0067). Never at launch,
+   *  so a first visit asks nothing; at most once a visit, as the browser keeps the answer. */
+  keepData() {
+    if (this.keepAsked || this.s.storage !== "opfs") return;
+    this.keepAsked = true;
+    navigator.storage?.persist?.().catch(() => {});
   }
 
   /** A tap on a preset loads it and switches to its tab; while playing it starts at the end of the

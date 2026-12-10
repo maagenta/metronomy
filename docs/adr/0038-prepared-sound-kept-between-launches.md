@@ -2,6 +2,8 @@
 
 - **Amended by:** [ADR-0066](0066-each-sound-has-its-own-base-pitch-drums-as-recorded.md):
   `kPrepareVersion` is 2, and the base of each role is part of the key.
+  [ADR-0067](0067-web-asks-to-keep-its-data-at-the-first-save.md): on the web `persist()` is
+  asked for at the first save, not at the first launch.
 - **Status:** Accepted; implemented in tickwave (2026-11-28)
 - **Date:** 2026-11-27
 - **Platform:** Common, Android, Web
@@ -103,6 +105,8 @@ made on the first launch, kept in the app's cache, and replaced when the sound c
    *Amended by [ADR-0040](0040-web-app-lit-typescript-tickwave-in-audioworklet.md):* on the web the bytes also carry the
    sound from the Web Worker that prepares it to the AudioWorklet that plays it, and
    `persist()` is asked for at the first launch.
+   *Amended by [ADR-0067](0067-web-asks-to-keep-its-data-at-the-first-save.md):* at the first
+   save of something that cannot be made again, not at the first launch.
 
    *On iOS* ([ADR-0041](0041-ios-app-swiftui-all-native.md)): `Library/Caches/tickwave/prepared.bin`, left out of
    the backup and emptied by iOS when storage runs low, with the same steps as on Android.

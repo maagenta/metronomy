@@ -62,6 +62,7 @@ export class MtPresetEditor extends MtStoreElement {
     const p = app.presetFromState(this.name.trim(), this.presetUuid);
     app.endDraft();
     await app.libraryCall("savePreset", p, null);
+    app.keepData();
     this.back(p);
   }
 
@@ -168,6 +169,7 @@ export class MtSetlistEditor extends MtStoreElement {
     if (this.error()) return;
     const s = { ...this.draft, name: this.draft.name.trim() };
     await app.libraryCall("saveSetlist", s, null);
+    app.keepData();
     if (store.s.ui.live?.setlistId === s.id) app.live.pauseChanged(s.pauseBetweenItemsSeconds);
     store.ui({ chosenSetlist: s.id });
     app.openWindow(null);

@@ -1,6 +1,6 @@
 # ADR-0040 — The web app: Lit and TypeScript for the screens, tickwave in WebAssembly in an AudioWorklet
 
-- **Status:** Accepted; not implemented (`web-test/` proves the engine part); item 9 amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): tablets too; item 5 amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): the page asks `tickwave_sync` where the music is; item 4 and the first consequence amended by [ADR-0057](0057-web-worklet-takes-prepared-sound-with-what-tickwave-has.md): no new method in tickwave, and the worklet may prepare while stopped
+- **Status:** Accepted; not implemented (`web-test/` proves the engine part); item 9 amended by [ADR-0042](0042-tablets-use-the-web-app-native-apps-for-phones.md): tablets too; item 5 amended by [ADR-0045](0045-tickwave-sync-says-where-the-music-is.md): the page asks `tickwave_sync` where the music is; item 4 and the first consequence amended by [ADR-0057](0057-web-worklet-takes-prepared-sound-with-what-tickwave-has.md): no new method in tickwave, and the worklet may prepare while stopped; item 6 amended by [ADR-0067](0067-web-asks-to-keep-its-data-at-the-first-save.md): `persist()` is asked for at the first save, not at the first launch
 - **Date:** 2026-11-27
 - **Platform:** Web
 - **Settles:** open point 1 of [ADR-0039](0039-android-ios-and-web-on-one-engine.md), the
@@ -70,6 +70,8 @@ Preparing a sound takes up to about 0.4 s on a slow device (ADR-0038). An AudioW
    - **The prepared sound:** OPFS, `tickwave/prepared.bin` (ADR-0038 item 5).
    - At the first launch the app asks the browser to keep its data
      (`navigator.storage.persist()`): presets and My sounds cannot be made again.
+     *Amended by [ADR-0067](0067-web-asks-to-keep-its-data-at-the-first-save.md):* asked for
+     at the first save of a preset, a setlist, a sound of My sounds or an import, never at launch.
    - **One tab at a time.** `opfs-sahpool` opens the database from one tab only; a second tab
      shows that Metronomy is open in another and offers to use it there.
 

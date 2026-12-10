@@ -198,6 +198,7 @@ export class MtMenu extends MtStoreElement {
   private async runImport(bytes: Uint8Array, mode: "copies" | "merge", name: string) {
     const r = await app.libraryCall<any>("runImport", bytes, mode);
     if (r.result.error) { this.dlg = null; this.importError = { name, why: t(`import_${r.result.error}` as "import_not_metronomy") }; return; }
+    app.keepData();
     this.dlg = { kind: "result", ...r.result };
   }
 
@@ -539,6 +540,7 @@ export class MtMenu extends MtStoreElement {
     const pr = store.s.prefs;
     const name = freeName(file.name.replace(/\.[^.]+$/, "") || "Sound", pr.my_sounds.map(s => s.name));
     this.set({ my_sounds: [...pr.my_sounds, { id: r.id, name, length_ms: r.length_ms, base_hz: importedBase(r.detected_hz, r.flatness) }] });
+    app.keepData();
   }
 
   /** Delete, with Undo: a role that used it goes back to its default, in Custom and in My sets. */
