@@ -164,7 +164,7 @@ data class Prefs(
     val maxBpm: Int = 300,
     val startOnTapTempo: Boolean = true,
     val tempoPercentValues: List<Int> = listOf(50, 75, 85, 95),
-    val stopOnScreenLock: Boolean = true,
+    val stopOnScreenLock: Boolean = false,
     val keepScreenAwake: Boolean = false,
     val ignoreAudioFocus: Boolean = true,
     val showBpmInNotification: Boolean = true,

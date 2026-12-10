@@ -476,8 +476,8 @@ group of Preferences, after Elapsed time.
 - **iOS:** only if a lock can be told apart from another app coming in front; otherwise the row
   is hidden and a lock does not stop the metronome. **Web:** hidden; a page cannot tell a lock from
   being hidden, so a lock does not stop the metronome ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)).
-- **Why this default:** a metronome clicking away in a pocket or a bag is the worse failure.
-  People who play through a locked screen turn it off once.
+- **Why this default:** most users expect the metronome to keep playing through a lock so they
+  can read sheet music in another app. Those who pocket the phone turn it on once.
 
 ### Keep screen awake
 

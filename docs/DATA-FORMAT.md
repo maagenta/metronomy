@@ -168,7 +168,7 @@ sound.
 | [`max_bpm`](PREFERENCES.md#maximum-bpm) | int | 300 – 900 | 300 |
 | [`start_on_tap_tempo`](PREFERENCES.md#start-on-tap-tempo) | bool | | true |
 | [`tempo_percent_values`](PREFERENCES.md#tempo-percentages) | int[4] | each 10 – 200, all different, never 100 (the fixed 100 % is not stored) | 50, 75, 85, 95 |
-| [`stop_on_screen_lock`](PREFERENCES.md#stop-on-screen-lock) | bool | | **true** |
+| [`stop_on_screen_lock`](PREFERENCES.md#stop-on-screen-lock) | bool | | **false** |
 | [`keep_screen_awake`](PREFERENCES.md#keep-screen-awake) | bool | | false |
 | [`ignore_audio_focus`](PREFERENCES.md#ignore-audio-focus) | bool | | true |
 | [`show_bpm_in_notification`](PREFERENCES.md#bpm-in-notification) | bool | | true |

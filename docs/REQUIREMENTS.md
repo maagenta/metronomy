@@ -143,7 +143,7 @@ The tempo trainer is the speed trainer (`ST-1` to `ST-5`), which moves the tempo
 |---|---|---|---|
 | BG-1 | Keeps playing on exit | Metronome continues when the app is backgrounded, so the user can read sheet music in another app. Foreground service + notification. | P0 |
 | BG-2 | Rich notification | Notification shows current BPM with stop and next/previous (or ±5) controls, so tempo can change from the lock screen. Styled to match the system. A normal notification, not a media one, so it works while a music app plays and keeps its own player ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)). | P1 |
-| BG-3 | Stop on screen lock | Preference, **on** by default; unticking keeps playback through a lock. | P1 |
+| BG-3 | Stop on screen lock | Preference, **off** by default; ticking stops playback on a lock. | P1 |
 | BG-4 | Keep screen awake | Preference to hold the screen unlocked while playing. | P1 |
 | BG-5 | Ignore audio focus | Preference to keep clicking while other apps make sound; release focus when stopped. Document the OEM "protected apps" caveat. **On by default**, so Play does not stop the music; a call still pauses the metronome ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)). | P1 |
 | BG-6 | Survives being killed | Sound must stop if the app is killed by OEM battery optimisation; service stays foregrounded when paused via notification or pedal so it isn't reaped. Stop takes it out of the foreground, and its notification goes ([ADR-0064](adr/0064-play-over-music-normal-notification-live-activity.md)). | P1 |
