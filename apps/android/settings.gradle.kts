@@ -24,4 +24,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "metronomy"
 include(":app")
+include(":core:model")
+include(":core:audio")
+include(":core:data")
  
