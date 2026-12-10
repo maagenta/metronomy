@@ -116,8 +116,8 @@ mt-full-screen-button #fulbt:hover{color:#f2f2f2 !important}
 }
 @media (max-width: 927px){
 #obcrd{width:468px !important;height:min(660px, 100% - 16px) !important}
-#obart{right:24px;width:auto !important;bottom:auto !important;height:min(260px, 40%)}
-#obtxt{left:24px !important;right:24px !important;top:calc(min(260px, 40%) + 44px) !important;bottom:96px;overflow-y:auto}
+#obart{top:72px !important;right:24px;width:auto !important;bottom:auto !important;height:min(260px, 40%)}
+#obtxt{left:24px !important;right:24px !important;top:calc(72px + min(260px, 40%) + 28px) !important;bottom:96px;overflow-y:auto}
 }
 @media (max-width: 899px){
 #mnbar{padding-left:20px !important;padding-right:20px !important}

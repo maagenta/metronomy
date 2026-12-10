@@ -937,7 +937,8 @@ changes is where things sit and how they are reached:
   percentage under them, and fade out when it is ready; a phone's apps have the system's splash in
   its place (7.6).
 - **Onboarding** (6): the four pages in a card over the Metronome tab; under 928 px wide the card is
-  stacked, the picture above and the text below.
+  stacked, the picture above and the text below, the picture keeping the top right of the card to
+  Skip.
 - **On a tablet** ([ADR-0042](../../adr/0042-tablets-use-the-web-app-native-apps-for-phones.md)): the same views, by touch. A long press on a row of Library
   starts multi-select or opens its menu, as on a phone; every control takes a finger, at least
   44 × 44 px; the help of a control shows while it is held down (1.13). The screen stays on while

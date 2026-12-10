@@ -37,7 +37,8 @@
 //   list alone, a tap on a row opening Live mode. With no setlist, or in multi-select, the list
 //   is alone and centred at any width.
 // - Onboarding (6): under 928 px wide, where the card of 880 would not keep 24 px at each side,
-//   it is 468 px wide and stacked: the picture above, the text below.
+//   it is 468 px wide and stacked: the picture above, the text below, the picture keeping the top
+//   right of the card to Skip.
 // - A short window, as the browser's zoom makes it (ADR-0052): on the Metronome and Pattern tabs
 //   the tabs and the bar stay in place, and the middle (#wmain) holds the rest. Below 640 px high
 //   the stage first shrinks to the middle; what still does not fit scrolls in the middle. The
@@ -119,11 +120,13 @@ mt-window{max-width:calc(100% - 48px)}
 #mnbar #zayxs{gap:4px}
 #rgctl > div:nth-of-type(4){zoom:.78;justify-self:end}
 }
-/* Onboarding (6): under 928 px the card is stacked, the picture above and the text below. */
+/* Onboarding (6): under 928 px the card is stacked, the picture above and the text below. The
+   picture keeps 72 px at the top, so Skip has the top right of the card to itself, as in the wide
+   card and on the phone; the text follows the picture with 28 px between, as on the phone. */
 @media (max-width: 927px){
 #obcrd{width:468px !important;height:min(660px, 100% - 16px) !important}
-#obart{right:24px;width:auto !important;bottom:auto !important;height:min(260px, 40%)}
-#obtxt{left:24px !important;right:24px !important;top:calc(min(260px, 40%) + 44px) !important;bottom:96px;overflow-y:auto}
+#obart{top:72px !important;right:24px;width:auto !important;bottom:auto !important;height:min(260px, 40%)}
+#obtxt{left:24px !important;right:24px !important;top:calc(72px + min(260px, 40%) + 28px) !important;bottom:96px;overflow-y:auto}
 }
 @media (max-width: 899px){
 #mnbar{padding-left:20px !important;padding-right:20px !important}
