@@ -167,6 +167,8 @@ data class Prefs(
     val stopOnScreenLock: Boolean = false,
     val keepScreenAwake: Boolean = false,
     val ignoreAudioFocus: Boolean = true,
+    /** The rationale for the notifications permission was shown once (UI-SPEC §7). */
+    val notificationRationaleShown: Boolean = false,
     val showBpmInNotification: Boolean = true,
     val hardwareMediaControls: Boolean = true,
     val bluetoothPedalControls: Boolean = false,

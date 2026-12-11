@@ -579,6 +579,13 @@
     <string name="ignore_audio_focus_detail">Plays over other apps\' sound; a call still pauses it. If the click stops while another app plays, let Metronomy run in the background in the battery settings.</string>
     <string name="bpm_in_notification_phone">BPM in notification</string>
     <string name="bpm_in_notification_phone_detail">The tempo in the notification while it plays</string>
+    <string name="notification_controls">Notification controls</string>
+    <string name="notification_controls_detail">Pause, tempo and stop from outside the app</string>
+    <string name="playback_controls">Playback controls</string>
+    <string name="notification_rationale">To pause, change the tempo and stop from outside the app, Metronomy shows a notification with these controls:</string>
+    <string name="notification_rationale_note">No other notifications are sent — ever.</string>
+    <string name="continue_action">Continue</string>
+    <string name="not_now">Not now</string>
     <string name="media_buttons">Media buttons</string>
     <string name="media_buttons_detail">Play and skip on headphones while Metronomy is on screen</string>
     <string name="output_speaker">Speaker</string>

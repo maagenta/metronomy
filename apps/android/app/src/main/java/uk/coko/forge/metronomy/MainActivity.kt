@@ -39,9 +39,17 @@ class MainActivity : ComponentActivity() {
         } else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         enableEdgeToEdge(SystemBarStyle.dark(0xFF282725.toInt()), SystemBarStyle.dark(0xFF232221.toInt()))
         app.announcer = { text -> window.decorView.announceForAccessibility(text) }
+        app.askNotificationPermission = { askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }
         setContent { AppRoot(app) }
         watchTransport()
         handle(intent)
+    }
+
+    /** The notifications permission may have been given in the system's settings, from the
+     *  Notification controls row: the notification then shows at once, not at the next change. */
+    override fun onResume() {
+        super.onResume()
+        app.notificationChanged()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -58,8 +66,11 @@ class MainActivity : ComponentActivity() {
                 if (t == Transport.Playing && !asked && Build.VERSION.SDK_INT >= 33 &&
                     ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
                 ) {
-                    asked = true
-                    askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    // The rationale comes first (7.5): the sheet shows what the permission is for,
+                    // and Continue asks the system for it. Once shown, it never comes again; the
+                    // permission can be given later from the Notification controls row. With a
+                    // sheet or a dialog open it waits for the next Play.
+                    asked = app.showNotificationRationale()
                 }
             }
         }

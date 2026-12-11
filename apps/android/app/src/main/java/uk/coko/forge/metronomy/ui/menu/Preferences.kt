@@ -1,5 +1,8 @@
 package uk.coko.forge.metronomy.ui.menu
 
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -212,6 +215,12 @@ fun Preferences(app: AppController, s: S) {
         val ia = stringResource(R.string.ignore_audio_focus); val iad = stringResource(R.string.ignore_audio_focus_detail)
         add(2, ia, iad) { PrefRow(ia, iad, switch = pr.ignoreAudioFocus, onSwitch = { on -> set { it.copy(ignoreAudioFocus = on) } }) }
     }
+    // The notification's controls: the permission is asked for at the first Play (UI-SPEC §7), and
+    // it is given here, in the system's own settings.
+    if (Build.VERSION.SDK_INT >= 33) {
+        val nc = stringResource(R.string.notification_controls); val ncd = stringResource(R.string.notification_controls_detail)
+        add(2, nc, ncd) { PrefRow(nc, ncd, chevron = true) { notificationSettings(app) } }
+    }
     val bn = stringResource(R.string.bpm_in_notification_phone); val bnd = stringResource(R.string.bpm_in_notification_phone_detail)
     add(2, bn, bnd) { PrefRow(bn, bnd, switch = pr.showBpmInNotification, onSwitch = { on -> set { it.copy(showBpmInNotification = on) } }) }
     val mbt = stringResource(R.string.media_buttons); val mbtd = stringResource(R.string.media_buttons_detail)
@@ -246,6 +255,13 @@ fun Preferences(app: AppController, s: S) {
         Spacer(Modifier.height(24.dp))
     }
     dialog?.let { PrefDialogView(it) { dialog = null } }
+}
+
+/** The system's notification settings for the app, where the permission is given (UI-SPEC §7). */
+private fun notificationSettings(app: AppController) {
+    val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, app.context.packageName)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    app.context.startActivity(intent)
 }
 
 @Composable

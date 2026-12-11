@@ -75,6 +75,7 @@ import uk.coko.forge.metronomy.ui.menu.MenuScreen
 import uk.coko.forge.metronomy.ui.menu.MenuTab
 import uk.coko.forge.metronomy.ui.menu.Onboarding
 import uk.coko.forge.metronomy.ui.sheets.BpmEntrySheet
+import uk.coko.forge.metronomy.ui.sheets.NotificationRationaleSheet
 import uk.coko.forge.metronomy.ui.sheets.PolyrhythmSheet
 import uk.coko.forge.metronomy.ui.sheets.SaveDialog
 import uk.coko.forge.metronomy.ui.sheets.TimerSheet
@@ -217,6 +218,7 @@ private fun SheetFor(app: AppController, s: S) {
         Sheet.BpmEntry -> BpmEntrySheet(app, s)
         Sheet.Save -> SaveDialog(app)
         Sheet.LiveSetlist -> LiveSetlistSheet(app, s)
+        Sheet.NotificationRationale -> NotificationRationaleSheet(app)
         is Sheet.Chooser -> ChooserSheet(app, s, sheet)
         null -> Unit
     }

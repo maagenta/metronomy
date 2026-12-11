@@ -89,6 +89,10 @@ class AppController(val context: Context) : PlaybackService.Host {
     /** TalkBack announcements: set by the activity (ADR-0053 item 11). */
     var announcer: ((String) -> Unit)? = null
 
+    /** The system's dialog for the notifications permission: set by the activity, which owns the
+     *  permission request (UI-SPEC §7). */
+    var askNotificationPermission: (() -> Unit)? = null
+
     /** The app called stop(): an Ended mark is then the app's, not the timer's (UI-SPEC §3.1). */
     private var stopping = false
     /** A timer ended the run at this frame; the screen stops when it is heard. */
@@ -533,6 +537,18 @@ class AppController(val context: Context) : PlaybackService.Host {
     }
 
     fun openSheet(sheet: Sheet?) = updateUi { it.copy(sheet = sheet) }
+
+    /** The rationale for the notifications permission, at the first Play (UI-SPEC §7, 7.5). It is
+     *  recorded as shown the moment it opens, so however it is closed it never comes again; the
+     *  permission can be given later from Preferences. It waits for the next Play rather than
+     *  take the place of a sheet or a dialog that is open. Returns false if it has to wait. */
+    fun showNotificationRationale(): Boolean {
+        if (s.prefs.notificationRationaleShown) return true
+        if (s.ui.sheet != null || s.ui.dialog != null) return false
+        setPrefs { it.copy(notificationRationaleShown = true) }
+        openSheet(Sheet.NotificationRationale)
+        return true
+    }
 
     fun push(screen: Screen) {
         // Opening a Preferences screen stops playback (ADR-0023); Audio latency starts it again.

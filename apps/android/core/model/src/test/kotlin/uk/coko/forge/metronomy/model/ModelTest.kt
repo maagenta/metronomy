@@ -57,7 +57,7 @@ class CodecTest {
     }
 
     @Test fun prefsRoundTrip() {
-        val prefs = Prefs(maxBpm = 450, accentColor = ColourName.BLUE, keyMapping = mapOf(Action.MUTE to listOf(KeyInput(40, true))))
+        val prefs = Prefs(maxBpm = 450, accentColor = ColourName.BLUE, notificationRationaleShown = true, keyMapping = mapOf(Action.MUTE to listOf(KeyInput(40, true))))
         assertEquals(prefs, readPrefs(prefs.toJson(), Sounds.SET_IDS))
     }
 

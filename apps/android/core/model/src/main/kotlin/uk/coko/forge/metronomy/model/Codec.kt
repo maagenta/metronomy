@@ -362,6 +362,7 @@ fun readPrefs(raw: JsonElement?, builtInSetIds: Set<String>): Prefs {
         stopOnScreenLock = bool(o["stop_on_screen_lock"], d.stopOnScreenLock),
         keepScreenAwake = bool(o["keep_screen_awake"], d.keepScreenAwake),
         ignoreAudioFocus = bool(o["ignore_audio_focus"], d.ignoreAudioFocus),
+        notificationRationaleShown = bool(o["notification_rationale_shown"], d.notificationRationaleShown),
         showBpmInNotification = bool(o["show_bpm_in_notification"], d.showBpmInNotification),
         hardwareMediaControls = bool(o["hardware_media_controls"], d.hardwareMediaControls),
         bluetoothPedalControls = bool(o["bluetooth_pedal_controls"], d.bluetoothPedalControls),
@@ -420,6 +421,7 @@ fun Prefs.toJson(): JsonObject = buildJsonObject {
     put("stop_on_screen_lock", stopOnScreenLock)
     put("keep_screen_awake", keepScreenAwake)
     put("ignore_audio_focus", ignoreAudioFocus)
+    put("notification_rationale_shown", notificationRationaleShown)
     put("show_bpm_in_notification", showBpmInNotification)
     put("hardware_media_controls", hardwareMediaControls)
     put("bluetooth_pedal_controls", bluetoothPedalControls)

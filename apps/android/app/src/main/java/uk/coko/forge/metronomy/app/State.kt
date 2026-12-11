@@ -43,6 +43,8 @@ sealed interface Sheet {
     data object BpmEntry : Sheet
     data object Save : Sheet
     data object LiveSetlist : Sheet
+    /** The rationale for the notifications permission, at the first Play (UI-SPEC §7). */
+    data object NotificationRationale : Sheet
     data class Chooser(val selected: List<String>) : Sheet
 }
 
