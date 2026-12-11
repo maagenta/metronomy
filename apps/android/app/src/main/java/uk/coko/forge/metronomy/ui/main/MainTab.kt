@@ -51,6 +51,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -60,6 +62,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Job
@@ -107,36 +110,60 @@ fun MainControls(app: AppController, s: S, inEditor: Boolean, modifier: Modifier
         ) {
             // The display area: the counters, the lights or the mini-grid and the animation, centred
             // above the tempo, which stays where it is whatever the area holds (ADR-0059).
-            DisplayArea(app, s, inEditor, collapsed, Modifier.then(if (scroll) Modifier.height(260.dp) else Modifier.weight(1f)))
+            // The height the lights (or the mini-grid) get, measured, to know how much air is spare.
+            var displayH by remember { mutableStateOf(0.dp) }
+            DisplayArea(
+                app, s, inEditor, collapsed, Modifier.then(if (scroll) Modifier.height(260.dp) else Modifier.weight(1f)),
+                onContentHeight = { displayH = it },
+            )
             if (collapsed) {
                 CollapsedControls(app, s)
                 return@Column
             }
-            BpmReadout(app, s, tight)
-            TempoSlider(app, s)
-            Text(
-                Format.tempoMarking(app.shownBpm(s.state)), style = lobster(18, C.text), textAlign = TextAlign.End,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            )
-            if (!inEditor) {
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    IconBtn(
-                        Icons.chevronDown, stringResource(if (advanced) R.string.open_rhythm_editor else R.string.hide_controls),
-                        { app.updateUi { if (advanced) it.copy(editor = true) else it.copy(collapsed = true) } },
-                        help = stringResource(R.string.help_chevron), tint = C.text2,
-                    )
-                }
-            } else Spacer(Modifier.height(if (tight) 4.dp else 10.dp))
-            if (playing) TempoPercentButtons(app, s) else StatsRow(app, s, pattern.size, pattern.clicksPerBeat)
-            TransportRow(app, s, tight)
-            if (!inEditor) ActionRow(app, s, advanced, tight)
+            // What is below the display goes up by the air under it beyond a 20 dp threshold, at most
+            // 24 dp, and that air goes above the navbar. The air is counted for the tallest the area
+            // can hold (two rows of lights, or the mini-grid at its biggest), never for what it holds
+            // now, so the controls do not move when the beats change (ADR-0059).
+            val tallest = if (advanced) MINI_GRID_MAX else LIGHTS_TWO_ROWS
+            val inset = if (advanced) 0.dp else LIGHTS_INK_INSET
+            val spare = (displayH - tallest) / 2 + inset + if (tight) 4.dp else 12.dp
+            val lift = if (scroll || displayH == 0.dp) 0.dp else (spare - LIFT_THRESHOLD).coerceIn(0.dp, LIFT_MAX)
+            Column(Modifier.fillMaxWidth().offset(y = -lift)) {
+                BpmReadout(app, s, tight)
+                TempoSlider(app, s)
+                Text(
+                    Format.tempoMarking(app.shownBpm(s.state)), style = lobster(18, C.text), textAlign = TextAlign.End,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                )
+                if (!inEditor) {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        IconBtn(
+                            Icons.chevronDown, stringResource(if (advanced) R.string.open_rhythm_editor else R.string.hide_controls),
+                            { app.updateUi { if (advanced) it.copy(editor = true) else it.copy(collapsed = true) } },
+                            help = stringResource(R.string.help_chevron), tint = C.text2,
+                        )
+                    }
+                } else Spacer(Modifier.height(if (tight) 4.dp else 10.dp))
+                if (playing) TempoPercentButtons(app, s) else StatsRow(app, s, pattern.size, pattern.clicksPerBeat)
+                TransportRow(app, s, tight)
+                if (!inEditor) ActionRow(app, s, advanced, tight)
+            }
             Spacer(Modifier.height(if (tight) 6.dp else 12.dp))
         }
     }
 }
 
+/** Air under the display beyond this is spare; at most [LIFT_MAX] of it goes above the navbar. */
+private val LIFT_THRESHOLD = 20.dp
+private val LIFT_MAX = 24.dp
+/** Two rows of beat lights: two 48 dp slots and the 12 dp between them; the ink is 4 dp inside. */
+private val LIGHTS_TWO_ROWS = 108.dp
+private val LIGHTS_INK_INSET = 4.dp
+private val MINI_GRID_MAX = 150.dp
+
 @Composable
-private fun DisplayArea(app: AppController, s: S, inEditor: Boolean, collapsed: Boolean, modifier: Modifier) {
+private fun DisplayArea(app: AppController, s: S, inEditor: Boolean, collapsed: Boolean, modifier: Modifier, onContentHeight: (Dp) -> Unit = {}) {
+    val density = LocalDensity.current
     val pattern = app.pattern()
     val advanced = s.state.mode == Mode.Advanced
     val counters = s.prefs.showElapsedTime || s.prefs.showBarCounter || s.prefs.showBeatCounter
@@ -151,7 +178,10 @@ private fun DisplayArea(app: AppController, s: S, inEditor: Boolean, collapsed: 
         }
         Column(Modifier.fillMaxSize().padding(top = if (inEditor) 0.dp else 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             if (counters) CountersRow(s.prefs, app.visual)
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier.weight(1f).fillMaxWidth().onSizeChanged { onContentHeight(with(density) { it.height.toDp() }) },
+                contentAlignment = Alignment.Center,
+            ) {
                 if (advanced) {
                     val help = stringResource(R.string.help_mini_grid)
                     val said = stringResource(

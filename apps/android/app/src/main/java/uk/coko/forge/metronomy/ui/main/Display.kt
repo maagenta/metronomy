@@ -64,6 +64,7 @@ fun BeatLights(
     pattern: Pattern, prefs: Prefs, visual: VisualRender, onTap: ((Int) -> Unit)?, modifier: Modifier = Modifier,
     size: Dp = 34.dp, columns: Int = 0, rowGap: Dp = 24.dp,
 ) {
+    val full = size
     val n = pattern.size
     val states = pattern.map(::beatState)
     val compact = n >= 8
@@ -71,13 +72,13 @@ fun BeatLights(
     val normal = stringResource(R.string.beat_normal)
     val muted = stringResource(R.string.beat_muted)
     @Composable
-    fun light(i: Int) {
+    fun light(i: Int, size: Dp = full, slot: Dp = maxOf(full + 14.dp, 48.dp)) {
         val st = states[i]
         val bg = when (st) { BeatState.Accent -> prefs.accentColor.color(); BeatState.Normal -> prefs.beatColor.color(); BeatState.Muted -> MUTED }
         val ring = when (st) { BeatState.Accent -> prefs.accentColor.ringColor(); BeatState.Normal -> prefs.beatColor.ringColor(); BeatState.Muted -> MUTED_RING }
         val said = stringResource(R.string.beat_light, i + 1, when (st) { BeatState.Accent -> accent; BeatState.Normal -> normal; BeatState.Muted -> muted })
         val grow = if (compact || columns > 0) 1.15f else 1.2f
-        val box = Modifier.size(maxOf(size + 14.dp, 48.dp)).let { m -> if (onTap != null) m.control(stringResource(R.string.help_beat_light)) { onTap(i) } else m }
+        val box = Modifier.size(slot).let { m -> if (onTap != null) m.control(stringResource(R.string.help_beat_light)) { onTap(i) } else m }
         Box(box.semantics { contentDescription = said }, contentAlignment = Alignment.Center) {
             Box(
                 Modifier.size(size)
@@ -124,10 +125,16 @@ fun BeatLights(
             }
         }
     } else {
-        Row(
-            modifier.fillMaxWidth().padding(horizontal = 26.dp),
-            horizontalArrangement = if (n == 1) Arrangement.Center else Arrangement.SpaceBetween,
-        ) { for (i in 0 until n) light(i) }
+        // The lights shrink to fit the width: 7 lights of 48 dp (controls hidden) do not fit a phone.
+        BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
+            val room = maxWidth / n
+            val fit = minOf(size, maxOf(room - 14.dp, 34.dp))
+            val slot = minOf(maxOf(fit + 14.dp, 48.dp), room)
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = if (n == 1) Arrangement.Center else Arrangement.SpaceBetween,
+            ) { for (i in 0 until n) light(i, minOf(fit, slot - 6.dp), slot) }
+        }
     }
 }
 
