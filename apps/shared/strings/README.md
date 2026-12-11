@@ -18,7 +18,7 @@ python3 apps/shared/strings/generate.py --check    # fails if one is out of date
 | App | Its file | How |
 |---|---|---|
 | Android | `android/app/src/main/res/values/strings.xml` | written by `generate.py`, committed, never edited by hand |
-| iOS | `ios/Metronomy/Localizable.xcstrings` | written by `generate.py`, committed, never edited by hand |
+| iOS | `ios/metronomy/Localizable.xcstrings` | written by `generate.py`, committed, never edited by hand |
 | Web | none | `web/src/strings.ts` imports `en.json` as it is |
 
 ## The rules of the JSON

@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 APPS = HERE.parent.parent
 SOURCE = "en"
 ANDROID_RES = APPS / "android" / "app" / "src" / "main" / "res"
-IOS_FILE = APPS / "ios" / "Metronomy" / "Localizable.xcstrings"
+IOS_FILE = APPS / "ios" / "metronomy" / "Localizable.xcstrings"
 
 KEY = re.compile(r"^[a-z][a-z0-9_]*$")
 PLACEHOLDER = re.compile(r"\{([a-z][a-z0-9_]*)\}")

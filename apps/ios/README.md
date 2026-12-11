@@ -13,7 +13,7 @@ in the Dynamic Island. Its buttons are `LiveActivityIntent`s, which iOS runs in 
 process, where the sound is
 ([ADR-0064](../../docs/adr/0064-play-over-music-normal-notification-live-activity.md)).
 
-The texts are not written here: `Metronomy/Localizable.xcstrings`, in the folder of the app's
+The texts are not written here: `metronomy/Localizable.xcstrings`, in the folder of the app's
 target, is generated from `../shared/strings/` and never edited by hand; it belongs
 to both targets, so the Live Activity's words are the app's
 ([ADR-0050](../../docs/adr/0050-one-source-of-strings-for-the-three-apps.md)).

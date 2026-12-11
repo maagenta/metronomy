@@ -201,3 +201,8 @@ node_modules/
 # ============================================================
 
 tickwave
+
+# The iOS app's Xcode files that belong to one person or one build (ADR-0041)
+xcuserdata/
+DerivedData/
+*.xcuserstate
