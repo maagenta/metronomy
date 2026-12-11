@@ -111,13 +111,14 @@ window.mt || document.write(`<script src="${new URL("../../shared/components/sub
     undo.forEach(back => back());
     if (!screen.dataset.short) return;
 
-    // The area keeps that height whatever it holds; the mini-grid takes the room it has (0.2.4),
-    // less the counters' row when the area shows it, and the 6 px under that row.
+    // The area keeps that height whatever it holds; the mini-grid takes the room it has (0.2.4)
+    // between the button's drawing (45 px down), or the counters' row when the area shows it, and the
+    // tempo's numbers (4.5 px under the area), less 12 px of air on each side (ADR-0070).
     area.style.setProperty("flex", "0 0 auto", "important");
     area.style.setProperty("height", high, "important");
     const counters = area.querySelector(":scope > mt-counters-row > *");
-    const room = area.clientHeight - parseFloat(getComputedStyle(area).paddingTop) - 6
-      - (counters ? counters.offsetHeight + 6 : 0);
+    const top = counters ? parseFloat(getComputedStyle(area).paddingTop) + counters.offsetHeight : 45;
+    const room = area.clientHeight - top + 4.5 - 2 * 12;
     screen.querySelector("mt-mini-grid")?.setAttribute("max-height", Math.max(30, Math.floor(room)));
   }));
 })();

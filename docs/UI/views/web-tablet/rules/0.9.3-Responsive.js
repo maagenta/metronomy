@@ -20,7 +20,7 @@
 //   grow and shrink with it; the mini-grid fills the stage, up to 88 % of its width or 70 % of
 //   its height, whichever comes first.
 // - Full screen (#fsstg): the lights or the mini-grid, alone in the window, always in its middle,
-//   as large as 92 % of the window's width (84 % for the lights, as the one sounding grows) or
+//   as large as 92 % of the window's width (84 % for the lights, as the white ring of the one sounding reaches past it) or
 //   80 % of its height allow, whichever comes first. The lights keep the width they are drawn at,
 //   which sets how they sit in their rows.
 // - The rhythm editor's grid (#pgrid, in 2.1 and in the preset editor) is always one line, and

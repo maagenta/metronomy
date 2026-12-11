@@ -60,7 +60,8 @@ export class MtBeatLights extends MtStoreElement {
       const ring = m ? "#4d4d4d" : state === "accent" ? accent.ring : beat.ring;
       const on = current === i;
       const look = on
-        ? `background: ${bg}; transform: scale(${compact ? 1.15 : 1.2}); box-shadow: 0 0 0 3px ${ring}, 0 0 0 ${compact ? 5 : 6}px #f2f2f2`
+        // The light being played keeps its size and only gains the white ring, so it never covers its neighbours (ADR-0069).
+        ? `background: ${bg}; box-shadow: 0 0 0 3px ${ring}, 0 0 0 ${compact ? 5 : 6}px #f2f2f2`
         : `background: ${bg}; box-shadow: 0 0 0 3px ${ring}`;
       const said = t("beat_light", { n: i + 1, state: t(m ? "beat_muted" : state === "accent" ? "beat_accented" : "beat_normal") });
       const glyph = html`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: ${m ? "flex" : "none"}"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg>`;

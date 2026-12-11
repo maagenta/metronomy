@@ -7,7 +7,10 @@
   high at most with the counters, and the point it left open about the full-screen button is settled
 - **Amended:** 2026-12-05, item 5: on a screen too short the controls shrink too, in steps, down to
   44 dp targets ([ADR-0061](0061-short-phone-screens-shrink-in-steps-down-to-44.md)); and
-  items 3 and 4: the animation's line sits just above the numbers
+  items 3 and 4: the animation's line sits just above the numbers; 2026-12-11, items 2 and 4 by
+  [ADR-0070](0070-air-above-the-bottom-bar-same-in-both-tabs.md): the tempo and the controls go up
+  by the same spare air in both tabs, at most 24 dp, left above the bottom bar, and the mini-grid
+  keeps 12 px of air from the button and the numbers
 
 ## Context
 

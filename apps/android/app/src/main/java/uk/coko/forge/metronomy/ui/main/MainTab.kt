@@ -35,6 +35,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,6 +50,8 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
@@ -110,25 +113,26 @@ fun MainControls(app: AppController, s: S, inEditor: Boolean, modifier: Modifier
         ) {
             // The display area: the counters, the lights or the mini-grid and the animation, centred
             // above the tempo, which stays where it is whatever the area holds (ADR-0059).
-            // The height the lights (or the mini-grid) get, measured, to know how much air is spare.
-            var displayH by remember { mutableStateOf(0.dp) }
+            // What is below the display goes up by the air under it beyond a 20 dp threshold, at most
+            // 24 dp, and that air goes above the navbar (ADR-0070). The air is counted for two rows
+            // of lights in the room the counters and the animation leave when they are on, whatever
+            // the tab, the beats or the tempo (the animation hides above a tempo), so the tempo and
+            // the controls are at the same place in Metronome and Pattern and never move (ADR-0059).
+            // Kept from the last time this screen was measured, so a tab opens with its lift in the
+            // first frame and does not jump; 0 only before the very first measure.
+            var room by ROOMS.getValue(inEditor)
+            val spare = (room - LIGHTS_TWO_ROWS) / 2 + LIGHTS_INK_INSET + if (tight) 4.dp else 12.dp
+            val lift = if (scroll || room == 0.dp) 0.dp else (spare - LIFT_THRESHOLD).coerceIn(0.dp, LIFT_MAX)
             DisplayArea(
                 app, s, inEditor, collapsed, Modifier.then(if (scroll) Modifier.height(260.dp) else Modifier.weight(1f)),
-                onContentHeight = { displayH = it },
+                lift = lift, onRoom = { room = it },
             )
             if (collapsed) {
                 CollapsedControls(app, s)
                 return@Column
             }
-            // What is below the display goes up by the air under it beyond a 20 dp threshold, at most
-            // 24 dp, and that air goes above the navbar. The air is counted for the tallest the area
-            // can hold (two rows of lights, or the mini-grid at its biggest), never for what it holds
-            // now, so the controls do not move when the beats change (ADR-0059).
-            val tallest = if (advanced) MINI_GRID_MAX else LIGHTS_TWO_ROWS
-            val inset = if (advanced) 0.dp else LIGHTS_INK_INSET
-            val spare = (displayH - tallest) / 2 + inset + if (tight) 4.dp else 12.dp
-            val lift = if (scroll || displayH == 0.dp) 0.dp else (spare - LIFT_THRESHOLD).coerceIn(0.dp, LIFT_MAX)
-            Column(Modifier.fillMaxWidth().offset(y = -lift)) {
+            // Not shown until the room is known, so the controls never appear low and then jump up.
+            Column(Modifier.fillMaxWidth().offset(y = -lift).graphicsLayer { alpha = if (room == 0.dp && !scroll) 0f else 1f }) {
                 BpmReadout(app, s, tight)
                 TempoSlider(app, s)
                 Text(
@@ -144,11 +148,33 @@ fun MainControls(app: AppController, s: S, inEditor: Boolean, modifier: Modifier
                         )
                     }
                 } else Spacer(Modifier.height(if (tight) 4.dp else 10.dp))
-                if (playing) TempoPercentButtons(app, s) else StatsRow(app, s, pattern.size, pattern.clicksPerBeat)
+                // The tempo % buttons replace the stats while playing; the slot is as high as the
+                // taller of the two, so Play and Stop move nothing (ADR-0061, ADR-0070).
+                TallerOf(
+                    { if (playing) TempoPercentButtons(app, s) else StatsRow(app, s, pattern.size, pattern.clicksPerBeat) },
+                    { if (playing) StatsRow(app, s, pattern.size, pattern.clicksPerBeat) else TempoPercentButtons(app, s) },
+                )
                 TransportRow(app, s, tight)
                 if (!inEditor) ActionRow(app, s, advanced, tight)
             }
             Spacer(Modifier.height(if (tight) 6.dp else 12.dp))
+        }
+    }
+}
+
+/** The room each kind of screen (a tab, or the preset editor) last measured, shared by both tabs. */
+private val ROOMS = mapOf(false to mutableStateOf(0.dp), true to mutableStateOf(0.dp))
+
+/** Lays out [shown] in a slot as high as the tallest of it and [others], which are measured only:
+ *  never placed, so they are not drawn, touched or read out. */
+@Composable
+private fun TallerOf(shown: @Composable () -> Unit, vararg others: @Composable () -> Unit) {
+    Layout({ Box { shown() }; others.forEach { Box { it() } } }) { measurables, constraints ->
+        val free = constraints.copy(minHeight = 0)
+        val a = measurables[0].measure(free)
+        val h = measurables.drop(1).maxOfOrNull { it.measure(free).height }?.let { maxOf(it, a.height) } ?: a.height
+        layout(if (constraints.hasBoundedWidth) constraints.maxWidth else a.width, h) {
+            a.placeRelative((if (constraints.hasBoundedWidth) constraints.maxWidth - a.width else 0) / 2, (h - a.height) / 2)
         }
     }
 }
@@ -159,15 +185,24 @@ private val LIFT_MAX = 24.dp
 /** Two rows of beat lights: two 48 dp slots and the 12 dp between them; the ink is 4 dp inside. */
 private val LIGHTS_TWO_ROWS = 108.dp
 private val LIGHTS_INK_INSET = 4.dp
-private val MINI_GRID_MAX = 150.dp
+/** The animation's track in the area: its 34 dp and the 16 dp under it. */
+private val TRACK_H = 50.dp
 
 @Composable
-private fun DisplayArea(app: AppController, s: S, inEditor: Boolean, collapsed: Boolean, modifier: Modifier, onContentHeight: (Dp) -> Unit = {}) {
+private fun DisplayArea(app: AppController, s: S, inEditor: Boolean, collapsed: Boolean, modifier: Modifier, lift: Dp = 0.dp, onRoom: (Dp) -> Unit = {}) {
     val density = LocalDensity.current
     val pattern = app.pattern()
     val advanced = s.state.mode == Mode.Advanced
     val counters = s.prefs.showElapsedTime || s.prefs.showBarCounter || s.prefs.showBeatCounter
     val animation = !advanced && s.prefs.beatAnimation && app.shownBpm(s.state) <= s.prefs.hideAnimationAboveBpm && !inEditor
+    // The room for two rows of lights: the area, less the counters' row and the animation's track
+    // when they are on (the track's even in Pattern, which has none, so both tabs count the same).
+    var areaH by remember { mutableStateOf(0.dp) }
+    var countersH by remember { mutableStateOf(0.dp) }
+    var boxH by remember { mutableStateOf(0.dp) }
+    val trackOn = s.prefs.beatAnimation && !inEditor
+    val room = if (areaH > 0.dp) areaH - (if (counters) countersH else 0.dp) - (if (trackOn) TRACK_H else 0.dp) else 0.dp
+    SideEffect { if (room > 0.dp) onRoom(room) }
     Box(modifier.fillMaxWidth()) {
         if (!inEditor) {
             IconBtn(
@@ -176,20 +211,26 @@ private fun DisplayArea(app: AppController, s: S, inEditor: Boolean, collapsed: 
                 tint = C.text2, iconSize = 24.dp,
             )
         }
-        Column(Modifier.fillMaxSize().padding(top = if (inEditor) 0.dp else 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (counters) CountersRow(s.prefs, app.visual)
+        Column(
+            Modifier.fillMaxSize().padding(top = if (inEditor) 0.dp else 16.dp).onSizeChanged { areaH = with(density) { it.height.toDp() } },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (counters) CountersRow(s.prefs, app.visual, Modifier.onSizeChanged { countersH = with(density) { it.height.toDp() } })
             Box(
-                Modifier.weight(1f).fillMaxWidth().onSizeChanged { onContentHeight(with(density) { it.height.toDp() }) },
+                Modifier.weight(1f).fillMaxWidth().onSizeChanged { boxH = with(density) { it.height.toDp() } },
                 contentAlignment = Alignment.Center,
             ) {
                 if (advanced) {
                     val help = stringResource(R.string.help_mini_grid)
+                    // Under the lifted tempo the mini-grid gets what is left, with 12 dp of air above
+                    // and below it (ADR-0070).
+                    val gridMax = if (lift > 0.dp && boxH > 0.dp) boxH - (lift + 12.dp) * 2 else Dp.Infinity
                     val said = stringResource(
                         R.string.pattern_summary, pluralStringResource(R.plurals.n_beats, pattern.size, pattern.size),
                         pluralStringResource(R.plurals.n_clicks, pattern.clicksPerBeat, pattern.clicksPerBeat),
                     )
                     MiniGrid(
-                        pattern, s.prefs, app.visual, maxHeight = if (counters) 136.dp else 150.dp,
+                        pattern, s.prefs, app.visual, maxHeight = minOf(if (counters) 136.dp else 150.dp, gridMax),
                         modifier = Modifier.control(help) {
                             if (inEditor) app.push(uk.coko.forge.metronomy.app.Screen.RhythmEditor) else app.updateUi { it.copy(editor = true) }
                         }.semantics { contentDescription = said },
@@ -198,7 +239,8 @@ private fun DisplayArea(app: AppController, s: S, inEditor: Boolean, collapsed: 
                     BeatLights(pattern, s.prefs, app.visual, onTap = { app.cycleBeat(it) }, size = if (collapsed) 48.dp else 34.dp)
                 }
             }
-            if (animation) AnimationTrack(app.visual, Modifier.padding(bottom = 16.dp))
+            // The track goes up with the tempo, its line still just above the numbers.
+            if (animation) AnimationTrack(app.visual, Modifier.padding(bottom = 16.dp + lift))
         }
     }
 }
@@ -379,29 +421,43 @@ private fun TransportRow(app: AppController, s: S, tight: Boolean) {
                 stringResource(if (playing) R.string.help_stop else R.string.help_play), { app.playStop() },
             )
         }
-        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-            when {
-                !playing -> {
-                    val armed = s.state.timer.armed || s.state.countIn.enabled
-                    IconBtn(
-                        Icons.timer, stringResource(if (armed) R.string.timer_on else R.string.timer_off), { app.openSheet(Sheet.Timer) },
-                        name = stringResource(R.string.timer), help = stringResource(R.string.help_timer),
-                        tint = if (armed) C.blue else C.icon, iconSize = 32.dp,
-                    )
-                }
-                countIn != null -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Countdown(countIn)
-                    Text(stringResource(R.string.count_in), style = rubik(11, color = C.icon))
-                }
-                else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    IconBtn(
-                        if (paused) Icons.play else Icons.pause, stringResource(if (paused) R.string.resume else R.string.pause),
-                        { app.pauseResume() }, name = stringResource(if (paused) R.string.resume else R.string.pause),
-                        help = stringResource(if (paused) R.string.help_resume else R.string.help_pause), iconSize = if (paused) 26.dp else 32.dp,
-                    )
-                    Box(Modifier.height(18.dp)) { TimerLeft(app.visual) }
-                }
+        // Timer, the count-in and Pause take turns here; the cell is as high as the tallest of
+        // them, so Play and Stop move nothing above or below (ADR-0070).
+        val timerCell: @Composable () -> Unit = {
+            val armed = s.state.timer.armed || s.state.countIn.enabled
+            IconBtn(
+                Icons.timer, stringResource(if (armed) R.string.timer_on else R.string.timer_off), { app.openSheet(Sheet.Timer) },
+                name = stringResource(R.string.timer), help = stringResource(R.string.help_timer),
+                tint = if (armed) C.blue else C.icon, iconSize = 32.dp,
+            )
+        }
+        val countInCell: @Composable (String) -> Unit = { value ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Countdown(value)
+                Text(stringResource(R.string.count_in), style = rubik(11, color = C.icon))
             }
+        }
+        val pauseCell: @Composable () -> Unit = {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                IconBtn(
+                    if (paused) Icons.play else Icons.pause, stringResource(if (paused) R.string.resume else R.string.pause),
+                    { app.pauseResume() }, name = stringResource(if (paused) R.string.resume else R.string.pause),
+                    help = stringResource(if (paused) R.string.help_resume else R.string.help_pause), iconSize = if (paused) 26.dp else 32.dp,
+                )
+                Box(Modifier.height(18.dp)) { TimerLeft(app.visual) }
+            }
+        }
+        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+            TallerOf(
+                {
+                    when {
+                        !playing -> timerCell()
+                        countIn != null -> countInCell(countIn)
+                        else -> pauseCell()
+                    }
+                },
+                timerCell, { countInCell("4") }, pauseCell,
+            )
         }
     }
 }

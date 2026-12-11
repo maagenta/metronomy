@@ -111,7 +111,12 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   both tabs. Without counters, what it holds is centred between the drawing of the full-screen
   button and the tempo's numbers; with counters, they take the button's line and the rest is centred
   between them and the numbers, the mini-grid 136 px high at most. With the animation, its line
-  sits just above the numbers, and the lights are centred in what is left over it. On a shorter
+  sits just above the numbers, and the lights are centred in what is left over it. The mini-grid
+  keeps 12 px of air under the button (or the counters) and over the numbers. When two rows of
+  lights would leave more than 20 dp of air over the tempo, the tempo and the controls go up by the
+  rest, at most 24 dp, and it is left above the bottom bar: the same in both tabs, counted with the
+  counters and the animation as Preferences set them, so nothing moves with the tab or the tempo
+  ([ADR-0070](../adr/0070-air-above-the-bottom-bar-same-in-both-tabs.md)). On a shorter
   phone the area shrinks first: the mini-grid's rows get lower; the lights keep their size and their rows come
   closer ([ADR-0059](../adr/0059-phone-beat-display-centred-controls-do-not-move.md)). The web's
   tabs have their own stage and bar.
@@ -150,9 +155,10 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
     390 dp the 8 columns stay, so side to side they are closer: 46 at 375, 44 at 360, 39 at 320.
     Their rows stay 48 apart, 44 on a short screen that is reduced (§8,
     [ADR-0061](../adr/0061-short-phone-screens-shrink-in-steps-down-to-44.md)).
-  - **Current beat.** While playing, the light of the current beat grows and gets a white ring
-    outside its own: +20 % and a 3 px ring with up to 7 beats; in a compact row +15 % and a 2 px
-    ring, so it neither overlaps the next light or row nor is cut off at the screen edge. With
+  - **Current beat.** While playing, the light of the current beat keeps its size and gets a white
+    ring outside its own: 3 px with up to 7 beats, 2 px in a compact row. It never grows, so it
+    neither overlaps the next light or row nor is cut off at the screen edge, however tight the
+    row ([ADR-0069](../adr/0069-current-beat-light-keeps-its-size.md)). With
     one beat per bar the light is lit for the first half of each beat, so it visibly pulses.
 - **Advanced view.** The mini-grid replaces the beat lights: three rows in the three sound colours,
   one column per slot, and a playhead on the current column. A bar of more than 32 columns goes in

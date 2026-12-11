@@ -9,10 +9,10 @@
 //                  A light's colour is its beat's state, wherever it is: accented in the accent
 //                  colour, orange; normal in the beat colour, yellow; muted grey (Sound colours).
 //   muted          the muted beats, by number: "3", or "2 4".
-//   playing        the current beat grows and gets a white ring, one beat after
+//   playing        the current beat gets a white ring, keeping its size, one beat after
 //                  another at bpm; with one beat per bar it pulses.
 //   bpm            the tempo of that animation (default 74).
-//   current        a still frame: that beat, by number, drawn as the one being played, grown with its
+//   current        a still frame: that beat, by number, drawn as the one being played, with its
 //                  white ring, with no animation (1.14).
 //   columns        at most that many lights a row, in as many rows as it takes, all of one size, the
 //                  last row starting at the left; for full screen (1.15): 4 on the phone, 8 on the
@@ -27,23 +27,23 @@ window.mt || document.write(`<script src="${new URL("subcomponents/subcomponents
 mt-beat-lights{display:contents !important}
 /* Current-beat highlight: beat-hl-N is on for the first 1/N of an N-beat cycle. */
 /* One beat per bar: the light is on for the first half of every beat, so it pulses. */
-@keyframes beat-hl-1{0%,49.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}50.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-2{0%,49.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}50.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-3{0%,33.32%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}33.33%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-4{0%,24.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}25.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-5{0%,19.99%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}20.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-6{0%,16.66%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}16.67%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-7{0%,14.28%{transform:scale(1.2);box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}14.29%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-/* Compact rows, from 8 beats: the current beat grows 15 % with a 2 px ring. */
-@keyframes beat-hl-8{0%,12.49%{transform:scale(1.15);box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}12.50%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-9{0%,11.10%{transform:scale(1.15);box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}11.11%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-10{0%,9.99%{transform:scale(1.15);box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}10.00%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-11{0%,9.08%{transform:scale(1.15);box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}9.09%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-12{0%,8.32%{transform:scale(1.15);box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}8.33%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-13{0%,7.68%{transform:scale(1.15);box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}7.69%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-14{0%,7.13%{transform:scale(1.15);box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}7.14%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-15{0%,6.66%{transform:scale(1.15);box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}6.67%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
-@keyframes beat-hl-16{0%,6.24%{transform:scale(1.15);box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}6.25%,100%{transform:scale(1);box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-1{0%,49.99%{box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}50.00%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-2{0%,49.99%{box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}50.00%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-3{0%,33.32%{box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}33.33%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-4{0%,24.99%{box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}25.00%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-5{0%,19.99%{box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}20.00%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-6{0%,16.66%{box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}16.67%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-7{0%,14.28%{box-shadow:0 0 0 3px var(--ring),0 0 0 6px #f2f2f2}14.29%,100%{box-shadow:0 0 0 3px var(--ring)}}
+/* Compact rows, from 8 beats: a 2 px white ring. The current beat never grows (ADR-0069). */
+@keyframes beat-hl-8{0%,12.49%{box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}12.50%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-9{0%,11.10%{box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}11.11%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-10{0%,9.99%{box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}10.00%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-11{0%,9.08%{box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}9.09%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-12{0%,8.32%{box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}8.33%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-13{0%,7.68%{box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}7.69%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-14{0%,7.13%{box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}7.14%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-15{0%,6.66%{box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}6.67%,100%{box-shadow:0 0 0 3px var(--ring)}}
+@keyframes beat-hl-16{0%,6.24%{box-shadow:0 0 0 3px var(--ring),0 0 0 5px #f2f2f2}6.25%,100%{box-shadow:0 0 0 3px var(--ring)}}
 `;
   document.head.insertAdjacentHTML("beforeend", `<style data-component="mt-beat-lights">${css}</style>`);
 
@@ -72,7 +72,7 @@ mt-beat-lights{display:contents !important}
         const look = playing
           ? `background: ${bg}; --ring: ${ring}; box-shadow: 0 0 0 3px var(--ring); animation: beat-hl-${n} ${cycleSec}s linear ${delay}s infinite`
           : current === i + 1
-          ? `background: ${bg}; transform: scale(${n >= 8 ? 1.15 : 1.2}); box-shadow: 0 0 0 3px ${ring}, 0 0 0 ${n >= 8 ? 5 : 6}px #f2f2f2`
+          ? `background: ${bg}; box-shadow: 0 0 0 3px ${ring}, 0 0 0 ${n >= 8 ? 5 : 6}px #f2f2f2`
           : `background: ${bg}; box-shadow: 0 0 0 3px ${ring}`;
         const said = `Beat ${i + 1}, ${m ? "muted" : a ? "accented" : "normal"}`;
         const [tag, role, reset] = this.closest("#obart") ? ["div", "", ""]

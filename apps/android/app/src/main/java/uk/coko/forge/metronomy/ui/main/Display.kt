@@ -57,7 +57,7 @@ private val MUTED_RING = Color(0xFF4D4D4D)
 /**
  * 0.2.2 Beat lights: one per beat, up to 16 (UI-SPEC §2.2). Up to 7 share one row; from 8 the row
  * is compact, 8 columns across the full width, and 9 to 16 wrap to a second row. The current beat
- * grows and gets a white ring; it is read in the draw, so a beat costs a draw pass only.
+ * keeps its size and gets a white ring (ADR-0069); it is read in the draw, so a beat costs a draw pass only.
  */
 @Composable
 fun BeatLights(
@@ -77,16 +77,10 @@ fun BeatLights(
         val bg = when (st) { BeatState.Accent -> prefs.accentColor.color(); BeatState.Normal -> prefs.beatColor.color(); BeatState.Muted -> MUTED }
         val ring = when (st) { BeatState.Accent -> prefs.accentColor.ringColor(); BeatState.Normal -> prefs.beatColor.ringColor(); BeatState.Muted -> MUTED_RING }
         val said = stringResource(R.string.beat_light, i + 1, when (st) { BeatState.Accent -> accent; BeatState.Normal -> normal; BeatState.Muted -> muted })
-        val grow = if (compact || columns > 0) 1.15f else 1.2f
         val box = Modifier.size(slot).let { m -> if (onTap != null) m.control(stringResource(R.string.help_beat_light)) { onTap(i) } else m }
         Box(box.semantics { contentDescription = said }, contentAlignment = Alignment.Center) {
             Box(
                 Modifier.size(size)
-                    .graphicsLayer {
-                        val on = visual.beat.intValue == i
-                        scaleX = if (on) grow else 1f
-                        scaleY = if (on) grow else 1f
-                    }
                     .drawBehind {
                         val on = visual.beat.intValue == i
                         val r = this.size.minDimension / 2
