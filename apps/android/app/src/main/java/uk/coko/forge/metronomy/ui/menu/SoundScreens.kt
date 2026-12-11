@@ -201,7 +201,7 @@ private fun Prefs.withRole(i: Int, r: RoleSound): Prefs = when (i) {
 }
 
 private fun soundName(pr: Prefs, id: String): String =
-    Sounds.builtIn(id)?.name ?: pr.mySounds.firstOrNull { "user.${it.id}" == id }?.name ?: "Knock"
+    Sounds.builtIn(id)?.name ?: pr.mySounds.firstOrNull { "user.${it.id}" == id }?.name ?: "Woodblock"
 
 @Composable
 private fun RoleBlock(app: AppController, pr: Prefs, i: Int, name: String, colour: ColourName, onChoose: () -> Unit) {

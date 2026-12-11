@@ -283,7 +283,7 @@ fun readPrefs(raw: JsonElement?, builtInSetIds: Set<String>): Prefs {
             while (sets.any { sameName(it.name, "Set $n") }) n++
             name = "Set $n"
         }
-        val r = RoleSound("metronome.knock", C4_HZ, 0)
+        val r = RoleSound(Sounds.ROLE_DEFAULT, A5_HZ, 0)
         sets.add(MySet(id, name, role(s["accent"], r), role(s["beat"], r), role(s["subdivision"], r)))
     }
     val setIds = builtInSetIds + "custom" + sets.map { "set.${it.id}" }

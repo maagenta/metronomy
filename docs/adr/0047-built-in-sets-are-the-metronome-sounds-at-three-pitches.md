@@ -1,6 +1,7 @@
 # ADR-0047 — The built-in sound sets are the Metronome sounds at three pitches; the recordings of unknown origin are removed
 
-- **Status:** Accepted; not implemented (the sounds are in `tickwave/sounds/metronome`)
+- **Status:** Accepted; not implemented (the sounds are in `tickwave/sounds/metronome`). Items 2, 3
+  and 5 amended by [ADR-0068](0068-metronome-sounds-at-a5-woodblock-default.md): the sounds are at A5, the sets at E6, A5 and E5, and Woodblock is the default
 - **Date:** 2026-11-29
 - **Platform:** Common
 - **Supersedes:** in [ADR-0026](0026-sound-sets-ogg-vorbis.md), item 1: a set no longer has three
@@ -44,11 +45,14 @@ sound at three pitches, which tickwave already does for Custom sound (ADR-0030).
 2. **One built-in set per Metronome sound**, in the group's order: Knock, Woodblock, Marimba, Beep
    and Ping, with the ids `knock`, `woodblock`, `marimba`, `beep` and `ping`. **Knock is the
    default**, in place of Woodblock, as the owner chose: the sound Custom sound starts with too.
+   *Amended on 2026-12-10 by [ADR-0068](0068-metronome-sounds-at-a5-woodblock-default.md): Woodblock is the default.*
 
 3. **Each set is its sound at three pitches**: the accent a fifth up, G4 (392.00 Hz); the beat as
    it is, C4; the subdivision a fourth down, G3 (196.00 Hz), an octave under the accent. Every role
    is uncut and at gain 1. The roles are told apart by pitch, as `SN-1` asks. The owner chose the
    fifth over the octave (C5, C4, C3): the smaller shift blurs the attack less.
+   *Amended on 2026-12-10 by [ADR-0068](0068-metronome-sounds-at-a5-woodblock-default.md): the sounds are made at A5, so the sets play E6, A5 and E5,
+   the same intervals.*
 
    ```cpp
    // The Marimba set: the sound Custom sound lists, at three pitches
@@ -67,7 +71,7 @@ sound at three pitches, which tickwave already does for Custom sound (ADR-0030).
    untouched, and ADR-0038 keeps the result between launches.
 
 5. **Custom sound's defaults are Knock in all three roles**, at C4 and uncut, as the owner chose,
-   in place of the defaults before.
+   in place of the defaults before. *Amended on 2026-12-10 by [ADR-0068](0068-metronome-sounds-at-a5-woodblock-default.md): Woodblock at A5.*
 
 ## Consequences
 

@@ -128,13 +128,13 @@ data class MidiInput(val type: MidiType, val number: Int)
 
 /** The preferences of DATA-FORMAT §3, under their own keys. */
 data class Prefs(
-    val soundSet: String = "knock",
-    val customAccentSound: String = "metronome.knock",
-    val customBeatSound: String = "metronome.knock",
-    val customSubdivisionSound: String = "metronome.knock",
-    val customAccentHz: Double = C4_HZ,
-    val customBeatHz: Double = C4_HZ,
-    val customSubdivisionHz: Double = C4_HZ,
+    val soundSet: String = "woodblock",
+    val customAccentSound: String = "metronome.woodblock",
+    val customBeatSound: String = "metronome.woodblock",
+    val customSubdivisionSound: String = "metronome.woodblock",
+    val customAccentHz: Double = A5_HZ,
+    val customBeatHz: Double = A5_HZ,
+    val customSubdivisionHz: Double = A5_HZ,
     val customAccentLengthMs: Int = 0,
     val customBeatLengthMs: Int = 0,
     val customSubdivisionLengthMs: Int = 0,
@@ -184,6 +184,8 @@ const val TEMPO_MIN = 1 * MICRO
 const val TEMPO_DEFAULT = 120 * MICRO
 const val TEMPO_ABSOLUTE_MAX = 900 * MICRO
 const val C4_HZ = 261.6256
+/** The base of the Metronome sounds: they are made at A5 (ADR-0068). */
+const val A5_HZ = 880.0
 const val DEFAULT_STANDARD = "[a, b, b, b]"
 
 // KeyEvent codes, named here so the model needs no Android (DATA-FORMAT §3.1).

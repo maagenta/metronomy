@@ -21,9 +21,9 @@ button{font-family:inherit;cursor:pointer}
 <script>
 // Mock only: Custom sound (PREFERENCES Custom sound, SN-2). Each role (accent, beat,
 // subdivision) has a field with the sound chosen for it and, under it, its pitch slider and its
-// length slider. Every sound plays as recorded at its own base, the pitch it was recorded at; the Knock's base is C4 (ADR-0066). The pitch
-// runs over the same notes for every sound, C1 to C9, every octave the same width; the notch marks the sound's base, C4 for the Knock; changing it keeps the sound's length (ADR-0030, ADR-0066). A notch marks C4: it catches the knob while it is dragged, within 3 dp with a mouse
-// and 6 dp with a finger, and holds it on C4 exactly, as recorded. The pitch sliders can be dragged here to try it. A tap on the field opens a sheet with every sound, in three groups:
+// length slider. Every sound plays as recorded at its own base, the pitch it was recorded at; the Woodblock's base is A5 (ADR-0066, ADR-0068). The pitch
+// runs over the same notes for every sound, C1 to C9, every octave the same width; the notch marks the sound's base, A5 for the Woodblock; changing it keeps the sound's length (ADR-0030, ADR-0066). The notch, at A5, it catches the knob while it is dragged, within 3 dp with a mouse
+// and 6 dp with a finger, and holds it on A5 exactly, as recorded. The pitch sliders can be dragged here to try it. A tap on the field opens a sheet with every sound, in three groups:
 // My sounds (the user's own, 5.2.13), Metronome and Drum kit. A tap on a sound chooses it and
 // plays it, and the sheet stays open to try others; a tap outside the sheet closes it.
 // The length runs from 5 ms to uncut, at the right end, which plays the whole sound and shows how
@@ -36,7 +36,7 @@ button{font-family:inherit;cursor:pointer}
 // Save as set, in the header, opens 5.2.2.1: it keeps the three roles as they are on screen as one
 // of My sets, which Sound set (5.2.1) lists (ADR-0032). Custom itself stays as it is, to go on
 // editing; the new set is selected, and a snackbar says so (#saved).
-// The screen scrolls. It opens with the defaults: every role at C4 and uncut. #edited shows it
+// The screen scrolls. It opens with the defaults: the Woodblock in every role, at A5 and uncut. #edited shows it
 // after two changes: the accent an octave up, the beat cut at 60 ms. #accent, #beat or
 // #subdivision opens that role's sheet.
 (() => {
@@ -69,10 +69,10 @@ button{font-family:inherit;cursor:pointer}
     return s[0].toUpperCase() + s.slice(1);
   };
   // How long each sound lasts, in ms. The built-in ones are the real lengths of the files in
-  // tickwave/sounds (C4), in the order of the lists above; My sounds are examples. The app takes
+  // tickwave/sounds, in the order of the lists above; My sounds are examples. The app takes
   // the length from the decoded sound (ADR-0029).
   const builtInMs = [
-    180, 300, 800, 65, 900,
+    40, 180, 800, 65, 900,
     182, 229, 741, 260, 333, 468, 1000, 1000, 1000, 283, 722, 1000, 920, 475, 1000, 275, 369, 251,
     282, 361, 652, 785, 1000, 800, 665, 622, 607, 311, 847, 417, 121, 465, 88, 1000, 511, 221,
     372, 179, 902, 355, 351, 380, 235, 303, 462,
@@ -83,22 +83,23 @@ button{font-family:inherit;cursor:pointer}
   sounds.filter(s => s.group !== "My sounds").forEach((s, i) => s.ms = builtInMs[i]);
   const byFile = file => sounds.find(s => s.file === file);
 
-  // value: the pitch in Hz; C4 plays the sound as recorded. length: the stored length in ms;
-  // 0 means uncut. The defaults: every role at C4 and uncut (ADR-0030). color: the role's sound
+  // value: the pitch in Hz; BASE plays the Woodblock as recorded. length: the stored length in ms;
+  // 0 means uncut. The defaults: every role at A5 and uncut (ADR-0030, ADR-0068). color: the role's sound
   // colour (Sound colours, 0.0.18), here the default one.
-  const C4 = 261.6256;
+  const C1 = 32.7032;
+  const BASE = 880;   // A5: the Woodblock's base, as recorded (ADR-0068)
   const roles = [
-    { key: "accent", label: "Accent", sound: "000_Knock.ogg", value: C4, length: 0, color: mt.colours.orange.hex, play: "Play the accent" },
-    { key: "beat", label: "Beat", sound: "000_Knock.ogg", value: C4, length: 0, color: mt.colours.yellow.hex, play: "Play the beat" },
-    { key: "subdivision", label: "Subdivision", sound: "000_Knock.ogg", value: C4, length: 0, color: mt.colours.green.hex, play: "Play the subdivision" },
+    { key: "accent", label: "Accent", sound: "001_Woodblock.ogg", value: BASE, length: 0, color: mt.colours.orange.hex, play: "Play the accent" },
+    { key: "beat", label: "Beat", sound: "001_Woodblock.ogg", value: BASE, length: 0, color: mt.colours.yellow.hex, play: "Play the beat" },
+    { key: "subdivision", label: "Subdivision", sound: "001_Woodblock.ogg", value: BASE, length: 0, color: mt.colours.green.hex, play: "Play the subdivision" },
   ];
   if (location.hash === "#edited") {
-    roles[0].value = 2 * C4;   // the accent an octave up: C5, and still as long
+    roles[0].value = 2 * BASE; // the accent an octave up: A6, and still as long
     roles[1].length = 60;      // the beat cut at 60 ms
   }
-  // C1 to C7, three octaves each way. The slider works in octaves from C1, so each octave has the
-  // same width and C4 sits in the middle.
-  const pitch = { min: C4 / 8, max: 8372.0186, unit: "Hz" };   // C1 to C9: the same notes for every sound (ADR-0066)
+  // The slider works in octaves from C1, so each octave has the same width; the notch sits at the
+  // sound's base.
+  const pitch = { min: C1, max: 8372.0186, unit: "Hz" };   // C1 to C9: the same notes for every sound (ADR-0066)
   const octaves = f => Math.log2(f / pitch.min);
   // The nearest note to a frequency, with A4 at 440 Hz: 440 → A4, 750 → F#5.
   const note = hz => {
@@ -150,7 +151,7 @@ button{font-family:inherit;cursor:pointer}
   </div>
   <div style="padding-right: 60px">
     <div data-pitch>${sliderBlock({ name: "Pitch", value: hz(r.value), from: hz(pitch.min), to: hz(pitch.max),
-      mid: hz(C4), notch: 100 * octaves(C4) / octaves(pitch.max),
+      mid: hz(BASE), notch: 100 * octaves(BASE) / octaves(pitch.max),
       slider: mt.slider({ label: `${r.label} pitch`, value: octaves(r.value), min: 0, max: octaves(pitch.max), color: r.color }) })}</div>
     ${sliderBlock({ name: "Length", value: lengthText(r), from: `${minMs} ms`, to: uncutText(r),
       slider: mt.slider({ label: `${r.label} length`, value: uncut(r) ? whole : r.length, min: minMs, max: Math.max(whole, minMs + 1), color: r.color }) })}
@@ -202,13 +203,13 @@ button{font-family:inherit;cursor:pointer}
     });
   };
 
-  // The pitch sliders can be dragged, to try the notch at C4. Nothing sounds while dragging
+  // The pitch sliders can be dragged, to try the notch at A5. Nothing sounds while dragging
   // (ADR-0023). The notch catches the knob while it is dragged, not only when let go: within
-  // 3 px of it with a mouse or a pen, 6 px with a finger, the knob sits on C4 exactly, as
+  // 3 px of it with a mouse or a pen, 6 px with a finger, the knob sits on A5 exactly, as
   // recorded, and drags off it past that. While the knob sits there it glows in the sound's
   // colour, the notch takes that colour, the value adds "· as recorded", and a phone gives a
-  // short buzz as it catches. A semitone is about 3 px on this track, so with a mouse C#4 and B3
-  // can still be chosen; with a finger the nearest are D4 and Bb3.
+  // short buzz as it catches. A semitone is about 3 px on this track, so with a mouse A#5 and G#5
+  // can still be chosen; with a finger the nearest are B5 and G5.
   const notchPx = ev => (ev.pointerType === "touch" ? 6 : 3);
   rows.addEventListener("pointerdown", e => {
     const slider = e.target.closest('[data-pitch] [role="slider"]');
@@ -218,16 +219,16 @@ button{font-family:inherit;cursor:pointer}
     const r = roles.find(x => x.key === block.dataset.block);
     const rect = slider.getBoundingClientRect();
     const span = octaves(pitch.max);
-    const middle = octaves(C4) / span;                       // C4, where the notch is
+    const middle = octaves(BASE) / span;                     // the base, where the notch is
     const along = x => Math.min(1, Math.max(0, (x - rect.left) / rect.width));
     const place = ev => {
       const raw = along(ev.clientX);
       const f = Math.abs(raw - middle) * rect.width < notchPx(ev) ? middle : raw;
       const [, fill, knob] = slider.children;
       fill.style.width = knob.style.left = `${f * 100}%`;
-      const was = r.value === C4;
-      r.value = f === middle ? C4 : pitch.min * 2 ** (f * span);
-      if (r.value === C4 && !was && ev.pointerType === "touch") navigator.vibrate?.(10);
+      const was = r.value === BASE;
+      r.value = f === middle ? BASE : pitch.min * 2 ** (f * span);
+      if (r.value === BASE && !was && ev.pointerType === "touch") navigator.vibrate?.(10);
       slider.setAttribute("aria-valuenow", (f * span).toFixed(2));
       paint(r);
     };
@@ -245,7 +246,7 @@ button{font-family:inherit;cursor:pointer}
   function paint(r) {
     const block = rows.querySelector(`[data-block="${r.key}"]`);
     const slider = block.querySelector('[data-pitch] [role="slider"]');
-    const on = r.value === C4;
+    const on = r.value === BASE;
     slider.children[2].style.boxShadow = on ? `0 0 0 5px ${r.color}59` : "";
     slider.nextElementSibling.style.background = on ? r.color : "#9a9a9a";
     block.querySelector("[data-pitch] [data-value]").textContent = hz(r.value) + (on ? " · as recorded" : "");

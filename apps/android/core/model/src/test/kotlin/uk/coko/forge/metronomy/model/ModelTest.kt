@@ -1,5 +1,6 @@
 package uk.coko.forge.metronomy.model
 
+import kotlin.math.pow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -64,10 +65,19 @@ class CodecTest {
     @Test fun unknownValuesFallBack() {
         val raw = json.parseToJsonElement("""{"sound_set":"set.nothing","pan":"UP","max_bpm":1234,"tempo_percent_values":[50,100,75,85]}""")
         val prefs = readPrefs(raw, Sounds.SET_IDS)
-        assertEquals("knock", prefs.soundSet)
+        assertEquals("woodblock", prefs.soundSet)
         assertEquals(Pan.CENTER, prefs.pan)
         assertEquals(900, prefs.maxBpm)
         assertEquals(listOf(50, 75, 85, 95), prefs.tempoPercentValues)
+    }
+
+    @Test fun woodblockIsTheDefaultAndSetsPlayAFifthUpAndAFourthDown() {
+        val spec = Sounds.spec(Prefs())
+        assertEquals("metronome.woodblock", spec.beat.sound)
+        assertEquals(A5_HZ, spec.beat.base, 0.0)
+        assertEquals(spec.beat.base, spec.beat.hz, 0.0)
+        assertEquals(2.0.pow(7.0 / 12), spec.accent.hz / spec.beat.hz, 1e-4)
+        assertEquals(2.0.pow(5.0 / 12), spec.beat.hz / spec.subdivision.hz, 1e-4)
     }
 
     @Test fun stateRoundTrip() {

@@ -179,6 +179,8 @@ export const TEMPO_MIN = 1 * MICRO;
 export const TEMPO_DEFAULT = 120 * MICRO;
 export const TEMPO_ABSOLUTE_MAX = 900 * MICRO;
 export const C4_HZ = 261.6256;
+/** The base of the Metronome sounds: they are made at A5 (ADR-0068). */
+export const A5_HZ = 880.0;
 
 export const defaultCountIn = (): CountIn => ({ enabled: false, unit: "Bars", n: 1 });
 export const defaultTimer = (): TimerSpec => ({ enabled: false, unit: "Bars", bars: 16, seconds: 0 });
@@ -228,13 +230,13 @@ export const defaultKeyMapping = (): Partial<Record<Action, KeyInput[]>> => ({
 });
 
 export const defaultPrefs = (): Prefs => ({
-  sound_set: "knock",
-  custom_accent_sound: "metronome.knock",
-  custom_beat_sound: "metronome.knock",
-  custom_subdivision_sound: "metronome.knock",
-  custom_accent_hz: C4_HZ,
-  custom_beat_hz: C4_HZ,
-  custom_subdivision_hz: C4_HZ,
+  sound_set: "woodblock",
+  custom_accent_sound: "metronome.woodblock",
+  custom_beat_sound: "metronome.woodblock",
+  custom_subdivision_sound: "metronome.woodblock",
+  custom_accent_hz: A5_HZ,
+  custom_beat_hz: A5_HZ,
+  custom_subdivision_hz: A5_HZ,
   custom_accent_length_ms: 0,
   custom_beat_length_ms: 0,
   custom_subdivision_length_ms: 0,

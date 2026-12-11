@@ -4,8 +4,8 @@
 // bytes, which it takes with setSound(set, saved).
 
 import type { SoundMessage, WireRole } from "../shared/messages.js";
-import { builtInSound, type SoundSpec } from "../shared/sounds.js";
-import { C4_HZ } from "../shared/model.js";
+import { builtInSound, ROLE_DEFAULT, type SoundSpec } from "../shared/sounds.js";
+import { A5_HZ } from "../shared/model.js";
 import { instantiate, type TickwaveExports } from "../shared/wasm.js";
 import { readFile, removeFile, writeFile } from "./opfs.js";
 
@@ -55,7 +55,7 @@ async function decode(id: string): Promise<Decoded> {
   else if (id.startsWith("user.")) bytes = await readFile(`sounds/${id.slice(5)}.ogg`);
   const d = bytes ? decodeBytes(bytes) : null;
   if (!d) {
-    if (id !== "metronome.knock") return decode("metronome.knock"); // a missing sound plays as the default
+    if (id !== ROLE_DEFAULT) return decode(ROLE_DEFAULT); // a missing sound plays as the default
     throw new Error("The default sound cannot be read");
   }
   decoded.set(id, d);
@@ -69,11 +69,11 @@ async function roles(spec: SoundSpec): Promise<{ wire: WireRole[]; args: number[
   for (const role of [spec.accent, spec.beat, spec.subdivision]) {
     let d: Decoded;
     let id = role.sound;
-    try { d = await decode(id); } catch { id = "metronome.knock"; d = await decode(id); }
+    try { d = await decode(id); } catch { id = ROLE_DEFAULT; d = await decode(id); }
     // The sound's base is set on its handle before tickwave prepares it (ADR-0061).
-    const base = id === role.sound ? role.base : C4_HZ;
+    const base = id === role.sound ? role.base : A5_HZ; // the fallback, Woodblock, is at A5
     tw.tw_sample_set_base(d.handle, base);
-    if (!decoded.has(id)) id = "metronome.knock";
+    if (!decoded.has(id)) id = ROLE_DEFAULT;
     ids.push(id);
     wire.push({ id, samples: held.has(id) ? null : d.samples.slice(), sampleRate: d.rate, hz: role.hz, base, length_ms: role.length_ms });
     args.push(d.handle, role.hz, 1, role.length_ms);

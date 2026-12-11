@@ -3,7 +3,7 @@
 // case, with spaces and dashes as "_" (DATA-FORMAT §3.2). An id never changes once shipped.
 
 import pitches from "../../../../tickwave/sounds/drums/pitches.json";
-import { C4_HZ, type MySet, type PlayRole, type Prefs, type RoleSound } from "./model.js";
+import { A5_HZ, C4_HZ, type MySet, type PlayRole, type Prefs, type RoleSound } from "./model.js";
 
 export interface BuiltInSound {
   id: string;
@@ -31,7 +31,7 @@ const DRUMS = [
 
 function entry(group: "metronome" | "drums", stem: string): BuiltInSound {
   const name = stem.slice(4).replace(/_/g, " ");
-  const base_hz = group === "drums" ? (DRUM_BASE.get(stem) ?? C4_HZ) : C4_HZ;
+  const base_hz = group === "drums" ? (DRUM_BASE.get(stem) ?? C4_HZ) : A5_HZ;
   return { id: `${group}.${name.toLowerCase().replace(/[ -]/g, "_")}`, name, group, file: `${group}/${stem}.ogg`, base_hz };
 }
 
@@ -41,10 +41,11 @@ export const BUILT_IN_SOUNDS: BuiltInSound[] = [
 ];
 export const builtInSound = (id: string) => BUILT_IN_SOUNDS.find(s => s.id === id);
 
-export const G4_HZ = 392.0;
-export const G3_HZ = 196.0;
+export const E6_HZ = 1318.5102;
+export const E5_HZ = 659.2551;
 
-/** The five built-in sets: a Metronome sound at three pitches, G4, C4 and G3 (ADR-0047). */
+/** The five built-in sets: a Metronome sound at three pitches, E6, A5 and E5: a fifth up, its base,
+ *  a fourth down (ADR-0047, ADR-0068). */
 export const BUILT_IN_SETS = [
   { id: "knock", name: "Knock", sound: "metronome.knock" },
   { id: "woodblock", name: "Woodblock", sound: "metronome.woodblock" },
@@ -60,7 +61,9 @@ export interface SoundSpec {
   subdivision: PlayRole;
 }
 
-export const ROLE_DEFAULT = "metronome.knock";
+/** The default sound and set: Woodblock (ADR-0068). */
+export const ROLE_DEFAULT = "metronome.woodblock";
+export const SET_DEFAULT = "woodblock";
 
 /** The sound of a sound set id: a built-in set, `custom`, or one of My sets (`set.<uuid>`). An
  *  unknown id falls back to the default set (DATA-FORMAT §3). */
@@ -68,15 +71,15 @@ export function soundSpec(prefs: Prefs, setId = prefs.sound_set): SoundSpec {
   const builtIn = BUILT_IN_SETS.find(s => s.id === setId);
   if (builtIn) {
     return {
-      accent: playRole(prefs, { sound: builtIn.sound, hz: G4_HZ, length_ms: 0 }),
-      beat: playRole(prefs, { sound: builtIn.sound, hz: C4_HZ, length_ms: 0 }),
-      subdivision: playRole(prefs, { sound: builtIn.sound, hz: G3_HZ, length_ms: 0 }),
+      accent: playRole(prefs, { sound: builtIn.sound, hz: E6_HZ, length_ms: 0 }),
+      beat: playRole(prefs, { sound: builtIn.sound, hz: A5_HZ, length_ms: 0 }),
+      subdivision: playRole(prefs, { sound: builtIn.sound, hz: E5_HZ, length_ms: 0 }),
     };
   }
   if (setId === "custom") return customSpec(prefs);
   const mine: MySet | undefined = setId.startsWith("set.") ? prefs.my_sets.find(s => `set.${s.id}` === setId) : undefined;
   if (mine) return { accent: playRole(prefs, mine.accent), beat: playRole(prefs, mine.beat), subdivision: playRole(prefs, mine.subdivision) };
-  return soundSpec(prefs, "knock");
+  return soundSpec(prefs, SET_DEFAULT);
 }
 
 export function customSpec(prefs: Prefs): SoundSpec {
@@ -133,7 +136,7 @@ export function soundName(prefs: Prefs, id: string): { name: string; group: stri
   if (built) return { name: built.name, group: built.group === "metronome" ? "Metronome" : "Drum kit" };
   const mine = id.startsWith("user.") ? prefs.my_sounds.find(s => `user.${s.id}` === id) : undefined;
   if (mine) return { name: mine.name, group: "My sounds" };
-  return { name: "Knock", group: "Metronome" };
+  return { name: "Woodblock", group: "Metronome" };
 }
 
 /** A sound id that names nothing plays as its role's default (DATA-FORMAT §3). */
@@ -147,7 +150,7 @@ export function setName(prefs: Prefs, setId = prefs.sound_set): string {
   const builtIn = BUILT_IN_SETS.find(s => s.id === setId);
   if (builtIn) return builtIn.name;
   if (setId === "custom") return "Custom";
-  return prefs.my_sets.find(s => `set.${s.id}` === setId)?.name ?? "Knock";
+  return prefs.my_sets.find(s => `set.${s.id}` === setId)?.name ?? "Woodblock";
 }
 
 // The notes of the pitch slider: C1 to C7, every octave the same width, C4 in the middle.

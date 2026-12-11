@@ -13,6 +13,8 @@
 - **Builds on:** ADR-0030 (`shiftPitch` keeps the length), ADR-0032 (My sets keep three roles),
   [ADR-0047](0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md) (the Metronome sounds
   and their sets are unchanged: their base stays C4).
+- **Amended by:** [ADR-0068](0068-metronome-sounds-at-a5-woodblock-default.md): the Metronome sounds' base is A5, and their range A2 to A8 (items 1
+  and 3).
 
 ## Context
 
@@ -28,7 +30,7 @@ hi-hat behaved alike. The app has no way to know the pitch of a file a user adds
 ## Decision
 
 1. **Each sound has a base: the pitch it was recorded at.** The Metronome sounds are C4, as they were;
-   they were not measured. A Drum kit sound's base is measured by `tickwave/sounds/render_drums.py`
+   they were not measured. *Amended on 2026-12-10 by [ADR-0068](0068-metronome-sounds-at-a5-woodblock-default.md): they are made at A5, their base.* A Drum kit sound's base is measured by `tickwave/sounds/render_drums.py`
    and written to `drums/pitches.json`. An imported sound's base is detected when it is added (item 5).
    A sound with no clear pitch has a base too: the lowest peak it has, for the drums; C4 for an import.
 
@@ -40,7 +42,8 @@ hi-hat behaved alike. The app has no way to know the pitch of a file a user adds
    the pitch by `hz / base`, keeping the length. At `hz == base` the sound is untouched, so a sound
    plays as recorded at its own base. A sound's pitch is kept within three octaves either side of its
    base, from `base / 8` to `base * 8`, and within the scale C1 to C9 (33 Hz to 8 372 Hz). The Metronome
-   sounds keep the range they had, C1 to C7.
+   sounds keep the range they had, C1 to C7. *Amended by [ADR-0068](0068-metronome-sounds-at-a5-woodblock-default.md): three octaves either side of A5, A2
+   to A8, like every other sound.*
 
 4. **The pitch slider is one fixed scale, C1 to C9, the same notes at the same places for every sound.**
    A notch marks the sound's base at its own note; the sound's playable range, three octaves either side of

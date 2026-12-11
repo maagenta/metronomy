@@ -5,7 +5,6 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.doubleOrNull
-import uk.coko.forge.metronomy.model.C4_HZ
 import uk.coko.forge.metronomy.model.SoundSpec
 import uk.coko.forge.metronomy.model.Sounds
 import uk.coko.forge.metronomy.model.json
@@ -50,11 +49,12 @@ internal class SoundBank(private val context: Context) {
             val h = handle(role.sound)
             if (h == 0L) return null
             // The sound's base is set on its handle before tickwave prepares it (ADR-0061); a sound
-            // that fell back to the default plays it as recorded.
+            // that fell back to the default plays it as recorded, at the default's base.
             val isOwn = decoded[role.sound] == h
-            NativeEngine.sampleSetBase(h, if (isOwn) role.base else C4_HZ)
+            val fallbackBase = Sounds.builtIn(Sounds.ROLE_DEFAULT)?.baseHz ?: role.base
+            NativeEngine.sampleSetBase(h, if (isOwn) role.base else fallbackBase)
             handles[i] = h
-            values[3 * i] = if (isOwn) role.hz else C4_HZ
+            values[3 * i] = if (isOwn) role.hz else fallbackBase
             values[3 * i + 1] = 1.0
             values[3 * i + 2] = role.lengthMs.toDouble()
         }

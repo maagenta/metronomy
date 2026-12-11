@@ -574,16 +574,16 @@ them ([ADR-0023](../adr/0023-previews-only-while-stopped.md)).
   sliders are in the role's sound colour ([PREFERENCES.md](../PREFERENCES.md#sound-colours)), the
   same on every platform; the values above the sliders stay blue. The pitch runs over the same notes for every
   sound, C1 to C9, every octave the same width (ADR-0066), and reads in Hz with the nearest note,
-  `262 Hz (C4)`; changing the pitch keeps its length. A notch marks the sound's base, at its own note
+  `880 Hz (A5)` for the Woodblock; changing the pitch keeps its length. A notch marks the sound's base, at its own note
   on the scale, not in the middle; the track ends are labelled `33 Hz (C1)` and `8 372 Hz (C9)`. Under
   the track a line says "Recorded at …" and another says "The pitch can move from … to …", the
   playable part, three octaves either side of the base and within the scale. The knob can be dragged
   past it, but it settles at the nearest playable pitch. The notch catches the knob while it is
   dragged, not only when let go: within 3 dp of it with a mouse or a pen, 6 dp with a finger, the knob
   sits on the base exactly, as recorded, and leaves it when dragged further. While it sits there the
-  knob glows in the sound's colour, the notch takes that colour, the value reads `262 Hz (C4) · as
+  knob glows in the sound's colour, the notch takes that colour, the value reads `880 Hz (A5) · as
   recorded`, and a phone gives a short buzz as it catches. A semitone is about 3.4 dp on a phone, so a
-  finger can still choose D4 and B♭3, a mouse C♯4 and B3; the arrow keys are never caught and move one
+  finger can still choose B5 and G5 around the Woodblock's A5, a mouse A♯5 and G♯5; the arrow keys are never caught and move one
   cent at a time. The length
   runs from 5 ms to uncut, at the right end, which plays the whole sound and shows how long it
   lasts, `96 ms (uncut)`; the end moves when the sound changes, not the pitch. A tap on the field opens a

@@ -8,7 +8,7 @@ import {
   type Prefs,
 } from "../../shared/model.js";
 import {
-  BUILT_IN_SETS, BUILT_IN_SOUNDS, baseOf, customSpec, importedBase, noteName, pitchText, playableRange, playRole, ROLE_DEFAULT,
+  BUILT_IN_SETS, BUILT_IN_SOUNDS, baseOf, customSpec, importedBase, noteName, pitchText, playableRange, playRole, ROLE_DEFAULT, SET_DEFAULT,
   SCALE_CENTS, SCALE_MAX_HZ, SCALE_MIN_HZ, scaleCents, scaleHz, setName, soundName, soundSpec, type SoundSpec,
 } from "../../shared/sounds.js";
 import { freeName, sameName } from "../../shared/validate.js";
@@ -418,7 +418,7 @@ export class MtMenu extends MtStoreElement {
       } },
       { text: t("delete"), onClick: () => {
         const before = { my_sets: pr.my_sets, sound_set: pr.sound_set };
-        this.set({ my_sets: pr.my_sets.filter(s => s.id !== set.id), sound_set: pr.sound_set === `set.${set.id}` ? "knock" : pr.sound_set });
+        this.set({ my_sets: pr.my_sets.filter(s => s.id !== set.id), sound_set: pr.sound_set === `set.${set.id}` ? SET_DEFAULT : pr.sound_set });
         app.snack(t("name_deleted"), t("undo"), () => this.set(before), set.name);
       } },
     ], m, () => { this.menuAt = null; });

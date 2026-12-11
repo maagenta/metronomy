@@ -116,8 +116,8 @@ double tw_sample_base(const tw_sample* s);
  * TW_OK, or TW_ERROR for a sample it cannot measure (empty or with no rate). */
 int tw_sample_detect(const tw_sample* s, double* hz, double* flatness);
 
-/* A SoundSet: the output's rate and, for each role, a sample, its pitch (Hz, 261.6256 as
- * recorded), its gain and its length (ms, 0 whole). */
+/* A SoundSet: the output's rate and, for each role, a sample, its pitch (Hz; at the
+ * sample's base it plays as recorded), its gain and its length (ms, 0 whole). */
 int tw_set_sound(tw_metronome* m, int sample_rate,
                  tw_sample* accent, double accent_hz, double accent_gain, double accent_ms,
                  tw_sample* beat, double beat_hz, double beat_gain, double beat_ms,

@@ -46,7 +46,7 @@ object Sounds {
     private fun entry(group: SoundGroup, stem: String): BuiltInSound {
         val name = stem.substring(4).replace('_', ' ')
         val folder = if (group == SoundGroup.Metronome) "metronome" else "drums"
-        val base = if (group == SoundGroup.Drums) drumBases[stem] ?: C4_HZ else C4_HZ
+        val base = if (group == SoundGroup.Drums) drumBases[stem] ?: C4_HZ else A5_HZ
         return BuiltInSound("$folder.${name.lowercase().replace(Regex("[ -]"), "_")}", name, group, "$folder/$stem.ogg", base)
     }
 
@@ -59,11 +59,15 @@ object Sounds {
 
     fun builtIn(id: String): BuiltInSound? = all.firstOrNull { it.id == id }
 
-    const val G4_HZ = 392.0
-    const val G3_HZ = 196.0
-    const val ROLE_DEFAULT = "metronome.knock"
+    const val E6_HZ = 1318.5102
+    const val E5_HZ = 659.2551
 
-    /** The five built-in sets: a Metronome sound at three pitches, G4, C4 and G3 (ADR-0047). */
+    /** The default sound and set: Woodblock (ADR-0068). */
+    const val ROLE_DEFAULT = "metronome.woodblock"
+    const val SET_DEFAULT = "woodblock"
+
+    /** The five built-in sets: a Metronome sound at three pitches, E6, A5 and E5: a fifth up, its
+     *  base, a fourth down (ADR-0047, ADR-0068). */
     val SETS = listOf(
         BuiltInSet("knock", "Knock", "metronome.knock"),
         BuiltInSet("woodblock", "Woodblock", "metronome.woodblock"),
@@ -78,15 +82,15 @@ object Sounds {
     fun spec(prefs: Prefs, setId: String = prefs.soundSet): SoundSpec {
         SETS.firstOrNull { it.id == setId }?.let { set ->
             return SoundSpec(
-                playRole(prefs, RoleSound(set.sound, G4_HZ, 0)),
-                playRole(prefs, RoleSound(set.sound, C4_HZ, 0)),
-                playRole(prefs, RoleSound(set.sound, G3_HZ, 0)),
+                playRole(prefs, RoleSound(set.sound, E6_HZ, 0)),
+                playRole(prefs, RoleSound(set.sound, A5_HZ, 0)),
+                playRole(prefs, RoleSound(set.sound, E5_HZ, 0)),
             )
         }
         if (setId == "custom") return customSpec(prefs)
         val mine = if (setId.startsWith("set.")) prefs.mySets.firstOrNull { "set.${it.id}" == setId } else null
         if (mine != null) return SoundSpec(playRole(prefs, mine.accent), playRole(prefs, mine.beat), playRole(prefs, mine.subdivision))
-        return spec(prefs, "knock")
+        return spec(prefs, SET_DEFAULT)
     }
 
     fun customSpec(prefs: Prefs): SoundSpec = SoundSpec(
@@ -142,7 +146,7 @@ object Sounds {
     fun setName(prefs: Prefs, setId: String = prefs.soundSet, custom: String = "Custom"): String {
         SETS.firstOrNull { it.id == setId }?.let { return it.name }
         if (setId == "custom") return custom
-        return prefs.mySets.firstOrNull { "set.${it.id}" == setId }?.name ?: "Knock"
+        return prefs.mySets.firstOrNull { "set.${it.id}" == setId }?.name ?: "Woodblock"
     }
 
     private val NOTES = listOf("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")

@@ -129,11 +129,11 @@ sound.
 | Key | Type | Allowed values | Default |
 |---|---|---|---|
 | **Sound** | | | |
-| [`sound_set`](PREFERENCES.md#sound-set) | string | a built-in sound set id (`SN-1`: `knock`, `woodblock`, `marimba`, `beep`, `ping`), `custom`, or one of My sets, `set.` and its UUID (§3.3) | `knock` |
-| [`custom_accent_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.knock` |
-| [`custom_beat_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.knock` |
-| [`custom_subdivision_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.knock` |
-| [`custom_accent_hz`](PREFERENCES.md#custom-sound) | float | 1 – 20 000 in storage; played within the sound's playable range, three octaves either side of its base and within C1 – C9 (ADR-0066) | the sound's base (C4 for the Metronome sounds, as recorded) |
+| [`sound_set`](PREFERENCES.md#sound-set) | string | a built-in sound set id (`SN-1`: `knock`, `woodblock`, `marimba`, `beep`, `ping`), `custom`, or one of My sets, `set.` and its UUID (§3.3) | `woodblock` |
+| [`custom_accent_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.woodblock` |
+| [`custom_beat_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.woodblock` |
+| [`custom_subdivision_sound`](PREFERENCES.md#custom-sound) | string | a sound id (§3.2) | `metronome.woodblock` |
+| [`custom_accent_hz`](PREFERENCES.md#custom-sound) | float | 1 – 20 000 in storage; played within the sound's playable range, three octaves either side of its base and within C1 – C9 (ADR-0066) | the sound's base (A5, 880 Hz, for the Metronome sounds, as recorded; ADR-0068) |
 | [`custom_beat_hz`](PREFERENCES.md#custom-sound) | float | as `custom_accent_hz` | 261.6256 |
 | [`custom_subdivision_hz`](PREFERENCES.md#custom-sound) | float | as `custom_accent_hz` | 261.6256 |
 | [`custom_accent_length_ms`](PREFERENCES.md#custom-sound) | int | `0` (uncut), or 5 – 2 000 | `0` |

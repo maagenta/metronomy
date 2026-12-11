@@ -82,7 +82,7 @@ Every web view of `docs/UI/views/web-tablet/`, with what UI-SPEC says it does:
   Setlist window by the window's shape.
 - **Menu** (5.1, 5.2 and their screens): import with its dialogs and inline errors, export as a
   download, Help, Keyboard shortcuts (`?`), About and the licences; Preferences with search, Sound
-  set with My sets, Custom sound (sound, pitch with the C4 notch, length), My sounds, Audio
+  set with My sets, Custom sound (sound, pitch with a notch at the sound's base, length), My sounds, Audio
   latency, Sound colours, Tempo percentages, Keyboard and pedals, MIDI (Web MIDI), and the choice,
   slider, number and flash warning dialogs.
 - **Onboarding** (6), the **Media Session** (7.8), the screen kept on while playing, the

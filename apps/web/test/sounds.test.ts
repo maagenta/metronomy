@@ -2,8 +2,8 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { C4_HZ, defaultPrefs, type Prefs } from "../src/shared/model.js";
-import { baseOf, BUILT_IN_SOUNDS, importedBase, NO_CLEAR_PITCH, playRole, SCALE_MAX_HZ, SCALE_MIN_HZ } from "../src/shared/sounds.js";
+import { A5_HZ, C4_HZ, defaultPrefs, type Prefs } from "../src/shared/model.js";
+import { baseOf, BUILT_IN_SOUNDS, importedBase, NO_CLEAR_PITCH, playRole, SCALE_MAX_HZ, SCALE_MIN_HZ, soundSpec } from "../src/shared/sounds.js";
 
 const prefs = (extra: Partial<Prefs> = {}): Prefs => ({ ...defaultPrefs(), ...extra });
 
@@ -15,9 +15,19 @@ test("a drum's base is its pitch as recorded, from pitches.json", () => {
   assert.ok(Math.abs(hat.base_hz - 6678.32) < 0.01);
 });
 
-test("a metronome sound is based on C4, as recorded", () => {
+test("a metronome sound is based on A5, as recorded", () => {
   const knock = BUILT_IN_SOUNDS.find(s => s.id === "metronome.knock");
-  assert.equal(knock?.base_hz, C4_HZ);
+  assert.equal(knock?.base_hz, A5_HZ);
+});
+
+test("Woodblock is the default, and a built-in set plays E6, A5 and E5 (ADR-0068)", () => {
+  const p = prefs();
+  assert.equal(p.sound_set, "woodblock");
+  const spec = soundSpec(p);
+  assert.equal(spec.beat.sound, "metronome.woodblock");
+  assert.equal(spec.beat.hz, spec.beat.base, "the beat plays as recorded");
+  assert.ok(Math.abs(spec.accent.hz / spec.beat.hz - 2 ** (7 / 12)) < 1e-4, "the accent a fifth up");
+  assert.ok(Math.abs(spec.beat.hz / spec.subdivision.hz - 2 ** (5 / 12)) < 1e-4, "the subdivision a fourth down");
 });
 
 test("a role plays within its playable range, and at its base it is as recorded", () => {

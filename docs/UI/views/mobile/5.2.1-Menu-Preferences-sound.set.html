@@ -21,7 +21,7 @@ button{font-family:inherit;cursor:pointer}
      saved, each with ⋮; then Custom, which plays what Custom sound holds now, saved or not.
      ⋮ opens the row menu (0.5.9): Rename (5.2.1.1); Copy to Custom, which puts the set's three sounds into
      Custom sound, selects Custom and opens Custom sound to edit them, with Undo in a snackbar; Delete, at
-     once, with Undo in a snackbar. Deleting the set in use selects the default set (Knock).
+     once, with Undo in a snackbar. Deleting the set in use selects the default set (Woodblock).
      #menu shows the menu of Rehearsal; #deleted, Rehearsal just deleted; #empty, no sets saved yet. -->
 <div id='bmiyk' style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #282725; color: #f2f2f2; font-family: 'Rubik', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 <mt-screen-header heading="Sound set"></mt-screen-header>
@@ -42,7 +42,7 @@ button{font-family:inherit;cursor:pointer}
   const mine = document.getElementById("ssmin");
   const screen = document.getElementById("bmiyk");
   if (hash === "#empty" || hash === "#deleted") {
-    builtIn.setAttribute("selected", "Knock");
+    builtIn.setAttribute("selected", "Woodblock");
     mine.setAttribute("selected", "");
   }
   if (hash === "#empty") {

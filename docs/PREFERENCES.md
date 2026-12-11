@@ -53,10 +53,10 @@ screen of its own, opened by the Sound set row of Preferences, in two groups (UI
   in every mode and for every preset. Each set has exactly those three, told apart by pitch or
   timbre and not only by volume, because in advanced mode any of them can sound anywhere.
 - **The built-in sets** are one per sound of Custom sound's Metronome group, in its order:
-  **Knock**, Woodblock, Marimba, Beep and Ping. Each is its sound at three pitches: the accent a
-  fifth up (G4), the beat as it is (C4) and the subdivision a fourth down (G3), so the roles are
+  Knock, **Woodblock**, Marimba, Beep and Ping. Each is its sound at three pitches: the accent a
+  fifth up (E6), the beat as it is (A5, the sound's base) and the subdivision a fourth down (E5), so the roles are
   told apart by pitch. A set has no files of its own; it is prepared as Custom sound is
-  ([ENGINE.md §5](ENGINE.md), [ADR-0047](adr/0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md)).
+  ([ENGINE.md §5](ENGINE.md), [ADR-0047](adr/0047-built-in-sets-are-the-metronome-sounds-at-three-pitches.md), [ADR-0068](adr/0068-metronome-sounds-at-a5-woodblock-default.md)).
 - The list has two groups: **Built in**, the sets that ship with the app, and **My sets**, the
   ones the user saved from Custom sound, in the order they were saved
   ([ADR-0032](adr/0032-custom-sound-saved-as-sets.md)). It ends with **Custom**, which plays the
@@ -73,8 +73,8 @@ screen of its own, opened by the Sound set row of Preferences, in two groups (UI
   ([ENGINE.md §8](ENGINE.md), [ADR-0018](adr/0018-sound-changes-at-next-start.md)).
 - An unknown id in storage — a set removed in a later version, or one of My sets that is gone —
   falls back to the default.
-- **Why this default:** Knock, as the owner chose: a soft, short sound, the same one Custom sound
-  starts with.
+- **Why this default:** Woodblock, as the owner chose by ear: a mallet on wood, clear over music and on
+  a phone speaker, the same one Custom sound starts with ([ADR-0068](adr/0068-metronome-sounds-at-a5-woodblock-default.md)).
 
 ### Custom sound
 
@@ -95,15 +95,15 @@ views 5.2.2).
   as that role will; the sheet stays open to try others, and a tap outside closes it. My sounds
   ends with a row that opens the My sounds screen.
 - **The pitch.** Every sound has its own base: the pitch it was recorded at (ADR-0066). At its base
-  it plays as recorded, untouched. A drum's base is its measured pitch; a Metronome sound's is C4
-  (261.63 Hz); a My sound's is the pitch detected when it was added, or C4 when it has no clear pitch.
-  Any other pitch moves it up or down and **keeps its length**: the Knock at C5 sounds an octave
+  it plays as recorded, untouched. A drum's base is its measured pitch; a Metronome sound's is A5
+  (880 Hz, [ADR-0068](adr/0068-metronome-sounds-at-a5-woodblock-default.md)); a My sound's is the pitch detected when it was added, or C4 when it has no clear pitch.
+  Any other pitch moves it up or down and **keeps its length**: the Woodblock at A6 sounds an octave
   higher and still lasts 180 ms. The slider runs over the same notes for every sound, C1 to C9 (33 Hz to
   8 372 Hz), every octave the same width. A sound can only be moved three octaves either side of its
   base, and within the scale: the line under the slider says where it can go. The value shows the nearest note in parentheses, `523 Hz (C5)`, and so do
   the ends of the range. Choosing a sound sets its pitch to its base.
 - **A notch marks the base** on the pitch slider, at the note the sound was recorded at, with its
-  pitch under it, for example `262 Hz (C4)` for the Knock. The notch can sit anywhere on the scale; it is
+  pitch under it, for example `880 Hz (A5)` for the Woodblock. The notch can sit anywhere on the scale; it is
   not the middle. It catches the knob while it is dragged: within 3 dp of it with a mouse, 6 dp with
   a finger, the knob sits on the base exactly, so the sound plays as recorded, and the value says
   `· as recorded`. A semitone is about 3.4 dp on a phone, so a finger can still choose the notes a
@@ -124,8 +124,8 @@ views 5.2.2).
 - The values are kept while another set is in use; choosing Custom again brings them back.
 - A sound that is missing — deleted from My sounds, or not brought back by a restore — plays as
   its role's default sound, in Custom and in My sets alike.
-- **Why these defaults:** Knock in all three roles, as the owner chose: a soft, short sound to
-  start from. Every pitch is at its base and every length uncut, so it plays exactly as made and whole,
+- **Why these defaults:** Woodblock in all three roles, at A5, as the owner chose: the default sound
+  set's sound, to start from. Every pitch is at its base and every length uncut, so it plays exactly as made and whole,
   with nothing processed. The three roles sound alike until a pitch is moved or another sound
   chosen; the built-in sets are the ones told apart from the start.
 

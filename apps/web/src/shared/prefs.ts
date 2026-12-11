@@ -3,11 +3,11 @@
 // (DATA-FORMAT §3). The same for the current state (DP-6).
 
 import {
-  ACTIONS, C4_HZ, COLOUR_ORDER, defaultPrefs, defaultState, type Action, type ColourName, type CurrentState,
+  A5_HZ, ACTIONS, C4_HZ, COLOUR_ORDER, defaultPrefs, defaultState, type Action, type ColourName, type CurrentState,
   type KeyInput, type MidiInput, type MySet, type MySound, type Prefs, type RoleSound,
 } from "./model.js";
 import { tryParse } from "./pattern.js";
-import { BUILT_IN_SETS } from "./sounds.js";
+import { BUILT_IN_SETS, ROLE_DEFAULT } from "./sounds.js";
 import { Adjustments, readCountIn, readMute, readSpeedTrainer, readTimer } from "./validate.js";
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -42,7 +42,7 @@ export function readPrefs(raw: unknown): Prefs {
         while (sets.some(x => x.name.toLowerCase() === `set ${n}`)) n++;
         name = `Set ${n}`;
       }
-      const r: RoleSound = { sound: "metronome.knock", hz: C4_HZ, length_ms: 0 };
+      const r: RoleSound = { sound: ROLE_DEFAULT, hz: A5_HZ, length_ms: 0 };
       sets.push({ id: s.id, name, accent: role(s.accent, r), beat: role(s.beat, r), subdivision: role(s.subdivision, r) });
     }
   }
