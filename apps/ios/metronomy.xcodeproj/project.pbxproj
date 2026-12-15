@@ -6,6 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		04EA250930CC79C70072A347 /* sounds in Resources */ = {isa = PBXBuildFile; fileRef = 04EA250330CC79C70072A347 /* sounds */; };
+		04EA250A30CC79C70072A347 /* fonts/Rubik-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04EA250430CC79C70072A347 /* fonts/Rubik-VariableFont_wght.ttf */; };
+		04EA250B30CC79C70072A347 /* fonts/Rubik-Italic-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04EA250530CC79C70072A347 /* fonts/Rubik-Italic-VariableFont_wght.ttf */; };
+		04EA250C30CC79C70072A347 /* fonts/lobster.otf in Resources */ = {isa = PBXBuildFile; fileRef = 04EA250630CC79C70072A347 /* fonts/lobster.otf */; };
+		04EA250D30CC79C70072A347 /* Tickwave.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 04EA250730CC79C70072A347 /* Tickwave.xcframework */; };
+		04EA250E30CC79C70072A347 /* MetronomyCore in Frameworks */ = {isa = PBXBuildFile; productRef = 04EA251230CC79C70072A347 /* MetronomyCore */; };
+		04EA250F30CC79C70072A347 /* metronomyWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 04EA250830CC79C70072A347 /* metronomyWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		04EA251030CC79C70072A347 /* fonts/Rubik-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04EA250430CC79C70072A347 /* fonts/Rubik-VariableFont_wght.ttf */; };
+		04EA251130CC79C70072A347 /* fonts/Rubik-Italic-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04EA250530CC79C70072A347 /* fonts/Rubik-Italic-VariableFont_wght.ttf */; };
+		04EA251330CC79C70072A347 /* fonts/lobster.otf in Resources */ = {isa = PBXBuildFile; fileRef = 04EA250630CC79C70072A347 /* fonts/lobster.otf */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		04EA241D30CC79CB0072A347 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,12 +34,39 @@
 			remoteGlobalIDString = 04EA240A30CC79C70072A347;
 			remoteInfo = metronomy;
 		};
+		04EA251E30CC79C70072A347 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 04EA240330CC79C70072A347 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 04EA251530CC79C70072A347;
+			remoteInfo = metronomyWidget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		04EA251930CC79C70072A347 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				04EA250F30CC79C70072A347 /* metronomyWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		04EA240B30CC79C70072A347 /* metronomy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = metronomy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		04EA241C30CC79CB0072A347 /* metronomyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = metronomyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		04EA242630CC79CB0072A347 /* metronomyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = metronomyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		04EA250330CC79C70072A347 /* sounds */ = {isa = PBXFileReference; lastKnownFileType = folder; name = sounds; path = ../../tickwave/sounds; sourceTree = "<group>"; };
+		04EA250430CC79C70072A347 /* fonts/Rubik-VariableFont_wght.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fonts/Rubik-VariableFont_wght.ttf"; sourceTree = "<group>"; };
+		04EA250530CC79C70072A347 /* fonts/Rubik-Italic-VariableFont_wght.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "fonts/Rubik-Italic-VariableFont_wght.ttf"; sourceTree = "<group>"; };
+		04EA250630CC79C70072A347 /* fonts/lobster.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = fonts/lobster.otf; sourceTree = "<group>"; };
+		04EA250730CC79C70072A347 /* Tickwave.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Tickwave.xcframework; sourceTree = "<group>"; };
+		04EA250830CC79C70072A347 /* metronomyWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = metronomyWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -45,6 +85,16 @@
 			path = metronomyUITests;
 			sourceTree = "<group>";
 		};
+		04EA250130CC79C70072A347 /* shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = shared;
+			sourceTree = "<group>";
+		};
+		04EA250230CC79C70072A347 /* metronomyWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = metronomyWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +102,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				04EA250D30CC79C70072A347 /* Tickwave.xcframework in Frameworks */,
+				04EA250E30CC79C70072A347 /* MetronomyCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -69,16 +121,39 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		04EA251730CC79C70072A347 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		047F71E530CD16AE00B8D509 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				04EA250830CC79C70072A347 /* metronomyWidget.appex */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
 		04EA240230CC79C70072A347 = {
 			isa = PBXGroup;
 			children = (
 				04EA240D30CC79C70072A347 /* metronomy */,
+				04EA250130CC79C70072A347 /* shared */,
+				04EA250230CC79C70072A347 /* metronomyWidget */,
+				04EA250330CC79C70072A347 /* sounds */,
+				04EA250430CC79C70072A347 /* fonts/Rubik-VariableFont_wght.ttf */,
+				04EA250530CC79C70072A347 /* fonts/Rubik-Italic-VariableFont_wght.ttf */,
+				04EA250630CC79C70072A347 /* fonts/lobster.otf */,
+				04EA250730CC79C70072A347 /* Tickwave.xcframework */,
 				04EA241F30CC79CB0072A347 /* metronomyTests */,
 				04EA242930CC79CB0072A347 /* metronomyUITests */,
 				04EA240C30CC79C70072A347 /* Products */,
+				047F71E530CD16AE00B8D509 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -102,16 +177,20 @@
 				04EA240730CC79C70072A347 /* Sources */,
 				04EA240830CC79C70072A347 /* Frameworks */,
 				04EA240930CC79C70072A347 /* Resources */,
+				04EA251930CC79C70072A347 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				04EA251D30CC79C70072A347 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				04EA240D30CC79C70072A347 /* metronomy */,
+				04EA250130CC79C70072A347 /* shared */,
 			);
 			name = metronomy;
 			packageProductDependencies = (
+				04EA251230CC79C70072A347 /* MetronomyCore */,
 			);
 			productName = metronomy;
 			productReference = 04EA240B30CC79C70072A347 /* metronomy.app */;
@@ -163,6 +242,29 @@
 			productReference = 04EA242630CC79CB0072A347 /* metronomyUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		04EA251530CC79C70072A347 /* metronomyWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 04EA251A30CC79C70072A347 /* Build configuration list for PBXNativeTarget "metronomyWidget" */;
+			buildPhases = (
+				04EA251630CC79C70072A347 /* Sources */,
+				04EA251730CC79C70072A347 /* Frameworks */,
+				04EA251830CC79C70072A347 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				04EA250130CC79C70072A347 /* shared */,
+				04EA250230CC79C70072A347 /* metronomyWidget */,
+			);
+			name = metronomyWidget;
+			packageProductDependencies = (
+			);
+			productName = metronomyWidget;
+			productReference = 04EA250830CC79C70072A347 /* metronomyWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +286,9 @@
 						CreatedOnToolsVersion = 16.2;
 						TestTargetID = 04EA240A30CC79C70072A347;
 					};
+					04EA251530CC79C70072A347 = {
+						CreatedOnToolsVersion = 16.2;
+					};
 				};
 			};
 			buildConfigurationList = 04EA240630CC79C70072A347 /* Build configuration list for PBXProject "metronomy" */;
@@ -195,12 +300,16 @@
 			);
 			mainGroup = 04EA240230CC79C70072A347;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				04EA251430CC79C70072A347 /* XCLocalSwiftPackageReference "MetronomyCore" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 04EA240C30CC79C70072A347 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				04EA240A30CC79C70072A347 /* metronomy */,
+				04EA251530CC79C70072A347 /* metronomyWidget */,
 				04EA241B30CC79CB0072A347 /* metronomyTests */,
 				04EA242530CC79CB0072A347 /* metronomyUITests */,
 			);
@@ -212,6 +321,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				04EA250930CC79C70072A347 /* sounds in Resources */,
+				04EA250A30CC79C70072A347 /* fonts/Rubik-VariableFont_wght.ttf in Resources */,
+				04EA250B30CC79C70072A347 /* fonts/Rubik-Italic-VariableFont_wght.ttf in Resources */,
+				04EA250C30CC79C70072A347 /* fonts/lobster.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -226,6 +339,16 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		04EA251830CC79C70072A347 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04EA251030CC79C70072A347 /* fonts/Rubik-VariableFont_wght.ttf in Resources */,
+				04EA251130CC79C70072A347 /* fonts/Rubik-Italic-VariableFont_wght.ttf in Resources */,
+				04EA251330CC79C70072A347 /* fonts/lobster.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -253,6 +376,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		04EA251630CC79C70072A347 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -265,6 +395,11 @@
 			isa = PBXTargetDependency;
 			target = 04EA240A30CC79C70072A347 /* metronomy */;
 			targetProxy = 04EA242730CC79CB0072A347 /* PBXContainerItemProxy */;
+		};
+		04EA251D30CC79C70072A347 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 04EA251530CC79C70072A347 /* metronomyWidget */;
+			targetProxy = 04EA251E30CC79C70072A347 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -393,6 +528,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"metronomy/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Metronomy;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -406,6 +542,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "-lc++";
 				PRODUCT_BUNDLE_IDENTIFIER = uk.coko.forge.metronomy;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -429,6 +566,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"metronomy/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Metronomy;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -442,6 +580,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "-lc++";
 				PRODUCT_BUNDLE_IDENTIFIER = uk.coko.forge.metronomy;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -545,6 +684,60 @@
 			};
 			name = Release;
 		};
+		04EA251B30CC79C70072A347 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Widget-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.coko.forge.metronomy.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		04EA251C30CC79C70072A347 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Widget-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.coko.forge.metronomy.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -584,7 +777,30 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		04EA251A30CC79C70072A347 /* Build configuration list for PBXNativeTarget "metronomyWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				04EA251B30CC79C70072A347 /* Debug */,
+				04EA251C30CC79C70072A347 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		04EA251430CC79C70072A347 /* XCLocalSwiftPackageReference "MetronomyCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = MetronomyCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		04EA251230CC79C70072A347 /* MetronomyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MetronomyCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 04EA240330CC79C70072A347 /* Project object */;
 }

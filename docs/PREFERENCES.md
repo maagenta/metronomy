@@ -646,11 +646,13 @@ screen 22, views 5.2.7): the same switch at the top, the channel, the connected 
 actions, each with its inputs and a Learn button. While it is off, all of that is greyed out and
 keeps its values.
 
-- When on, Metronomy listens to every connected MIDI device and triggers the actions above.
-- USB devices work as soon as they are plugged in. Bluetooth MIDI devices are chosen once on this
-  screen, in Android's device picker, because Android has no system setting for them. Android
-  remembers the choice — there is no key for it — and Metronomy reconnects while MIDI control is
-  on.
+- When on, Metronomy listens to every connected MIDI device and triggers the actions above. MIDI
+  control is on Android and iOS; the web has it through Web MIDI, where the browser does.
+- USB devices work as soon as they are plugged in. **Android:** Bluetooth MIDI devices are chosen
+  once on this screen, in Android's device picker, because Android has no system setting for them.
+  Android remembers the choice — there is no key for it — and Metronomy reconnects while MIDI
+  control is on. **iOS:** Bluetooth MIDI devices are paired in the system's Settings; once paired
+  they connect like any other device.
 - **Channel**: one MIDI channel, or all of them.
 - **Mapping**: an action is triggered by a Note On or a Control Change. Learn waits for the next
   one and assigns it. As with keys, an input belongs to one action at most and moves with a
@@ -660,8 +662,10 @@ keeps its values.
 - In live mode, a Program Change selects the setlist item at that position, counting from 1 as
   most devices display it (0 on the wire is item 1), like tapping its row: while playing, at the
   next bar boundary. Outside live mode, or past the last item, it is ignored.
-- MIDI keeps working while Metronomy is in the background — reading music in another app — as
-  long as the playback service runs (`BG-1`). Keys cannot do that.
+- MIDI keeps working while Metronomy is in the background — reading music in another app.
+  **Android:** as long as the playback service runs (`BG-1`). **iOS:** as long as the audio session
+  keeps the app playing ([ADR-0049](adr/0049-background-playback-on-ios-and-the-web.md)). Keys
+  cannot do that.
 - Metronomy neither follows nor sends MIDI clock. Its timing comes from its own audio output
   ([ENGINE.md §1](ENGINE.md)); following MIDI clock would make it depend on messages that arrive
   with jitter.
