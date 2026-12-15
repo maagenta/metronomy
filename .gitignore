@@ -206,3 +206,10 @@ tickwave
 xcuserdata/
 DerivedData/
 *.xcuserstate
+
+# Screenshots taken while testing the apps against the view mocks
+/testing-screenshots/
+
+# iOS build outputs: build-xcframework.sh writes the xcframework, SwiftPM the .build folders
+/apps/ios/Tickwave.xcframework/
+.build/
