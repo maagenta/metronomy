@@ -687,7 +687,7 @@ export class MtMenu extends MtStoreElement {
           ${textField({ label: t("bars"), value: this.text || String(d.value), surface: "#2f2e2c", style: "margin: 8px 0 0", error: this.text && ok === null ? t("number_invalid") : null, helper: t("zero_means_never"), onInput: v => { this.text = v.trim(); }, onEnter: () => { if (ok !== null) { d.set(ok); cancel(); } } })}`);
       }
       case "flash":
-        return dialog({ heading: t("flash_warning_title"), icon: "warning", width: 400, onCancel: cancel, buttons: [{ text: t("cancel"), onClick: cancel }, { text: t("turn_on"), primary: true, onClick: () => { this.set({ flash_screen: true }); cancel(); } }] }, html`<p style="margin: 0">${t("flash_warning_text")}</p>`);
+        return dialog({ heading: t("flash_warning_title"), icon: "warning", width: 400, onCancel: cancel, buttons: [{ text: t("cancel"), onClick: cancel }, { text: t("turn_on"), primary: true, onClick: () => { this.set({ flash_screen: true }); cancel(); } }] }, html`<p style="margin: 0">${t("flash_warning_text")}</p><p style="margin: 12px 0 0">${t("flash_warning_text_2")}</p>`);
       case "palette": {
         const pr = store.s.prefs;
         return dialog({ heading: t(d.role === "accent_color" ? "sound_accent" : d.role === "beat_color" ? "sound_beat" : "sound_subdivision"), onCancel: cancel, buttons: [{ text: t("cancel"), onClick: cancel }] }, html`<div role="radiogroup" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 4px">
@@ -728,7 +728,7 @@ export class MtMenu extends MtStoreElement {
           <div style="display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a"><span>${pitchText(SCALE_MIN_HZ)}</span><span>${pitchText(SCALE_MAX_HZ)}</span></div>`);
       }
       case "listen":
-        return dialog({ heading: t("press_a_key"), onCancel: cancel, buttons: [{ text: t("cancel"), onClick: cancel }] }, html`<p style="margin: 0">${t("press_a_key_text", { action: actionName(d.action) })}</p>`);
+        return dialog({ heading: t("press_a_key"), onCancel: cancel, buttons: [{ text: t("cancel"), onClick: cancel }] }, html`<p style="margin: 0">${pressKeyText(actionName(d.action))}</p>`);
       case "importing":
         return dialog({ heading: t("importing"), onCancel: () => {}, buttons: [] }, html`<div style="overflow-wrap: anywhere">${d.name}</div><div style="position: relative; height: 4px; margin-top: 16px; border-radius: 2px; background: #45433f; overflow: hidden"><div class="mt-anim" style="position: absolute; left: 0; width: 30%; height: 4px; background: #6bb7d9; animation: mtslide 1.2s linear infinite"></div></div><style>@keyframes mtslide{from{left:-30%}to{left:100%}}</style>`);
       case "duplicates":
@@ -777,4 +777,10 @@ function customToRoles(pr: Prefs): Pick<MySet, "accent" | "beat" | "subdivision"
 
 declare global {
   interface HTMLElementTagNameMap { "mt-menu": MtMenu }
+}
+
+/** "Press the key or pedal button for Next item.": the action in white, as the mock (5.2.6.1). */
+function pressKeyText(action: string) {
+  const [before, after = ""] = t("press_a_key_text", { action: "\u0001" }).split("\u0001");
+  return html`${before}<span style="color: #f2f2f2">${action}</span>${after}`;
 }

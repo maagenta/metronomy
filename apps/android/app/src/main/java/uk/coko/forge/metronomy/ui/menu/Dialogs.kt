@@ -136,7 +136,12 @@ fun Dialogs(app: AppController, s: S) {
         Dialog.FlashWarning -> AlertDialog(
             onDismissRequest = close, containerColor = C.surface2,
             title = { Text(stringResource(R.string.flash_warning_title), style = rubik(20, FontWeight.Medium)) },
-            text = { Text(stringResource(R.string.flash_warning_text), style = rubik(16, color = C.text3)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(stringResource(R.string.flash_warning_text), style = rubik(16, color = C.text3))
+                    Text(stringResource(R.string.flash_warning_text_2), style = rubik(16, color = C.text3))
+                }
+            },
             confirmButton = { TextButton(stringResource(R.string.turn_on), { close(); app.setPrefs { it.copy(flashScreen = true) } }) },
             dismissButton = { TextButton(stringResource(R.string.cancel), close) },
         )

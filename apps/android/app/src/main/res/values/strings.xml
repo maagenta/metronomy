@@ -291,8 +291,9 @@
     <string name="flash_on_accent">Flash on accent</string>
     <string name="flash_on_beat">Flash on beat</string>
     <string name="flash_on_subdivision">Flash on subdivision</string>
-    <string name="flash_warning_text">The flash can trigger seizures in people with photosensitive epilepsy, above all past three flashes a second: over 180 BPM, or much sooner with subdivisions.</string>
-    <string name="flash_warning_title">Turn on the screen flash?</string>
+    <string name="flash_warning_text">The flash can trigger seizures in people with photosensitive epilepsy, above all past three flashes per second.</string>
+    <string name="flash_warning_text_2">That happens above 180 BPM, and sooner if subdivisions are chosen. Turn it on only if it is safe for you and for anyone who will see the screen.</string>
+    <string name="flash_warning_title">Screen flash</string>
     <string name="full_tempo">Full tempo</string>
     <string name="group_controls">Controls</string>
     <string name="group_drum_kit">Drum kit</string>
@@ -335,6 +336,11 @@
     <string name="length_uncut">%1$d ms (uncut)</string>
     <string name="licences_text">Metronomy is built with these, under their licences.</string>
     <string name="listening">Listening…</string>
+    <string name="no_keys">No keys</string>
+    <string name="no_input">No input</string>
+    <string name="waiting_for_key">Waiting for a key…</string>
+    <string name="midi_channel_detail">Listen on every channel, or on one</string>
+    <string name="colour_of">%1$s colour</string>
     <string name="live_mode">Live mode</string>
     <string name="maximum_bpm_note">The top of the tempo range. A lower ceiling keeps the slider precise.</string>
     <string name="merge">Merge</string>
@@ -408,6 +414,8 @@
     <string name="onboarding_1_title">Your metronome</string>
     <string name="onboarding_1_text">Set the tempo with − and + in the bar at the foot, or with the slider that its arrow opens. Click the number to type it. Click a light to make that beat an accent, a normal beat or a silent one.</string>
     <string name="onboarding_2_title">Patterns</string>
+    <string name="onboarding_shuffle">A shuffle</string>
+    <string name="onboarding_against">against</string>
     <string name="onboarding_2_text">In the Pattern tab you build a bar click by click. Each row is a sound: accent, beat and subdivision. Click a cell to make it sound.</string>
     <string name="onboarding_3_title">Polyrhythms</string>
     <string name="onboarding_3_text">The polyrhythm button in the Pattern tab writes two or three rhythms into the grid at once: 3 against 2, 4 against 3, 5 against 4. Then change any cell you like.</string>
@@ -452,7 +460,7 @@
         <item quantity="other">%1$d presets are in setlists</item>
     </plurals>
     <string name="press_a_key">Press a key</string>
-    <string name="press_a_key_text">Press the key for %1$s. Esc cancels.</string>
+    <string name="press_a_key_text">Press the key or pedal button for %1$s.</string>
     <string name="press_focused">Press the focused control</string>
     <string name="previous_item">Previous item</string>
     <string name="privacy_policy">Privacy policy</string>
@@ -560,7 +568,7 @@
     <string name="onboarding_1_text_phone">Set the tempo with −1, +1, −5 and +5, or with the slider. Hold the number to type it. Tap a light to make that beat an accent, a normal beat or a silent one.</string>
     <string name="onboarding_2_text_phone">In the Pattern tab you build a bar click by click. Each row is a sound: accent, beat and subdivision. Tap a cell to make it sound.</string>
     <string name="keyboard_shortcuts_detail_phone">Every key and what it does</string>
-    <string name="press_a_key_text_phone">Press the key for %1$s.</string>
+    <string name="press_a_key_text_phone">Press the key or pedal button for %1$s.</string>
     <string name="about_text_phone">Free and open source, with no ads and no accounts. It needs no connection, and your presets stay on this phone.</string>
     <string name="privacy_text_phone">Metronomy has no analytics, no trackers, no ads and no accounts, and makes no network requests. Your presets, setlists, preferences and sounds stay on this phone, and in its backup if you use one. Nothing is sent anywhere.</string>
     <string name="vibration">Vibration</string>
@@ -588,6 +596,7 @@
     <string name="not_now">Not now</string>
     <string name="media_buttons">Media buttons</string>
     <string name="media_buttons_detail">Play and skip on headphones while Metronomy is on screen</string>
+    <string name="output_label">Output</string>
     <string name="output_speaker">Speaker</string>
     <string name="output_wired">Wired or USB</string>
     <string name="output_bluetooth">Bluetooth</string>

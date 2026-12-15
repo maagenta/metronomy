@@ -33,7 +33,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -139,7 +142,16 @@ fun KeysScreen(app: AppController, s: S) {
         AlertDialog(
             onDismissRequest = { listening = null }, containerColor = C.surface2,
             title = { Text(stringResource(R.string.press_a_key), style = rubik(22, FontWeight.Medium)) },
-            text = { Text(stringResource(R.string.press_a_key_text_phone, actionName(action)), style = rubik(16, color = C.text3)) },
+            text = {
+                // The action in white, as the mock (5.2.6.1): "Press the key or pedal button for Next item."
+                val parts = stringResource(R.string.press_a_key_text_phone, "\u0001").split("\u0001")
+                val name = actionName(action)
+                Text(buildAnnotatedString {
+                    append(parts.first())
+                    withStyle(SpanStyle(color = C.text)) { append(name) }
+                    append(parts.drop(1).joinToString(""))
+                }, style = rubik(16, color = C.text3))
+            },
             confirmButton = { TextButton(stringResource(R.string.cancel), { listening = null }) },
         )
     }
