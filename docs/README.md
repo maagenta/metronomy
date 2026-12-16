@@ -18,6 +18,7 @@ Open source, every feature free, no ads, no billing, no tracking.
 | [TESTING.md](TESTING.md) | How timing accuracy is proven, plus a regression suite seeded from known past bugs | Writing tests, before a release |
 | [UI/views](UI/views/shared/assets/README.md) | The design mockups of the screens: the guide for its layout (a reference, not code) | Building the main screen |
 | [RELEASING.md](RELEASING.md) | How each platform is numbered, tagged and published, and the Downloads release on GitHub | Publishing a version |
+| [CHANGELOG.md](../CHANGELOG.md) | What changed for users in each published version, per platform, and what is being written for the next | Publishing a version, or after a change users will notice |
 | [adr/](adr/) | The decisions, and why | When you want to change one |
 
 ## Reading order for someone new

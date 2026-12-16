@@ -1,7 +1,7 @@
 {
   "name": "metronomy-web",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Metronomy for computers and tablets: Lit and TypeScript, tickwave in WebAssembly in an AudioWorklet (ADR-0040)",
   "license": "Apache-2.0",
   "type": "module",
