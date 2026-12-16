@@ -201,6 +201,8 @@ struct MiniGridView: View {
         let bits: [Cell] = [Pattern.accent, Pattern.beat, Pattern.subdivision]
         let gap: CGFloat = 2
         let cellW = (size.width - gap * CGFloat(l.per - 1)) / CGFloat(l.per)
+        // 2 pt corners, never more than half a cell (rows go down to 2 pt on a low grid).
+        let corner = min(2, l.rowH / 2, cellW / 2)
         for c in 0 ..< l.cols {
             let line = c / l.per
             let x = CGFloat(c % l.per) * (cellW + gap)
@@ -208,7 +210,7 @@ struct MiniGridView: View {
             for r in 0 ..< 3 {
                 let on = cells[c] & bits[r] != 0
                 let rect = CGRect(x: x, y: y0 + CGFloat(r) * (l.rowH + l.rowGap), width: cellW, height: l.rowH)
-                context.fill(Path(rect), with: .color(on ? colours[r] : AppPalette.current))
+                context.fill(Path(roundedRect: rect, cornerRadius: corner), with: .color(on ? colours[r] : AppPalette.current))
             }
         }
         if head >= 0, head < l.cols {
@@ -216,7 +218,7 @@ struct MiniGridView: View {
             let x = CGFloat(head % l.per) * (cellW + gap) - 3
             let y0 = CGFloat(line) * (l.blockH + l.between) - 3
             let rect = CGRect(x: x, y: y0, width: cellW + 6, height: l.blockH + 6)
-            context.stroke(Path(roundedRect: rect, cornerRadius: 3), with: .color(AppPalette.text), lineWidth: 2)
+            context.stroke(Path(roundedRect: rect, cornerRadius: 4), with: .color(AppPalette.text), lineWidth: 2)
         }
     }
 

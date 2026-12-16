@@ -148,7 +148,7 @@ export class MtTempoPercentButtons extends MtStoreElement {
     return html`<div id="ahugx" role="radiogroup" aria-label=${t("tempo_percentage")} style="display: grid; grid-template-columns: repeat(${values.length}, 1fr); margin: 10px 12px 0 24px; border-top: 1px solid #444442; border-bottom: 1px solid #444442; flex-shrink: 0; ${this.rowStyle}">
       ${values.map(v => {
         const on = v === percent;
-        return html`<button type="button" role="radio" aria-checked=${String(on)} data-help="tempo_percent" @click=${() => { app.setPercent(v); }} style="height: 52px; padding: 0; border: 0; background: ${on ? "#78bcd6" : "transparent"}; color: ${on ? "#282725" : "#e6e6e6"}; font-size: 15px">${v}%</button>`;
+        return html`<button type="button" role="radio" aria-checked=${String(on)} data-help="tempo_percent" @click=${() => { app.setPercent(v); }} style="height: 52px; padding: 0; border: 0; background: ${on ? "#78bcd6" : "transparent"}; border-radius: ${on ? "10px" : "0"}; box-shadow: ${on ? "inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(0,0,0,.15)" : "none"}; color: ${on ? "#282725" : "#e6e6e6"}; font-size: 15px">${v}%</button>`;
       })}
     </div>`;
   }

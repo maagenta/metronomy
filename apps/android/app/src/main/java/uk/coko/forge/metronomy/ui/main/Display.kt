@@ -157,13 +157,15 @@ fun MiniGrid(pattern: Pattern, prefs: Prefs, visual: VisualRender, maxHeight: Dp
         val rh = rowH.dp.toPx()
         val rg = rowGap.dp.toPx()
         val blockH = 3 * rh + 2 * rg
+        // 2 dp corners, never more than half a cell (rows go down to 2 px on a low grid).
+        val corner = CornerRadius(minOf(2.dp.toPx(), rh / 2, cellW / 2))
         for (c in 0 until cols) {
             val line = c / per
             val x = (c % per) * (cellW + gap)
             val y0 = line * (blockH + between.dp.toPx())
             for (r in 0 until 3) {
                 val on = cells[c] and bits[r] != 0
-                drawRect(if (on) colours[r] else C.current, Offset(x, y0 + r * (rh + rg)), Size(cellW, rh))
+                drawRoundRect(if (on) colours[r] else C.current, Offset(x, y0 + r * (rh + rg)), Size(cellW, rh), corner)
             }
         }
         val head = visual.column.intValue
@@ -173,7 +175,7 @@ fun MiniGrid(pattern: Pattern, prefs: Prefs, visual: VisualRender, maxHeight: Dp
             val y0 = line * (blockH + between.dp.toPx()) - 3.dp.toPx()
             drawRoundRect(
                 C.text, Offset(x, y0), Size(cellW + 6.dp.toPx(), blockH + 6.dp.toPx()),
-                CornerRadius(3.dp.toPx()), style = Stroke(2.dp.toPx()),
+                CornerRadius(4.dp.toPx()), style = Stroke(2.dp.toPx()),
             )
         }
     }

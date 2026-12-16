@@ -161,7 +161,8 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
     row ([ADR-0069](../adr/0069-current-beat-light-keeps-its-size.md)). With
     one beat per bar the light is lit for the first half of each beat, so it visibly pulses.
 - **Advanced view.** The mini-grid replaces the beat lights: three rows in the three sound colours,
-  one column per slot, and a playhead on the current column. A bar of more than 32 columns goes in
+  one column per slot, and a playhead on the current column. The cells have 2 px corners (never
+  more than half a cell, when the rows shrink); the playhead's outline has 4 px corners. A bar of more than 32 columns goes in
   blocks of up to 32, one under another, cut between beats, each with its three rows; when the
   blocks do not fit, their rows shrink
   ([ADR-0058](../adr/0058-long-bar-editor-one-line-mini-grid-blocks.md)). Tapping it opens the rhythm editor
@@ -204,7 +205,8 @@ The navigation and the layout below are decided in [ADR-0014](../adr/0014-bottom
   ascending order. Stopping brings the stats row back. There is no swipe between the two rows.
   On a wide window they are a row of their own above the controls, and the stats row stays
   (§2.4).
-  The active button is filled; 100 % is active by default. A tap changes the tempo at the
+  The active button is filled in blue with 10 px corners, a 1 px light on its top edge (white at
+  40 %) and a 1 px shade on its bottom edge (black at 15 %); 100 % is active by default. A tap changes the tempo at the
   next click ([ADR-0043](../adr/0043-tempo-changes-at-next-click-from-last-click.md)), and the readout shows the tempo after the percentage (`tempoAfterPercent`). The
   tempo slider animates from the old position to the new one; the animation is visual only, the
   click does not ramp. It follows the system animation scale (§8, Motion).

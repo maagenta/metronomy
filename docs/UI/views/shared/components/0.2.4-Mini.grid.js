@@ -12,7 +12,7 @@
 // 4 px between blocks, so that 16 × 16, 8 blocks, is 92 px at the least.
 //   beats-per-bar, clicks-per-beat  1 to 16 each (default 4 and 1).
 //   row-a, row-b, row-c             the slots that sound, by number from 1.
-//   playhead                        the slot being played: outlined, 3px outside the cells.
+//   playhead                        the slot being played: outlined, 3px outside the cells, corners 4px.
 //   max-height                      the height the rows shrink to fit, in px (default 150, or the
 //                                   --grid-max of what holds it: 0.2.7 with counters).
 //   style                           added to the grid's own style.
@@ -55,7 +55,7 @@ mt-mini-grid{display:contents !important}
             // Past the end of the bar, an empty place keeps the last block's cells as wide as the others'.
             cells += c < gridCols
               ? `
-<div id='gcell' style="background: ${active[r].includes(c) ? rowColors[r] : '#3a3a38'}"></div>`
+<div id='gcell' style="border-radius: ${Math.min(2, rowH / 2)}px; background: ${active[r].includes(c) ? rowColors[r] : '#3a3a38'}"></div>`
               : `<div></div>`;
           }
         }
@@ -66,7 +66,7 @@ mt-mini-grid{display:contents !important}
           const playLeft = ((playhead - l * per) * (cellW + 2) - 3).toFixed(2);
           const playWidth = (cellW + 6).toFixed(2);
           cells += `
-<div id='plhd' aria-hidden="true" style="position: absolute; top: -3px; bottom: -3px; left: ${playLeft}px; width: ${playWidth}px; box-sizing: border-box; border: 2px solid #f2f2f2; border-radius: 3px; pointer-events: none"></div>`;
+<div id='plhd' aria-hidden="true" style="position: absolute; top: -3px; bottom: -3px; left: ${playLeft}px; width: ${playWidth}px; box-sizing: border-box; border: 2px solid #f2f2f2; border-radius: 4px; pointer-events: none"></div>`;
         }
         blocks += `
 <div id='gblck' style="position: relative; display: grid; grid-template-columns: repeat(${per}, 1fr); grid-auto-rows: ${rowH}px; gap: ${rowGap}px 2px">${cells}</div>`;

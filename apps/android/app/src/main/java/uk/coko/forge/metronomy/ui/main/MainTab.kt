@@ -390,13 +390,23 @@ private fun TempoPercentButtons(app: AppController, s: S) {
         for (v in values) {
             val on = v == s.state.tempoPercent
             Box(
-                Modifier.weight(1f).height(52.dp).background(if (on) Color(0xFF78BCD6) else Color.Transparent)
+                Modifier.weight(1f).height(52.dp).then(if (on) Modifier.percentAccent() else Modifier)
                     .control(help) { app.setPercent(v) }
                     .semantics { contentDescription = "$percentLabel, $v %" },
                 contentAlignment = Alignment.Center,
             ) { Text("$v%", style = rubik(15, color = if (on) C.ink else Color(0xFFE6E6E6))) }
         }
     }
+}
+
+/** The active tempo % button: blue with 10 dp corners, a 1 dp light on its top edge (white at 40 %)
+ *  and a 1 dp shade on its bottom edge (black at 15 %), the colours already mixed with the blue. */
+private fun Modifier.percentAccent() = clip(RoundedCornerShape(10.dp)).drawBehind {
+    val r = androidx.compose.ui.geometry.CornerRadius(10.dp.toPx())
+    val e = 1.dp.toPx()
+    drawRoundRect(Color(0xFFAED7E6), cornerRadius = r) // the top light shows above the shade
+    drawRoundRect(Color(0xFF66A0B6), Offset(0f, e), size, r) // the bottom shade shows below the blue
+    drawRoundRect(Color(0xFF78BCD6), Offset(0f, e), size.copy(height = size.height - 2 * e), r)
 }
 
 /** 0.4.3 Transport row: the tempo trainer, Play (or Stop), and the timer (or Pause / ▶, with what is

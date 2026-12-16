@@ -374,7 +374,7 @@ struct TempoPercentButtons: View {
                     Text("\(value)%")
                         .text(15, color: on ? AppPalette.background : Color(0xe6, 0xe6, 0xe6))
                         .frame(maxWidth: .infinity, minHeight: 52)
-                        .background(on ? Color(0x78, 0xbc, 0xd6) : Color.clear)
+                        .background { if on { PercentAccent() } }
                 }
                 .accessibilityLabel(app.text("tempo_percentage", []) + ", " + value.description + " %")
                 .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
@@ -385,6 +385,18 @@ struct TempoPercentButtons: View {
         .padding(.leading, 24)
         .padding(.trailing, 12)
         .padding(.top, 10)
+    }
+}
+
+/// The active tempo % button: blue with 10 pt corners, a 1 pt light on its top edge (white at 40 %)
+/// and a 1 pt shade on its bottom edge (black at 15 %).
+private struct PercentAccent: View {
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 10, style: .circular)
+        shape.fill(Color(0x78, 0xbc, 0xd6))
+            .overlay(alignment: .top) { Rectangle().fill(Color.white.opacity(0.4)).frame(height: 1) }
+            .overlay(alignment: .bottom) { Rectangle().fill(Color.black.opacity(0.15)).frame(height: 1) }
+            .clipShape(shape)
     }
 }
 

@@ -123,9 +123,9 @@ export class MtMiniGrid extends MtStoreElement {
         const head = b.indexOf(playhead);
         return html`<div class="gblck" style="position: relative; display: grid; grid-template-columns: repeat(${per}, 1fr); grid-auto-rows: ${rowH}px; gap: ${rowGap}px 2px">
           ${[0, 1, 2].map(r => Array.from({ length: per }, (_, k) => k < b.length
-            ? html`<div style="background: ${cells[b[k]] & bits[r] ? colours[r] : "#3a3a38"}"></div>`
+            ? html`<div style="border-radius: ${Math.min(2, rowH / 2)}px; background: ${cells[b[k]] & bits[r] ? colours[r] : "#3a3a38"}"></div>`
             : html`<div></div>`))}
-          ${head >= 0 ? html`<div aria-hidden="true" style="position: absolute; top: -3px; bottom: -3px; left: ${(head * (cellW + 2) - 3).toFixed(2)}px; width: ${(cellW + 6).toFixed(2)}px; box-sizing: border-box; border: 2px solid #f2f2f2; border-radius: 3px; pointer-events: none"></div>` : nothing}
+          ${head >= 0 ? html`<div aria-hidden="true" style="position: absolute; top: -3px; bottom: -3px; left: ${(head * (cellW + 2) - 3).toFixed(2)}px; width: ${(cellW + 6).toFixed(2)}px; box-sizing: border-box; border: 2px solid #f2f2f2; border-radius: 4px; pointer-events: none"></div>` : nothing}
         </div>`;
       })}
     </div>`;
