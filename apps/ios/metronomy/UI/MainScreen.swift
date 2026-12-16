@@ -509,27 +509,30 @@ struct BpmStrip: View {
 
     var body: some View {
         let bpm = app.shownBpm()
-        HStack(spacing: 0) {
-            ControlButton(action: { app.nudge(-1, announceIt: true) }, name: app.text("tempo_down", [1]),
-                          help: app.text("help_tempo_down", [])) {
-                Text("−").text(48, 300).frame(maxWidth: .infinity, maxHeight: .infinity)
+        // − BPM + share the width 1 : 1.4 : 1, as the Android app's weights do. Layout priorities
+        // would not do it: the number, wanting all the width, left − and + with none.
+        GeometryReader { geo in
+            let side = geo.size.width / 3.4
+            HStack(spacing: 0) {
+                ControlButton(action: { app.nudge(-1, announceIt: true) }, name: app.text("tempo_down", [1]),
+                              help: app.text("help_tempo_down", [])) {
+                    Text("−").text(48, 300).frame(width: side, height: geo.size.height)
+                }
+                .accessibilityLabel(app.text("tempo_down", [1]))
+                Text(bpm.description)
+                    .text(64, 300)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(width: geo.size.width - 2 * side, height: geo.size.height)
+                    .contentShape(Rectangle())
+                    .onLongPressGesture(minimumDuration: 0.45) { app.openSheet(.bpmEntry) }
+                    .accessibilityLabel(app.text("tempo", []) + ", " + app.text("tempo_bpm", [bpm]))
+                ControlButton(action: { app.nudge(1, announceIt: true) }, name: app.text("tempo_up", [1]),
+                              help: app.text("help_tempo_up", [])) {
+                    Text("+").text(48, 300).frame(width: side, height: geo.size.height)
+                }
+                .accessibilityLabel(app.text("tempo_up", [1]))
             }
-            .accessibilityLabel(app.text("tempo_down", [1]))
-            .layoutPriority(1)
-            Text(bpm.description)
-                .text(64, 300)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .frame(maxWidth: .infinity)
-                .layoutPriority(1.4)
-                .onLongPressGesture(minimumDuration: 0.45) { app.openSheet(.bpmEntry) }
-                .accessibilityLabel(app.text("tempo", []) + ", " + app.text("tempo_bpm", [bpm]))
-            ControlButton(action: { app.nudge(1, announceIt: true) }, name: app.text("tempo_up", [1]),
-                          help: app.text("help_tempo_up", [])) {
-                Text("+").text(48, 300).frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
-            .accessibilityLabel(app.text("tempo_up", [1]))
-            .layoutPriority(1)
         }
         .frame(height: 96)
         .background(AppPalette.menu)
