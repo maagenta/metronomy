@@ -213,3 +213,6 @@ DerivedData/
 # iOS build outputs: build-xcframework.sh writes the xcframework, SwiftPM the .build folders
 /apps/ios/Tickwave.xcframework/
 .build/
+
+# Own temporary files, never committed
+_temp_*
