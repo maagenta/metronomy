@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metronomy: a free, open source metronome</title>
+<meta name="description" content="A metronome with patterns, polyrhythms, a tempo trainer and setlists. Every feature is free: no ads, no account, no tracking. For the web, Android and iPhone.">
+<meta name="theme-color" content="#232221">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Metronomy">
+<meta property="og:description" content="A free, open source metronome with patterns, a tempo trainer and setlists.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-512.png">
+<link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.svg" alt="" width="34" height="44"><span>Metronomy</span></a>
+    <nav aria-label="Main">
+      <a class="wide" href="#try">Try it</a>
+      <a class="wide" href="#pattern">Patterns</a>
+      <a class="wide" href="#practice">Practice</a>
+      <a class="wide" href="#stage">On stage</a>
+      <a class="button" href="#get">Get Metronomy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <h1>One metronome for all your screens</h1>
+      <div>
+        <p>Metronomy runs on iPhone, on Android, and in the browser of your tablet or computer. Every feature is free, with no ads and no account.</p>
+        <p class="actions"><a class="button" href="#get">Get Metronomy</a><a href="#try">Try it on this page</a></p>
+      </div>
+    </div>
+    <div class="lineup">
+      <figure class="device iphone">
+        <div class="frame"><img src="img/iphone.webp" width="620" height="1344" alt="Metronomy on an iPhone, playing at 74 bpm with the third beat muted."></div>
+        <figcaption>iPhone</figcaption>
+      </figure>
+      <figure class="device tablet">
+        <div class="frame"><img src="img/tablet.webp" width="1290" height="924" alt="Metronomy in the browser of a tablet, with a pattern of sixteenths on the grid at 120 bpm."></div>
+        <figcaption>Tablet and computer, on the web</figcaption>
+      </figure>
+      <figure class="device android">
+        <div class="frame"><img src="img/android.webp" width="620" height="1102" alt="Metronomy on an Android phone, playing four beats at 128 bpm."></div>
+        <figcaption>Android</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <div class="wrap">
+    <div class="heading">
+      <h2>Try it here</h2>
+      <p>Press Play, then tap a light to accent or mute its beat. This is the app’s own woodblock sound.</p>
+    </div>
+    <div class="console" id="metronome" role="group" aria-label="Try the metronome">
+      <div class="lights" id="lights"></div>
+      <div class="deck">
+        <div class="tempo">
+          <button class="step" data-step="-1" aria-label="1 bpm slower">−1</button>
+          <output class="bpm" id="bpm" aria-label="Tempo in bpm">120</output>
+          <button class="step" data-step="1" aria-label="1 bpm faster">+1</button>
+          <button class="step" data-step="-5" aria-label="5 bpm slower">−5</button>
+          <button class="step" data-step="5" aria-label="5 bpm faster">+5</button>
+        </div>
+        <div class="sweep">
+          <input type="range" id="slider" min="30" max="300" value="120" aria-label="Tempo">
+          <div class="under">
+            <span class="beats" role="group" aria-label="Beats per bar">
+              <button class="round" id="fewer" aria-label="One beat less">−</button>
+              <span><b id="count">4</b> beats per bar</span>
+              <button class="round" id="more" aria-label="One beat more">+</button>
+            </span>
+            <span class="marking" id="marking">Allegro</span>
+          </div>
+        </div>
+        <div class="go">
+          <button class="play" id="play" aria-label="Play"></button>
+          <button class="tap" id="tap">Tap tempo</button>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="note">The demo on this page needs JavaScript. The rest of the page does not.</p></noscript>
+  </div>
+</section>
+
+<section class="pattern" id="pattern">
+  <div class="wrap">
+    <div class="heading">
+      <h2>When four clicks are not enough, draw the bar</h2>
+      <p>Each column is a moment in the bar and each row is a sound. Fill the squares you want to hear. In the app, every beat can have from 1 to 16 clicks, and a generator writes polyrhythms of two or three voices for you.</p>
+    </div>
+    <div class="gridtool" role="group" aria-label="Try the pattern grid">
+      <div class="rows" aria-hidden="true"><span>Accent</span><span>Beat</span><span>Subdivision</span></div>
+      <div class="cells" id="cells" role="group" aria-label="Pattern. Use the arrow keys to move between squares."></div>
+      <div class="gridbar">
+        <button class="play" id="gridplay" aria-label="Play the pattern"></button>
+        <div class="choices" id="choices" role="group" aria-label="Pattern to start from">
+          <button data-pattern="sixteenths" aria-pressed="false">Sixteenths</button>
+          <button data-pattern="shuffle" aria-pressed="false">Shuffle</button>
+          <button data-pattern="poly" aria-pressed="true">3 over 4</button>
+        </div>
+        <div class="gridtempo">
+          <button class="step" data-gridstep="-5" aria-label="5 bpm slower">−5</button>
+          <output id="gridbpm" aria-label="Pattern tempo in bpm">90</output>
+          <button class="step" data-gridstep="5" aria-label="5 bpm faster">+5</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="practice" id="practice">
+  <div class="wrap split">
+    <div class="words">
+      <h2>Practice that pushes back</h2>
+      <p>Start slow and let the metronome raise the tempo, or take the click away and find out whether you can hold it alone.</p>
+      <dl>
+        <div><dt>Speed trainer</dt><dd>Moves the tempo every few bars or seconds: up, down, or up and back down.</dd></div>
+        <div><dt>Muted bars and beats</dt><dd>Goes silent on a fixed cycle or at random, so you keep the time yourself.</dd></div>
+        <div><dt>Tempo in percent</dt><dd>Play the same piece at 50, 75 or 85 % with one tap, and return to full speed with another.</dd></div>
+        <div><dt>Timer and count-in</dt><dd>Stops after the bars or minutes you choose, and counts you in before the first one.</dd></div>
+      </dl>
+    </div>
+    <img class="shot" src="img/trainer.webp" width="720" height="1280" loading="lazy" alt="The tempo trainer: a step of 5 bpm every 4 bars, with the shapes Up, Down, and Up then down.">
+  </div>
+</section>
+
+<section class="stage" id="stage">
+  <div class="wrap split flip">
+    <div class="shots">
+      <img class="shot" src="img/live.webp" width="720" height="1280" loading="lazy" alt="Live mode playing Ballad, the first of four songs in the setlist Friday rehearsal, with the bar and the beat in large numbers.">
+      <img class="shot back" src="img/library.webp" width="720" height="1280" loading="lazy" alt="The library, with presets such as Morning warm-up at 80 bpm and Waltz at 150 bpm.">
+    </div>
+    <div class="words">
+      <h2>Your set, in order</h2>
+      <p>Save each song with its tempo, metre and pattern. Put the songs in a setlist and open it in Live mode, where the numbers are large enough to read from a music stand.</p>
+      <dl>
+        <div><dt>One song into the next</dt><dd>When a song’s timer ends, the next one starts, after a pause if you want one.</dd></div>
+        <div><dt>Hands on the instrument</dt><dd>Start, stop and change songs from a keyboard or a pedal that works like one.</dd></div>
+        <div><dt>Take it with you</dt><dd>Export presets and setlists to a file, and open it on your other devices or send it to the band.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="free">
+  <div class="wrap">
+    <h2>Nothing to pay, nothing to give away</h2>
+    <div class="facts">
+      <p><b>No paid version.</b> Everybody gets every feature. There are no ads and no purchases in the app.</p>
+      <p><b>No data collected.</b> There is no account and no tracking. Your presets and sounds stay on your device. <a href="privacy.html">Read the privacy policy</a></p>
+      <p><b>Open source.</b> The apps are under the Apache 2.0 licence, for anyone to read, build or improve. <a href="https://github.com/maagenta/metronomy">See the code on GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="wrap">
+    <h2>Get Metronomy</h2>
+    <ul>
+      <li><div><h3>Web</h3><p>For computers and tablets. Works offline after the first visit.</p></div><span class="slot" data-link="web" data-label="Open the web app">Coming soon</span></li>
+      <li><div><h3>Android</h3><p>For phones. Keeps playing with the screen locked or another app open.</p></div><span class="slot" data-link="android" data-label="Get it on Google Play">Coming soon</span></li>
+      <li><div><h3>iPhone</h3><p>Shows the tempo and the controls on the lock screen while it plays.</p></div><span class="slot" data-link="ios" data-label="Download on the App Store">Coming soon</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brandname">Metronomy</span>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/maagenta/metronomy">Source code</a>
+      <a href="https://github.com/maagenta/metronomy/issues">Report a problem</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
