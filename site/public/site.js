@@ -1,6 +1,6 @@
 // Where each version lives. Empty: the page says "Coming soon". Filled in: it becomes a button.
 const LINKS = {
-  web: "",
+  web: "https://web.metronomy.app",
   android: "",
   ios: "",
 };
