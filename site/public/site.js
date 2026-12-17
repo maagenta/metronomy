@@ -15,6 +15,9 @@ for (const slot of document.querySelectorAll("[data-link]")) {
   slot.replaceWith(a);
 }
 
+// The link at the top opens the web app; until it has an address, it goes to the downloads.
+if (LINKS.web) document.querySelector("[data-web]").href = LINKS.web;
+
 const $ = id => document.getElementById(id);
 
 // ---- Sound: the app's Woodblock, at the pitches its set uses (E6, A5 and E5; ADR-0068) ----

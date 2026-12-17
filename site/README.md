@@ -6,7 +6,7 @@ The landing page and the privacy policy. Plain HTML, CSS and JavaScript: there i
   does not load from `file://`.
 - **Add the links to the apps:** `LINKS`, at the top of `public/site.js`. An empty one shows
   "Coming soon".
-- **Publish it:** `npm install && npx cf deploy ./public`.
+- **Publish it:** it is static, so any host that serves the files of `public/` will do.
 
 `public/privacy.html` carries the text of `docs/PRIVACY.md`. The colours and type come from
 `design/style-guide/`, the screenshots from `design/branding/play-store/`, and the demo's sound is

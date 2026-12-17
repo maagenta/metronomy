@@ -36,6 +36,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .top nav .wide:hover{color:var(--text)}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--blue);color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}
 .button:hover{background:#a9dcf2;color:var(--ink)}
+.button.second{background:var(--sub)}
+.button.second:hover{background:#7fdcae}
 
 /* Hero: the page's own metronome */
 .hero{background:var(--nav);padding-block:clamp(36px,4.5vw,56px) clamp(48px,6vw,80px)}
@@ -78,7 +80,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .note{margin-top:20px}
 
 /* The three devices, standing on one line, each with a screenshot of its own app */
-.actions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:22px}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 .lineup{display:grid;grid-template-columns:19fr 62fr 21fr;align-items:end;margin-top:clamp(36px,4.5vw,60px)}
 .device{margin:0;min-width:0;position:relative}
 .device figcaption{margin-top:18px;text-align:center;font-size:16px;color:var(--muted)}

@@ -1,9 +1,0 @@
-{
-  "name": "metronomy-site",
-  "private": true,
-  "license": "Apache-2.0",
-  "type": "module",
-  "devDependencies": {
-    "cf": "1.1.0"
-  }
-}
