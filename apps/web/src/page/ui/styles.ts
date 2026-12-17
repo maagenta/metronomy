@@ -126,6 +126,33 @@ mt-full-screen-button #fulbt:hover{color:#f2f2f2 !important}
 #mnbar #crfxj{width:124px !important;margin-right:10px !important}
 #mnbar #oxetz{margin-left:8px !important;padding-left:12px !important}
 }
+/* On a phone on its side the windows are low: the preset editor scrolls, and they take more room. */
+html[data-phone] #vcntr{flex-shrink:0 !important;min-height:auto !important}
+html[data-phone] .mt-window{max-height:calc(100% - 48px) !important}
+/* A phone upright, when the web app is asked for on one (index.html sets data-phone). */
+@media (max-width: 599px){
+html[data-phone] #bmiyk{min-width:0}
+html[data-phone] #tpnav{display:flex !important;padding:0 4px !important}
+html[data-phone] #tpnav > div:first-child{display:none !important}
+html[data-phone] #tpnav nav{flex:3;gap:0 !important}
+html[data-phone] #tpnav > div:last-child{flex:1}
+html[data-phone] #tpnav a,html[data-phone] #tpnav button{flex:1 1 0;min-width:0;height:56px !important;flex-direction:column;justify-content:center;gap:4px !important;padding:0 !important;font-size:12px !important}
+html[data-phone] #tpnav a > span{bottom:-4px !important}
+html[data-phone] #mnbar{padding:12px 12px 16px !important}
+html[data-phone] #mnbar::after{flex-basis:calc(100% + 24px);margin:0 -12px}
+html[data-phone] #mnbar #gxcjt,html[data-phone] #mnbar #zayxs{flex:0 0 100%;margin:0 !important;justify-content:space-evenly}
+html[data-phone] #mnbar > span[aria-hidden]{display:none}
+html[data-phone] #mnbar #olkmq,html[data-phone] #mnbar #crfxj,html[data-phone] #mnbar #oxetz{flex:1 1 26%;width:auto !important;min-width:0;margin:0 !important;padding:0 !important;border:0 !important}
+html[data-phone] #mnbar #olkmq > div:first-child,html[data-phone] #mnbar #crfxj > div:first-child,html[data-phone] #mnbar #oxetz > div:first-child{letter-spacing:.08em !important;white-space:nowrap}
+html[data-phone] #tmpop{left:8px;right:8px !important;width:auto !important}
+html[data-phone] mt-snackbar > [role=status]{left:8px !important;right:8px !important;width:auto !important;margin:0 !important}
+html[data-phone] #rgctl{grid-template-columns:100% !important;grid-template-areas:"mid" "right" "left";justify-items:center;padding:12px 12px 16px !important}
+html[data-phone] #rgctl #crow{gap:16px !important}
+html[data-phone] #obcrd{width:calc(100% - 24px) !important}
+html[data-phone] #rgctl::after{display:none}
+html[data-phone] #rgctl > div:nth-of-type(3){width:100% !important}
+html[data-phone] #rgctl > div:nth-of-type(4){justify-self:center}
+}
 /* Reduced motion stops the app's own movements, never the music's (UI-SPEC §8, Motion). */
 @media (prefers-reduced-motion: reduce){.mt-anim{transition:none !important;animation:none !important}}
 `;

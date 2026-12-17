@@ -23,6 +23,11 @@ html,body{margin:0;background:#282725;color:#f2f2f2;font-family:'Rubik',system-u
 #mtgate p{font-size:17px;line-height:1.5;color:#d6d6d6;margin:8px 0}
 #mtgate a{color:#7cc4e4}
 #mtgate img{height:96px}
+#mtgate button{width:260px;margin-top:12px;min-height:48px;padding:0 12px;border:0;border-radius:10px;background:#3a3936;color:#f2f2f2;font:600 16px 'Rubik',system-ui,sans-serif;cursor:pointer}
+#mtgate .get{display:flex;align-items:center;justify-content:center;width:260px;min-height:52px;margin:24px auto 0;border-radius:10px;background:#ff5a1f;color:#1e1d1b;font-weight:600;font-size:17px;text-decoration:none}
+#mtgate .small{font-size:14px;color:#9a9a9a}
+/* The web app on a phone, when asked for: the height without the browser's bars, so Play shows. */
+html[data-phone] #bmiyk{height:100dvh !important;min-height:0}
 /* The loader (view 7.6.1, UI-SPEC §8 Loading): over the app while it starts. The logo and the name
    are two copies each, the dim one below and the real one on top, cut at one line on screen
    (--cut, set by the script below), so the two fill as one sweep. */
@@ -52,13 +57,41 @@ html,body{margin:0;background:#282725;color:#f2f2f2;font-family:'Rubik',system-u
   const gate = document.getElementById("mtgate"), why = document.getElementById("mtwhy");
   const stop = html => { why.innerHTML = html; gate.hidden = false; document.querySelector("mt-app").remove(); window.__mtStopped = true; };
   const short = Math.min(screen.width, screen.height);
-  const ua = navigator.userAgent;
-  if (short < 600 && !/[?&]phone=allow/.test(location.search)) {
-    const android = /Android/i.test(ua), iphone = /iPhone|iPod/i.test(ua);
-    stop("Metronomy on a phone is an app of its own, made for its screen." +
-      (android ? " Get it for Android." : iphone ? " Get it for the iPhone." : " Get it for Android or for the iPhone.") +
-      "<br>The web app is for computers and tablets.");
+  const phone = short < 600;
+  let allowed = /[?&]phone=allow/.test(location.search);
+  try { allowed ||= localStorage.getItem("mt-phone") === "allow"; } catch {}
+  if (phone && !allowed) {
+    stop("Metronomy on a phone is an app of its own, made for its screen.<br>The web app is for computers and tablets.");
+    // One address for both stores: it sends each phone to its own.
+    const get = document.createElement("a");
+    get.className = "get";
+    get.href = "https://metronomy.app/download";
+    get.textContent = "Get the app";
+    const button = document.createElement("button"), note = document.createElement("p");
+    button.type = "button";
+    button.textContent = "Use the web app anyway";
+    button.onclick = () => {
+      try { localStorage.setItem("mt-phone", "allow"); location.reload(); }
+      catch { location.search += (location.search ? "&" : "?") + "phone=allow"; }
+    };
+    note.className = "small";
+    note.textContent = "It is made for larger screens: the phone app fits better.";
+    why.after(get, button, note);
     return;
+  }
+  if (phone) {
+    // Upright, the screen's own width, with the rules for a phone in styles.ts; on its side, the
+    // wide layout of 1280 px shrunk to fit. Read from the screen, not from a media query, which the
+    // keyboard can turn. Without the scales the page opens enlarged.
+    document.documentElement.dataset.phone = "";
+    const view = document.querySelector("meta[name=viewport]"), turn = screen.orientation;
+    const fit = () => {
+      const side = turn?.type.startsWith("landscape"), long = Math.max(screen.width, screen.height);
+      const width = side ? 1280 : Math.max(short, 360), scale = ((side ? long : short) / width).toFixed(4);
+      view.content = `width=${width},initial-scale=${scale},minimum-scale=${scale}`;
+    };
+    fit();
+    turn?.addEventListener("change", fit);
   }
   const missing = [];
   if (!("AudioWorkletNode" in window) || !window.AudioContext) missing.push("AudioWorklet, to play the clicks");

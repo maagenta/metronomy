@@ -8,6 +8,8 @@ const upright = () => matchMedia(UPRIGHT).matches;
 // (ADR-0042 item 2, ADR-0052). A light is 34 px and a cell 39 px at zoom 1.
 const least = () => (matchMedia("(pointer: coarse)").matches ? 44 : 24);
 const LIGHT = 34, CELL = 39;
+/** The web app asked for on a phone, upright (index.html): all that is there must fit its width. */
+const phone = () => "phone" in document.documentElement.dataset && innerWidth < 600;
 const STAGE_ZOOM = 2.2;
 
 const inner = (main: HTMLElement) => main.clientHeight - parseFloat(getComputedStyle(main).paddingBottom);
@@ -46,8 +48,10 @@ function fitStage() {
   stage.style.width = "440px";
   const w = Math.max(innerWidth, upright() ? 600 : 1280), h = Math.max(innerHeight, 640);
   let zoom = upright() ? Math.min((STAGE_ZOOM * w) / 1280, (STAGE_ZOOM * h) / 900) : STAGE_ZOOM * Math.min(w / 1440, h / 900);
-  const floor = least() / LIGHT;
+  const across = (main.clientWidth - 16) / 440;
+  const floor = phone() ? Math.min(least() / LIGHT, across) : least() / LIGHT;
   zoom = Math.max(zoom, floor);
+  if (phone()) zoom = Math.min(zoom, across);
   stage.style.zoom = "1";
   const tall = stage.getBoundingClientRect().height, room = inner(main);
   if (tall * zoom > room) zoom = Math.max(room / tall, floor);
