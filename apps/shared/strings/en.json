@@ -208,7 +208,7 @@
   "help_tab_metronome": "The metronome: beats, accents and clicks per beat.",
   "help_tab_pattern": "Patterns: a grid where each click can play any of the three sounds.",
   "help_tab_library": "Your presets and setlists.",
-  "help_menu": "Import, export, help, about, donate and the preferences.",
+  "help_menu": "Import, export, help, about and the preferences.",
   "about": "About",
   "about_detail": "Version, privacy, licences and feedback",
   "about_text": "Free and open source, with no ads and no accounts. Once it has loaded it needs no connection, and your presets stay in this browser, on this computer.",

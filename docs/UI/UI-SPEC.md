@@ -965,7 +965,8 @@ its control and its edge cases are defined there; names, types and defaults in
 - **About**: the icon, name and version; Send feedback, which opens the email app; the privacy
   policy and the source code, in the browser; and the open-source licences (5.4), the Drum kit's
   sounds among them ([ADR-0060](../adr/0060-drum-kit-from-fluid-r3-mit.md)).
-- **Donate**: the last row of General's App group, with a heart and ↗: it opens
+- **Donate** (Android and web only: the App Store restricts links to outside payments, so the
+  iPhone app has no such row): the last row of General's App group, with a heart and ↗: it opens
   https://forge.coko.uk/donate in the browser. It is the only place the app asks: no banner,
   no reminder, nothing unlocked by it ([ADR-0011](../adr/0011-no-paid-tier.md)).
 - **Onboarding** (`SE-4`): a first-run flow that introduces the two modes, the polyrhythm

@@ -337,7 +337,6 @@ enum Icons {
     static let help = AppIcon(24, 24, [stroke(circle(12, 12, 9), 1.8), stroke("M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01", 1.8)])
     static let keyboard = AppIcon(24, 24, [stroke(rect(2, 6, 20, 12, 2), 1.8), stroke("M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10", 1.8)])
     static let about = AppIcon(24, 24, [stroke(circle(12, 12, 9), 1.8), stroke("M12 11v6M12 7.5h.01", 1.8)])
-    static let donate = AppIcon(24, 24, [stroke("M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z", 1.8)])
     static let guide = AppIcon(24, 24, [stroke("M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z", 1.8), stroke("M4 19V5", 1.8)])
     static let feedback = AppIcon(24, 24, [stroke(rect(3, 5, 18, 14, 2), 1.8), stroke("M3 7l9 6 9-6", 1.8)])
     static let privacy = AppIcon(24, 24, [stroke("M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", 1.8)])

@@ -35,7 +35,8 @@ struct MenuScreen: View {
 
 // MARK: - General (5.1)
 
-/// The Data group (Import, Export) and the App group (Help, Keyboard shortcuts, About, Donate).
+/// The Data group (Import, Export) and the App group (Help, Keyboard shortcuts, About).
+/// No Donate row, unlike Android and the web: the App Store restricts links to outside payments.
 /// The licences are reached from About, as on the other apps (views 5.1, 5.4).
 private struct GeneralMenu: View {
     @ObservedObject var app: AppController
@@ -56,18 +57,9 @@ private struct GeneralMenu: View {
                             icon: Icons.keyboard) { app.push(.shortcuts) }
                 MenuLinkRow(tall: true, title: app.text("about", []), subtitle: app.text("about_detail", []),
                             icon: Icons.about) { app.push(.about) }
-                ExternalLinkRow(title: app.text("donate", []),
-                                subtitle: app.text("donate_detail", []),
-                                icon: Icons.donate, url: donateURL)
             }
             .padding(.bottom, 24)
         }
-    }
-
-    /// The only place the app asks for anything (ADR-0011): a link to the browser, with nothing
-    /// gated, counted or reminded.
-    private var donateURL: URL {
-        URL(string: "https://forge.coko.uk/donate")!
     }
 }
 
