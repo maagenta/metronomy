@@ -574,7 +574,7 @@
     <string name="vibration">Vibration</string>
     <string name="vibration_with_sound">With sound</string>
     <string name="vibration_only">Vibration only</string>
-    <string name="vibration_detail">The phone pulses with the accent and the beat. Android can turn vibration down in its own settings.</string>
+    <string name="vibration_detail">The phone pulses with the accent and the beat.</string>
     <string name="vibration_strength">Vibration strength</string>
     <string name="strength_light">Light</string>
     <string name="strength_medium">Medium</string>
