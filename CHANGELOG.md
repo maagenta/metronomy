@@ -9,3 +9,7 @@ What changed for users in each published version, one heading per platform relea
 
 Platforms: Android, iOS, Web. tickwave has no heading of its own: a change in it is written under
 each app that carries it.
+
+## iOS 1.0.0-dev
+
+- The menu has no Donate button on iPhone for now. We plan to solve this in a future version.
