@@ -1,0 +1,94 @@
+APP STORE CONNECT: iOS APP VERSION 1.0
+Product Page Information, English (U.S.)
+Copy only the text under each heading.
+
+
+=== PROMOTIONAL TEXT (max. 170) ===
+
+A precise metronome with patterns, polyrhythms, a tempo trainer and setlists for the stage. Every feature is free: no ads, no account, no tracking.
+
+
+=== DESCRIPTION (max. 4,000) ===
+
+Metronomy is a metronome for practice, rehearsal and the stage. Every feature is free, with no ads, no account and no tracking.
+
+Set the tempo with large buttons, a slider or by tapping it. Tap a beat light to accent or mute that beat. Press Play.
+
+TEMPO AND METRE
+• From 1 to 300 BPM, or up to 900 if you raise the limit
+• Tap tempo and typed tempo
+• 1 to 16 beats per bar and 1 to 16 clicks per beat
+• Every beat can be accented, normal or muted
+• Practise at 50, 75, 85 or 95% of the tempo with one tap, and return to full speed with another
+
+PATTERNS AND POLYRHYTHMS
+• Draw the bar on a grid: each column is a moment, each row a sound
+• Give each beat its own number of clicks
+• Create polyrhythms of two or three voices, such as 3 over 4, then edit any cell
+
+TEMPO TRAINER
+• Raise or lower the tempo every few bars or seconds, or go up and back down
+• Mute bars on a fixed cycle, or bars and beats at random, to test your own time
+• Stop after a number of bars or minutes
+• Count in before the first bar
+
+PRESETS, SETLISTS AND LIVE MODE
+• Save each song with its tempo, metre and pattern
+• Put your songs in order in a setlist
+• Play the setlist in Live mode, with numbers large enough to read from a music stand
+• Export presets and setlists to a file, to keep a copy or send it to your band
+
+SOUND, LIGHT AND TOUCH
+• Built-in metronome and drum sounds, with adjustable pitch and length
+• Add your own short sounds as Ogg Vorbis files
+• Follow the beat with lights, an optional screen flash or vibration
+• Full-screen view you can read from across the room
+
+MADE FOR PLAYING
+• Keeps playing with the screen locked or while you use another app
+• Tempo and controls on the Lock Screen and in the Dynamic Island, on iPhone models that have it
+• Control it from a keyboard, a pedal that works like one, or a MIDI device
+
+PRIVATE AND OPEN SOURCE
+Metronomy collects no data. Your presets, setlists and sounds stay on your device. The source code is public under the Apache 2.0 license.
+
+
+=== KEYWORDS (max. 100) ===
+
+metronome,bpm,tempo,click,beat,polyrhythm,rhythm,practice,drum,setlist,tap,midi,music,trainer,timer
+
+
+=== SUPPORT URL ===
+
+https://github.com/maagenta/metronomy/issues
+
+
+=== MARKETING URL ===
+
+https://metronomy.app
+
+
+=== VERSION ===
+
+1.0.0
+
+
+=== COPYRIGHT (max. 200) ===
+
+2026 magenta
+
+
+=== APP REVIEW NOTES (max. 4,000) ===
+
+Metronomy is a metronome for musicians. It needs no account or sign-in, and every feature is free. There are no in-app purchases, no ads and no tracking. The app makes no network requests.
+
+HOW TO TEST
+1. Metronome tab: press Play. Tap a beat light to accent or mute that beat.
+2. Pattern tab: tap the grid to edit the rhythm, or use the Polyrhythm button to create one.
+3. Library tab: save presets and put them in a setlist, then play it in Live mode.
+
+BACKGROUND AUDIO
+The app uses the audio background mode so the metronome keeps sounding while the screen is locked or another app is open. To test it, press Play and lock the iPhone. A Live Activity shows the tempo and the controls on the Lock Screen and in the Dynamic Island.
+
+OPTIONAL HARDWARE
+A keyboard, pedal or MIDI device can control the app, but none is needed. All features can be used from the screen.
