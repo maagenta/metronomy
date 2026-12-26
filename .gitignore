@@ -52,6 +52,7 @@ keystore.properties
 signing.properties
 google-services.json
 *.p12
+*.p8
 *.key
 *.pem
 
